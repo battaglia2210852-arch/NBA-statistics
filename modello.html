@@ -1,0 +1,171 @@
+<title>Previsioni NBA</title>
+<meta name="claude:search" content="App con le partite NBA del giorno: vincente, under/over di squadra e dei giocatori con la probabilità stimata, serie virtuale e registro delle prove.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* testata, 3 schede, card a griglia, pannello giocatore dal basso */
+:root{--bg:#eef0f4;--card:#fff;--soft:#f3f4f7;--fg:#101522;--mut:#626b7d;--line:#e0e3ea;--acc:#d9540b;--onacc:#fff;--ok:#0f7a4f;--no:#b42f2a;--warn:#8a6100;--hero:#101a33;--onhero:#fff;--d:'Barlow Condensed','Arial Narrow',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e15;--card:#151a25;--soft:#1d2331;--fg:#edf0f6;--mut:#96a0b5;--line:#272f40;--acc:#ff8a3d;--onacc:#1a0d03;--ok:#4fd19a;--no:#ff7b72;--warn:#e8b64c;--hero:#141c30;--onhero:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e15;--card:#151a25;--soft:#1d2331;--fg:#edf0f6;--mut:#96a0b5;--line:#272f40;--acc:#ff8a3d;--onacc:#1a0d03;--ok:#4fd19a;--no:#ff7b72;--warn:#e8b64c;--hero:#141c30;--onhero:#fff;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,sans-serif}
+.w{max-width:920px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--hero);color:var(--onhero);padding-block:18px 14px}
+h1{font:700 34px/1 var(--d);margin:0;text-transform:uppercase}h1 b{color:var(--acc)}
+h2{font:700 22px/1.1 var(--d);margin:18px 0 4px}p{margin:4px 0}
+.sub{opacity:.75;font-size:13px}.mut{color:var(--mut);font-size:12.5px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
+.seg{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 6px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px #0002}
+button,input{font:inherit;color:var(--fg)}button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600;width:100%;padding:12px}
+input{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+main{padding-bottom:40px}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-weight:600;font-size:15px;border:0;background:none;padding:0;text-align:left}
+.bet{font:700 30px/1.05 var(--d);margin-top:8px}
+.pct{font:700 34px/1 var(--d);font-variant-numeric:tabular-nums;color:var(--acc);text-align:right}
+.bar{height:6px;border-radius:9px;background:var(--soft);margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.q{display:flex;gap:8px;align-items:center}.q input{width:96px}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;background:var(--soft)}.tag.out{color:var(--no)}.tag.dub{color:var(--warn)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 0}
+.row span:first-child{flex:1;min-width:0}.row .n{font:700 19px var(--d);width:48px;text-align:right;font-variant-numeric:tabular-nums}
+.games{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.games button{flex:none;text-align:left;font:700 18px/1.2 var(--d)}.games small{display:block;font:400 12px Inter,sans-serif;color:var(--mut)}
+.games button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.facts{grid-template-columns:repeat(2,1fr)!important}#sheet .facts{grid-template-columns:repeat(3,1fr)!important}.lati{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lato{display:flex;flex-direction:column;gap:6px;background:var(--soft);border-radius:12px;padding:10px;text-align:center;min-width:0}.lato input{background:var(--card)}.lato .pct{text-align:center}.lato p{margin:0;font-size:12.5px}.lato button{margin-top:auto}.linea{text-align:center}.linea b{display:block}.row span.go{flex:none;width:10px;color:var(--acc);font-size:22px}.row.head{cursor:default;border-top:0;padding:2px 0;color:var(--mut);font-size:12px}.row.head .n{font:600 12px Inter,sans-serif}
+dialog{border:0;padding:0;background:var(--card);color:var(--fg);width:min(480px,100%);max-height:92%;border-radius:20px 20px 0 0;margin:auto auto 0}
+dialog::backdrop{background:#000a}.sheet{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px}.step b{font:700 40px var(--d)}.step button{width:52px;height:52px;font-size:24px}
+.huge{font:700 72px/1 var(--d);color:var(--acc);text-align:center;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.facts div{background:var(--soft);border-radius:10px;padding:8px}.facts b{display:block;font:700 22px var(--d)}
+.alert{background:var(--card);border:1px solid var(--warn);border-radius:12px;padding:10px 12px;margin-top:10px}
+footer{margin-top:24px}
+</style>
+<header><div class="w"><h1>Previsioni <b>NBA</b></h1><div class="sub" id="agg"></div></div></header>
+<nav class="w"><div class="seg" id="tabs"></div></nav>
+<main class="w"><div id="old" class="alert" hidden></div><div id="view"></div>
+<footer class="mut"><p>Stime statistiche, mai verificate contro le quote: non garantiscono guadagni. Vietato ai minori di 18 anni. Il gioco può causare dipendenza: Telefono Verde ISS 800 558822.</p></footer></main>
+<dialog id="dlg"><div class="sheet" id="sheet"></div></dialog>
+<script>
+const D=__DATI__;
+const ST={points:["punti","Punti",12,2],rebounds:["rimbalzi","Rimbalzi",5,1],assists:["assist","Assist",4,1]};
+const $=i=>document.getElementById(i);
+const it=(x,d=1)=>x.toFixed(d).replace(".",","),pct=x=>Math.round(x*100)+"%";
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let liv=load("liv13",.55),reg=load("reg",[]),over=load("over-"+D.giorno,{}),quote=load("quote-"+D.giorno,{}),tab="gare",gara=0;
+function el(tag,cl,...kids){const e=document.createElement(tag);if(cl)e.className=cl;e.append(...kids.filter(k=>k!=null&&k!==""));return e}
+function btn(t,f,cl){const b=el("button",cl,t);b.type="button";b.onclick=f;return b}
+const gioco=p=>{for(const[a,h,t]of D.games)if(p.sq===a||p.sq===h)return{a,h,t,casa:p.sq===h,opp:p.sq===h?a:h}};
+const stato=p=>over[p.id]||(p.inf==="out"?"out":p.inf==="dub"?"dub":"ok");
+function prob(mu,th,min){let p=Math.pow(th/(th+mu),th),s=0;for(let k=0;k<min;k++){s+=p;p*=(k+th)/(k+1)*mu/(th+mu)}return Math.max(0,1-s)}
+const chiave=p=>p.min5>=30&&p.points.m10>=18;
+const senso=p=>{const g=gioco(p);return !!quote["u "+g.a+" @ "+g.h]};
+function stima(p,s,senza){const g=gioco(p),M=D.mod[s],c=M.coef,a=D.minuti,x=p[s];
+ const fuori=senza?[]:D.players.filter(o=>o.sq===p.sq&&o.id!==p.id&&o.rec&&o.amin>=15&&stato(o)==="out");
+ const am=fuori.reduce((t,o)=>t+o.amin,0),as=fuori.reduce((t,o)=>t+o[s].ass,0);
+ const mins=Math.min(42,Math.max(3,a["(Intercept)"]+a.minuti5*p.min5+a.min1*p.min1+a.min20*p.min20+a.tit*p.tit+a.ass_min*am));
+ let e=c["(Intercept)"]+c["log("+s+"_stima + 1)"]*Math.log(x.stima+1)+c["log("+s+"_m10 + 1)"]*Math.log(x.m10+1)+c.minuti5*p.min5+c[s+"_avv"]*D.teams[g.opp][s]+(g.casa?c.home_awayhome:0)+c.ass_min*am+c["ass_"+s]*as+c["log(min_prev)"]*Math.log(mins);
+ if(s==="points")e+=c["log(tiri + 1)"]*Math.log(p.min5*p.fga+1)+c.fta_min*p.fta;
+ const mu=Math.exp(e)*(s==="points"&&chiave(p)&&senso(p)?.967:1),size=M.theta/x.rap;return{mu,mins,size,fuori,P:n=>prob(mu,size,n)}}
+function soglia(r,target){let n=1;while(r.P(n+1)>=target)n++;return n}
+const key=(p,s,n)=>p.id+s+n;
+const ora=t=>new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+function verdetto(pr,q,node){node.className="mut";if(!(q>1)){node.textContent="Conviene da quota "+it(1/pr+.005,2);return}
+ const v=pr*q-1;node.className=v>0?"ok":"no";node.textContent=v>0?"A favore: +"+it(v*100)+"%":"Contro: "+it(v*100)+"%"}
+function registra(p,s,n,pr,q,b){const g=gioco(p);reg.push({data:D.giorno,giocatore:p.n,stat:ST[s][0],avv:g.opp,min:n,quota:q,p:+pr.toFixed(3),finale:"",esito:"",modello:"beta"});save("reg",reg);b.textContent="Salvata nel registro";b.disabled=true}
+const fi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+function squadre(a,h){const T=D.team,ass=t=>D.players.filter(o=>o.sq===t&&o.rec&&o.amin>=15&&stato(o)==="out").reduce((v,o)=>v+o.points.ass,0);
+ const ah=ass(h),aa=ass(a),f=(c,x)=>c["(Intercept)"]+c[x]*(x==="diff"?(T.off[h]-T.def[h])-(T.off[a]-T.def[a]):T.off[h]+T.def[h]+T.off[a]+T.def[a])+c.ass_points*ah+c.ass_points_o*aa;
+ const m=f(T.m,"diff"),t=f(T.t,"somma");return{m,t,casa:fi(m/T.sm),over:l=>1-fi((l-t)/T.st)}}
+function campo(ph,val,f){const i=el("input");i.type="number";i.step=ph.startsWith("Linea")?"0.5":"0.01";i.inputMode="decimal";i.placeholder=ph;i.setAttribute("aria-label",ph);i.value=val||"";i.oninput=()=>f(i.value);return i}
+function partita(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={});
+ const blocco=(titolo,scelte,paint)=>{const box=el("div","",el("h2","",titolo));paint(box);return box};
+ const riga=(nome,pr,k,etichetta)=>{const v=el("span"),i=campo("Quota "+nome,g[k],x=>{g[k]=x;save("quote-"+D.giorno,quote);agg()}),sv=btn("Salva",()=>{reg.push({data:D.giorno,giocatore:id,stat:etichetta(),avv:"",min:"",quota:+i.value,p:+pr().toFixed(3),finale:"",esito:"",modello:"beta"});save("reg",reg);sv.textContent="Salvata";sv.disabled=true});
+  const lab=el("div","top",el("b"),el("span","pct")),agg=()=>{const p=pr();lab.firstChild.textContent=etichetta();lab.lastChild.textContent=pct(p);verdetto(p,+i.value,v);sv.hidden=!(+i.value>1);sv.disabled=false;sv.textContent="Salva"};agg();
+  return{node:el("div","",lab,el("div","q",i,v),sv),agg}};
+ const c=riga("1",()=>r.casa,"c",()=>"1 (vince "+h+")"),o=riga("2",()=>1-r.casa,"o",()=>"2 (vince "+a+")");
+ const def=Math.floor(r.t)+.5,L=()=>+g.l>0?+g.l:def;
+ const ov=riga("over",()=>r.over(L()),"ov",()=>"Over "+it(L())),un=riga("under",()=>1-r.over(L()),"un",()=>"Under "+it(L()));
+ const linea=campo("Linea totale del sito (es. "+it(def)+")",g.l,x=>{g.l=x;save("quote-"+D.giorno,quote);ov.agg();un.agg()});
+ return el("div","card",el("h2","","Vincente (inclusi supplementari)"),el("p","mut","1 = "+h+" (casa), 2 = "+a+". Scarto stimato: "+(r.m>0?h:a)+" di "+it(Math.abs(r.m))),c.node,o.node,
+  el("h2","","Under / over punti"),el("p","mut","Totale stimato: "+it(r.t,0)+" punti"),linea,ov.node,un.node,
+  el("p","mut","Test sul 2025-26: vincente indovinato 68% (favorito dei bookmaker 69%). Sull'under/over, quando il modello si scostava di almeno 5 punti dalla linea ha indovinato solo il 46%: qui il mercato è più bravo di noi. Anche spostando la linea per arrivare al 70%, il modello non ha fatto meglio di una scelta alla cieca."))}
+function vGare(){const[a,h]=D.games[gara];
+ const strip=el("div","games",...D.games.map((g,i)=>{const b=btn(g[0]+" @ "+g[1],()=>{gara=i;draw()});b.append(el("small","",ora(g[2])));b.setAttribute("aria-pressed",i===gara);return b}));
+ const squadra=t=>{const l=D.players.filter(p=>p.sq===t&&(p.rec||p.inf)).sort((x,y)=>(stato(x)==="out")-(stato(y)==="out")||y.min5-x.min5);
+  return el("div","card",el("h2","",t),el("div","row head",el("span","","Tocca un giocatore per scommettere"),...["Pti","Rimb","Ass"].map(x=>el("span","n",x)),el("span","go")),...l.map(p=>{const s=stato(p),info=el("span","",p.n+" ",s==="out"?el("span","tag out","Fuori"):s==="dub"?el("span","tag dub","In dubbio"):"");
+   const vals=p.ok&&s!=="out"?["points","rebounds","assists"].map(k=>el("span","n",it(stima(p,k).mu))):[el("span","mut",s==="out"?"":"pochi dati")];
+   const b=btn("",()=>apri(p),"row");b.append(info,...vals,el("span","go","›"));return b}))};
+ return[el("h2","","Partite di "+D.titolo.toLowerCase()),strip,el("p","mut","In alto il risultato della partita, sotto i giocatori: toccane uno per l'under/over su punti, rimbalzi o assist."),partita(a,h),el("div","grid",squadra(a),squadra(h))]}
+function apri(p,s="points",n){const sh=$("sheet"),g=gioco(p);
+ const paint=()=>{const y=$("dlg").scrollTop;sh.replaceChildren();const chiudi=btn("Chiudi",()=>$("dlg").close());
+  sh.append(el("div","top",el("div","",el("h2","",p.n),el("div","mut",p.sq+(g.casa?" in casa contro ":" in trasferta contro ")+g.opp+" · "+ora(g.t))),chiudi));
+  const st=stato(p);
+  sh.append(el("div","seg",...[["ok","Gioca"],["dub","In dubbio"],["out","Non gioca"]].map(([v,t])=>{const b=btn(t,()=>{over[p.id]=v;save("over-"+D.giorno,over);paint();draw()});b.setAttribute("aria-pressed",st===v);return b})));
+  if(st==="out"){sh.append(el("p","mut","Segnato assente: risultato e stime dei compagni ne tengono conto."));return}
+  if(!p.ok){sh.append(el("p","mut","Meno di 10 partite in questa stagione: nessuna stima."));return}
+  if(chiave(p)){const k="u "+g.a+" @ "+g.h;
+   sh.append(el("p","mut","Handicap di questa partita sul sito:"),el("div","seg",...[[false,"Sotto 12 punti"],[true,"12 o più"]].map(([v,t])=>{const b=btn(t,()=>{quote[k]=v;save("quote-"+D.giorno,quote);n=null;paint();draw()});b.setAttribute("aria-pressed",!!quote[k]===v);return b})));
+   if(quote[k])sh.append(el("p","mut","Partita a senso unico: i titolari chiave giocano circa 2 minuti in meno. Punti previsti ridotti del 3%; rimbalzi e assist invariati."))}
+  const r=stima(p,s);if(n==null)n=Math.max(1,soglia(r,.5));const pr=r.P(n),linea=n-.5,unita=ST[s][0];
+  sh.append(el("div","seg",...Object.keys(ST).map(k=>{const b=btn(ST[k][1],()=>{s=k;n=null;paint()});b.setAttribute("aria-pressed",k===s);return b})));
+  const meno=btn("−",()=>{n=Math.max(1,n-1);paint()}),piu=btn("+",()=>{n++;paint()});meno.setAttribute("aria-label","Abbassa linea");piu.setAttribute("aria-label","Alza linea");
+  sh.append(el("div","step",meno,el("div","linea",el("span","mut","Linea "+unita),el("b","",it(linea))),piu));
+  const lato=(nome,prob1,quando)=>{const k=p.id+s+nome+n,etichetta=nome+" "+it(linea)+" "+unita,v=el("p");
+   const i=el("input");i.type="number";i.step="0.01";i.min="1";i.inputMode="decimal";i.placeholder="Quota";i.value=quote[k]||"";i.setAttribute("aria-label","Quota "+etichetta);
+   const sv=btn("Salva",()=>{reg.push({data:D.giorno,giocatore:p.n,stat:etichetta,avv:g.opp,min:"",quota:+i.value,p:+prob1.toFixed(3),finale:"",esito:"",modello:"beta"});save("reg",reg);sv.textContent="Salvata";sv.disabled=true},"p");
+   const agg=()=>{verdetto(prob1,+i.value,v);sv.disabled=!(+i.value>1);sv.textContent="Salva"};i.oninput=()=>{quote[k]=i.value;save("quote-"+D.giorno,quote);agg()};agg();
+   return el("div","lato",el("b","",nome+" "+it(linea)),el("div","pct",pct(prob1)),el("span","mut",quando),i,v,sv)};
+  sh.append(el("div","lati",lato("Over",pr,"vince con "+n+" o più"),lato("Under",1-pr,"vince con "+(n-1)+" o meno")));
+  const f=(t,v)=>el("div","",el("b","",v),el("span","mut",t));
+  sh.append(el("div","facts",f("previsti",it(r.mu)),f("minuti",it(r.mins,0)),f("ultime 10",it(p[s].m10))));
+  if(r.fuori.length){const base=stima(p,s,true);sh.append(el("p","mut","Compagni assenti: "+r.fuori.map(o=>o.n).join(", ")+". "+ST[s][1]+" previsti senza contare le assenze: "+it(base.mu)+"; contandole: "+it(r.mu)+"."))}
+  if(st==="dub")sh.append(el("p","mut","In dubbio: la stima vale solo se gioca con il minutaggio normale."));
+  $("dlg").scrollTop=y};
+ paint();if(!$("dlg").open)$("dlg").showModal()}
+function vReg(){const c=reg.filter(x=>x.esito!=="");
+ const sum=c.length?"Chiuse "+c.length+": vinte "+c.filter(x=>x.esito==="1").length+", attese "+it(c.reduce((a,x)=>a+x.p,0))+". Saldo simulato a 1 unità: "+it(c.reduce((a,x)=>a+(x.esito==="1"?x.quota-1:-1),0),2):"Segna l'esito dopo la partita.";
+ const cards=reg.map((x,i)=>{const f=el("input");f.type="number";f.step="0.01";f.placeholder="Quota finale";f.value=x.finale||"";f.setAttribute("aria-label","Quota finale");f.onchange=()=>{x.finale=f.value;save("reg",reg)};
+  const es=el("div","seg",...[["","Attesa"],["1","Vinta"],["0","Persa"]].map(([v,t])=>{const b=btn(t,()=>{x.esito=v;save("reg",reg);draw()});b.setAttribute("aria-pressed",x.esito===v);return b}));
+  return el("article","card",el("div","top",el("div","",el("b","",x.giocatore),el("div","bet",x.min?x.min+"+ "+x.stat:x.stat),el("div","mut",x.data+" · quota "+it(+x.quota,2))),el("div","pct",pct(x.p))),el("p","",f),es,el("p","",btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()})))}).reverse();
+ const area=el("textarea");area.hidden=true;area.rows=5;area.style.width="100%";
+ const cp=btn("Copia tutto in CSV",()=>{const k=["data","giocatore","stat","avv","min","quota","finale","p","esito"];area.value=[k.join(";"),...reg.map(x=>k.map(n=>x[n]??"").join(";"))].join("\n");const ko=()=>{area.hidden=false;area.select()};try{navigator.clipboard.writeText(area.value).then(()=>cp.textContent="Copiato",ko)}catch(e){ko()}});
+ return reg.length?[el("h2","","Registro prove"),el("p","mut",sum),el("div","grid",...cards),el("p","",cp),area]:[el("h2","","Registro prove"),el("p","mut","Ancora vuoto. Inserisci una quota su una giocata e premi Salva.")]}
+let nSerie=5,puntata=1,tutte=false;
+const nomeGara=x=>{if(x.giocatore.includes("@"))return x.giocatore;const p=D.players.find(o=>o.n===x.giocatore),g=p&&gioco(p);return g?g.a+" @ "+g.h:x.giocatore};
+function proposte(){const c=[];
+ for(const p of D.players){if(!p.ok||!p.rec||stato(p)!=="ok")continue;for(const k in ST){const r=stima(p,k);if(r.mins<24)continue;const n=soglia(r,.62),pr=r.P(n);if(n<ST[k][2]||pr>.72)continue;c.push({p,k,n,pr,v:r.mu/r.size})}}
+ c.sort((a,b)=>a.v-b.v);const viste={};return c.filter(x=>{const g=gioco(x.p).t+gioco(x.p).a;return !viste[g]&&(viste[g]=1)}).slice(0,nSerie)}
+function elencoProposte(){return[el("h2","","Proposte di oggi"),el("p","mut","Una per partita. Giocala solo se il sito paga almeno la quota indicata: tocca la riga per inserirla."),
+ el("div","card",...proposte().map(x=>{const g=gioco(x.p),b=btn("",()=>apri(x.p,x.k),"row");b.append(el("span","",el("b","",x.p.n+": over "+it(x.n-.5)+" "+ST[x.k][0]),el("div","mut",g.a+" @ "+g.h+" · "+ora(g.t)+" · quota minima "+it(1/x.pr+.005,2))),el("span","n",pct(x.pr)));return b}))]}
+function vSerie(){const oggi=D.giorno,viste={};
+ const cand=reg.filter(x=>x.esito===""&&x.data===oggi&&x.quota>1).map(x=>({x,v:x.p*x.quota-1,k:nomeGara(x)})).filter(c=>tutte||c.v>0).sort((a,b)=>b.v-a.v);
+ const scelte=cand.filter(c=>!viste[c.k]&&(viste[c.k]=1)).slice(0,nSerie);
+ const seg=(l,cur,set)=>el("div","seg",...l.map(([v,t])=>{const b=btn(t,()=>{set(v);draw()});b.setAttribute("aria-pressed",cur===v);return b}));
+ const i=el("input");i.type="number";i.step="0.5";i.min="0.5";i.value=puntata;i.setAttribute("aria-label","Puntata virtuale per giocata in euro");i.onchange=()=>{puntata=Math.max(0,+i.value)||1;draw()};
+ const out=[el("h2","","Serie virtuale"),el("p","mut","Singole senza soldi veri, scelte tra le giocate di oggi che hai salvato con la quota. Al massimo una per partita."),
+  seg([[5,"5 singole"],[7,"7 singole"]],nSerie,v=>nSerie=v),el("p",""),seg([[false,"Solo a favore"],[true,"Anche contro"]],tutte,v=>tutte=v),el("p","mut","Puntata virtuale per singola (€)"),i];
+ if(!scelte.length)return[...out,...elencoProposte(),el("div","alert","Nessuna giocata adatta. Vai in Partite, inserisci la quota di una giocata e premi Salva.")];
+ let dist=[{r:0,p:1}];for(const{x}of scelte){const m=new Map;for(const d of dist)for(const[r,p]of[[d.r+puntata*(x.quota-1),x.p],[d.r-puntata,1-x.p]]){const k=r.toFixed(4);m.set(k,(m.get(k)||0)+d.p*p)}dist=[...m].map(([r,p])=>({r:+r,p}))}
+ const gain=dist.filter(d=>d.r>0).reduce((a,d)=>a+d.p,0),medio=scelte.reduce((a,c)=>a+c.v*puntata,0),tot=puntata*scelte.length,eur=v=>(v>0?"+":"")+it(v,2)+" €";
+ const f=(t,v)=>el("div","",el("b","",v),el("span","mut",t));
+ if(scelte.length<nSerie)out.push(el("div","alert","Ne trovo solo "+scelte.length+" adatte su "+nSerie+". Meglio meno giocate che aggiungerne in perdita."));
+ out.push(el("p",""),el("div","facts",f("chiudi in guadagno",pct(gain)),f("risultato medio",eur(medio)),f("vincita netta massima",eur(scelte.reduce((a,c)=>a+(c.x.quota-1)*puntata,0))),f("perdita massima",it(-tot,2)+" €")),
+  el("p","mut","Vincita netta massima: quanto guadagni se le vinci tutte (puntata già tolta). Risultato medio: il saldo che ti aspetteresti in media ripetendo molte volte una serie così; stasera il risultato sarà diverso. Valore: probabilità × quota − 1, cioè il guadagno o la perdita media per ogni euro giocato. Per esempio 63% × 1,85 − 1 = +17%."),
+  el("p","mut","Calcoli validi solo se le probabilità del modello sono giuste: non è ancora dimostrato."),
+  el("div","grid",...scelte.map(({x,v})=>el("article","card",el("div","top",el("div","",el("b","",x.giocatore),el("div","bet",x.min?x.min+"+ "+x.stat:x.stat),el("div",v>0?"ok":"no","quota "+it(x.quota,2)+" · valore "+(v>0?"+":"")+it(v*100)+"%")),el("div","pct",pct(x.p)))))),
+  el("p","mut","Le giocate sono già nel Registro: dopo le partite segna lì l'esito."));
+ out.push(...elencoProposte());return out}
+function draw(){$("tabs").replaceChildren(...[["gare","Partite"],["serie","Serie"],["reg","Registro ("+reg.length+")"]].map(([k,t])=>{const b=btn(t,()=>{tab=k;draw()});b.setAttribute("aria-pressed",tab===k);return b}));
+ $("view").replaceChildren(...(tab==="gare"?vGare():tab==="serie"?vSerie():vReg()))}
+$("dlg").addEventListener("close",draw);$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+$("agg").textContent=D.titolo+" · "+D.games.length+" partite · aggiornata il "+D.agg+" · infortuni del "+D.inj;
+setInterval(()=>{if(!$("dlg").open&&document.activeElement.tagName!=="INPUT"&&location.protocol==="https:"&&location.hostname.endsWith("github.io"))location.reload()},15*60e3);
+if(Date.now()>Date.parse(D.games.at(-1)[2])+3*36e5){$("old").hidden=false;$("old").textContent="Queste partite sono già finite. Chiedi in chat di aggiornare l'app."}
+draw();
+</script>
