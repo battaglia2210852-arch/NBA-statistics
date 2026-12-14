@@ -50,6 +50,7 @@ D["team"] = json.load(open("team.json", encoding="utf-8"))
 # squadre senza storico (es. All-Star) escluse
 partite = [p for p in partite if p[0] in D["teams"] and p[1] in D["teams"]]
 squadre = {s for p in partite for s in p[:2]}
+D["mediaAvv"] = {k: sum(v[k] for v in D["teams"].values()) / len(D["teams"]) for k in ("points", "rebounds", "assists", "threes", "tpa")}
 D["players"] = [p for p in D["players"] if p["sq"] in squadre]
 D["teams"] = {s: D["teams"][s] for s in squadre}
 D["games"] = [[a, h, t.astimezone(ROMA).isoformat()] for a, h, t in partite]
@@ -60,17 +61,46 @@ try:
     scarica(INFORTUNI, "dati/infortuni.tmp")
     inf = json.load(open("dati/infortuni.tmp", encoding="utf-8"))
     stati = {norm(x["athlete"]["displayName"]): x["status"] for squadra in inf["injuries"] for x in squadra["injuries"]}
-    json.dump({"quando": ORA.isoformat(), "stati": stati}, open("infortuni.json", "w"))
+    tipi = {norm(x["athlete"]["displayName"]): (x.get("details") or {}).get("type") for squadra in inf["injuries"] for x in squadra["injuries"]}
+    json.dump({"quando": ORA.isoformat(), "stati": stati, "tipi": tipi}, open("infortuni.json", "w"))
 except Exception as e:
     print("Infortuni non scaricati:", e)
     salvati = json.load(open("infortuni.json"))
     stati, quando = salvati["stati"], datetime.fromisoformat(salvati["quando"])
+    tipi = salvati.get("tipi", {})
 for p in D["players"]:
     stato = stati.get(norm(p["n"]))
     if stato:
         p["inf"] = "out" if stato in ("Out", "Suspension") else "dub"
+        if tipi.get(norm(p["n"])):
+            p["motivo"] = tipi[norm(p["n"])]
 
 data = datetime.fromisoformat(giorno)
+
+# numeri di squadra della stagione in corso, per spiegare le stime
+punti, info = {}, {}
+with open(f"dati/player_box_{STAGIONE}.csv", encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        if r["season_type"] != "2" or not r["points"] or r["points"] == "NA":
+            continue
+        g = punti.setdefault(r["team_abbreviation"], {}).setdefault((r["game_date"], r["game_id"]), [0, float(r["opponent_team_score"])])
+        g[0] += float(r["points"])
+        info.setdefault(r["team_abbreviation"], {"nome": r["team_short_display_name"], "colore": "#" + r["team_color"], "colore2": "#" + r["team_alternate_color"]})
+media = lambda v: round(sum(v) / len(v), 1)
+ieri = (data - timedelta(days=1)).date().isoformat()
+tutte = {}
+for t, gare in punti.items():
+    if len(gare) < 5:
+        continue
+    ordinate = [gare[k] for k in sorted(gare)]
+    tutte[t] = {"pf": media([g[0] for g in ordinate]), "ps": media([g[1] for g in ordinate]),
+                "tot10": media([g[0] + g[1] for g in ordinate[-10:]]), "vinte10": sum(g[0] > g[1] for g in ordinate[-10:]),
+                "b2b": any(k[0] == ieri for k in gare), **info[t]}
+for chiave, verso in (("pf", True), ("ps", False)):
+    for pos, t in enumerate(sorted(tutte, key=lambda t: tutte[t][chiave], reverse=verso), 1):
+        tutte[t]["pos_" + chiave] = pos
+D["info"] = {t: tutte[t] for t in squadre}
+D["lega"] = {"pt": media([v["pf"] for v in tutte.values()]), "n": len(tutte)}
 D["giorno"] = giorno
 D["titolo"] = f"{GIORNI[data.weekday()]} {data.day} {MESI[data.month - 1]}"
 D["agg"] = ORA.astimezone(ROMA).strftime("%d/%m alle %H:%M")

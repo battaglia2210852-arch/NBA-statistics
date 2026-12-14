@@ -1,5 +1,6 @@
 cols <- c("game_id","season","season_type","game_date","athlete_id","athlete_display_name","team_id","team_abbreviation",
-  "opponent_team_abbreviation","home_away","minutes","points","rebounds","assists","field_goals_attempted","free_throws_attempted","starter")
+  "opponent_team_abbreviation","home_away","minutes","points","rebounds","assists","field_goals_attempted","free_throws_attempted","starter",
+  "three_point_field_goals_made","three_point_field_goals_attempted")
 T0 <- do.call(rbind, lapply(2023:2027, function(y) read.csv(sprintf("dati/player_box_%d.csv",y))[,cols]))
 T0 <- T0[which(T0$season_type==2 & T0$minutes>0 & !is.na(T0$points)),]
 sq <- names(which(table(T0$opponent_team_abbreviation)>1000))
@@ -49,6 +50,17 @@ rapporto <- function(d,mu,th,s) { q <- ((d[[s]]-mu)^2-mu)/(mu^2/th); o <- order(
   n <- ave(q[o],a,FUN=seq_along)-1; somma <- ave(q[o],a,FUN=cumsum)
   list(prima=pmin(pmax((somma-q[o]+30)/(n+30),.4),2.5)[order(o)], dopo=setNames(pmin(pmax((tapply(q[o],a,sum)+30)/(table(a)+30),.4),2.5), names(tapply(q[o],a,sum)))) }
 soglie <- list(points=c(10,15,20,25),rebounds=c(4,6,8,10),assists=c(2,4,6,8))
+# --- triple segnate ---
+T0$threes <- T0$three_point_field_goals_made; T0$tpa <- T0$three_point_field_goals_attempted
+T0$threes_m10 <- med(T0$threes,10); T0$tpa_stima <- T0$minuti5*pm(T0$tpa,30)/pmax(pm(T0$minutes,30),1)
+T0$pct3s <- (pm(T0$threes,80)+.36*60)/(pm(T0$tpa,80)+60)
+av3 <- aggregate(cbind(threes,tpa) ~ season+opponent_team_abbreviation+game_id+game_date, data=T0, FUN=sum)
+av3 <- av3[order(av3$opponent_team_abbreviation,av3$season,av3$game_date),]; h3 <- paste(av3$opponent_team_abbreviation,av3$season)
+n3 <- ave(av3$tpa,h3,FUN=seq_along)-1; j3 <- match(paste(T0$game_id,T0$opponent_team_abbreviation), paste(av3$game_id,av3$opponent_team_abbreviation))
+for (s in c("threes","tpa")) T0[[paste0(s,"_avv")]] <- (ave(av3[[s]],h3,FUN=function(v) prima(v,15))/pmin(n3,15))[j3]
+x3 <- T0[num>=10 & !is.na(T0$points_avv) & !is.na(T0$tpa_avv),]; x3$min_prev <- pmin(pmax(predict(mm,x3),3),42)
+m3 <- glm(threes~log(tpa_stima+1)+log(threes_m10+1)+log(pct3s)+minuti5+home_away+log(min_prev)+ass_min+threes_avv+tpa_avv, family=quasipoisson, data=x3)
+mu3 <- fitted(m3); th3 <- sum(mu3^2)/sum((x3$threes-mu3)^2-mu3)
 out <- list()
 for (s in ST) {
   new <- c("ass_min",paste0("ass_",s),"log(min_prev)", if (s=="points") c("log(tiri+1)","fta_min"))
@@ -85,10 +97,14 @@ pl <- lapply(split(ora,ora$athlete_id), function(d) {
   o$amin <- if (nrow(r10)) mean(r10$minutes) else 0
   for (s in ST) { o[[s]] <- list(m10=u(d[[s]],10), stima=u(d$minutes,5)*sum(tail(d[[s]],30))/sum(tail(d$minutes,30)), ass=if (nrow(r10)) mean(r10[[s]]) else 0,
       rap=if (is.null(out[[s]]$rap[[o$id]])) 1 else out[[s]]$rap[[o$id]]) }
+  o$threes <- list(m10=u(d$threes,10), tpa=u(d$minutes,5)*sum(tail(d$tpa,30))/sum(tail(d$minutes,30)), pct=(sum(tail(d$threes,80))+.36*60)/(sum(tail(d$tpa,80))+60), ass=if (nrow(r10)) mean(r10$threes) else 0)
   o })
 for (s in ST) out[[s]]$rap <- NULL
+out$threes <- list(coef=as.list(coef(m3)), theta=th3)
 av27 <- av[av$season==2027,]
 teams <- lapply(split(av27,av27$opponent_team_abbreviation), function(d){d<-d[order(d$game_date),]; lapply(setNames(ST,ST), function(s) mean(tail(d[[s]],15)))})
+a3 <- av3[av3$season==2027,]
+for (t in names(teams)) { d <- a3[a3$opponent_team_abbreviation==t,]; d <- d[order(d$game_date),]; teams[[t]]$threes <- mean(tail(d$threes,15)); teams[[t]]$tpa <- mean(tail(d$tpa,15)) }
 jsonlite::write_json(list(data=format(max(ora$game_date)), minuti=as.list(coef(mfin)), mod=out, teams=teams, players=unname(Filter(Negate(is.null),pl))), "beta.json", auto_unbox=TRUE, digits=7)
 
 # --- modello squadre ---
