@@ -48,9 +48,23 @@ label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.facts div{background:var(--soft);border-radius:12px;padding:9px 4px}.facts b{display:block;font:700 23px var(--d)}
 .facts.two{grid-template-columns:1fr 1fr}
 .alert{border:1px solid var(--warn);border-radius:14px;padding:10px 13px;margin-top:12px;font-size:13px}
-dialog{border:1px solid var(--line);padding:0;background:var(--card);color:var(--fg);width:min(500px,100%);max-height:93%;border-radius:22px 22px 0 0;margin:auto auto 0}
+dialog{border:1px solid var(--line);padding:0;background:var(--card);color:var(--fg);width:min(440px,100%);max-height:82%;border-radius:22px 22px 0 0;margin:auto auto 0}
 dialog::backdrop{background:#000c}.sheet{padding:16px 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 footer{margin-top:26px}
+.news{display:flex;flex-direction:column;margin-top:10px}
+.flash{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;align-items:center}.flash b{flex:none;background:var(--no);color:#fff;border-radius:6px;padding:2px 8px;font:700 12px/1.4 Inter,system-ui;letter-spacing:.8px}
+.flash span{flex:none;background:var(--soft);border-radius:20px;padding:5px 12px;font-size:12.5px;white-space:nowrap}
+.lead{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin-top:6px}.lead .ban{height:96px;display:flex;align-items:flex-end;padding:12px 16px;font:700 46px/1 var(--d);color:#fff;text-shadow:0 2px 8px #0008}
+.lead .tx{padding:14px 16px 16px}.lead h3{font:700 25px/1.1 var(--d);color:var(--fg);text-transform:none;letter-spacing:0;margin:0 0 6px}
+.art{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}.art .th{flex:none;width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 22px var(--d);color:#fff;text-shadow:0 1px 4px #0008}
+.art h4{font:700 19px/1.15 var(--d);margin:0 0 3px}.art p{margin:2px 0}.art .meta,.lead .meta{font-size:11.5px;color:var(--mut)}.art .imp,.lead .imp{font-size:12.5px;color:var(--ok)}
+.chart{background:var(--soft);border-radius:14px;padding:8px 6px 2px}.chart svg{display:block}
+.cmp{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.cmp .v{font:700 17px var(--d)}.cmp .v:last-child{text-align:right}
+.cmp .c{text-align:center;font-size:11.5px;color:var(--mut)}.cmp .bb{display:flex;height:6px;border-radius:9px;overflow:hidden;gap:2px;margin-top:3px}.cmp .bb i{display:block;height:100%}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.qs>div{background:var(--soft);border-radius:12px;padding:8px 2px}.qs b{display:block;font:700 14px var(--d)}.qs .t{font:700 24px var(--d);color:var(--acc)}
+#sheet{gap:10px;padding-top:12px}#sheet .lato{padding:8px}#sheet .lato .big{font-size:34px}#sheet h2{margin:0;font-size:22px}
+.mini{display:flex;gap:6px;align-items:center;justify-content:space-between}.mini .big{font-size:30px}.mini button{width:42px;height:42px;font-size:20px;padding:0}
+.vsr{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-top:1px solid var(--line)}
 </style>
 <header class="w"><h1>Previsioni <b>NBA</b></h1><div class="mut" id="agg"></div></header>
 <main class="w"><div id="old" class="alert" hidden></div><div id="view"></div>
@@ -127,6 +141,11 @@ function lato(k,titolo,pr,sotto,voce){const v=el("p"),grande=el("div","big"),tes
   grande.textContent=p===null?"–":pct(p);if(p===null){v.className="mut";v.textContent="Serve la linea principale"}else verdetto(p,num(q.value),v);
   sv.disabled=p===null||!(num(q.value)>1);sv.textContent="Salva"};
  agg();return{node:el("div","lato",testa,grande,sotto?el("p","mut",sotto):null,q,v,sv),agg}}
+const NS="http://www.w3.org/2000/svg";
+function sv(t,a,...k){const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e}
+function barreGare(vals,linea,etich){const W=320,H=132,pad=14,n=vals.length,bw=(W-2*pad)/n,mx=Math.max(1,...vals,linea)*1.18,y=v=>H-20-(H-38)*v/mx,s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",role:"img","aria-label":"Ultime partite"});
+ vals.forEach((v,i)=>{const x=pad+i*bw;s.append(sv("rect",{x:x+3,y:y(v),width:bw-6,height:Math.max(1.5,H-20-y(v)),rx:3,fill:v>linea?"var(--ok)":"var(--no)",opacity:.88}),sv("text",{x:x+bw/2,y:y(v)-3,"text-anchor":"middle","font-size":9,fill:"var(--fg)"},String(v)),sv("text",{x:x+bw/2,y:H-6,"text-anchor":"middle","font-size":8,fill:"var(--mut)"},etich[i]))});
+ s.append(sv("line",{x1:pad,x2:W-pad,y1:y(linea),y2:y(linea),stroke:"var(--warn)","stroke-width":1.3,"stroke-dasharray":"4 3"}),sv("text",{x:W-pad,y:y(linea)-3,"text-anchor":"end","font-size":9,fill:"var(--warn)"},"linea "+it(linea)));return el("div","chart",s)}
 /* ---------- squadre ---------- */
 const fi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 function squadre(a,h){const T=D.team,ass=t=>assenti(t).reduce((v,o)=>v+o.points.ass,0),ah=ass(h),aa=ass(a);
@@ -192,29 +211,52 @@ function vOltre(){const l=intuizioni();
   l.length?el("div","grid",...l.map(o=>{const c=scheda(o.p,o.s,o.n,o.pr,true,perche(o.p,o.s,o.r).slice(1,4));c.prepend(el("h3","",o.tipo));return c})):el("div","alert","Oggi non ci sono accoppiamenti interessanti."),
   el("div","card",el("h3","","Cosa è stato provato"),elenco([["su","Difesa che concede molti tiri da tre: nei test i tiratori hanno fatto 3 o più triple nel 51% dei casi, contro il 45% con le difese che ne concedono pochi."],["","Partita contro la propria ex squadra: nessun effetto misurabile, quindi non conta."],["","Vita privata e cronaca: non ci sono dati per misurarne l'effetto. Non entrano nei numeri."]]))]}
 /* ---------- partite ---------- */
-function vGare(){const[a,h]=D.games[gara];
- const strip=el("div","strip",...D.games.map((g,i)=>{const b=btn("",()=>{gara=i;draw()});b.append(el("div","sq",punto(g[0]),g[0]),el("div","sq",punto(g[1]),g[1]),el("div","mut",ora(g[2])));b.setAttribute("aria-pressed",i===gara);return b}));
- const rosa=t=>{const l=D.players.filter(p=>p.sq===t&&(p.rec||p.inf)).sort((x,y)=>(stato(x)==="out")-(stato(y)==="out")||y.min5-x.min5);
-  return el("div","card",el("div","sq",punto(t),nome(t)),el("p","mut","Numeri previsti per stasera, non medie: contano minuti, compagni assenti e quanto concede l'avversario. Tocca un giocatore."),el("div","row head",el("span"),...["Pti","Rimb","Ass","3P"].map(x=>el("span","n",x)),el("span","go")),...l.map(p=>{const s=stato(p),motivo=p.motivo?MOTIVI[p.motivo]||p.motivo.toLowerCase():"";
+const QS=[.254,.2511,.254,.2409];let vistaG="prev",qSel=0;
+function rosa(t,tag){const l=D.players.filter(p=>p.sq===t&&(p.rec||p.inf)).sort((x,y)=>(stato(x)==="out")-(stato(y)==="out")||y.min5-x.min5);
+ return el("div","card",el("div","sq",punto(t),nome(t)),el("p","mut","Numeri previsti per stasera, non medie: contano minuti, compagni assenti e quanto concede l'avversario. Tocca un giocatore."),el("div","row head",el("span"),...["Pti","Rimb","Ass","3P"].map(x=>el("span","n",x)),el("span","go")),...l.map(p=>{const s=stato(p),motivo=p.motivo?MOTIVI[p.motivo]||p.motivo.toLowerCase():"";
    const info=el("span","",p.n+" ",s==="out"?el("span","tag out","Fuori"):s==="dub"?el("span","tag dub","In dubbio"):null,s!=="ok"&&motivo?el("div","mut",motivo):null);
    const vals=p.ok&&s!=="out"?Object.keys(ST).map(k=>el("span","n",it(stima(p,k).mu))):[el("span","mut",s==="out"?"":"pochi dati")];
-   const b=btn("",()=>apri(p),"row");b.append(info,...vals,el("span","go","›"));return b}))};
- return[strip,...partita(a,h),el("div","grid",rosa(a),rosa(h))]}
-function apri(p,s="points",n){const sh=$("sheet"),g=gioco(p);
- const paint=()=>{const y=$("dlg").scrollTop;
+   const b=btn("",()=>apri(p,"points",null,tag==="studio"?"studio":"gioca"),"row");b.append(info,...vals,el("span","go","›"));return b}))}
+function confronto(a,h){const A=D.info[a].st,H=D.info[h].st;if(!A||!H)return el("p","mut","Dati non disponibili.");
+ const R=[["pf","Punti segnati"],["fg","Tiro dal campo %"],["tp","Tiro da 3 %"],["tpa","Tiri da 3 tentati"],["fta","Tiri liberi tentati"],["ft","Tiri liberi %"],["reb","Rimbalzi"],["ast","Assist"],["tov","Palle perse"],["stl","Rubate"],["blk","Stoppate"],["fou","Falli commessi"]];
+ return el("div","",...R.map(([k,t])=>{const x=A[k],y=H[k],tot=x+y||1,barra=el("div","bb",el("i"),el("i"));barra.children[0].style.cssText="width:"+x/tot*100+"%;background:"+D.info[a].colore;barra.children[1].style.cssText="flex:1;background:"+D.info[h].colore;
+  return el("div","cmp",el("span","v",it(x)),el("div","c",t,barra),el("span","v",it(y)))}))}
+function quarti(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={}),pa=(r.t-r.m)/2,ph=(r.t+r.m)/2,SDT=8.5,SDM=8.6;
+ const mu=QS.map(q=>q*r.t),pCasa=fi(-(.28*r.m+.4)/SDM);
+ const lineaQ=()=>num(g["lq"+qSel])>0?num(g["lq"+qSel]):Math.round(mu[qSel]-.5)+.5,pO=()=>1-fi((lineaQ()-mu[qSel])/SDT);
+ const nomeQ="Q"+(qSel+1),ov=lato("qo"+id+qSel,()=>"Over "+it(lineaQ())+" "+nomeQ,pO,null,()=>({giocatore:id,stat:"Over "+it(lineaQ())+" "+nomeQ,avv:"",min:""})),un=lato("qu"+id+qSel,()=>"Under "+it(lineaQ())+" "+nomeQ,()=>1-pO(),null,()=>({giocatore:id,stat:"Under "+it(lineaQ())+" "+nomeQ,avv:"",min:""}));
+ const inp=campo("es. "+it(lineaQ()),g["lq"+qSel],v=>{g["lq"+qSel]=v;ricorda();ov.agg();un.agg()},"Linea totale "+nomeQ);
+ return el("div","",el("div","qs",...mu.map((m,i)=>el("div","",el("span","mut","Q"+(i+1)),el("b","",it(pa*QS[i],0)+" - "+it(ph*QS[i],0)),el("div","t",it(m,0)),el("span","mut","totale"),el("div","mut","casa vince "+pct(pCasa))))),
+  el("p","mut",a+" - "+h+" per quarto. Nei test le quote proprie di ogni squadra non battono la media NBA, che è quasi piatta (25-25-25-24%): è solo il totale della partita diviso per quarti, e un quarto sbaglia di circa 8 punti."),
+  seg([[0,"Q1"],[1,"Q2"],[2,"Q3"],[3,"Q4"]],qSel,v=>{qSel=v;draw()}),el("p"),el("label","","Linea totale "+nomeQ),inp,el("p"),el("div","duo",ov.node,un.node))}
+function vGare(){const[a,h]=D.games[gara];
+ const strip=el("div","strip",...D.games.map((g,i)=>{const b=btn("",()=>{gara=i;draw()});b.append(el("div","sq",punto(g[0]),g[0]),el("div","sq",punto(g[1]),g[1]),el("div","mut",ora(g[2])));b.setAttribute("aria-pressed",i===gara);return b}));
+ const sc=seg([["prev","Previsioni"],["studio","Studio"]],vistaG,v=>{vistaG=v;draw()});sc.style.marginTop="10px";
+ if(vistaG==="prev")return[strip,sc,...partita(a,h),el("div","grid",rosa(a),rosa(h))];
+ return[strip,sc,el("div","card",el("h3","","Confronto squadre · ultime 15 partite"),el("div","vs",el("div","sq",punto(a),nome(a)),el("span"),el("div","sq",punto(h),nome(h))),confronto(a,h),
+   el("p","mut","Falli e tiri liberi: li ho provati nel modello dei punti (falli e liberi concessi dall'avversario) e non migliorano le stime, quindi qui sono solo da consultare.")),
+  el("div","card",el("h3","","Punti per quarto"),quarti(a,h)),el("div","grid",rosa(a,"studio"),rosa(h,"studio"))]}
+function apri(p,s="points",n,vista="gioca"){const sh=$("sheet"),g=gioco(p);
+ const paint=()=>{const y=$("dlg").scrollTop,st=stato(p);
   sh.replaceChildren(el("div","step",el("div","",el("h2","",p.n),el("div","mut",g.id+" · "+ora(g.t))),btn("✕",()=>$("dlg").close())));
-  const st=stato(p);
   sh.append(seg([["ok","Gioca"],["dub","In dubbio"],["out","Non gioca"]],st,v=>{over[p.id]=v;save("over-"+D.giorno,over);paint();draw()}));
   if(st==="out"){sh.append(el("p","mut","Assente: le stime di squadra e compagni ne tengono conto."));return}
   if(!p.ok){sh.append(el("p","mut","Meno di 10 partite in questa stagione: nessuna stima."));return}
-  sh.append(seg(Object.keys(ST).map(k=>[k,ST[k][1]]),s,v=>{s=v;n=null;paint()}));
-  const r=stima(p,s);if(n==null)n=Math.max(1,mediana(r));const linea=n-.5,u=ST[s][0];
+  sh.append(seg([["gioca","Giocata"],["studio","Studio"]],vista,v=>{vista=v;paint()}),seg(Object.keys(ST).map(k=>[k,ST[k][1]]),s,v=>{s=v;n=null;paint()}));
+  const r=stima(p,s);if(n==null)n=Math.max(1,mediana(r));const linea=n-.5,u=ST[s][0],idx=["points","rebounds","assists","threes"].indexOf(s);
   const meno=btn("−",()=>{n=Math.max(1,n-1);paint()}),piu=btn("+",()=>{n++;paint()});meno.setAttribute("aria-label","Abbassa linea");piu.setAttribute("aria-label","Alza linea");
-  sh.append(el("div","step",meno,el("div","",el("div","mut","Linea "+u),el("div","big",it(linea))),piu));
-  const pr=r.P(n),uno=(nomeLato,p_,quando)=>lato(p.id+s+nomeLato+n,()=>nomeLato+" "+it(linea),()=>p_,quando,()=>({giocatore:p.n,stat:nomeLato+" "+it(linea)+" "+u,avv:g.opp,min:""})).node;
-  sh.append(el("div","duo",uno("Over",pr,"vince con "+n+" o più"),uno("Under",1-pr,"vince con "+(n-1)+" o meno")));
-  sh.append(el("div","facts",...[["previsti",it(r.mu)],["minuti",Math.round(r.mins)],["ultime 10",it(p[s].m10)]].map(([t,v])=>el("div","",el("b","",String(v)),el("span","mut",t)))));
-  sh.append(el("div","",el("h3","","Perché"),elenco(perche(p,s,r))));
+  sh.append(el("div","mini",meno,el("div","",el("span","mut","Linea "+u+" "),el("span","big",it(linea))),piu));
+  if(vista==="gioca"){const pr=r.P(n),uno=(nl,p_,q)=>lato(p.id+s+nl+n,()=>nl+" "+it(linea),()=>p_,q,()=>({giocatore:p.n,stat:nl+" "+it(linea)+" "+u,avv:g.opp,min:""})).node;
+   sh.append(el("div","duo",uno("Over",pr,"con "+n+" o più"),uno("Under",1-pr,"con "+(n-1)+" o meno")),
+    el("p","mut","Previsti "+it(r.mu)+" · minuti "+Math.round(r.mins)+" · ultime 10: "+it(p[s].m10)),elenco(perche(p,s,r).slice(0,3)));
+  }else{const gare=p.gare||[],v=gare.map(x=>x[3+idx]);
+   sh.append(el("h3","","Ultime "+v.length+" partite"),v.length?barreGare(v,linea,gare.map(x=>x[1])):el("p","mut","Nessuna partita."),
+    el("p","mut",v.length?"Sopra la linea in "+v.filter(x=>x>linea).length+" su "+v.length+". Media "+it(v.reduce((a,b)=>a+b,0)/v.length)+", stima di stasera "+it(r.mu)+".":""));
+   const vs=(p.vs||[]).map(x=>x[3+idx]);sh.append(el("h3","","Contro "+nome(g.opp)+" (ultime stagioni)"));
+   if(vs.length){const m=vs.reduce((a,b)=>a+b,0)/vs.length,b=p.base?p.base[idx]:p[s].m10;
+    sh.append(el("p","",vs.length+(vs.length===1?" partita":" partite")+": media "+it(m)+" "+u+" contro "+it(b)+" nelle ultime 40 in generale ("+segno(m-b)+")."),...(p.vs||[]).slice().reverse().map(x=>el("div","vsr",el("span","",x[0]),el("span","",x[2]+" min"),el("b","",String(x[3+idx])))),
+     el("p","mut","Con poche partite è spesso un caso: nei test aggiungere questo dato peggiora le stime, quindi non le modifica."))}else sh.append(el("p","mut","Nessuna partita recente contro questa squadra."));
+   sh.append(el("h3","","Perché "+it(r.mu)),elenco(perche(p,s,r)))}
   if(st==="dub")sh.append(el("p","att","In dubbio: la stima vale solo se gioca con il minutaggio normale."));
   $("dlg").scrollTop=y};
  paint();if(!$("dlg").open)$("dlg").showModal()}
@@ -242,22 +284,29 @@ function vReg(){const c=reg.filter(x=>x.esito!=="");
  const cp=btn("Copia tutto in CSV",()=>{const k=["data","giocatore","stat","avv","min","quota","finale","p","esito","modello"];area.value=[k.join(";"),...reg.map(x=>k.map(n=>x[n]??"").join(";"))].join("\n");const ko=()=>{area.hidden=false;area.select()};try{navigator.clipboard.writeText(area.value).then(()=>cp.textContent="Copiato",ko)}catch(e){ko()}});
  return reg.length?[el("h2","","Registro"),el("p","mut",sum),el("div","grid",...cards),el("p","",cp),area]:[el("h2","","Registro"),el("p","mut","Ancora vuoto. Inserisci una quota su una giocata e premi Salva.")]}
 const PERS=/personal|bereave|family|funeral|death|passing|paternity|birth/i;
-function vNews(){const voci=D.players.filter(p=>p.amin>=18&&(p.nota||p.rientro)&&gioco(p)).map(p=>{const n=p.nota||{},pers=PERS.test((n.testo||"")+" "+(p.motivo||""));
-  return{p,n,pers,peso:(stato(p)!=="ok"?3:0)+(p.rientro?2:0)+p.amin/40}}).sort((a,b)=>b.peso-a.peso);
- const scheda=({p,n,pers})=>{const g=gioco(p),s=stato(p),sts=s==="out"?"Fuori":s==="dub"?"In dubbio":p.rientro?"Rientro":"Disponibile";
-  const num=["points","rebounds","assists"].map(k=>[ST[k][1],p.ok&&s!=="out"?it(stima(p,k).mu):"–",it(p[k].m10)]);
-  const c=el("div","card",el("div","t",el("div","",el("b","",p.n),el("div","mut",nome(p.sq)+" · "+g.id+" · "+ora(g.t))),el("span","tag "+(s==="out"?"out":"dub"),sts)),
-   n.testo?el("p","",n.testo):null,
-   n.testo?el("p","mut","Fonte: ESPN, "+(n.data||"data non indicata")+(n.ritorno?" · rientro indicato: "+n.ritorno:"")+(pers?" · motivo personale comunicato ufficialmente":"")):el("p","mut","Fonte: dati partite NBA, nessun comunicato"),
-   p.rientro?el("p","att",p.rientro.dopo?"Rientrato da "+p.rientro.salti+" partite saltate, "+p.rientro.dopo+(p.rientro.dopo===1?" partita giocata":" partite giocate")+" dopo il rientro.":"Fermo da "+p.rientro.salti+" partite della squadra."):null,
-   el("div","facts",...[["minuti ultima",Math.round(p.min1)],["minuti ultime 5",Math.round(p.min5)],["minuti ultime 20",Math.round(p.min20)]].map(([t,v])=>el("div","",el("b","",String(v)),el("span","mut",t)))),
-   p.ok&&s!=="out"?el("p","mut",num.map(([t,a,b])=>t+": previsti "+a+" (ultime 10: "+b+")").join(" · ")):el("p","mut","Assente: le stime di compagni e squadra ne tengono conto."),
-   btn("Apri giocatore",()=>apri(p)));return c};
- const tit=(D.titoli||[]).map(t=>{const a=el("a","",t.titolo);a.href=t.link;a.target="_blank";a.rel="noopener noreferrer";a.style.color="var(--acc)";return el("div","card",a,el("div","mut","ESPN · "+t.data+" · "+t.giocatori.join(", ")))});
- return[el("h2","","News dei giocatori"),el("p","mut","Solo notizie ufficiali di ESPN sugli infortuni e sui titoli del giorno, riferite a giocatori in campo stasera. Non vengono usati rumor né vita privata: un motivo personale compare solo se la squadra lo comunica."),
-  voci.length?el("div","grid",...voci.slice(0,30).map(scheda)):el("div","alert","Nessuna notizia importante per le partite di oggi."),
-  tit.length?el("h2","","Titoli ESPN"):null,...tit,
-  el("div","card",el("h3","","Cosa dicono i dati sui rientri"),elenco([["giu","Dopo 20 o più partite saltate: nella prima gara i minuti sono il 75% della media e i punti l'80%; servono 4 partite per tornare all'85%."],["giu","Dopo 7-19 partite saltate: prima gara all'80% dei minuti, poi 88%, 92%, 95%."],["","Lutti e vita sentimentale: troppo pochi casi con date certe per misurare un effetto. Non entrano nelle stime."]]))]}
+const STA={Out:"Fuori","Day-To-Day":"In dubbio",Doubtful:"Improbabile",Questionable:"Incerto",Suspension:"Squalificato",Probable:"Probabile"};
+const cognome=n=>n.split(" ").slice(1).join(" ")||n;
+const thumb=(t,cl="th")=>{const d=el("div",cl,t);d.style.background="linear-gradient(135deg,"+(D.info[t]?.colore||"#445")+","+(D.info[t]?.colore2||"#223")+")";d.setAttribute("aria-hidden","true");return d};
+function impatto(p){const lista=()=>D.players.filter(x=>x.sq===p.sq&&x.id!==p.id&&x.ok&&x.rec&&stato(x)==="ok"&&x.min5>=15),o=over[p.id];
+ over[p.id]="out";const con=new Map(lista().map(x=>[x.id,stima(x,"points").mu]));over[p.id]="ok";const senza=lista().map(x=>[x,con.get(x.id)-stima(x,"points").mu]);
+ if(o===undefined)delete over[p.id];else over[p.id]=o;return senza.filter(a=>a[1]>=.8).sort((a,b)=>b[1]-a[1]).slice(0,2)}
+function vNews(){const voci=D.players.filter(p=>p.amin>=18&&(p.nota||p.rientro)&&gioco(p)).map(p=>({p,n:p.nota||{},peso:(stato(p)==="out"?4:stato(p)==="dub"?3:0)+(p.rientro?2:0)+p.amin/30})).sort((a,b)=>b.peso-a.peso).slice(0,24);
+ const titolo=({p,n})=>{const g=gioco(p),st=STA[n.stato]||(stato(p)==="out"?"Fuori":"Rientro");return cognome(p.n)+": "+st.toLowerCase()+(g?" contro "+nome(g.opp):"")};
+ const corpo=x=>{const{p,n}=x,g=gioco(p),s=stato(p),pers=PERS.test((n.testo||"")+" "+(p.motivo||"")),imp=s==="out"?impatto(p):[];
+  const c=el("div","");c.append(el("div","meta",nome(p.sq)+" · "+g.id+" · "+ora(g.t)+" · ESPN"+(n.data?" · "+n.data:"")));
+  if(n.testo)c.append(el("p","",n.testo),el("p","meta","Testo originale ESPN"+(pers?" · motivo personale comunicato ufficialmente":"")+(n.ritorno?" · rientro indicato: "+n.ritorno:"")));
+  if(p.rientro)c.append(el("p","att",p.rientro.dopo?"Rientrato da "+p.rientro.salti+" partite saltate: "+p.rientro.dopo+(p.rientro.dopo===1?" gara":" gare")+" giocate dopo il rientro.":"Fermo da "+p.rientro.salti+" partite della squadra."));
+  if(imp.length)c.append(el("p","imp","Ne beneficiano: "+imp.map(([o,d])=>o.n+" "+segno(d)+" punti").join(", ")+"."));
+  else if(p.ok&&s!=="out")c.append(el("p","meta","Minuti ultime 5: "+Math.round(p.min5)+" · ultime 20: "+Math.round(p.min20)+" · stima punti "+it(stima(p,"points").mu)+" (ultime 10: "+it(p.points.m10)+")"));
+  const b=btn("Apri la scheda",()=>apri(p));b.style.marginTop="6px";c.append(b);return c};
+ const [prima,...resto]=voci,tit=(D.titoli||[]);
+ const flash=el("div","flash",el("b","","FLASH"),...voci.slice(0,8).map(x=>el("span","",titolo(x))));
+ const lead=prima&&el("div","lead",(()=>{const d=thumb(prima.p.sq,"ban");d.textContent=cognome(prima.p.n);return d})(),el("div","tx",el("h3","",titolo(prima)),corpo(prima)));
+ const art=x=>el("div","art",thumb(x.p.sq),el("div","",el("h4","",titolo(x)),corpo(x)));
+ return[el("h2","","News"),el("p","mut","Comunicati ufficiali ESPN su infortuni e disponibilità dei giocatori in campo oggi. Niente rumor né vita privata: un motivo personale compare solo se la squadra lo comunica. Le miniature sono i colori della squadra."),
+  voci.length?el("div","news",flash,lead,...resto.map(art)):el("div","alert","Nessuna notizia importante per le partite di oggi."),
+  tit.length?el("div","card",el("h3","","Titoli ESPN"),...tit.map(t=>{const a=el("a","",t.titolo);a.href=t.link;a.target="_blank";a.rel="noopener noreferrer";a.style.color="var(--acc)";return el("div","art",thumb(D.players.find(o=>o.n===t.giocatori[0])?.sq||""),el("div","",el("h4","",a),el("div","meta","ESPN · "+t.data+" · "+t.giocatori.join(", "))))})):null,
+  el("div","card",el("h3","","Il dato sui rientri"),elenco([["giu","Dopo 20 o più partite saltate: nella prima gara i minuti sono il 75% della media e i punti l'80%; servono 4 gare per tornare all'85%."],["giu","Dopo 7-19 partite saltate: prima gara all'80% dei minuti, poi 88%, 92%, 95%."],["","Lutti e vita sentimentale: troppo pochi casi con date certe per misurare un effetto. Non entrano nelle stime."]]))]}
 const VISTE={gare:["🏀","Partite",vGare],consigli:["★","Consigliate",vConsigli],news:["✉","News",vNews],oltre:["◎","Oltre",vOltre],serie:["▤","Serie",vSerie],reg:["✓","Registro",vReg]};
 function disegnaNav(){$("tabs").replaceChildren(...Object.entries(VISTE).map(([k,[ic,t]])=>{const b=btn("",()=>{tab=k;draw();scrollTo(0,0)});const i=el("i","",ic);i.setAttribute("aria-hidden","true");b.append(i,t+(k==="reg"&&reg.length?" ("+reg.length+")":""));b.setAttribute("aria-pressed",tab===k);return b}))}
 function draw(){disegnaNav();const x=document.querySelector(".strip")?.scrollLeft||0;$("view").replaceChildren(...VISTE[tab][2]());const s=document.querySelector(".strip");if(s)s.scrollLeft=x}

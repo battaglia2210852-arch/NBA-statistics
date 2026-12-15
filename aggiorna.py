@@ -151,6 +151,46 @@ D["titolo"] = f"{GIORNI[data.weekday()]} {data.day} {MESI[data.month - 1]}"
 D["agg"] = ORA.astimezone(ROMA).strftime("%d/%m alle %H:%M")
 D["inj"] = quando.astimezone(ROMA).strftime("%d/%m alle %H:%M")
 
+# dati per lo studio: ultime partite, storico contro l'avversario di stasera, statistiche di squadra
+def val(r, k):
+    try:
+        return float(r[k])
+    except (KeyError, ValueError):
+        return 0.0
+avv_stasera = {}
+for a, h, _ in D["games"]:
+    avv_stasera[a], avv_stasera[h] = h, a
+righe, squadra_g = {}, {}
+CAMPI = ("points", "rebounds", "assists", "three_point_field_goals_made")
+SOMME = ("field_goals_made", "field_goals_attempted", "three_point_field_goals_made", "three_point_field_goals_attempted", "free_throws_made",
+         "free_throws_attempted", "rebounds", "assists", "steals", "blocks", "turnovers", "fouls", "points")
+for anno in range(STAGIONE - 3, STAGIONE + 1):
+    with open(f"dati/player_box_{anno}.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["season_type"] != "2" or val(r, "minutes") <= 0:
+                continue
+            righe.setdefault(r["athlete_id"], []).append((r["game_date"], r["opponent_team_abbreviation"], round(val(r, "minutes")), *[int(val(r, k)) for k in CAMPI]))
+            if anno == STAGIONE:
+                g = squadra_g.setdefault(r["team_abbreviation"], {}).setdefault(r["game_date"] + r["game_id"], dict.fromkeys(SOMME, 0))
+                for k in SOMME:
+                    g[k] += val(r, k)
+for p in D["players"]:
+    v = sorted(righe.get(p["id"], []))
+    p["gare"] = [list(x) for x in v[-10:]]
+    opp = avv_stasera.get(p["sq"])
+    p["vs"] = [list(x) for x in v if x[1] == opp][-8:]
+    ult = v[-40:]
+    if ult:
+        p["base"] = [round(sum(x[3 + i] for x in ult) / len(ult), 1) for i in range(4)]
+for t in squadre:
+    ultime = [squadra_g[t][k] for k in sorted(squadra_g.get(t, {}))][-15:]
+    if ultime:
+        m = {k: sum(g[k] for g in ultime) / len(ultime) for k in SOMME}
+        D["info"][t]["st"] = {"pf": m["points"], "reb": m["rebounds"], "ast": m["assists"], "fg": 100 * m["field_goals_made"] / max(m["field_goals_attempted"], 1),
+                              "tp": 100 * m["three_point_field_goals_made"] / max(m["three_point_field_goals_attempted"], 1), "tpa": m["three_point_field_goals_attempted"],
+                              "fta": m["free_throws_attempted"], "ft": 100 * m["free_throws_made"] / max(m["free_throws_attempted"], 1),
+                              "tov": m["turnovers"], "stl": m["steals"], "blk": m["blocks"], "fou": m["fouls"]}
+
 pagina = open("modello.html", encoding="utf-8").read()
 dati = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
 testa = '<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n'
