@@ -70,6 +70,7 @@ function btn(t,f,cl){const b=el("button",cl,t);b.type="button";b.onclick=f;retur
 const seg=(lista,cur,set)=>el("div","seg",...lista.map(([v,t])=>{const b=btn(t,()=>set(v));b.setAttribute("aria-pressed",cur===v);return b}));
 const gioco=p=>{for(const[a,h,t]of D.games)if(p.sq===a||p.sq===h)return{a,h,t,id:a+" @ "+h,casa:p.sq===h,opp:p.sq===h?a:h}};
 const stato=p=>over[p.id]||p.inf||"ok";
+const FONTE="https://www.espn.com/nba/injuries";
 const nome=t=>D.info[t]?D.info[t].nome:t;
 const ora=t=>new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
 const punto=t=>{const d=el("span","dot");d.style.background=D.info[t]?.colore||"#888";return d};
@@ -81,6 +82,8 @@ const chiave=p=>p.min5>=30&&p.points.m10>=18;
 const senso=g=>Math.abs(squadre(g.a,g.h).m)>=12;
 const mediaAvv=D.mediaAvv;
 /* opt.senza: ignora le assenze; opt.neutro: avversario nella media */
+/* rientri da lunghe assenze (dati 2023-27): minuti e punti restano sotto la media prima del rientro; si applica metà dell'effetto misurato perché la forma recente lo contiene già */
+function fattoreRientro(p){const r=p.rientro;if(!r||r.dopo<1||r.dopo>3)return 1;const t=r.salti>=20?[.78,.84,.84]:[.93,.96,.96];return 1+(t[r.dopo-1]-1)/2}
 function stima(p,s,opt={}){const g=gioco(p),M=D.mod[s],c=M.coef,a=D.minuti,x=p[s];
  const fuori=opt.senza?[]:assenti(p.sq).filter(o=>o.id!==p.id);
  const am=fuori.reduce((t,o)=>t+o.amin,0),as=fuori.reduce((t,o)=>t+o[s].ass,0);
@@ -93,7 +96,7 @@ function stima(p,s,opt={}){const g=gioco(p),M=D.mod[s],c=M.coef,a=D.minuti,x=p[s
  }else{
   let e=c["(Intercept)"]+c["log("+s+"_stima + 1)"]*Math.log(x.stima+1)+c["log("+s+"_m10 + 1)"]*Math.log(x.m10+1)+c.minuti5*p.min5+c[s+"_avv"]*avv(s)+(g.casa?c.home_awayhome:0)+c.ass_min*am+c["ass_"+s]*as+c["log(min_prev)"]*Math.log(mins);
   if(s==="points")e+=c["log(tiri + 1)"]*Math.log(p.min5*p.fga+1)+c.fta_min*p.fta;
-  mu=Math.exp(e)*(s==="points"&&chiave(p)&&senso(g)?.967:1);size=M.theta/x.rap;P=n=>prob(mu,size,n);
+  mu=Math.exp(e)*(s==="points"&&chiave(p)&&senso(g)?.967:1)*fattoreRientro(p);size=M.theta/x.rap;P=n=>prob(mu,size,n);
  }
  return{mu,mins,size,fuori,P}}
 const mediana=r=>{let n=1;while(r.P(n+1)>=.5)n++;return n};
@@ -105,6 +108,7 @@ function perche(p,s,r){const g=gioco(p),x=p[s],u=ST[s][0],o=[];
  if(r.fuori.length){const d=r.mu-stima(p,s,{senza:true}).mu;o.push([d>.05?"su":d<-.05?"giu":"","Senza "+r.fuori.map(f=>f.n).join(", ")+": "+segno(d)+" "+u+"."])}
  const diff=r.mu-x.m10;
  if(Math.abs(diff)>=Math.max(.7,x.m10*.1))o.push([diff>0?"su":"giu","La stima è "+(diff>0?"sopra":"sotto")+" la sua media recente: contano minuti, avversario e rendimento sulla stagione."]);
+ if(fattoreRientro(p)<1)o.push(["giu","Rientra da "+p.rientro.salti+" partite saltate: nei dati, nelle prime partite dopo il rientro i minuti restano sotto la media."]);
  if(D.info[p.sq]?.b2b)o.push(["","Seconda partita in due sere."]);
  if(s==="points"&&chiave(p)&&senso(g))o.push(["giu","Partita a senso unico (handicap 12+): può giocare meno."]);
  return o}
@@ -237,7 +241,24 @@ function vReg(){const c=reg.filter(x=>x.esito!=="");
  const area=el("textarea");area.hidden=true;area.rows=5;area.style.width="100%";
  const cp=btn("Copia tutto in CSV",()=>{const k=["data","giocatore","stat","avv","min","quota","finale","p","esito","modello"];area.value=[k.join(";"),...reg.map(x=>k.map(n=>x[n]??"").join(";"))].join("\n");const ko=()=>{area.hidden=false;area.select()};try{navigator.clipboard.writeText(area.value).then(()=>cp.textContent="Copiato",ko)}catch(e){ko()}});
  return reg.length?[el("h2","","Registro"),el("p","mut",sum),el("div","grid",...cards),el("p","",cp),area]:[el("h2","","Registro"),el("p","mut","Ancora vuoto. Inserisci una quota su una giocata e premi Salva.")]}
-const VISTE={gare:["🏀","Partite",vGare],consigli:["★","Consigliate",vConsigli],oltre:["◎","Oltre",vOltre],serie:["▤","Serie",vSerie],reg:["✓","Registro",vReg]};
+const PERS=/personal|bereave|family|funeral|death|passing|paternity|birth/i;
+function vNews(){const voci=D.players.filter(p=>p.amin>=18&&(p.nota||p.rientro)&&gioco(p)).map(p=>{const n=p.nota||{},pers=PERS.test((n.testo||"")+" "+(p.motivo||""));
+  return{p,n,pers,peso:(stato(p)!=="ok"?3:0)+(p.rientro?2:0)+p.amin/40}}).sort((a,b)=>b.peso-a.peso);
+ const scheda=({p,n,pers})=>{const g=gioco(p),s=stato(p),sts=s==="out"?"Fuori":s==="dub"?"In dubbio":p.rientro?"Rientro":"Disponibile";
+  const num=["points","rebounds","assists"].map(k=>[ST[k][1],p.ok&&s!=="out"?it(stima(p,k).mu):"–",it(p[k].m10)]);
+  const c=el("div","card",el("div","t",el("div","",el("b","",p.n),el("div","mut",nome(p.sq)+" · "+g.id+" · "+ora(g.t))),el("span","tag "+(s==="out"?"out":"dub"),sts)),
+   n.testo?el("p","",n.testo):null,
+   n.testo?el("p","mut","Fonte: ESPN, "+(n.data||"data non indicata")+(n.ritorno?" · rientro indicato: "+n.ritorno:"")+(pers?" · motivo personale comunicato ufficialmente":"")):el("p","mut","Fonte: dati partite NBA, nessun comunicato"),
+   p.rientro?el("p","att",p.rientro.dopo?"Rientrato da "+p.rientro.salti+" partite saltate, "+p.rientro.dopo+(p.rientro.dopo===1?" partita giocata":" partite giocate")+" dopo il rientro.":"Fermo da "+p.rientro.salti+" partite della squadra."):null,
+   el("div","facts",...[["minuti ultima",Math.round(p.min1)],["minuti ultime 5",Math.round(p.min5)],["minuti ultime 20",Math.round(p.min20)]].map(([t,v])=>el("div","",el("b","",String(v)),el("span","mut",t)))),
+   p.ok&&s!=="out"?el("p","mut",num.map(([t,a,b])=>t+": previsti "+a+" (ultime 10: "+b+")").join(" · ")):el("p","mut","Assente: le stime di compagni e squadra ne tengono conto."),
+   btn("Apri giocatore",()=>apri(p)));return c};
+ const tit=(D.titoli||[]).map(t=>{const a=el("a","",t.titolo);a.href=t.link;a.target="_blank";a.rel="noopener noreferrer";a.style.color="var(--acc)";return el("div","card",a,el("div","mut","ESPN · "+t.data+" · "+t.giocatori.join(", ")))});
+ return[el("h2","","News dei giocatori"),el("p","mut","Solo notizie ufficiali di ESPN sugli infortuni e sui titoli del giorno, riferite a giocatori in campo stasera. Non vengono usati rumor né vita privata: un motivo personale compare solo se la squadra lo comunica."),
+  voci.length?el("div","grid",...voci.slice(0,30).map(scheda)):el("div","alert","Nessuna notizia importante per le partite di oggi."),
+  tit.length?el("h2","","Titoli ESPN"):null,...tit,
+  el("div","card",el("h3","","Cosa dicono i dati sui rientri"),elenco([["giu","Dopo 20 o più partite saltate: nella prima gara i minuti sono il 75% della media e i punti l'80%; servono 4 partite per tornare all'85%."],["giu","Dopo 7-19 partite saltate: prima gara all'80% dei minuti, poi 88%, 92%, 95%."],["","Lutti e vita sentimentale: troppo pochi casi con date certe per misurare un effetto. Non entrano nelle stime."]]))]}
+const VISTE={gare:["🏀","Partite",vGare],consigli:["★","Consigliate",vConsigli],news:["✉","News",vNews],oltre:["◎","Oltre",vOltre],serie:["▤","Serie",vSerie],reg:["✓","Registro",vReg]};
 function disegnaNav(){$("tabs").replaceChildren(...Object.entries(VISTE).map(([k,[ic,t]])=>{const b=btn("",()=>{tab=k;draw();scrollTo(0,0)});const i=el("i","",ic);i.setAttribute("aria-hidden","true");b.append(i,t+(k==="reg"&&reg.length?" ("+reg.length+")":""));b.setAttribute("aria-pressed",tab===k);return b}))}
 function draw(){disegnaNav();const x=document.querySelector(".strip")?.scrollLeft||0;$("view").replaceChildren(...VISTE[tab][2]());const s=document.querySelector(".strip");if(s)s.scrollLeft=x}
 $("dlg").addEventListener("close",draw);$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};

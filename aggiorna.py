@@ -62,20 +62,52 @@ try:
     inf = json.load(open("dati/infortuni.tmp", encoding="utf-8"))
     stati = {norm(x["athlete"]["displayName"]): x["status"] for squadra in inf["injuries"] for x in squadra["injuries"]}
     tipi = {norm(x["athlete"]["displayName"]): (x.get("details") or {}).get("type") for squadra in inf["injuries"] for x in squadra["injuries"]}
-    json.dump({"quando": ORA.isoformat(), "stati": stati, "tipi": tipi}, open("infortuni.json", "w"))
+    note = {}
+    for squadra in inf["injuries"]:
+        for x in squadra["injuries"]:
+            d = x.get("details") or {}
+            note[norm(x["athlete"]["displayName"])] = {"data": (x.get("date") or "")[:10], "stato": x.get("status"),
+                "testo": (x.get("shortComment") or x.get("longComment") or "")[:400], "ritorno": d.get("returnDate") or "", "parte": d.get("detail") or ""}
+    json.dump({"quando": ORA.isoformat(), "stati": stati, "tipi": tipi, "note": note}, open("infortuni.json", "w"))
 except Exception as e:
     print("Infortuni non scaricati:", e)
     salvati = json.load(open("infortuni.json"))
     stati, quando = salvati["stati"], datetime.fromisoformat(salvati["quando"])
-    tipi = salvati.get("tipi", {})
+    note = {}
+    tipi, note = salvati.get("tipi", {}), salvati.get("note", {})
 for p in D["players"]:
     stato = stati.get(norm(p["n"]))
     if stato:
         p["inf"] = "out" if stato in ("Out", "Suspension") else "dub"
         if tipi.get(norm(p["n"])):
             p["motivo"] = tipi[norm(p["n"])]
+    if note.get(norm(p["n"])):
+        p["nota"] = note[norm(p["n"])]
 
 data = datetime.fromisoformat(giorno)
+
+# rientri da lunghe assenze: partite di squadra saltate prima dell'ultima apparizione
+date_squadra, giocate = {}, {}
+with open(f"dati/player_box_{STAGIONE}.csv", encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        if r["season_type"] != "2" or not r["minutes"] or r["minutes"] in ("NA", "0"):
+            continue
+        date_squadra.setdefault(r["team_abbreviation"], set()).add(r["game_date"])
+        giocate.setdefault((r["athlete_id"], r["team_abbreviation"]), set()).add(r["game_date"])
+for p in D["players"]:
+    mie = sorted(giocate.get((p["id"], p["sq"]), []))
+    gare = sorted(date_squadra.get(p["sq"], []))
+    if len(mie) < 10:
+        continue
+    salti = [sum(1 for d in gare if a < d < b) for a, b in zip(mie, mie[1:])]
+    ultimo_salto = max([i for i, v in enumerate(salti) if v >= 7], default=None)
+    if ultimo_salto is not None:
+        dopo = len(mie) - 1 - ultimo_salto          # partite giocate dopo il rientro
+        if dopo <= 3:
+            p["rientro"] = {"salti": salti[ultimo_salto], "dopo": dopo}
+    fermo = sum(1 for d in gare if d > mie[-1])
+    if fermo >= 7 and "inf" not in p:
+        p["rientro"] = {"salti": fermo, "dopo": 0}
 
 # numeri di squadra della stagione in corso, per spiegare le stime
 punti, info = {}, {}
@@ -101,6 +133,19 @@ for chiave, verso in (("pf", True), ("ps", False)):
         tutte[t]["pos_" + chiave] = pos
 D["info"] = {t: tutte[t] for t in squadre}
 D["lega"] = {"pt": media([v["pf"] for v in tutte.values()]), "n": len(tutte)}
+# titoli ufficiali ESPN (facoltativo: se la fonte non risponde la sezione resta con le sole note infortuni)
+D["titoli"] = []
+try:
+    scarica("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=50", "dati/news.tmp")
+    nomi = {norm(p["n"]): p["n"] for p in D["players"] if p["amin"] >= 18}
+    for a in json.load(open("dati/news.tmp", encoding="utf-8")).get("articles", []):
+        testo = norm((a.get("headline") or "") + (a.get("description") or ""))
+        link = ((a.get("links") or {}).get("web") or {}).get("href", "")
+        gi = [n for k, n in nomi.items() if k in testo]
+        if gi and link.startswith("https://"):
+            D["titoli"].append({"titolo": a.get("headline", "")[:160], "data": (a.get("published") or "")[:10], "link": link, "giocatori": gi[:3], "fonte": "ESPN"})
+except Exception as e:
+    print("Notizie non scaricate:", e)
 D["giorno"] = giorno
 D["titolo"] = f"{GIORNI[data.weekday()]} {data.day} {MESI[data.month - 1]}"
 D["agg"] = ORA.astimezone(ROMA).strftime("%d/%m alle %H:%M")
