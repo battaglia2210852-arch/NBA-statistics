@@ -185,7 +185,7 @@ function partita(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]=
    el("p","mut","Il modello vede "+nome(fav)+" avanti di "+it(Math.abs(r.m))+" punti."),el("div","duo",q1.node,q2.node)),
   el("div","card",el("h3","","Punti totali"),el("div","vs",el("span"),el("div","",el("div","mut","Previsti dal modello"),el("div","big",it(r.t))),el("span")),
    el("label","","Linea che vuoi giocare"),campoLinea,el("p"),el("div","duo",ov.node,un.node),
-   el("p","mut","Nei test il totale stimato ha sbagliato in media di 15 punti: è una stima molto incerta."),
+   ...margine(r.t,D.team.st),el("p","mut","Punti per squadra: "+nome(a)+" "+it((r.t-r.m)/2,0)+" ±"+it(Math.hypot(D.team.st,D.team.sm)/2,0)+", "+nome(h)+" "+it((r.t+r.m)/2,0)+" ±"+it(Math.hypot(D.team.st,D.team.sm)/2,0)+". La differenza tra le due non è mai una certezza: scarto atteso ±"+it(D.team.sm,0)+"."),
    el("h3","","Come si arriva a "+it(r.t)),conti(a,h,r),el("h3","","Contesto"),elenco(ragioni(a,h)))]}
 function conti(a,h,r){const T=D.team,c=T.t,I=D.info,base=c["(Intercept)"]+c.somma*(T.off[h]+T.def[h]+T.off[a]+T.def[a]),somma=t=>assenti(t).reduce((v,o)=>v+o.points.ass,0);
  const ass=c.ass_points*somma(h)+c.ass_points_o*somma(a),sera=c.bh*(I[h].b2b?1:0)+c.bw*(I[a].b2b?1:0);
@@ -354,18 +354,18 @@ function sezioneZone(x,y){const d=zonaDati(x,y);if(!d)return el("div","card",el(
 
 /* ---------- partite: elenco e pagina ---------- */
 function vLista(){const righe=D.games.map(([a,h,t],i)=>{const r=squadre(a,h),pc=fi(r.m/D.team.sm),rg=(s,p)=>el("div","tm",crest(s),el("span","nm",nome(s)),el("span",p>.5?"pc hi":"pc",pct(p)));
-  const b=btn("",()=>{subM="det";avanti({m:i})},"mt");b.append(el("div","tm0",el("b","",ora(t)),"previsione"),el("div","tms",rg(a,1-pc),rg(h,pc)),el("div","tot",el("b","",Math.round(r.t)),"punti"));return b});
+  const b=btn("",()=>{subM="det";avanti({m:i})},"mt");b.append(el("div","tm0",el("b","",ora(t)),"previsione"),el("div","tms",rg(a,1-pc),rg(h,pc),nCoinc(a,h)?el("div","mut","⚡ "+nCoinc(a,h)+" coincidenze di zona"):null),el("div","tot",el("b","",Math.round(r.t)),"punti"));return b});
  return[el("h2","",D.titolo),el("p","mut","Tocca una partita: vincente, punti, giocatori, statistiche, zone di tiro e quarti."),el("div","lg",el("div","hd","NBA",el("span","",D.games.length+" partite")),...righe)]}
 const SUB=[["det","Dettagli"],["gio","Giocatori"],["sta","Statistiche"],["zon","Zone"],["qua","Quarti"]];
 function vMatch(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),sq=(s,p)=>el("div","t",crest(s,"big"),el("span","",nome(s)),el("span","pc",pct(p)));
  const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:var(--c1)";barra.children[1].style.cssText="flex:1;background:var(--c2)";
  const mh=el("div","mh",el("div","r",sq(a,1-pc),el("div","mid",el("b","",ora(t)),"previsione",el("div","","totale "+Math.round(r.t))),sq(h,pc)),barra);
  const cap=el("div","mut","");cap.style.textAlign="center";cap.style.marginTop="8px";cap.textContent=nome(r.m>0?h:a)+" avanti di "+it(Math.abs(r.m))+" punti secondo il modello";mh.append(cap);
- const out=[mh,tabsU(SUB,subM,v=>{subM=v;draw()})];
+ const out=[mh,tabsU(SUB.map(([k,t])=>[k,k==="zon"&&nCoinc(a,h)?t+" ⚡"+nCoinc(a,h):t]).map(([k,t],i)=>[SUB[i][0],t]),subM,v=>{subM=v;draw()})];
  if(subM==="det")out.push(...partita(a,h));
  else if(subM==="gio")out.push(el("div","grid",rosa(a),rosa(h)));
  else if(subM==="sta")out.push(vSta(a,h));
- else if(subM==="zon")out.push(sezioneZone(a,h),sezioneZone(h,a),el("div","card",el("h3","","Quanto conta davvero"),elenco([["","Test su un'intera stagione (2.266 partite): l'incrocio tra dove tira una squadra e dove l'avversaria concede ha correlazione 0,07 con i punti segnati e non riduce l'errore del modello (9,79 punti prima e dopo). Quindi è un dato da studiare, non entra nelle stime."],["","Le zone arrivano dal play-by-play ESPN: sotto canestro = entro 4 piedi, area = corsia, angolo = tripla dal fondo. Ultime 20 partite di ogni squadra."],["","Mappe per singolo giocatore: non ancora disponibili."]])));
+ else if(subM==="zon")out.push(giocatoriZona(a,h),giocatoriZona(h,a),sezioneZone(a,h),sezioneZone(h,a),el("div","card",el("h3","","Quanto conta davvero"),elenco([["","Test su un'intera stagione (2.266 partite): l'incrocio tra dove tira una squadra e dove l'avversaria concede ha correlazione 0,07 con i punti segnati e non riduce l'errore del modello (9,79 punti prima e dopo). Quindi è un dato da studiare, non entra nelle stime."],["","Le zone arrivano dal play-by-play ESPN: sotto canestro = entro 4 piedi, area = corsia, angolo = tripla dal fondo. Ultime 20 partite di ogni squadra."],["","Mappe per singolo giocatore: non ancora disponibili."]])));
  else out.push(vQua(a,h));
  return out}
 function vSta(a,h){const A=D.zone?.[a],H=D.zone?.[h],Q=seg([[0,"Tutto"],[1,"Q1"],[2,"Q2"],[3,"Q3"],[4,"Q4"]],qS,v=>{qS=v;draw()});Q.style.marginTop="10px";
@@ -397,7 +397,7 @@ function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato
  const sc=seg(Object.keys(ST).map(k=>[k,ST[k][1]]),s,v=>{c.s=v;c.n=null;draw()});sc.style.marginTop="10px";out.push(sc);
  const r=stima(p,s);if(c.n==null)c.n=Math.max(1,mediana(r));const n=c.n,linea=n-.5,u=ST[s][0],idx=["points","rebounds","assists","threes"].indexOf(s);
  const meno=btn("−",()=>{c.n=Math.max(1,n-1);draw()}),piu=btn("+",()=>{c.n=n+1;draw()});meno.setAttribute("aria-label","Abbassa linea");piu.setAttribute("aria-label","Alza linea");
- const mini=el("div","card",el("div","vs",meno,el("div","",el("span","mut","Linea "+u),el("div","big",it(linea))),piu),el("p","mut","Previsti "+it(r.mu)+" · minuti "+Math.round(r.mins)+" · ultime 10: "+it(p[s].m10)));mini.querySelectorAll("button").forEach(b=>{b.style.height="46px"});out.push(mini);
+ const mini=el("div","card",el("div","vs",meno,el("div","",el("span","mut","Linea "+u),el("div","big",it(linea))),piu),el("p","mut","Previsti "+it(r.mu)+" · minuti "+Math.round(r.mins)+" · ultime 10: "+it(p[s].m10)),(()=>{const[lo,hi]=range80(r),so=soglie70(r);return el("p","mut","Margine: 4 volte su 5 tra "+lo+" e "+hi+" "+u+". Probabilità ≥70% con Over fino a "+it(so.over-.5)+" o Under da "+it(so.under-.5)+".")})());mini.querySelectorAll("button").forEach(b=>{b.style.height="46px"});out.push(mini);
  if(c.v==="gioca"){const pr=r.P(n),uno=(nl,p_,q)=>lato(p.id+s+nl+n,()=>nl+" "+it(linea),()=>p_,q,()=>({giocatore:p.n,stat:nl+" "+it(linea)+" "+u,avv:g.opp,min:""})).node;
   out.push(el("div","card",el("div","duo",uno("Over",pr,"con "+n+" o più"),uno("Under",1-pr,"con "+(n-1)+" o meno")),elenco(perche(p,s,r).slice(0,3))))}
  else{const pool=D.players.filter(x=>x.ok&&x.amin>=15),pe=f=>{const v=f(p);return 100*pool.filter(x=>f(x)<v).length/Math.max(1,pool.length)};
@@ -406,10 +406,77 @@ function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato
   out.push(el("div","card",el("h3","","Ultime "+v.length+" partite · "+ST[s][1]),v.length?barreGare(v,linea,gare.map(x=>x[1])):el("p","mut","Nessuna partita."),el("p","mut",v.length?"Sopra la linea in "+v.filter(x=>x>linea).length+" su "+v.length+". Media "+it(v.reduce((a,b)=>a+b,0)/v.length)+", stima di stasera "+it(r.mu)+".":"")));
   const vs=(p.vs||[]).map(x=>x[3+idx]),cd=el("div","card",el("h3","","Contro "+nome(g.opp)));
   if(vs.length){const m=vs.reduce((a,b)=>a+b,0)/vs.length,b=p.base?p.base[idx]:p[s].m10;cd.append(el("p","",vs.length+(vs.length===1?" partita":" partite")+": media "+it(m)+" "+u+" contro "+it(b)+" nelle ultime 40 in generale ("+segno(m-b)+")."),...(p.vs||[]).slice().reverse().map(x=>el("div","vsr",el("span","",x[0]),el("span","",x[2]+" min"),el("b","",String(x[3+idx])))),el("p","mut","Con poche partite è spesso un caso: nei test questo dato peggiora le stime, quindi non le modifica."))}else cd.append(el("p","mut","Nessuna partita recente contro questa squadra."));
-  out.push(cd,el("div","card",el("h3","","Perché "+it(r.mu)),elenco(perche(p,s,r))))}
+  out.push(cd,el("div","card",el("h3","","Perché "+it(r.mu)),elenco(perche(p,s,r))));const zp=zonePlayer(p);if(zp)out.splice(out.length-3,0,zp)}
  if(st==="dub")out.push(el("p","att","In dubbio: la stima vale solo se gioca con il minutaggio normale."));
  return out}
-const VISTE={gare:["🏀","Partite",vLista],consigli:["★","Consigliate",vConsigli],news:["✉","News",vNews],oltre:["◎","Oltre",vOltre],serie:["▤","Serie",vSerie],reg:["✓","Registro",vReg]};
+/* ---------- margine di errore ---------- */
+function range80(r){let lo=0;while(lo<80&&r.P(lo+1)>=.9)lo++;let hi=lo;while(hi<120&&r.P(hi+1)>=.1)hi++;return[lo,hi]}
+function soglie70(r){let o=0;while(o<120&&r.P(o+1)>=.7)o++;let u=1;while(u<120&&r.P(u)>.3)u++;return{over:o,under:u}}
+function scala(mu,sd,passo=5){const rows=[],c=Math.round(mu/passo)*passo;for(let k=-3;k<=3;k++){const L=c+k*passo+.5,po=1-fi((L-mu)/sd);rows.push([L,po])}
+ const t=el("table","zt");t.innerHTML="<tr><th>Linea</th><th>Over</th><th>Under</th></tr>";
+ for(const[L,po]of rows){const r=t.insertRow();r.insertCell().textContent=it(L);for(const p of[po,1-po]){const c=r.insertCell();c.textContent=pct(p);if(p>=.7)c.className="ok"}}
+ return t}
+function margine(mu,sd,unita="punti"){return[el("p","mut","Margine di errore: ±"+it(sd,0)+" "+unita+" (una deviazione standard, misurata sulle partite passate). Nel 4 casi su 5 il valore reale cade tra "+it(mu-1.28*sd,0)+" e "+it(mu+1.28*sd,0)+"."),
+ el("p","mut","Per avere almeno il 70% di probabilità serve una linea sotto "+it(mu-.524*sd,0)+" (Over) o sopra "+it(mu+.524*sd,0)+" (Under)."),scala(mu,sd)]}
+/* ---------- coincidenze di zona: giocatori ---------- */
+function coincidenze(x,y){const d=zonaDati(x,y);if(!d||!D.zg)return[];const L=D.zone.lega,S=D.zone[y],out=[];
+ for(const p of D.players){if(p.sq!==x||!D.zg[p.id]||stato(p)==="out"||!p.ok||p.min5<15)continue;const g=D.zg[p.id],n=g[0],f=g.slice(1,11),m=g.slice(11,21),tot=f.reduce((a,b)=>a+b,0);let best=null;
+  for(const o of d.z){if(o.es!=="ok")continue;const z=o.z,att=f[z]/n,sh=f[z]/tot;if(att<1.2||sh<.12)continue;
+   const lf=L[10+z]/L[z],fgp=(m[z]+15*lf)/(f[z]+15),ratio=((S.s[10+z]+30*lf)/(S.s[z]+30))/lf,pe=Math.min(.95,fgp*ratio),eff=att*(pe-fgp)*ZP[z],e={p,z,att,sh,fgp,pe,eff,ratio,lf};
+   if(!best||eff>best.eff)best=e}
+  if(best&&best.eff>=.12)out.push(best)}
+ return out.sort((a,b)=>b.eff-a.eff).slice(0,5)}
+const nCoinc=(a,h)=>coincidenze(a,h).length+coincidenze(h,a).length;
+function giocatoriZona(x,y){const l=coincidenze(x,y),pc=v=>Math.round(v*100)+"%";
+ return el("div","card",el("h3","","⚡ Giocatori di "+x+" da seguire contro "+y),
+  l.length?el("div","",...l.map(e=>{const b=btn("",()=>apri(e.p,ZP[e.z]===3?"threes":"points"),"row");b.style.alignItems="flex-start";
+   b.append(el("span","",el("b","",e.p.n)," ",el("span","chip ok","Coincide"),el("div","mut",ZN[e.z]+": "+it(e.att)+" tiri a partita ("+pc(e.sh)+" dei suoi), ne segna il "+pc(e.fgp)+"."),el("div","mut",y+" qui concede "+segno((e.ratio-1)*100,0)+"% rispetto alla media: riuscita attesa "+pc(e.pe)+"."),el("div","ok","≈ "+segno(e.eff,1)+" punti a partita in più dalla zona")),el("span","go","›"));return b})):el("p","mut","Nessun giocatore con una zona abituale che coincide con una zona debole di "+y+"."),
+  el("p","mut","Test su una stagione intera: i giocatori col profilo di zona più favorevole segnano in media +0,4 punti sopra le loro medie, quelli con il profilo meno favorevole −0,4. Differenza reale ma piccola: non sposta da sola una linea. Sulle triple non c'è effetto misurabile."))}
+function zonePlayer(p){const g=D.zg?.[p.id],L=D.zone?.lega;if(!g||!L)return null;const n=g[0],f=g.slice(1,11),m=g.slice(11,21),tot=f.reduce((a,b)=>a+b,0),sl=L.slice(0,10).reduce((a,b)=>a+b,0),pc=v=>Math.round(v*100)+"%";
+ const fill=f.map((v,z)=>RAMP((v/tot)/(L[z]/sl))),lab=f.map((v,z)=>[pc(v/tot),v?pc(m[z]/v):"–"]);
+ const gi=gioco(p),ng=D.zone[gi.opp]?coincidenze(gi.opp===gi.a?gi.h:gi.a,gi.opp).filter(e=>e.p.id===p.id)[0]:null;
+ return el("div","card",el("h3","","Dove tira · ultime "+n+" partite"),campoCanvas(fill,lab),el("p","mut","Per zona: quota dei suoi tiri e percentuale di realizzazione. Colore: quanto tira più o meno della media NBA."),
+  ng?el("p","ok","⚡ "+ZN[ng.z]+": tira qui "+it(ng.att)+" volte a partita e "+nome(gi.opp)+" concede "+segno((ng.ratio-1)*100,0)+"% rispetto alla media. Riuscita attesa "+pc(ng.pe)+" (sua media "+pc(ng.fgp)+")."):el("p","mut","Nessuna coincidenza forte con le zone deboli di "+nome(gi.opp)+"."))}
+/* ---------- assistente ---------- */
+let mie=load("mie-"+D.giorno,[]),chat=load("chat-"+D.giorno,[]);
+const nz=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9., @\-]/g," ").replace(/\s+/g," ").trim();
+function trova(q){const w=nz(q).split(" ").filter(x=>x.length>=2);if(!w.length)return[];let l=D.players.filter(p=>{const n=nz(p.n);return w.every(x=>n.includes(x))});if(l.length>1){const e=l.filter(p=>nz(p.n).split(" ").some(x=>w.includes(x)&&x===w[w.length-1]));if(e.length)l=e}return l}
+const STN={punti:"points",punto:"points",pt:"points",pti:"points",rimbalzi:"rebounds",rimbalzo:"rebounds",rimb:"rebounds",assist:"assists",triple:"threes",tripla:"threes","3p":"threes"};
+function analizza(p,s,linea,q){const r=stima(p,s),n=Math.floor(linea)+1,po=r.P(n),[lo,hi]=range80(r),u=ST[s][0];
+ return{p,s,linea,q,r,po,pu:1-po,lo,hi,mu:r.mu,u}}
+function giudizio(a){const m=a.po>=.5?"Over":"Under",pr=Math.max(a.po,a.pu),v=a.q>1?pr*a.q-1:null;
+ let t=a.p.n+" "+a.u+" "+it(a.linea)+": Over "+pct(a.po)+", Under "+pct(a.pu)+". Stima "+it(a.mu)+" (4 volte su 5 tra "+a.lo+" e "+a.hi+"). ";
+ if(stato(a.p)==="out")return a.p.n+" risulta fuori: nessuna stima.";
+ if(pr<.55)t+="Troppo vicina alla stima: non c'è un lato chiaro. ";else t+="Il lato più probabile è "+m+" ("+pct(pr)+"), pareggio a quota "+it(1/pr,2)+". ";
+ if(v!==null){t+=v>.1?"Con quota "+it(a.q,2)+" il valore sarebbe "+segno(v*100,0)+"%: troppo alto, probabile errore di stima o notizia che il modello non conosce. ":"Con quota "+it(a.q,2)+" il valore è "+segno(v*100,0)+"% ("+(v>0?"a favore":"contro")+"). "}
+ if(a.p.rientro&&a.p.rientro.dopo>=1&&a.p.rientro.dopo<=3)t+="Attenzione: è appena rientrato da un lungo stop. ";return{t,m,pr,v}}
+function comando(testo){const t=nz(testo);let m;
+ if(/^(aiuto|help|\?)$/.test(t))return"Puoi scrivermi: «Davis fuori» (anche dubbio / gioca), «Davis punti 18,5 quota 1,85», «Brown triple 2,5», «totale WSH BOS 218,5 quota 1,90», oppure «migliori» per la classifica.";
+ if(m=t.match(/^(.+?)\s+(fuori|out|non gioca|assente|infortunato|dubbio|incerto|questionable|gioca|disponibile|rientra)$/)){const l=trova(m[1]);if(l.length!==1)return l.length?"Quale intendi? "+l.map(p=>p.n).join(", "):"Non trovo «"+m[1]+"» tra i giocatori di stasera.";
+  const v=/fuori|out|non gioca|assente|infortunato/.test(m[2])?"out":/dubbio|incerto|questionable/.test(m[2])?"dub":"ok";over[l[0].id]=v;save("over-"+D.giorno,over);
+  const sq=l[0].sq,ric=Object.keys(ST).slice(0,1).map(k=>{const dopo=stima(l[0],"points",{senza:v==="out"?false:true}).mu;return dopo}),imp=v==="out"?impatto(l[0]):[];
+  return l[0].n+" segnato come "+(v==="out"?"fuori":v==="dub"?"in dubbio":"disponibile")+". Ho ricalcolato partita e compagni."+(imp.length?" Ne beneficiano: "+imp.map(([o,d])=>o.n+" "+segno(d)+" punti").join(", ")+".":"")}
+ if(m=t.match(/^totale\s+([a-z]{2,3})\s*[@\- ]\s*([a-z]{2,3})\s+(\d+[.,]?\d*)(?:\s+(?:quota|@)\s*(\d+[.,]?\d*))?$/)){const A=m[1].toUpperCase(),B=m[2].toUpperCase(),g=D.games.find(x=>(x[0]===A&&x[1]===B)||(x[0]===B&&x[1]===A));if(!g)return"Non trovo la partita "+A+"–"+B+" stasera.";
+  const r=squadre(g[0],g[1]),L=num(m[3]),po=1-fi((L-r.t)/D.team.st),q=num(m[4]),id=g[0]+" @ "+g[1];(quote[id]||(quote[id]={})).lg=String(L);ricorda();
+  const pr=Math.max(po,1-po),lato=po>=.5?"Over":"Under";let t="Totale "+id+": il modello stima "+it(r.t)+" ±"+it(D.team.st,0)+". Linea "+it(L)+": Over "+pct(po)+", Under "+pct(1-po)+". ";
+  t+=pr<.55?"Troppo vicina alla stima, nessun lato chiaro.":"Lato più probabile "+lato+" ("+pct(pr)+"), pareggio a quota "+it(1/pr,2)+".";if(q>1){const v=pr*q-1;t+=" Con quota "+it(q,2)+": valore "+segno(v*100,0)+"%"+(v>.1?" (troppo alto: diffida)":"")+"."}return t}
+ if(m=t.match(/^(.+?)\s+(punti|punto|pti|pt|rimbalzi|rimbalzo|rimb|assist|triple|tripla|3p)\s+(\d+[.,]?\d*)(?:\s+(?:quota|@)\s*(\d+[.,]?\d*))?$/)){const l=trova(m[1]);if(l.length!==1)return l.length?"Quale intendi? "+l.map(p=>p.n).join(", "):"Non trovo «"+m[1]+"» tra i giocatori di stasera.";
+  const p=l[0];if(!p.ok)return p.n+": troppo pochi dati per una stima.";const e={id:p.id,s:STN[m[2]],linea:num(m[3]),q:m[4]?num(m[4]):0};mie=mie.filter(x=>!(x.id===e.id&&x.s===e.s));mie.push(e);save("mie-"+D.giorno,mie);return giudizio(analizza(p,e.s,e.linea,e.q)).t||giudizio(analizza(p,e.s,e.linea,e.q))}
+ if(/^(migliori|consiglia|consigli|classifica)/.test(t))return"Ecco la classifica sotto: prima le giocate che mi hai indicato, poi le migliori che trovo io.";
+ return"Non ho capito. Scrivi «aiuto» per gli esempi."}
+function vAss(){const inp=el("input");inp.placeholder="es. Davis punti 18,5 quota 1,85";inp.setAttribute("aria-label","Scrivi all'assistente");
+ const invia=()=>{const v=inp.value.trim();if(!v)return;const r=comando(v);chat.push(["u",v],["a",typeof r==="string"?r:r.t]);chat=chat.slice(-20);save("chat-"+D.giorno,chat);draw()};
+ inp.onkeydown=e=>{if(e.key==="Enter")invia()};
+ const log=chat.length?el("div","",...chat.map(([k,t])=>{const d=el("div","",t);d.style.cssText="margin:6px 0;padding:9px 12px;border-radius:12px;font-size:13px;max-width:92%;"+(k==="u"?"background:var(--acc);color:#0a0f2a;margin-left:auto;font-weight:600":"background:var(--soft)");return d})):el("p","mut","Dimmi cosa sai (formazioni, linee, quote) e ricalcolo. Scrivi «aiuto» per gli esempi.");
+ const mioEl=mie.map(e=>{const p=D.players.find(x=>x.id===e.id);if(!p||!gioco(p))return null;const a=analizza(p,e.s,e.linea,e.q),j=giudizio(a);return{a,j}}).filter(Boolean).filter(x=>x.j.pr!==undefined).sort((x,y)=>(y.j.v??y.j.pr-1)-(x.j.v??x.j.pr-1));
+ const cons=consigliate().slice(0,5);
+ const out=[el("h2","","Assistente"),el("p","mut","Non è un'intelligenza artificiale che chiacchiera: è un assistente a regole che usa lo stesso modello del sito. Gli dai formazioni, linee e quote, lui ricalcola e ti dice il lato più probabile, il margine e se il valore è sospetto."),
+  el("div","card",log,el("p"),inp,el("p"),btn("Invia",invia,"p"),el("p","mut","Esempi: «Davis fuori» · «Davis punti 18,5 quota 1,85» · «totale WSH BOS 218,5»"))];
+ if(mioEl.length)out.push(el("div","card",el("h3","","Le tue giocate, in ordine di convenienza"),...mioEl.map(({a,j})=>{const b=el("div","art");b.style.flexDirection="column";b.style.gap="6px";
+  b.append(el("b","",a.p.n+" · "+(j.m||"")+" "+it(a.linea)+" "+a.u),el("div",j.v>0?"ok":j.v===null?"mut":"no",j.pr?pct(j.pr)+(j.v!==null?" · valore "+segno(j.v*100,0)+"%":""):""),el("div","mut",j.t),(()=>{const r=el("div","duo"),s=btn("Salva nel registro",()=>{registra({giocatore:a.p.n,stat:j.m+" "+it(a.linea)+" "+a.u,avv:gioco(a.p).opp,min:"",quota:a.q,p:+j.pr.toFixed(3)});s.textContent="Salvata";s.disabled=true}),x=btn("Togli",()=>{mie=mie.filter(e=>!(e.id===a.p.id&&e.s===a.s));save("mie-"+D.giorno,mie);draw()});s.disabled=!(a.q>1);r.append(s,x);return r})());return b})));
+ out.push(el("div","card",el("h3","","Le migliori che trovo io"),...cons.map(x=>{const b=btn("",()=>apri(x.p,x.s,x.n),"row");b.append(el("span","",el("b","",x.p.n)," · "+(x.sopra?"Over ":"Under ")+it(x.n-.5)+" "+ST[x.s][0],el("div","mut","Stima "+it(x.r.mu)+" · giocala da quota "+it(1/x.pr+.005,2))),el("span","n",pct(x.pr)),el("span","go","›"));return b}),cons.length?null:el("p","mut","Oggi nessuna giocata supera la soglia.")));
+ return out}
+const VISTE={gare:["🏀","Partite",vLista],consigli:["★","Consigli",vConsigli],ass:["✦","Chiedi",vAss],news:["✉","News",vNews],oltre:["◎","Oltre",vOltre],serie:["▤","Serie",vSerie],reg:["✓","Registro",vReg]};
 function disegnaNav(){$("tabs").replaceChildren(...Object.entries(VISTE).map(([k,[ic,t]])=>{const b=btn("",()=>{tab=k;cur=null;pila=[];draw();scrollTo(0,0)});const i=el("i","",ic);i.setAttribute("aria-hidden","true");b.append(i,t+(k==="reg"&&reg.length?" ("+reg.length+")":""));b.setAttribute("aria-pressed",tab===k);return b}))}
 function draw(){disegnaNav();const y=scrollY;let v;
  if(cur&&cur.m!==undefined)v=vMatch(cur.m);else if(cur&&cur.p)v=vGiocatore(cur);else v=VISTE[tab][2]();

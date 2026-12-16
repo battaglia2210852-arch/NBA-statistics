@@ -11,6 +11,8 @@ def zona(x,y,tre):
     if abs(dx)<=8 and y<=14.75: return 1
     return 2 if dx<-8 else (4 if dx>8 else 3)
 def leggi(path):
+    global GIOC
+    GIOC={}
     G={}  # (partita,squadra)->[20 zone] + [5 periodi x (m2,a2,m3,a3,mL,aL)]
     meta={}
     with open(path,newline='',encoding='utf8') as f:
@@ -33,6 +35,11 @@ def leggi(path):
             z=zona(x,y,pa=='3')
             a[z]+=1
             if fatto: a[10+z]+=1
+            pid=row.get('athlete_id_1','')
+            if pid:
+                b2=GIOC.setdefault((row['game_date'],row['game_id'],row['team_id'],pid),[0]*20)
+                b2[z]+=1
+                if fatto: b2[10+z]+=1
     return G,meta
 def righe(path):
     """[partita, data, squadra, avversaria, fga x10 zone, fgm x10 zone]"""
@@ -44,3 +51,14 @@ def righe(path):
     return out
 if __name__=="__main__":
     r=righe(sys.argv[1]); json.dump(r,open(sys.argv[2],'w')); print(len(r))
+
+def giocatori(ultime=30):
+    """dopo leggi(): per ogni giocatore somma delle ultime partite -> [partite, tiri x10 zone, segnati x10 zone]"""
+    per={}
+    for (d,g,t,p),a in sorted(GIOC.items()):
+        per.setdefault(p,[]).append(a)
+    out={}
+    for p,v in per.items():
+        v=v[-ultime:]
+        out[p]=[len(v)]+[sum(x[i] for x in v) for i in range(20)]
+    return out

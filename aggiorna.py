@@ -195,17 +195,20 @@ for t in squadre:
 def zone_squadre():
     import zone
     righe = None
+    gioc = {}
     try:
         c = json.load(open("zone.json", encoding="utf-8"))
-        if datetime.fromisoformat(c["agg"]) > ORA - timedelta(hours=20) and c.get("stagione") == STAGIONE:
+        if datetime.fromisoformat(c["agg"]) > ORA - timedelta(hours=20) and c.get("stagione") == STAGIONE and "gioc" in c:
             righe = c["righe"]
+            gioc = c["gioc"]
     except Exception:
         pass
     if righe is None:
         try:
             scarica(f"{REL}/espn_nba_pbp/play_by_play_{STAGIONE}.csv", "dati/pbp.csv")
             righe = zone.righe("dati/pbp.csv")
-            json.dump({"agg": ORA.isoformat(), "stagione": STAGIONE, "righe": righe}, open("zone.json", "w"), separators=(",", ":"))
+            gioc = zone.giocatori()
+            json.dump({"agg": ORA.isoformat(), "stagione": STAGIONE, "righe": righe, "gioc": gioc}, open("zone.json", "w"), separators=(",", ":"))
             os.remove("dati/pbp.csv")
         except Exception as e:
             print("zone non aggiornate:", e)
@@ -220,10 +223,13 @@ def zone_squadre():
         ids = {r[0] for r in v}
         sub = [r for o, w in per.items() if o != t for r in w if r[3] == t and r[0] in ids]
         z[t] = {"n": len(v), "a": [sum(r[4 + i] for r in v) for i in range(N)], "s": [sum(r[4 + i] for r in sub) for i in range(N)]}
+    z["gioc"] = gioc
     return z
 
 
 D["zone"] = zone_squadre()
+_g = D["zone"].pop("gioc", {})
+D["zg"] = {p["id"]: _g[p["id"]] for p in D["players"] if p["id"] in _g and _g[p["id"]][0] >= 8}
 
 pagina = open("modello.html", encoding="utf-8").read()
 dati = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
