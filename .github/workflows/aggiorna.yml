@@ -27,6 +27,6 @@ jobs:
         run: |
           git config user.name "aggiornamento automatico"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/index.html infortuni.json
+          git add docs/index.html infortuni.json zone.json
           git diff --cached --quiet || git commit -m "Aggiornamento"
           git push

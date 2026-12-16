@@ -191,6 +191,40 @@ for t in squadre:
                               "fta": m["free_throws_attempted"], "ft": 100 * m["free_throws_made"] / max(m["free_throws_attempted"], 1),
                               "tov": m["turnovers"], "stl": m["steals"], "blk": m["blocks"], "fou": m["fouls"]}
 
+# zone di tiro dal play-by-play (file grande: ricalcolato al massimo una volta ogni 20 ore)
+def zone_squadre():
+    import zone
+    righe = None
+    try:
+        c = json.load(open("zone.json", encoding="utf-8"))
+        if datetime.fromisoformat(c["agg"]) > ORA - timedelta(hours=20) and c.get("stagione") == STAGIONE:
+            righe = c["righe"]
+    except Exception:
+        pass
+    if righe is None:
+        try:
+            scarica(f"{REL}/espn_nba_pbp/play_by_play_{STAGIONE}.csv", "dati/pbp.csv")
+            righe = zone.righe("dati/pbp.csv")
+            json.dump({"agg": ORA.isoformat(), "stagione": STAGIONE, "righe": righe}, open("zone.json", "w"), separators=(",", ":"))
+            os.remove("dati/pbp.csv")
+        except Exception as e:
+            print("zone non aggiornate:", e)
+            return {}
+    per = {}
+    for r in sorted(righe, key=lambda r: r[1]):
+        per.setdefault(r[2], []).append(r)
+    N = len(righe[0]) - 4 if righe else 0
+    z = {"lega": [sum(r[4 + i] for r in righe) for i in range(N)], "gare": len(righe)}
+    for t, v in per.items():
+        v = v[-20:]
+        ids = {r[0] for r in v}
+        sub = [r for o, w in per.items() if o != t for r in w if r[3] == t and r[0] in ids]
+        z[t] = {"n": len(v), "a": [sum(r[4 + i] for r in v) for i in range(N)], "s": [sum(r[4 + i] for r in sub) for i in range(N)]}
+    return z
+
+
+D["zone"] = zone_squadre()
+
 pagina = open("modello.html", encoding="utf-8").read()
 dati = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
 testa = '<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n'
