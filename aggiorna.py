@@ -36,8 +36,8 @@ giornate = {}
 with open("dati/calendario.csv", encoding="utf-8") as f:
     for r in csv.DictReader(f):
         t = datetime.fromisoformat(r["date"].replace("Z", "+00:00"))
-        giornate.setdefault(r["game_date"], []).append((r["away_abbreviation"], r["home_abbreviation"], t))
-future = [g for g in sorted(giornate) if max(t for *_, t in giornate[g]) + timedelta(hours=3) > ORA]
+        giornate.setdefault(r["game_date"], []).append((r["away_abbreviation"], r["home_abbreviation"], t, r["id"]))
+future = [g for g in sorted(giornate) if max(x[2] for x in giornate[g]) + timedelta(hours=3) > ORA]
 if not future:
     sys.exit("Nessuna partita in calendario")
 giorno = future[0]
@@ -53,7 +53,8 @@ squadre = {s for p in partite for s in p[:2]}
 D["mediaAvv"] = {k: sum(v[k] for v in D["teams"].values()) / len(D["teams"]) for k in ("points", "rebounds", "assists", "threes", "tpa")}
 D["players"] = [p for p in D["players"] if p["sq"] in squadre]
 D["teams"] = {s: D["teams"][s] for s in squadre}
-D["games"] = [[a, h, t.astimezone(ROMA).isoformat()] for a, h, t in partite]
+D["games"] = [[a, h, t.astimezone(ROMA).isoformat()] for a, h, t, _ in partite]
+GID = {f"{a} @ {h}": gid for a, h, _, gid in partite}
 
 # infortuni: se la fonte non risponde si tiene l'ultima copia valida
 quando = ORA
@@ -232,10 +233,64 @@ _g = D["zone"].pop("gioc", {})
 D["zg"] = {p["id"]: _g[p["id"]] for p in D["players"] if p["id"] in _g and _g[p["id"]][0] >= 8}
 
 
+# arbitri di stasera (ESPN) e notifica sul telefono quando vengono assegnati
+def arbitri_stasera():
+    try:
+        stat = json.load(open("arbitri_stat.json", encoding="utf-8"))
+    except Exception:
+        stat = {}
+    try:
+        gia = json.load(open("notificati.json", encoding="utf-8"))
+    except Exception:
+        gia = {}
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    out, nomi, nuovi = {}, set(), []
+    for id_, gid in GID.items():
+        try:
+            req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={gid}", headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                j = json.load(r)
+            off = [o.get("fullName") or o.get("displayName") for o in (j.get("gameInfo") or {}).get("officials") or []]
+            off = [o for o in off if o]
+        except Exception as e:
+            print("arbitri non letti", id_, e)
+            continue
+        if off:
+            out[id_] = off
+            nomi.update(off)
+            if gid not in gia:
+                nuovi.append((id_, gid, off))
+    print(f"arbitri assegnati per {len(out)} partite su {len(GID)}")
+    for id_, gid, off in nuovi:
+        eff = [stat[o] for o in off if o in stat]
+        riga = ""
+        if eff:
+            fo = 0.75 * sum(e[1] for e in eff) / len(eff)
+            ft = 0.84 * sum(e[2] for e in eff) / len(eff)
+            riga = f"Effetto atteso: falli {fo:+.1f}, tiri liberi {ft:+.1f} rispetto al normale. "
+        testo = f"{id_}: arbitri {', '.join(off)}. {riga}"
+        if topic:
+            try:
+                req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=testo.encode("utf-8"), method="POST",
+                                             headers={"Title": "Arbitri assegnati".encode("utf-8"), "Click": "https://battaglia2210852-arch.github.io/jaco/", "Tags": "whistle"})
+                urllib.request.urlopen(req, timeout=30).read()
+                gia[gid] = ORA.isoformat()
+                print("notifica inviata:", id_)
+            except Exception as e:
+                print("notifica non inviata:", e)
+        else:
+            gia[gid] = ORA.isoformat()
+    gia = {g: v for g, v in gia.items() if datetime.fromisoformat(v) > ORA - timedelta(days=5)}
+    json.dump(gia, open("notificati.json", "w"))
+    return out, {o: stat[o] for o in nomi if o in stat}
+
+
+D["arbitri"], D["arbstat"] = arbitri_stasera()
+
 pagina = open("modello.html", encoding="utf-8").read()
 dati = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
-testa = '<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n'
+testa = '<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f1013"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Previsioni NBA"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>\n'
 os.makedirs("docs", exist_ok=True)
 with open("docs/index.html", "w", encoding="utf-8") as f:
-    f.write(testa + pagina.replace("__DATI__", dati) + "\n</body></html>\n")
+    f.write(testa + pagina.replace("__DATI__", dati) + "\n<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>\n</body></html>\n")
 print(f"Fatto: {D['titolo']}, {len(partite)} partite, {sum('inf' in p for p in D['players'])} giocatori segnalati")

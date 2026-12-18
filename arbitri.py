@@ -174,6 +174,13 @@ def analisi(G, A):
     lo = d[q <= q.quantile(.1)]
     for k, nome in (("fou", "falli"), ("fta", "tiri liberi"), ("pts", "punti")):
         print(f"squadre arbitrali più fischiatrici (top 10%): {nome} {hi['e_'+k].mean():+.2f} sul previsto; meno fischiatrici (bottom 10%): {lo['e_'+k].mean():+.2f}")
+    stat = {}
+    for o in somma["fou"]:
+        n = cont["fou"][o]
+        if n >= 10:
+            stat[o] = [n, round(somma["fou"][o] / (n + 15), 3), round(somma["fta"].get(o, 0.0) / (n + 15), 3)]
+    json.dump(stat, open("arbitri_stat.json", "w"), separators=(",", ":"), ensure_ascii=False)
+    print("arbitri con tendenza salvata:", len(stat))
     # classifica arbitri
     cl = sorted(((somma["fou"][o] / (cont["fou"][o] + 15), cont["fou"][o], o) for o in somma["fou"] if cont["fou"][o] >= 30), reverse=True)
     print("più fischiatori:", [(o, round(s, 2), n) for s, n, o in cl[:5]])
