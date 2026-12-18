@@ -231,58 +231,6 @@ D["zone"] = zone_squadre()
 _g = D["zone"].pop("gioc", {})
 D["zg"] = {p["id"]: _g[p["id"]] for p in D["players"] if p["id"] in _g and _g[p["id"]][0] >= 8}
 
-# quote dei bookmaker (The Odds API, regione EU). Serve la chiave ODDS_API_KEY nei segreti di GitHub; senza chiave si salta.
-def quote_mercato():
-    import statistics
-    chiave = os.environ.get("ODDS_API_KEY", "").strip()
-    ev, cache = None, None
-    try:
-        cache = json.load(open("quote.json", encoding="utf-8"))
-        eta = ORA - datetime.fromisoformat(cache["agg"])
-        if eta < timedelta(hours=4) or (not chiave and eta < timedelta(hours=12)):
-            ev = cache["ev"]
-    except Exception:
-        pass
-    if ev is None and chiave:
-        try:
-            url = f"https://api.the-odds-api.com/v4/sports/basketball_nba/odds?apiKey={chiave}&regions=eu&markets=h2h,totals&oddsFormat=decimal"
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
-                grezzo = json.load(r)
-            ev = []
-            for e in grezzo:
-                tot, h2h = {}, {}
-                for b in e.get("bookmakers", []):
-                    for m in b.get("markets", []):
-                        for o in m.get("outcomes", []):
-                            if m["key"] == "totals" and "point" in o:
-                                tot.setdefault(o["point"], {"Over": [], "Under": []})[o["name"]].append(o["price"])
-                            elif m["key"] == "h2h":
-                                h2h.setdefault(o["name"], []).append(o["price"])
-                x = {"h": e["home_team"], "a": e["away_team"], "n": len(e.get("bookmakers", []))}
-                if tot:
-                    punto = max(tot, key=lambda p: len(tot[p]["Over"]))
-                    if tot[punto]["Over"] and tot[punto]["Under"]:
-                        x["tot"] = {"l": punto, "o": round(statistics.median(tot[punto]["Over"]), 2), "u": round(statistics.median(tot[punto]["Under"]), 2)}
-                if e["home_team"] in h2h and e["away_team"] in h2h:
-                    x["h2h"] = {"h": round(statistics.median(h2h[e["home_team"]]), 2), "a": round(statistics.median(h2h[e["away_team"]]), 2)}
-                ev.append(x)
-            json.dump({"agg": ORA.isoformat(), "ev": ev}, open("quote.json", "w"), separators=(",", ":"))
-        except Exception as e:
-            print("quote non scaricate:", e)
-            ev = cache["ev"] if cache else None
-    out = {}
-    for x in ev or []:
-        def abb(nome):
-            for t, i in D["info"].items():
-                if i["nome"] and (" " + nome.lower()).endswith(" " + i["nome"].lower()):
-                    return t
-        a, h = abb(x["a"]), abb(x["h"])
-        if a and h and any(g[0] == a and g[1] == h for g in D["games"]):
-            out[f"{a} @ {h}"] = {k: v for k, v in x.items() if k in ("tot", "h2h", "n")}
-    return out
-
-
-D["quote"] = quote_mercato()
 
 pagina = open("modello.html", encoding="utf-8").read()
 dati = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")

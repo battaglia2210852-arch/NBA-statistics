@@ -175,18 +175,15 @@ function ragioni(a,h){const o=[],I=D.info,n=D.lega.n;
 function partita(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={});
  const pc=fi(r.m/D.team.sm),squadra=(t,p)=>el("div","",el("b","",t),el("div","mut",nome(t)),el("div","pc",pct(p)));
  const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:var(--c1)";barra.children[1].style.cssText="flex:1;background:var(--c2)";
- const M0=D.quote?.[id];if(M0?.h2h){if(quote["1"+id]===undefined)quote["1"+id]=String(M0.h2h.h);if(quote["2"+id]===undefined)quote["2"+id]=String(M0.h2h.a)}
- const q1=lato("1"+id,()=>"1 · "+nome(h),()=>pc,null,()=>({giocatore:id,stat:"1 (vince "+h+")",avv:"",min:""}));
+  const q1=lato("1"+id,()=>"1 · "+nome(h),()=>pc,null,()=>({giocatore:id,stat:"1 (vince "+h+")",avv:"",min:""}));
  const q2=lato("2"+id,()=>"2 · "+nome(a),()=>1-pc,null,()=>({giocatore:id,stat:"2 (vince "+a+")",avv:"",min:""}));
- const M=D.quote?.[id];if(M){if(M.tot){if(quote["ov"+id]===undefined)quote["ov"+id]=String(M.tot.o);if(quote["un"+id]===undefined)quote["un"+id]=String(M.tot.u)}if(M.h2h){if(quote["1"+id]===undefined)quote["1"+id]=String(M.h2h.h);if(quote["2"+id]===undefined)quote["2"+id]=String(M.h2h.a)}}
- const linea=()=>num(g.lg)>0?num(g.lg):M?.tot?M.tot.l:Math.floor(r.t)+.5,pOver=()=>1-fi((linea()-r.t)/D.team.st);
+  const linea=()=>num(g.lg)>0?num(g.lg):Math.floor(r.t)+.5,pOver=()=>1-fi((linea()-r.t)/D.team.st);
  const ov=lato("ov"+id,()=>"Over "+it(linea()),pOver,null,()=>({giocatore:id,stat:"Over "+it(linea()),avv:"",min:""}));
  const un=lato("un"+id,()=>"Under "+it(linea()),()=>1-pOver(),null,()=>({giocatore:id,stat:"Under "+it(linea()),avv:"",min:""}));
  const campoLinea=campo("es. "+it(Math.floor(r.t)+.5),g.lg,v=>{g.lg=v;ricorda();ov.agg();un.agg()},"Linea che vuoi giocare");
  const fav=r.m>0?h:a;
- const mk=M?el("div","card",el("h3","","Mercato · mediana di "+M.n+" bookmaker europei"),...(M.tot?(()=>{const L=M.tot.l,d=r.t-L,pi=(1/M.tot.o)/(1/M.tot.o+1/M.tot.u),pm=pOver();return[el("p","","Totale: linea "+it(L)+", Over "+it(M.tot.o,2)+" · Under "+it(M.tot.u,2)+". Il mercato vede Over al "+pct(pi)+", il modello al "+pct(pm)+"."),el("p",Math.abs(d)>=8?"att":"mut","Il modello è "+(d>=0?"sopra":"sotto")+" il mercato di "+it(Math.abs(d))+" punti ("+it(Math.abs(d)/D.team.st,1)+" deviazioni standard)."+(Math.abs(d)>=8?" Scarto grande: di solito sbaglia il modello (ha già sbagliato di 8 punti su altre partite). Controlla assenze e formazioni prima di fidarti.":""))]})():[]),...(M.h2h?(()=>{const ph=(1/M.h2h.h)/(1/M.h2h.h+1/M.h2h.a);return[el("p","mut",nome(h)+": mercato "+pct(ph)+" (quota "+it(M.h2h.h,2)+"), modello "+pct(pc)+". "+nome(a)+": mercato "+pct(1-ph)+" (quota "+it(M.h2h.a,2)+"), modello "+pct(1-pc)+".")]})():[]),el("p","mut","Quote dei bookmaker europei (Sisal non è disponibile nei dati pubblici), già inserite nei campi quota. Aggiornate ogni 4 ore circa."),el("p","mut","Valore = probabilità del modello × quota − 1: se il modello e il mercato si discostano molto, fidati del mercato finché non sai perché.")):null;
- return[el("div","card",el("h3","","Chi vince · inclusi supplementari"),
-   el("p","mut","Il modello vede "+nome(fav)+" avanti di "+it(Math.abs(r.m))+" punti."),el("div","duo",q1.node,q2.node)),mk,
+  return[el("div","card",el("h3","","Chi vince · inclusi supplementari"),
+   el("p","mut","Il modello vede "+nome(fav)+" avanti di "+it(Math.abs(r.m))+" punti."),el("div","duo",q1.node,q2.node)),
   el("div","card",el("h3","","Punti totali"),el("div","vs",el("span"),el("div","",el("div","mut","Previsti dal modello"),el("div","big",it(r.t))),el("span")),
    el("label","","Linea che vuoi giocare"),campoLinea,el("p"),el("div","duo",ov.node,un.node),
    ...margine(r.t,D.team.st),el("p","mut","Punti per squadra: "+nome(a)+" "+it((r.t-r.m)/2,0)+" ±"+it(Math.hypot(D.team.st,D.team.sm)/2,0)+", "+nome(h)+" "+it((r.t+r.m)/2,0)+" ±"+it(Math.hypot(D.team.st,D.team.sm)/2,0)+". La differenza tra le due non è mai una certezza: scarto atteso ±"+it(D.team.sm,0)+"."),

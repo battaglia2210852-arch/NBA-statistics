@@ -22,14 +22,11 @@ jobs:
       - name: Installa jsonlite
         run: Rscript -e 'install.packages("jsonlite")'
       - name: Calcola
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python3 aggiorna.py
       - name: Salva la pagina
         run: |
           git config user.name "aggiornamento automatico"
           git config user.email "actions@users.noreply.github.com"
           git add docs/index.html infortuni.json zone.json
-          if [ -f quote.json ]; then git add quote.json; fi
           git diff --cached --quiet || git commit -m "Aggiornamento"
           git push
