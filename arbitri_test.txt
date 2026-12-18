@@ -1,19 +1,4 @@
-partite 2865, arbitri noti 0, da scaricare 2865
-prova: [['Kevin Cutler', 'Nick Buchert', 'Simone Jelks'], ['Courtney Kirkland', 'Ashley Moyer-Gleich', 'Matt Kallio'], ['Ed Malloy', 'Jacyn Goble', 'Intae Hwang'], ['James Capers', 'Justin Van Duyne', 'Jonathan Sterling'], ['Scott Foster', 'Natalie Sago', 'Nate Cearley']]
-scaricate 200
-scaricate 400
-scaricate 600
-scaricate 800
-scaricate 1000
-scaricate 1200
-scaricate 1400
-scaricate 1600
-scaricate 1800
-scaricate 2000
-scaricate 2200
-scaricate 2400
-scaricate 2600
-scaricate 2800
+partite 2865, arbitri noti 2865, da scaricare 0
 partite con arbitri: 2865
 partite con arbitri già osservati almeno 15 volte: 2154
 arbitri diversi: 80
