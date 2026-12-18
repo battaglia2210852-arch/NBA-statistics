@@ -1,0 +1,25 @@
+name: Arbitri
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: arbitri
+jobs:
+  arbitri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pandas numpy
+      - name: Scarica e misura
+        run: python3 arbitri.py 2>&1 | tee arbitri_test.txt
+      - name: Salva
+        if: always()
+        run: |
+          git config user.name "aggiornamento automatico"
+          git config user.email "actions@users.noreply.github.com"
+          git add arbitri.json arbitri_test.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Arbitri"
+          git pull -q --rebase || true
+          git push
