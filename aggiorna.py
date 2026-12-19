@@ -272,7 +272,7 @@ def arbitri_stasera():
         if topic:
             try:
                 req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=testo.encode("utf-8"), method="POST",
-                                             headers={"Title": "Arbitri assegnati".encode("utf-8"), "Click": "https://battaglia2210852-arch.github.io/jaco/", "Tags": "whistle"})
+                                             headers={"Title": "Arbitri assegnati".encode("utf-8"), "Click": "https://battaglia2210852-arch.github.io/NBA-statistics/", "Tags": "whistle"})
                 urllib.request.urlopen(req, timeout=30).read()
                 gia[gid] = ORA.isoformat()
                 print("notifica inviata:", id_)
