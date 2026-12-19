@@ -1,0 +1,260 @@
+"""Archivia le previsioni del giorno e le confronta con i risultati reali."""
+import csv, glob, gzip, json, math, os, re, subprocess, sys
+from datetime import datetime, timedelta, timezone
+
+DIR = "previsioni"
+STAT = {"points": "points", "rebounds": "rebounds", "assists": "assists", "threes": "three_point_field_goals_made"}
+NOMI = {"points": "Punti", "rebounds": "Rimbalzi", "assists": "Assist", "threes": "Triple"}
+
+
+def esegui_istantanea(html):
+    r = subprocess.run(["node", "snapshot.js", html], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-300:])
+    return json.loads(r.stdout)
+
+
+def salva(snap):
+    os.makedirs(DIR, exist_ok=True)
+    with gzip.open(f"{DIR}/{snap['giorno']}.json.gz", "wt", encoding="utf-8") as f:
+        json.dump(snap, f, separators=(",", ":"), ensure_ascii=False)
+
+
+def aggiorna_oggi(html="docs/index.html"):
+    """Salva (e tiene aggiornata) l'istantanea del giorno fino al primo fischio d'inizio, poi la congela."""
+    try:
+        snap = esegui_istantanea(html)
+    except Exception as e:
+        print("istantanea non creata:", e)
+        return
+    primo = min(datetime.fromisoformat(g["t"]) for g in snap["games"])
+    if datetime.now(timezone.utc) < primo or not os.path.exists(f"{DIR}/{snap['giorno']}.json.gz"):
+        if datetime.now(timezone.utc) < primo + timedelta(minutes=1):
+            salva(snap)
+            print("istantanea salvata", snap["giorno"])
+
+
+def recupera():
+    """Ricostruisce dalle versioni passate del sito le previsioni dei giorni già giocati."""
+    log = subprocess.run(["git", "log", "--reverse", "--format=%H %cI", "--", "docs/index.html"], capture_output=True, text=True).stdout.split("\n")
+    per_giorno = {}
+    for riga in log:
+        if not riga.strip():
+            continue
+        sha, quando = riga.split()
+        t = subprocess.run(["git", "show", f"{sha}:docs/index.html"], capture_output=True, text=True).stdout
+        g = re.search(r'"giorno":"([0-9-]+)"', t)
+        p = re.search(r'"games":\[\["[A-Z]+","[A-Z]+","([^"]+)"', t)
+        if not g or not p:
+            continue
+        primo = datetime.fromisoformat(p.group(1))
+        if datetime.fromisoformat(quando) < primo:
+            per_giorno[g.group(1)] = sha
+    for giorno, sha in per_giorno.items():
+        if os.path.exists(f"{DIR}/{giorno}.json.gz"):
+            continue
+        open("/tmp/_vecchia.html", "w", encoding="utf-8").write(subprocess.run(["git", "show", f"{sha}:docs/index.html"], capture_output=True, text=True).stdout)
+        try:
+            snap = esegui_istantanea("/tmp/_vecchia.html")
+            salva(snap)
+            print("recuperato", giorno, len(snap["players"]), "righe giocatore")
+        except Exception as e:
+            print("non recuperabile", giorno, e)
+
+
+def carica_risultati(anni):
+    G = {}
+    for anno in anni:
+        f = f"dati/player_box_{anno}.csv"
+        if not os.path.exists(f):
+            continue
+        with open(f, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["season_type"] != "2":
+                    continue
+                g = G.setdefault(r["game_id"], {"data": r["game_date"], "sq": {}, "gioc": {}})
+                try:
+                    pts = float(r["team_score"])
+                except ValueError:
+                    continue
+                s = g["sq"].setdefault(r["team_abbreviation"], {"pts": pts, "casa": r["home_away"] == "home", "opp": r["opponent_team_abbreviation"], "fou": 0.0, "fta": 0.0})
+                for k, c in (("fou", "fouls"), ("fta", "free_throws_attempted")):
+                    try:
+                        s[k] += float(r[c])
+                    except ValueError:
+                        pass
+                try:
+                    mn = float(r["minutes"])
+                except ValueError:
+                    mn = 0
+                if r["did_not_play"].lower() != "true" and mn > 0:
+                    try:
+                        g["gioc"][r["athlete_id"]] = {"min": mn, **{k: float(r[c] or 0) for k, c in STAT.items()}}
+                    except ValueError:
+                        pass
+    return G
+
+
+def periodi():
+    try:
+        righe = json.load(open("zone.json", encoding="utf-8"))["righe"]
+    except Exception:
+        return {}
+    out = {}
+    for r in righe:
+        pts = [2 * r[4 + 20 + p * 6] + 3 * r[4 + 22 + p * 6] + r[4 + 24 + p * 6] for p in range(5)]
+        out.setdefault(r[0], {})[r[2]] = pts
+    return out
+
+
+def trova(G, a, h, giorno):
+    d0 = datetime.fromisoformat(giorno)
+    for gid, g in G.items():
+        if a in g["sq"] and h in g["sq"] and g["sq"][a]["opp"] == h and not g["sq"][a]["casa"]:
+            if abs((datetime.fromisoformat(g["data"]) - d0).days) <= 1:
+                return gid, g
+    return None, None
+
+
+class Acc:
+    def __init__(s):
+        s.e = []
+
+    def add(s, e):
+        s.e.append(e)
+
+    def out(s):
+        n = len(s.e)
+        if not n:
+            return {"n": 0}
+        m = sum(s.e) / n
+        return {"n": n, "mae": round(sum(abs(x) for x in s.e) / n, 2), "bias": round(m, 2), "sd": round(math.sqrt(sum((x - m) ** 2 for x in s.e) / max(1, n - 1)), 2)}
+
+
+def fasce(eventi, passi=(50, 55, 60, 65, 70, 75, 80, 85)):
+    out = []
+    for i, lo in enumerate(passi):
+        hi = passi[i + 1] if i + 1 < len(passi) else 90
+        v = [(p, o) for p, o in eventi if lo <= p * 100 < hi]
+        if v:
+            out.append({"lo": lo, "hi": min(hi, 100), "n": len(v), "pred": round(100 * sum(p for p, _ in v) / len(v), 1), "obs": round(100 * sum(o for _, o in v) / len(v), 1)})
+    return out
+
+
+def calcola(oggi=None):
+    files = sorted(glob.glob(f"{DIR}/*.json.gz"))
+    if not files:
+        return {}
+    stagione = datetime.now().year + (1 if datetime.now().month >= 9 else 0)
+    G = carica_risultati((stagione - 1, stagione))
+    per = periodi()
+    A = {k: Acc() for k in ("tot", "mar", "fou", "fta", "Q1", "Q2", "Q3", "Q4", "T1", "T2")}
+    vinc = []
+    gioc = {s: {"err": Acc(), "min": Acc(), "n": 0, "dnp": 0, "dentro": 0, "tot_int": 0} for s in STAT}
+    cal = {"tutti": [], **{s: [] for s in STAT}}
+    cal_linea = []
+    cons = []
+    giorni, partite = [], []
+    for f in files:
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            sn = json.load(fh)
+        giorno = sn["giorno"]
+        trov = {}
+        gd = {"giorno": giorno, "partite": 0, "tot": Acc(), "mar": Acc(), "ok": 0, "gioc": Acc()}
+        for g in sn["games"]:
+            gid, R = trova(G, g["a"], g["h"], giorno)
+            if not R:
+                continue
+            trov[(g["a"], g["h"])] = gid
+            pa, ph = R["sq"][g["a"]]["pts"], R["sq"][g["h"]]["pts"]
+            tot, mar = pa + ph, ph - pa
+            A["tot"].add(g["tot"] - tot)
+            A["mar"].add(g["m"] - mar)
+            gd["tot"].add(g["tot"] - tot)
+            gd["mar"].add(g["m"] - mar)
+            gd["partite"] += 1
+            casa_vince = ph > pa
+            vinc.append((g["ph"], 1 if casa_vince else 0))
+            gd["ok"] += 1 if (g["ph"] > .5) == casa_vince else 0
+            if g.get("fou") is not None:
+                A["fou"].add(g["fou"] - (R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"]))
+                A["fta"].add(g["fta"] - (R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"]))
+            qp = None
+            if gid in per and g["a"] in per[gid] and g["h"] in per[gid]:
+                q = [per[gid][g["a"]][i] + per[gid][g["h"]][i] for i in range(4)]
+                if abs(sum(q) + per[gid][g["a"]][4] + per[gid][g["h"]][4] - tot) <= 1:
+                    QS = sn["QS"]
+                    for i in range(4):
+                        A[f"Q{i+1}"].add(QS[i] * g["tot"] - q[i])
+                    A["T1"].add((QS[0] + QS[1]) * g["tot"] - (q[0] + q[1]))
+                    A["T2"].add((QS[2] + QS[3]) * g["tot"] - (q[2] + q[3]))
+                    qp = q
+            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp})
+        for r in sn["players"]:
+            gid = trov.get((next((g["a"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None), next((g["h"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)))
+            if not gid:
+                continue
+            real = G[gid]["gioc"].get(r["id"])
+            s = r["s"]
+            if real is None:
+                gioc[s]["dnp"] += 1
+                continue
+            x = real[s]
+            gioc[s]["n"] += 1
+            gioc[s]["err"].add(r["mu"] - x)
+            gioc[s]["min"].add(r["mins"] - real["min"])
+            gd["gioc"].add(r["mu"] - x)
+            P = r["P"]
+            lo = max([n for n in range(1, len(P) + 1) if P[n - 1] >= .9], default=0)
+            hi = max([n for n in range(1, len(P) + 1) if P[n - 1] >= .1], default=0)
+            gioc[s]["tot_int"] += 1
+            gioc[s]["dentro"] += 1 if lo <= x <= hi else 0
+            for n in range(1, len(P) + 1):
+                po = P[n - 1]
+                pr = max(po, 1 - po)
+                if .5 < pr < .9:
+                    ev = ((po if po >= .5 else 1 - po), 1 if ((x >= n) == (po >= .5)) else 0)
+                    cal["tutti"].append(ev)
+                    cal[s].append(ev)
+            n = max(1, round(r["mu"]))
+            if n <= len(P) and r["mins"] >= 24:
+                po = P[n - 1]
+                cal_linea.append((max(po, 1 - po), 1 if ((x >= n) == (po >= .5)) else 0))
+        ps = {(r["id"], r["s"]): r for r in sn["players"]}
+        for c in sn.get("cons", []):
+            r = ps.get((c["id"], c["s"]))
+            gid = None
+            if r:
+                gg = next((g for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)
+                gid = trov.get((gg["a"], gg["h"])) if gg else None
+            real = G[gid]["gioc"].get(c["id"]) if gid else None
+            if real is None:
+                continue
+            x = real[c["s"]]
+            ok = (x >= c["n"]) == c["sopra"]
+            cons.append({"giorno": giorno, "n": r["n"] if r else "", "s": c["s"], "linea": c["n"] - .5, "sopra": c["sopra"], "pr": c["pr"], "x": x, "ok": ok})
+        if gd["partite"]:
+            giorni.append({"giorno": giorno, "partite": gd["partite"], "tot": gd["tot"].out(), "mar": gd["mar"].out(), "vinc": f"{gd['ok']}/{gd['partite']}", "gioc": gd["gioc"].out()})
+    brier = sum((p - o) ** 2 for p, o in vinc) / len(vinc) if vinc else None
+    corretti = sum(1 for p, o in vinc if (p > .5) == (o == 1))
+    fav = [(max(p, 1 - p), 1 if (p > .5) == (o == 1) else 0) for p, o in vinc]
+    return {
+        "agg": datetime.now(timezone.utc).isoformat(), "giorni": giorni, "partite": partite[-60:],
+        "tot": A["tot"].out(), "mar": A["mar"].out(), "fou": A["fou"].out(), "fta": A["fta"].out(),
+        "quarti": {k: A[k].out() for k in ("Q1", "Q2", "Q3", "Q4", "T1", "T2")},
+        "vincente": {"n": len(vinc), "ok": corretti, "brier": round(brier, 3) if brier is not None else None, "fasce": fasce(fav, (50, 60, 70, 80))},
+        "gioc": {s: {**{k: v for k, v in gioc[s]["err"].out().items()}, "min": gioc[s]["min"].out().get("mae"), "dnp": gioc[s]["dnp"], "dentro": round(100 * gioc[s]["dentro"] / max(1, gioc[s]["tot_int"]), 1)} for s in STAT},
+        "cal": {k: fasce(v) for k, v in cal.items()}, "cal_linea": fasce(cal_linea),
+        "cons": {"n": len(cons), "ok": sum(1 for c in cons if c["ok"]), "pred": round(100 * sum(c["pr"] for c in cons) / max(1, len(cons)), 1), "voci": cons[-40:]},
+    }
+
+
+if __name__ == "__main__":
+    if "--recupera" in sys.argv:
+        recupera()
+    v = calcola()
+    json.dump(v, open("verifica.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    print(json.dumps({k: v[k] for k in ("tot", "mar", "fou", "fta", "quarti", "vincente", "gioc", "cons")} if v else {}, ensure_ascii=False)[:3500])
+    print("calibrazione tutti:", v.get("cal", {}).get("tutti"))
+    print("linea vicina:", v.get("cal_linea"))
+    print("giorni:", [(g["giorno"], g["partite"]) for g in v.get("giorni", [])])
