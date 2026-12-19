@@ -236,12 +236,13 @@ def calcola(oggi=None):
     cal = {"tutti": [], **{s: [] for s in STAT}}
     cal_linea = []
     cons = []
-    giorni, partite = [], []
+    giorni, partite, recenti = [], [], []
     for f in files:
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             sn = json.load(fh)
         giorno = sn["giorno"]
         trov = {}
+        dett = {}
         gd = {"giorno": giorno, "partite": 0, "tot": Acc(), "mar": Acc(), "ok": 0, "gioc": Acc()}
         for g in sn["games"]:
             gid, R = trova(G, g["a"], g["h"], giorno)
@@ -283,6 +284,10 @@ def calcola(oggi=None):
                     A["T1"].add((QS[0] + QS[1]) * g["tot"] - (q[0] + q[1]))
                     A["T2"].add((QS[2] + QS[3]) * g["tot"] - (q[2] + q[3]))
                     qp = q
+            dett[(g["a"], g["h"])] = {"a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3),
+                                      "pa": pa, "pc": ph, "q": qp, "qp": [round(x * g["tot"], 1) for x in sn["QS"]],
+                                      "fp": g.get("fou"), "fr": R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"],
+                                      "lp": g.get("fta"), "lr": R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"], "g": []}
             partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp})
         for r in sn["players"]:
             gid = trov.get((next((g["a"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None), next((g["h"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)))
@@ -290,6 +295,14 @@ def calcola(oggi=None):
                 continue
             real = G[gid]["gioc"].get(r["id"])
             s = r["s"]
+            gg0 = next((g for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)
+            dg = dett.get((gg0["a"], gg0["h"])) if gg0 else None
+            riga = None
+            if dg is not None:
+                riga = next((z for z in dg["g"] if z["id"] == r["id"]), None)
+                if riga is None:
+                    riga = {"id": r["id"], "n": r["n"], "sq": r["sq"], "mp": r["mins"], "mr": None if real is None else real["min"], "s": {}}
+                    dg["g"].append(riga)
             if real is None:
                 gioc[s]["dnp"] += 1
                 continue
@@ -301,6 +314,8 @@ def calcola(oggi=None):
             P = r["P"]
             lo = max([n for n in range(1, len(P) + 1) if P[n - 1] >= .9], default=0)
             hi = max([n for n in range(1, len(P) + 1) if P[n - 1] >= .1], default=0)
+            if riga is not None:
+                riga["s"][s] = [round(r["mu"], 1), x, lo, hi]
             gioc[s]["tot_int"] += 1
             gioc[s]["dentro"] += 1 if lo <= x <= hi else 0
             for n in range(1, len(P) + 1):
@@ -328,6 +343,9 @@ def calcola(oggi=None):
             ok = (x >= c["n"]) == c["sopra"]
             cons.append({"giorno": giorno, "n": r["n"] if r else "", "s": c["s"], "linea": c["n"] - .5, "sopra": c["sopra"], "pr": c["pr"], "x": x, "ok": ok})
         if gd["partite"]:
+            for dg in dett.values():
+                dg["g"].sort(key=lambda z: -(z["mr"] or 0))
+            recenti.append({"giorno": giorno, "partite": list(dett.values())})
             giorni.append({"giorno": giorno, "partite": gd["partite"], "tot": gd["tot"].out(), "mar": gd["mar"].out(), "vinc": f"{gd['ok']}/{gd['partite']}", "gioc": gd["gioc"].out()})
     if len(cache) != n_cache:
         json.dump(cache, open("risultati.json", "w", encoding="utf-8"), separators=(",", ":"))
@@ -341,7 +359,8 @@ def calcola(oggi=None):
         "vincente": {"n": len(vinc), "ok": corretti, "brier": round(brier, 3) if brier is not None else None, "fasce": fasce(fav, (50, 60, 70, 80))},
         "gioc": {s: {**{k: v for k, v in gioc[s]["err"].out().items()}, "min": gioc[s]["min"].out().get("mae"), "dnp": gioc[s]["dnp"], "dentro": round(100 * gioc[s]["dentro"] / max(1, gioc[s]["tot_int"]), 1)} for s in STAT},
         "cal": {k: fasce(v) for k, v in cal.items()}, "cal_linea": fasce(cal_linea),
-        "cons": {"n": len(cons), "ok": sum(1 for c in cons if c["ok"]), "pred": round(100 * sum(c["pr"] for c in cons) / max(1, len(cons)), 1), "voci": cons[-40:]},
+        "cons": {"n": len(cons), "ok": sum(1 for c in cons if c["ok"]), "pred": round(100 * sum(c["pr"] for c in cons) / max(1, len(cons)), 1), "voci": cons[-80:]},
+        "recenti": recenti[-3:],
     }
 
 

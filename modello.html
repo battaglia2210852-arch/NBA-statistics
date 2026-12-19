@@ -77,6 +77,8 @@ footer{margin-top:24px}
 .qt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.qt td,.qt th{padding:9px 4px;text-align:center;border-top:1px solid var(--line)}.qt th{font-size:11px;color:var(--mut);font-weight:600;border:0}.qt td:first-child{text-align:left;font-weight:700;display:flex;align-items:center;gap:8px;border:0}.qt tr td{border-top:1px solid var(--line)}.qt td:last-child{font-weight:800;color:var(--acc)}
 .dn{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:6px;align-items:center;text-align:center;padding:10px 0;border-top:1px solid var(--line)}.dn .l{font-size:12px;color:var(--mut);font-weight:600}.dn small{display:block;color:var(--mut);font-size:11px;margin-top:2px}.dn svg{display:block;margin:auto}
 .sq{display:flex;align-items:center;gap:8px;font-weight:700}.dot{width:8px;height:8px;border-radius:9px;flex:none}
+.gb{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--fg);padding:11px 2px;font:inherit;text-align:left;cursor:pointer}
+.sc{font-size:30px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}.ovx{overflow-x:auto}.pt td{text-align:right;vertical-align:top}.pt td:first-child{text-align:left}.pt small{display:block;font-size:10px;color:var(--mut);font-weight:400}.pt b{font-size:13.5px}
 .vsr{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-top:1px solid var(--line)}
 .ph{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:14px;margin-top:10px}.ph h2{margin:0;font-size:21px}
 .zt{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}.zt th{font-size:10.5px;color:var(--mut);font-weight:600;text-align:right;padding:4px 2px}.zt th:first-child,.zt td:first-child{text-align:left}.zt td{padding:7px 2px;border-top:1px solid var(--line);text-align:right}
@@ -508,9 +510,9 @@ function tabellaFasce(f){if(!f||!f.length)return el("p","mut","Ancora pochi dati
  for(const x of f){const r=t.insertRow(),d=x.obs-x.pred;r.insertCell().textContent=it(x.pred,0)+"% (fascia "+x.lo+"–"+x.hi+")";const c=r.insertCell();c.textContent=it(x.obs,0)+"%";c.style.fontWeight="800";c.className=Math.abs(d)<=4?"ok":Math.abs(d)<=9?"att":"no";r.insertCell().textContent=x.n;
   const b=r.insertCell();b.style.width="70px";const w=el("div","");w.style.cssText="height:6px;border-radius:6px;background:var(--soft);position:relative";const q=el("div","");q.style.cssText="position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--acc);width:"+Math.min(100,x.obs)+"%";const m=el("div","");m.style.cssText="position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--warn);left:"+Math.min(100,x.pred)+"%";w.append(q,m);b.append(w)}return t}
 function rigaErr(nome,o,unita){if(!o||!o.n)return[nome,"–","–","–"];return[nome,o.n,it(o.mae,1),segno(o.bias,1)]}
-function vVerifica(){const V=D.verifica;
+function vVerGen(){const V=D.verifica;
  if(!V||!V.giorni||!V.giorni.length)return[el("h2","","Verifica del modello"),el("div","alert","Ancora nessun dato: le previsioni vengono archiviate ogni giorno prima dell'inizio delle partite e confrontate con i risultati il giorno dopo.")];
- const np=V.giorni.reduce((t,g)=>t+g.partite,0),ng=V.gioc.points.n,out=[el("h2","","Verifica del modello"),el("p","mut","Ogni giorno salviamo tutte le previsioni prima della palla a due, non solo quelle che giochi tu, e le confrontiamo con ciò che è successo.")];
+ const np=V.giorni.reduce((t,g)=>t+g.partite,0),ng=V.gioc.points.n,out=[el("h2","","Statistiche generali"),el("p","mut","Tutti i giorni insieme: ogni giorno salviamo le previsioni prima della palla a due, non solo quelle che giochi tu, e le confrontiamo con ciò che è successo.")];
  out.push(el("div","facts hero",...[[V.giorni.length,"giorni"],[np,"partite"],[ng,"giocatori"],[V.vincente.ok+"/"+V.vincente.n,"vincenti"]].map(([v,t])=>el("div","",el("b","",String(v)),el("span","mut",t)))));
  const T=V.tot,cop=V.partite.length?V.partite.filter(p=>Math.abs(p.tp-p.tr)<=1.28*D.team.st).length/V.partite.length:null;
  const cal=V.cal.tutti||[],c70=cal.filter(x=>x.lo>=65&&x.hi<=80),n70=c70.reduce((t,x)=>t+x.n,0),o70=n70?c70.reduce((t,x)=>t+x.obs*x.n,0)/n70:null,p70=n70?c70.reduce((t,x)=>t+x.pred*x.n,0)/n70:null;
@@ -533,6 +535,68 @@ function vVerifica(){const V=D.verifica;
  for(const p of V.partite.slice().reverse().slice(0,24)){const r=pt.insertRow();r.insertCell().textContent=p.a+" @ "+p.h;r.insertCell().textContent=it(p.tp,0);const c=r.insertCell();c.textContent=p.tr+" ("+segno(p.tp-p.tr,0)+")";c.className=Math.abs(p.tp-p.tr)<=D.team.st?"mut":"att";const v=r.insertCell(),ok=(p.ph>.5)===(p.mr>0);v.textContent=(ok?"✓ ":"✗ ")+pct(Math.max(p.ph,1-p.ph));v.className=ok?"ok":"no"}
  out.push(el("div","card",el("h3","","Partite verificate"),pt,el("p","mut","Tra parentesi: stima meno realtà. Le previsioni vengono archiviate dal 15 dicembre (le prime ricostruite dalle versioni passate del sito); più giorni passano, più i numeri diventano affidabili. Giocatori che non hanno giocato sono esclusi.")));
  return out}
+/* ---------- verifica: giorno recente, giocate, spaccato ---------- */
+let verGiorno=null,verGara=null;
+const ddmm=g=>g.slice(8)+"/"+g.slice(5,7);
+function valutaGioc(x,P){const st=String(x.stat||""),nome=String(x.giocatore||""),m=/^(Over|Under)\s+([\d.,]+)\s*(.*)$/i.exec(st);
+ if(nome.includes(" @ ")){const[a,h]=nome.split(" @ "),g=P.find(p=>p.a===a&&p.h===h);if(!g)return null;
+  if(/^[12] \(/.test(st)){const casa=st[0]==="1";return{ok:casa?g.mr>0:g.mr<0,reale:g.pa+"–"+g.pc+" (vince "+(g.mr>0?h:a)+")",stima:pct(casa?g.ph:1-g.ph)}}
+  if(!m)return null;const L=num(m[2]),ov=/over/i.test(m[1]),r=m[3].trim();let real=null,sti=null;
+  if(/^Q[1-4]$/.test(r)){const i=+r[1]-1;real=g.q?g.q[i]:null;sti=g.qp[i]}
+  else if(/^1° tempo/.test(r)){real=g.q?g.q[0]+g.q[1]:null;sti=g.qp[0]+g.qp[1]}
+  else if(/^2° tempo/.test(r)){real=g.q?g.q[2]+g.q[3]:null;sti=g.qp[2]+g.qp[3]}
+  else if(/falli/.test(r)){real=g.fr;sti=g.fp}else if(/liberi/.test(r)){real=g.lr;sti=g.lp}else{real=g.tr;sti=g.tp}
+  if(real===null||real===undefined)return null;return{ok:ov?real>L:real<L,reale:String(real),stima:sti===null||sti===undefined?"":it(sti,0)}}
+ if(!m)return null;const s=Object.keys(ST).find(k=>ST[k][0]===m[3].trim());if(!s)return null;
+ for(const g of P){const r=g.g.find(z=>z.n===nome);if(!r)continue;
+  if(r.mr===null||r.mr===undefined||!r.s[s])return{ok:null,reale:"non ha giocato",stima:""};
+  const L=num(m[2]);return{ok:/over/i.test(m[1])?r.s[s][1]>L:r.s[s][1]<L,reale:String(r.s[s][1]),stima:it(r.s[s][0],1)}}
+ return null}
+function vVerMie(day){const mine=reg.filter(x=>x.data===day.giorno);
+ const ris=mine.map(x=>({x,v:valutaGioc(x,day.partite)}));
+ const dec=ris.filter(r=>r.v&&r.v.ok!==null),vinte=dec.filter(r=>r.v.ok).length,saldo=dec.reduce((t,r)=>t+(r.v.ok?(+r.x.quota||0)-1:-1),0);
+ const c=el("div","card",el("h3","","Le tue giocate"));
+ if(!mine.length){c.append(el("p","mut","Nessuna giocata salvata nel Registro per il "+ddmm(day.giorno)+". Quando salvi una giocata con la quota, qui la trovi già verificata."));return c}
+ c.append(el("p","",dec.length?"Vinte "+vinte+" su "+dec.length+" · saldo simulato a 1 €: "+segno(saldo,2)+" €":"Ancora nessuna verificabile."));
+ for(const{x,v}of ris){const r=el("div","vsr",el("span","",(v?v.ok===null?"– ":v.ok?"✓ ":"✗ ":"? ")+(String(x.giocatore).includes(" @ ")?x.giocatore+" · ":x.giocatore+" · ")+x.stat),el("span",v?v.ok===null?"mut":v.ok?"ok":"no":"mut",v?"reale "+v.reale:"in attesa"));c.append(r);
+  const d=el("div","mut","quota "+(x.quota?it(+x.quota,2):"–")+" · il modello dava "+pct(x.p||0)+(v&&v.stima?" · stima "+v.stima:""));d.style.cssText="font-size:11.5px;padding:0 0 6px";c.append(d)}
+ const da=ris.filter(r=>r.v&&r.v.ok!==null&&r.x.esito==="");
+ if(da.length){const b=btn("Segna "+da.length+" esiti nel Registro",()=>{for(const r of da)r.x.esito=r.v.ok?"1":"0";save("reg",reg);draw()});c.append(el("p"),b)}
+ return c}
+function vVerCons(day,V){const l=V.cons.voci.filter(c=>c.giorno===day.giorno),ok=l.filter(c=>c.ok).length;
+ return el("div","card",el("h3","","Giocate consigliate"),l.length?el("p","","Azzeccate "+ok+" su "+l.length+" ("+Math.round(100*ok/l.length)+"%). Dicevamo in media "+it(100*l.reduce((t,c)=>t+c.pr,0)/l.length,0)+"%."):el("p","mut","Nessuna consigliata verificabile per questo giorno."),
+  ...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · "+(c.sopra?"Over ":"Under ")+it(c.linea)+" "+ST[c.s][0]+" ("+pct(c.pr)+")"),el("span",c.ok?"ok":"no","reale "+c.x))))}
+function vVerSpaccato(day){const g=day.partite.find(p=>p.a+" @ "+p.h===verGara);if(!g){verGara=null;return[]}
+ const out=[btn("← Tutte le partite",()=>{verGara=null;draw()})],okV=(g.ph>.5)===(g.mr>0),mie=new Set(reg.filter(x=>x.data===day.giorno).map(x=>x.giocatore));
+ out.push(el("div","card",el("div","mut",ddmm(day.giorno)+" · "+g.a+" @ "+g.h),el("div","sc",g.a+" "+g.pa+" – "+g.pc+" "+g.h),
+  el("p",okV?"ok":"no",(okV?"✓ ":"✗ ")+"Dicevamo "+pct(g.ph>.5?g.ph:1-g.ph)+" per "+(g.ph>.5?g.h:g.a)+"; ha vinto "+(g.mr>0?g.h:g.a)+".")));
+ const sd=D.team,rows=[["Totale punti",g.tp,g.tr,sd.st],["Margine (casa − ospite)",g.mp,g.mr,sd.sm]];
+ if(g.q){["Q1","Q2","Q3","Q4"].forEach((n,i)=>rows.push([n,g.qp[i],g.q[i],8.5]));rows.push(["1° tempo",g.qp[0]+g.qp[1],g.q[0]+g.q[1],12.5],["2° tempo",g.qp[2]+g.qp[3],g.q[2]+g.q[3],12.5])}
+ if(g.fp!==null&&g.fp!==undefined)rows.push(["Falli totali",g.fp,g.fr,6.8],["Tiri liberi totali",g.lp,g.lr,11.3]);
+ const t=el("table","zt");t.innerHTML="<tr><th>Squadre</th><th>Stima</th><th>Reale</th><th>Scarto</th></tr>";
+ for(const[n,p,r,s]of rows){const tr=t.insertRow();tr.insertCell().textContent=n;tr.insertCell().textContent=it(p,n.startsWith("Marg")?1:0);const c=tr.insertCell();c.textContent=String(r);c.style.fontWeight="800";const d=tr.insertCell();d.textContent=segno(r-p,0);d.className=Math.abs(r-p)<=1.28*s?"ok":"no"}
+ out.push(el("div","card",el("h3","","Partita: stima e realtà"),t,el("p","mut","Verde: la realtà è rientrata nel margine che davamo (4 volte su 5). Rosso: fuori.")));
+ for(const sq of [g.a,g.h]){const L=g.g.filter(z=>z.sq===sq),gio=L.filter(z=>z.mr!==null&&z.mr!==undefined&&Object.keys(z.s).length),no=L.filter(z=>!gio.includes(z));
+  const tb=el("table","zt pt");tb.innerHTML="<tr><th>Giocatore</th><th>Min</th><th>Pt</th><th>Rb</th><th>As</th><th>3P</th></tr>";
+  for(const z of gio){const r=tb.insertRow(),c0=r.insertCell();c0.textContent=(mie.has(z.n)?"★ ":"")+z.n;c0.style.maxWidth="104px";
+   const cm=r.insertCell();cm.innerHTML="<b></b><small></small>";cm.firstChild.textContent=Math.round(z.mr);cm.lastChild.textContent="stima "+z.mp;
+   for(const s of["points","rebounds","assists","threes"]){const c=r.insertCell(),v=z.s[s];if(!v){c.textContent="–";continue}c.innerHTML="<b></b><small></small>";c.firstChild.textContent=String(v[1]);c.firstChild.className=v[1]>=v[2]&&v[1]<=v[3]?"ok":"no";c.lastChild.textContent=it(v[0],1)}}
+  const dentro=["points","rebounds","assists","threes"].map(s=>{const a=gio.filter(z=>z.s[s]);return a.length?[ST[s][1],a.filter(z=>z.s[s][1]>=z.s[s][2]&&z.s[s][1]<=z.s[s][3]).length,a.length]:null}).filter(Boolean);
+  out.push(el("div","card",el("h3","",sq+" · "+nome(sq)),el("div","ovx",tb),el("p","mut","In grande il dato reale, sotto la stima. Verde: dentro il margine 80%."+(no.length?" Non hanno giocato: "+no.map(z=>z.n).join(", ")+".":"")),el("p","mut","Dentro il margine: "+dentro.map(([n,a,b])=>n+" "+a+"/"+b).join(" · ")+(mie.size?" · ★ = tua giocata":""))))}
+ return out}
+function vVerifica(){const V=D.verifica;
+ if(!V||!V.giorni||!V.giorni.length||!V.recenti||!V.recenti.length)return[el("h2","","Verifica"),el("div","alert","Ancora nessun dato: le previsioni vengono archiviate ogni giorno prima dell'inizio delle partite e confrontate con i risultati dopo la fine.")];
+ const R=V.recenti.slice().reverse(),day=R.find(d=>d.giorno===verGiorno)||R[0],P=day.partite;
+ const out=[el("h2","","Verifica"),el("p","mut","Cosa avevamo previsto e cosa è successo davvero, nelle ultime partite documentate.")];
+ if(R.length>1)out.push(seg(R.map(d=>[d.giorno,ddmm(d.giorno)]),day.giorno,v=>{verGiorno=v;verGara=null;draw()}));
+ if(verGara){out.push(...vVerSpaccato(day));if(verGara)out.push(...vVerGen());return out}
+ const eT=P.reduce((t,p)=>t+Math.abs(p.tp-p.tr),0)/P.length,vi=P.filter(p=>(p.ph>.5)===(p.mr>0)).length;
+ let sP=0,nP=0;for(const p of P)for(const z of p.g)if(z.s.points){sP+=Math.abs(z.s.points[0]-z.s.points[1]);nP++}
+ out.push(el("div","facts hero",...[[P.length,"partite"],[vi+"/"+P.length,"vincenti"],["±"+it(eT,0),"totale"],["±"+it(nP?sP/nP:0,1),"punti giocatore"]].map(([v,t])=>el("div","",el("b","",String(v)),el("span","mut",t)))));
+ out.push(vVerMie(day),vVerCons(day,V));
+ const l=el("div","card",el("h3","","Le partite del "+ddmm(day.giorno)),el("p","mut","Tocca una partita per vedere stima e dati reali, giocatore per giocatore."));
+ for(const p of P){const ok=(p.ph>.5)===(p.mr>0),b=el("button","gb",el("span","",el("b","",p.a+" @ "+p.h),el("div","mut",p.pa+"–"+p.pc+" · totale "+p.tr+" (stima "+it(p.tp,0)+")")),el("span",ok?"ok":"no",(ok?"✓ ":"✗ ")+"vincente"));b.onclick=()=>{verGara=p.a+" @ "+p.h;draw();scrollTo(0,0)};l.append(b)}
+ out.push(l,...vVerGen());return out}
 function vReg2(){const c=el("div","");return[seg([["reg","Le mie giocate"],["serie","Serie"]],regSub,v=>{regSub=v;draw()}),...(regSub==="reg"?vReg():vSerie())]}
 let regSub="reg";
 const VISTE={gare:["gare","Partite",vLista],consigli:["consigli","Consigli",vConsigli],ass:["ass","Chiedi",vAss],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Registro",vReg2]};
