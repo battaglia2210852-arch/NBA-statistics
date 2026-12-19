@@ -116,6 +116,82 @@ def trova(G, a, h, giorno):
     return None, None
 
 
+def calendario():
+    righe = []
+    try:
+        with open("dati/calendario.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                righe.append((r["id"], r["away_abbreviation"], r["home_abbreviation"], r["date"][:10]))
+    except Exception:
+        pass
+    return righe
+
+
+def gid_per(cal, a, h, giorno):
+    d0 = datetime.fromisoformat(giorno)
+    for gid, aa, hh, d in cal:
+        if aa == a and hh == h and abs((datetime.fromisoformat(d) - d0).days) <= 1:
+            return gid
+    return None
+
+
+def leggi_sommario(j):
+    """Risultato finale di una partita dal sommario ESPN (None se non è finita)."""
+    comp = j["header"]["competitions"][0]
+    if not comp["status"]["type"].get("completed"):
+        return None
+    sq, q = {}, {}
+    cs = comp["competitors"]
+    for c in cs:
+        ab = c["team"]["abbreviation"]
+        altro = next(x for x in cs if x is not c)["team"]["abbreviation"]
+        sq[ab] = {"pts": float(c["score"]), "casa": c["homeAway"] == "home", "opp": altro, "fou": 0.0, "fta": 0.0}
+        q[ab] = [float(l.get("value", l.get("displayValue", 0)) or 0) for l in c.get("linescores", [])]
+    gioc = {}
+    for blocco in j["boxscore"]["players"]:
+        ab = blocco["team"]["abbreviation"]
+        for gr in blocco["statistics"]:
+            lab = gr["labels"]
+            ix = {l: i for i, l in enumerate(lab)}
+            for a in gr["athletes"]:
+                st = a.get("stats") or []
+                if a.get("didNotPlay") or not st or len(st) < len(lab):
+                    continue
+                try:
+                    mn = float(st[ix["MIN"]])
+                    pf = float(st[ix["PF"]]) if "PF" in ix else 0.0
+                    fta = float(st[ix["FT"]].split("-")[1]) if "FT" in ix else 0.0
+                except (ValueError, IndexError):
+                    continue
+                if ab in sq:
+                    sq[ab]["fou"] += pf
+                    sq[ab]["fta"] += fta
+                if mn <= 0:
+                    continue
+                try:
+                    gioc[str(a["athlete"]["id"])] = {"min": mn, "points": float(st[ix["PTS"]]), "rebounds": float(st[ix["REB"]]), "assists": float(st[ix["AST"]]), "threes": float(st[ix["3PT"]].split("-")[0])}
+                except (ValueError, KeyError, IndexError):
+                    continue
+    return {"data": comp.get("date", "")[:10], "sq": sq, "gioc": gioc, "q": q}
+
+
+def da_espn(gid, cache):
+    if gid in cache:
+        return cache[gid]
+    import urllib.request
+    try:
+        req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={gid}", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            R = leggi_sommario(json.load(r))
+    except Exception as e:
+        print("risultato ESPN non letto", gid, e)
+        return None
+    if R:
+        cache[gid] = R
+        print("risultato da ESPN", gid)
+    return R
+
+
 class Acc:
     def __init__(s):
         s.e = []
@@ -148,6 +224,12 @@ def calcola(oggi=None):
     stagione = datetime.now().year + (1 if datetime.now().month >= 9 else 0)
     G = carica_risultati((stagione - 1, stagione))
     per = periodi()
+    calend = calendario()
+    try:
+        cache = json.load(open("risultati.json", encoding="utf-8"))
+    except Exception:
+        cache = {}
+    n_cache = len(cache)
     A = {k: Acc() for k in ("tot", "mar", "fou", "fta", "Q1", "Q2", "Q3", "Q4", "T1", "T2")}
     vinc = []
     gioc = {s: {"err": Acc(), "min": Acc(), "n": 0, "dnp": 0, "dentro": 0, "tot_int": 0} for s in STAT}
@@ -164,7 +246,11 @@ def calcola(oggi=None):
         for g in sn["games"]:
             gid, R = trova(G, g["a"], g["h"], giorno)
             if not R:
-                continue
+                gid = gid_per(calend, g["a"], g["h"], giorno)
+                R = da_espn(gid, cache) if gid else None
+                if not R:
+                    continue
+                G[gid] = R
             trov[(g["a"], g["h"])] = gid
             pa, ph = R["sq"][g["a"]]["pts"], R["sq"][g["h"]]["pts"]
             tot, mar = pa + ph, ph - pa
@@ -180,7 +266,15 @@ def calcola(oggi=None):
                 A["fou"].add(g["fou"] - (R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"]))
                 A["fta"].add(g["fta"] - (R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"]))
             qp = None
-            if gid in per and g["a"] in per[gid] and g["h"] in per[gid]:
+            if R.get("q") and len(R["q"].get(g["a"], [])) >= 4 and len(R["q"].get(g["h"], [])) >= 4:
+                q = [R["q"][g["a"]][i] + R["q"][g["h"]][i] for i in range(4)]
+                QS = sn["QS"]
+                for i in range(4):
+                    A[f"Q{i+1}"].add(QS[i] * g["tot"] - q[i])
+                A["T1"].add((QS[0] + QS[1]) * g["tot"] - (q[0] + q[1]))
+                A["T2"].add((QS[2] + QS[3]) * g["tot"] - (q[2] + q[3]))
+                qp = q
+            elif gid in per and g["a"] in per[gid] and g["h"] in per[gid]:
                 q = [per[gid][g["a"]][i] + per[gid][g["h"]][i] for i in range(4)]
                 if abs(sum(q) + per[gid][g["a"]][4] + per[gid][g["h"]][4] - tot) <= 1:
                     QS = sn["QS"]
@@ -235,6 +329,8 @@ def calcola(oggi=None):
             cons.append({"giorno": giorno, "n": r["n"] if r else "", "s": c["s"], "linea": c["n"] - .5, "sopra": c["sopra"], "pr": c["pr"], "x": x, "ok": ok})
         if gd["partite"]:
             giorni.append({"giorno": giorno, "partite": gd["partite"], "tot": gd["tot"].out(), "mar": gd["mar"].out(), "vinc": f"{gd['ok']}/{gd['partite']}", "gioc": gd["gioc"].out()})
+    if len(cache) != n_cache:
+        json.dump(cache, open("risultati.json", "w", encoding="utf-8"), separators=(",", ":"))
     brier = sum((p - o) ** 2 for p, o in vinc) / len(vinc) if vinc else None
     corretti = sum(1 for p, o in vinc if (p > .5) == (o == 1))
     fav = [(max(p, 1 - p), 1 if (p > .5) == (o == 1) else 0) for p, o in vinc]
