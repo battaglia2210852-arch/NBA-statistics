@@ -1,0 +1,13 @@
+name: Notifica di prova
+on: workflow_dispatch
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Invia notifica di prova
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then echo "Manca il segreto NTFY_TOPIC"; exit 1; fi
+          curl -sf -H "Title: Previsioni NBA" -d "Notifica di prova: funziona!" "https://ntfy.sh/$NTFY_TOPIC"
+          echo "inviata"
