@@ -166,7 +166,7 @@ function sv(t,a,...k){const e=document.createElementNS(NS,t);for(const x in a)e.
 /* ---------- squadre ---------- */
 const fi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 function squadre(a,h){const T=D.team,ass=t=>assenti(t).reduce((v,o)=>v+o.points.ass,0),ah=ass(h),aa=ass(a);
- const f=(c,x)=>c["(Intercept)"]+c[x]*(x==="diff"?(T.off[h]-T.def[h])-(T.off[a]-T.def[a]):T.off[h]+T.def[h]+T.off[a]+T.def[a])+c.ass_points*ah+c.ass_points_o*aa+c.bh*(D.info[h].b2b?1:0)+c.bw*(D.info[a].b2b?1:0);
+ const f=(c,x)=>c["(Intercept)"]+c[x]*(x==="diff"?(T.off[h]-T.def[h])-(T.off[a]-T.def[a]):T.off[h]+T.def[h]+T.off[a]+T.def[a])+(c.elo||0)*(T.elo?T.elo[h]-T.elo[a]+60:0)+c.ass_points*ah+c.ass_points_o*aa+c.bh*(D.info[h].b2b?1:0)+c.bw*(D.info[a].b2b?1:0);
  return{m:f(T.m,"diff"),t:f(T.t,"somma")}}
 function ragioni(a,h){const o=[],I=D.info,n=D.lega.n;
  const somma=(I[a].tot10+I[h].tot10)/2,lega=D.lega.pt*2;

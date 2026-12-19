@@ -115,15 +115,19 @@ H <- G[G$home_away=="home",]; W <- G[G$home_away=="away",]
 M <- merge(H,W[,c("game_id","points","ass_points")],by="game_id",suffixes=c("","_o")); M <- M[order(M$game_date,M$game_id),]
 tm <- unique(M$team_abbreviation); off <- def <- setNames(rep(112,length(tm)),tm); last <- setNames(rep(as.Date("2000-01-01"),length(tm)),tm); st <- setNames(rep(0,length(tm)),tm)
 a <- .08; F <- matrix(NA,nrow(M),6)
+elo <- setNames(rep(1500,length(tm)),tm); elost <- setNames(rep(0,length(tm)),tm); M$elo <- 0
 for (i in seq_len(nrow(M))) {
   h <- M$team_abbreviation[i]; w <- M$opponent_team_abbreviation[i]
   for (t in c(h,w)) if (st[t]!=M$season[i]) { if (st[t]>0) { off[t] <- .7*off[t]+.3*mean(off); def[t] <- .7*def[t]+.3*mean(def) }; st[t] <- M$season[i] }
   F[i,] <- c(off[h],def[h],off[w],def[w], as.numeric(M$game_date[i]-last[h]==1), as.numeric(M$game_date[i]-last[w]==1))
   ph <- M$points[i]; pw <- M$points_o[i]
+  for (t in c(h,w)) if (elost[t]!=M$season[i]) { elo[t] <- .75*elo[t]+.25*1500; elost[t] <- M$season[i] }
+  dE <- elo[h]-elo[w]+60; M$elo[i] <- dE; pe <- 1/(1+10^(-dE/400)); kk <- 20*((abs(ph-pw)+3)^.8)/(7.5+.006*abs(dE)); ris <- as.numeric(ph>pw)
+  elo[h] <- elo[h]+kk*(ris-pe); elo[w] <- elo[w]-kk*(ris-pe)
   off[h] <- off[h]+a*(ph-off[h]); def[h] <- def[h]+a*(pw-def[h]); off[w] <- off[w]+a*(pw-off[w]); def[w] <- def[w]+a*(ph-def[w]); last[h] <- last[w] <- M$game_date[i]
 }
 M$diff <- (F[,1]-F[,2])-(F[,3]-F[,4]); M$somma <- F[,1]+F[,2]+F[,3]+F[,4]; M$bh <- F[,5]; M$bw <- F[,6]
 M$margine <- M$points-M$points_o; M$totale <- M$points+M$points_o
 al <- M[M$season>=2024,]
-fm <- lm(margine ~ diff+ass_points+ass_points_o+bh+bw, al); ft <- lm(totale ~ somma+ass_points+ass_points_o+bh+bw, al)
-jsonlite::write_json(list(m=as.list(coef(fm)),t=as.list(coef(ft)),sm=sd(resid(fm)),st=sd(resid(ft)),off=as.list(off),def=as.list(def),fino=format(max(M$game_date))),"team.json",auto_unbox=TRUE,digits=7)
+fm <- lm(margine ~ diff+elo+ass_points+ass_points_o+bh+bw, al); ft <- lm(totale ~ somma+ass_points+ass_points_o+bh+bw, al)
+jsonlite::write_json(list(m=as.list(coef(fm)),t=as.list(coef(ft)),sm=sd(resid(fm)),st=sd(resid(ft)),off=as.list(off),def=as.list(def),elo=as.list(elo),fino=format(max(M$game_date))),"team.json",auto_unbox=TRUE,digits=7)
