@@ -540,28 +540,33 @@ let verGiorno=null,verGara=null;
 const ddmm=g=>g.slice(8)+"/"+g.slice(5,7);
 function valutaGioc(x,P){const st=String(x.stat||""),nome=String(x.giocatore||""),m=/^(Over|Under)\s+([\d.,]+)\s*(.*)$/i.exec(st);
  if(nome.includes(" @ ")){const[a,h]=nome.split(" @ "),g=P.find(p=>p.a===a&&p.h===h);if(!g)return null;
-  if(/^[12] \(/.test(st)){const casa=st[0]==="1";return{ok:casa?g.mr>0:g.mr<0,reale:g.pa+"–"+g.pc+" (vince "+(g.mr>0?h:a)+")",stima:pct(casa?g.ph:1-g.ph)}}
-  if(!m)return null;const L=num(m[2]),ov=/over/i.test(m[1]),r=m[3].trim();let real=null,sti=null;
-  if(/^Q[1-4]$/.test(r)){const i=+r[1]-1;real=g.q?g.q[i]:null;sti=g.qp[i]}
-  else if(/^1° tempo/.test(r)){real=g.q?g.q[0]+g.q[1]:null;sti=g.qp[0]+g.qp[1]}
-  else if(/^2° tempo/.test(r)){real=g.q?g.q[2]+g.q[3]:null;sti=g.qp[2]+g.qp[3]}
-  else if(/falli/.test(r)){real=g.fr;sti=g.fp}else if(/liberi/.test(r)){real=g.lr;sti=g.lp}else{real=g.tr;sti=g.tp}
-  if(real===null||real===undefined)return null;return{ok:ov?real>L:real<L,reale:String(real),stima:sti===null||sti===undefined?"":it(sti,0)}}
+  if(/^[12] \(/.test(st)){const casa=st[0]==="1";const fav=(g.ph>.5)===(g.mr>0);return{ok:casa?g.mr>0:g.mr<0,reale:g.pa+"–"+g.pc+" (vince "+(g.mr>0?h:a)+")",stima:pct(casa?g.ph:1-g.ph),dentro:fav,marg:fav?"ha vinto chi davamo favorito":"ha vinto chi davamo sfavorito"}}
+  if(!m)return null;const L=num(m[2]),ov=/over/i.test(m[1]),r=m[3].trim();let real=null,sti=null,sd=D.team.st;
+  if(/^Q[1-4]$/.test(r)){const i=+r[1]-1;real=g.q?g.q[i]:null;sti=g.qp[i];sd=8.5}
+  else if(/^1° tempo/.test(r)){real=g.q?g.q[0]+g.q[1]:null;sti=g.qp[0]+g.qp[1];sd=12.5}
+  else if(/^2° tempo/.test(r)){real=g.q?g.q[2]+g.q[3]:null;sti=g.qp[2]+g.qp[3];sd=12.5}
+  else if(/falli/.test(r)){real=g.fr;sti=g.fp;sd=6.8}else if(/liberi/.test(r)){real=g.lr;sti=g.lp;sd=11.3}else{real=g.tr;sti=g.tp}
+  if(real===null||real===undefined)return null;const ha=sti!==null&&sti!==undefined;return{ok:ov?real>L:real<L,reale:String(real),stima:ha?it(sti,0):"",dentro:ha?Math.abs(real-sti)<=1.28*sd:null,marg:ha?"stima "+it(sti,0)+" ±"+it(1.28*sd,0)+" → "+(Math.abs(real-sti)<=1.28*sd?"dentro":"fuori")+" dal margine":""}}
  if(!m)return null;const s=Object.keys(ST).find(k=>ST[k][0]===m[3].trim());if(!s)return null;
  for(const g of P){const r=g.g.find(z=>z.n===nome);if(!r)continue;
-  if(r.mr===null||r.mr===undefined||!r.s[s])return{ok:null,reale:"non ha giocato",stima:""};
-  const L=num(m[2]);return{ok:/over/i.test(m[1])?r.s[s][1]>L:r.s[s][1]<L,reale:String(r.s[s][1]),stima:it(r.s[s][0],1)}}
+  if(r.mr===null||r.mr===undefined||!r.s[s])return{ok:null,dentro:null,reale:"non ha giocato",stima:"",marg:""};
+  const L=num(m[2]),q=r.s[s],d=q[1]>=q[2]&&q[1]<=q[3];return{ok:/over/i.test(m[1])?q[1]>L:q[1]<L,reale:String(q[1]),stima:it(q[0],1),dentro:d,marg:"stima "+it(q[0],1)+" (margine "+q[2]+"–"+q[3]+") → "+(d?"dentro":"fuori")}}
  return null}
-function vVerMie(day){const mine=reg.filter(x=>x.data===day.giorno);
- const ris=mine.map(x=>({x,v:valutaGioc(x,day.partite)}));
- const dec=ris.filter(r=>r.v&&r.v.ok!==null),vinte=dec.filter(r=>r.v.ok).length,saldo=dec.reduce((t,r)=>t+(r.v.ok?(+r.x.quota||0)-1:-1),0);
+function vVerMie(V){const R=V.recenti,primo=R[0].giorno,tutte=reg.filter(x=>x.data>=new Date(Date.parse(primo)-864e5).toISOString().slice(0,10));
+ const ris=tutte.map(x=>{let v=null,gg=null;const ieri=new Date(Date.parse(x.data)-864e5).toISOString().slice(0,10),ord=[...R.filter(d=>d.giorno>=x.data),...R.filter(d=>d.giorno===ieri)];for(const d of ord){v=valutaGioc(x,d.partite);if(v){gg=d.giorno;break}}return{x,v,gg}});
+ const fatte=ris.filter(r=>r.v),att=ris.filter(r=>!r.v),dec=fatte.filter(r=>r.v.ok!==null),vinte=dec.filter(r=>r.v.ok).length,dentro=fatte.filter(r=>r.v.dentro===true).length,conM=fatte.filter(r=>r.v.dentro!==null).length,
+  saldo=dec.reduce((t,r)=>t+(r.v.ok?(+r.x.quota||0)-1:-1),0);
  const c=el("div","card",el("h3","","Le tue giocate"));
- if(!mine.length){c.append(el("p","mut","Nessuna giocata salvata nel Registro per il "+ddmm(day.giorno)+". Quando salvi una giocata con la quota, qui la trovi già verificata."));return c}
- c.append(el("p","",dec.length?"Vinte "+vinte+" su "+dec.length+" · saldo simulato a 1 €: "+segno(saldo,2)+" €":"Ancora nessuna verificabile."));
- for(const{x,v}of ris){const r=el("div","vsr",el("span","",(v?v.ok===null?"– ":v.ok?"✓ ":"✗ ":"? ")+(String(x.giocatore).includes(" @ ")?x.giocatore+" · ":x.giocatore+" · ")+x.stat),el("span",v?v.ok===null?"mut":v.ok?"ok":"no":"mut",v?"reale "+v.reale:"in attesa"));c.append(r);
-  const d=el("div","mut","quota "+(x.quota?it(+x.quota,2):"–")+" · il modello dava "+pct(x.p||0)+(v&&v.stima?" · stima "+v.stima:""));d.style.cssText="font-size:11.5px;padding:0 0 6px";c.append(d)}
- const da=ris.filter(r=>r.v&&r.v.ok!==null&&r.x.esito==="");
+ if(!tutte.length){c.append(el("p","mut","Nessuna giocata nel Registro. Quando ne salvi una con la quota (tasto Salva), qui trovi il confronto con la realtà: cosa hai giocato, cosa è successo e se la nostra stima era giusta."));return c}
+ if(fatte.length)c.append(el("p","","Vinte "+vinte+" su "+dec.length+" · saldo simulato a 1 €: "+segno(saldo,2)+" €"+(conM?" · stima dentro il margine: "+dentro+" su "+conM:"")));
+ for(const{x,v,gg}of fatte){const col=v.dentro===null?"mut":v.dentro?"ok":"no";
+  const top=el("div","vsr",el("span","",(String(x.giocatore).includes(" @ ")?x.giocatore+" · ":x.giocatore+" · ")+x.stat),el("b",col,v.reale));
+  const d=el("div","mut",(v.ok===null?"Annullata (non ha giocato)":(v.ok?"✓ Vinta":"✗ Persa")+" · quota "+(x.quota?it(+x.quota,2):"–"))+" · il modello dava "+pct(x.p||0));d.style.cssText="font-size:11.5px;padding:0 0 2px";
+  const m=el("div",col,v.marg||"");m.style.cssText="font-size:11.5px;padding:0 0 7px";c.append(top,d,m)}
+ const da=fatte.filter(r=>r.v.ok!==null&&r.x.esito==="");
  if(da.length){const b=btn("Segna "+da.length+" esiti nel Registro",()=>{for(const r of da)r.x.esito=r.v.ok?"1":"0";save("reg",reg);draw()});c.append(el("p"),b)}
+ if(att.length){c.append(el("p","mut","In attesa della partita: "+att.map(r=>r.x.giocatore+" "+r.x.stat).join(" · ")))}
+ c.append(el("p","mut","Il numero in grande è il dato reale. Verde: rientra nel margine d'errore della nostra stima (la stima era buona). Rosso: ne è uscito. Vinta/persa dipende invece dalla tua linea."));
  return c}
 function vVerCons(day,V){const l=V.cons.voci.filter(c=>c.giorno===day.giorno),ok=l.filter(c=>c.ok).length;
  return el("div","card",el("h3","","Giocate consigliate"),l.length?el("p","","Azzeccate "+ok+" su "+l.length+" ("+Math.round(100*ok/l.length)+"%). Dicevamo in media "+it(100*l.reduce((t,c)=>t+c.pr,0)/l.length,0)+"%."):el("p","mut","Nessuna consigliata verificabile per questo giorno."),
@@ -593,7 +598,7 @@ function vVerifica(){const V=D.verifica;
  const eT=P.reduce((t,p)=>t+Math.abs(p.tp-p.tr),0)/P.length,vi=P.filter(p=>(p.ph>.5)===(p.mr>0)).length;
  let sP=0,nP=0;for(const p of P)for(const z of p.g)if(z.s.points){sP+=Math.abs(z.s.points[0]-z.s.points[1]);nP++}
  out.push(el("div","facts hero",...[[P.length,"partite"],[vi+"/"+P.length,"vincenti"],["±"+it(eT,0),"totale"],["±"+it(nP?sP/nP:0,1),"punti giocatore"]].map(([v,t])=>el("div","",el("b","",String(v)),el("span","mut",t)))));
- out.push(vVerMie(day),vVerCons(day,V));
+ out.push(vVerMie(V),vVerCons(day,V));
  const l=el("div","card",el("h3","","Le partite del "+ddmm(day.giorno)),el("p","mut","Tocca una partita per vedere stima e dati reali, giocatore per giocatore."));
  for(const p of P){const ok=(p.ph>.5)===(p.mr>0),b=el("button","gb",el("span","",el("b","",p.a+" @ "+p.h),el("div","mut",p.pa+"–"+p.pc+" · totale "+p.tr+" (stima "+it(p.tp,0)+")")),el("span",ok?"ok":"no",(ok?"✓ ":"✗ ")+"vincente"));b.onclick=()=>{verGara=p.a+" @ "+p.h;draw();scrollTo(0,0)};l.append(b)}
  out.push(l,...vVerGen());return out}
