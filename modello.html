@@ -218,8 +218,23 @@ function consigliate(){const c=[];
  return c.filter(x=>{const k=gioco(x.p).id;if(nomi[x.p.id]||(viste[k]||0)>=2||(versi[x.sopra]||0)>=5)return false;viste[k]=(viste[k]||0)+1;versi[x.sopra]=(versi[x.sopra]||0)+1;nomi[x.p.id]=1;return true}).slice(0,8)}
 function scheda(p,s,n,pr,sopra,motivi){const g=gioco(p),b=btn("",()=>apri(p,s,n),"tip");b.style.borderLeftColor=D.info[p.sq].colore;
  b.append(el("div","t",el("div","",el("b","",p.n),el("div","mut",g.id+" · "+ora(g.t)),el("div","bet",(sopra?"Over ":"Under ")+it(n-.5)+" "+ST[s][0])),el("div","big",pct(pr))),el("div","mut","Giocala solo da quota "+it(1/pr+.005,2)),elenco(motivi));return b}
+const nn=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[.'’\-]/g," ").replace(/\b(jr|sr|ii|iii|iv)\b/g,"").replace(/\s+/g," ").trim();
+const mercPunti=p=>{const g=gioco(p);return g&&D.props&&D.props[g.id]?D.props[g.id][nn(p.n)]||null:null};
+function righeMerc(p,e){const r=stima(p,"points");return e.lib.map(b=>{const n=Math.floor(b.l)+1,po=r.P(n);return{b:b.b,l:b.l,o:b.o,u:b.u,n,po,evO:po*b.o-1,evU:(1-po)*b.u-1}})}
+function cardMercP(p){const e=mercPunti(p);if(!e)return null;const R=righeMerc(p,e);
+ const t=el("table","zt pt");t.innerHTML="<tr><th>Sito</th><th>Linea</th><th>Over</th><th>Under</th></tr>";
+ for(const x of R){const tr=t.insertRow();tr.insertCell().textContent=x.b;tr.insertCell().textContent=it(x.l);
+  for(const[q,ev]of[[x.o,x.evO],[x.u,x.evU]]){const c=tr.insertCell();c.innerHTML="<b></b><small></small>";c.firstChild.textContent=it(q,2);c.lastChild.textContent="valore "+segno(100*ev,0)+"%";c.lastChild.className=ev>0?"ok":"no"}}
+ return el("div","card",el("h3","","Quote di mercato · punti"),el("div","ovx",t),el("p","mut","Siti esteri (non Sisal). Il valore è la nostra probabilità per la quota meno 1: positivo se, secondo noi, la quota paga più del rischio. Sull'Under è solo un'informazione."))}
+function cardMercElenco(){const tutti=[];for(const p of attivi()){if(p.min5<18||!p.points||p.points.m10<8)continue;const e=mercPunti(p);if(!e)continue;
+  const R=righeMerc(p,e).sort((a,b)=>b.evO-a.evO)[0];if(R)tutti.push({p,R})}
+ if(!tutti.length)return el("div","card",el("h3","","Consigliate sul mercato"),el("p","mut","Le quote di mercato dei punti arrivano circa 7 ore prima di ogni partita. Appena disponibili, qui trovi le giocate con valore positivo (e tutte le altre, segnate come negative)."));
+ const pos=tutti.filter(x=>x.R.evO>0&&x.R.po>=.4&&x.R.po<=.8).sort((a,b)=>b.R.evO-a.R.evO),riga=({p,R})=>{const b=el("button","gb",el("span","",el("b","",p.n),el("div","mut",gioco(p).id+" · Over "+it(R.l)+" a "+it(R.o,2)+" ("+R.b+")")),el("span",R.evO>0?"ok":"no",pct(R.po)+" · "+segno(100*R.evO,0)+"%"));b.onclick=()=>apri(p,"points",R.n);return b};
+ const c=el("div","card",el("h3","","Consigliate sul mercato · Over punti"),el("p","mut","Solo Over: dove la nostra stima batte la quota. In grande la nostra probabilità e il valore."));
+ if(pos.length)c.append(...pos.slice(0,10).map(riga));else c.append(el("p","","Al momento nessuna quota di mercato batte la nostra stima: oggi non c'è niente da consigliare qui."));
+ const d=el("details","",el("summary","","Tutte le quote (anche a valore negativo): "+tutti.length));d.append(...tutti.sort((a,b)=>b.R.evO-a.R.evO).map(riga));c.append(d);return c}
 function vConsigli(){const l=consigliate();
- return[el("h2","","Giocate consigliate"),el("p","mut","Linee vicine alla media recente, come quelle che i siti di solito quotano. Se il sito ha una linea diversa, tocca la scheda e cambiala."),
+ return[el("h2","","Giocate consigliate"),cardMercElenco(),el("h3","","Altre giocate, solo per probabilità"),el("p","mut","Linee vicine alla media recente, senza quota di mercato. Se il sito ha una linea diversa, tocca la scheda e cambiala."),
   l.length?el("div","grid",...l.map(x=>scheda(x.p,x.s,x.n,x.pr,x.sopra,perche(x.p,x.s,x.r).slice(0,3)))):el("div","alert","Oggi nessuna giocata supera la soglia.")]}
 function intuizioni(){const out=[],q=(k,f)=>{const v=Object.values(D.teams).map(t=>t[k]).sort((a,b)=>a-b);return v[Math.floor(v.length*f)]};
  const tanteTriple=q("tpa",.65);
@@ -412,8 +427,8 @@ function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato
  if(st==="out"){out.push(el("p","mut","Assente: le stime di squadra e compagni ne tengono conto."));return out}
  if(!p.ok){out.push(el("p","mut","Meno di 10 partite in questa stagione: nessuna stima."));return out}
  out.push(tabsU([["gioca","Giocata"],["studio","Studio"]],c.v,v=>{c.v=v;draw()}));
- const sc=seg(Object.keys(ST).map(k=>[k,ST[k][1]]),s,v=>{c.s=v;c.n=null;draw()});sc.style.marginTop="10px";out.push(sc);
- const r=stima(p,s);if(c.n==null)c.n=Math.max(1,mediana(r));const n=c.n,linea=n-.5,u=ST[s][0],idx=["points","rebounds","assists","threes"].indexOf(s);
+ const sc=seg(Object.keys(ST).map(k=>[k,ST[k][1]]),s,v=>{c.s=v;c.n=null;draw()});sc.style.marginTop="10px";out.push(sc);if(s==="points"){const cm=cardMercP(p);if(cm)out.push(cm)}
+ const r=stima(p,s);if(c.n==null){const em=s==="points"?mercPunti(p):null;c.n=em?Math.floor(em.lib[0].l)+1:Math.max(1,mediana(r))}const n=c.n,linea=n-.5,u=ST[s][0],idx=["points","rebounds","assists","threes"].indexOf(s);
  const meno=btn("−",()=>{c.n=Math.max(1,n-1);draw()}),piu=btn("+",()=>{c.n=n+1;draw()});meno.setAttribute("aria-label","Abbassa linea");piu.setAttribute("aria-label","Alza linea");
  const mini=el("div","card",el("div","vs",meno,el("div","",el("span","mut","Linea "+u),el("div","big",it(linea))),piu),el("p","mut","Previsti "+it(r.mu)+" · minuti "+Math.round(r.mins)+" · ultime 10: "+it(p[s].m10)),(()=>{const[lo,hi]=range80(r),so=soglie70(r);return el("p","mut","Margine: 4 volte su 5 tra "+lo+" e "+hi+" "+u+". Probabilità ≥70% con Over fino a "+it(so.over-.5)+" o Under da "+it(so.under-.5)+".")})());mini.querySelectorAll("button").forEach(b=>{b.style.height="46px"});out.push(mini);
  if(c.v==="gioca"){const pr=r.P(n),uno=(nl,p_,q)=>lato(p.id+s+nl+n,()=>nl+" "+it(linea),()=>p_,q,()=>({giocatore:p.n,stat:nl+" "+it(linea)+" "+u,avv:g.opp,min:""})).node;

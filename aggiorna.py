@@ -290,9 +290,11 @@ D["arbitri"], D["arbstat"] = arbitri_stasera()
 try:
     import quote
     D["quote"] = quote.aggiorna(partite, D["info"], giorno)
+    D["props"] = quote.props(giorno, {quote.nn(p["n"]) for p in D["players"]})
 except Exception as e:
     print("quote non lette:", e)
     D["quote"] = {}
+    D["props"] = {}
 
 try:
     import verifica

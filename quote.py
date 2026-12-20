@@ -1,12 +1,53 @@
 """Quote di riferimento (mercato) da The Odds API, piano gratuito (500 crediti al mese).
 Ogni richiesta (h2h + totals, regione eu) costa 2 crediti: si scarica al massimo ogni 4 ore,
 solo se ci sono partite non ancora iniziate nelle prossime 14 ore. Dopo la palla a due la quota resta congelata."""
-import json, os, urllib.request
+import json, os, re, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 
 FILE = "quote.json"
 URL = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey="
 PREF = ["pinnacle", "betfair_ex_eu", "matchbook", "marathonbet", "williamhill", "unibet_eu", "betsson", "nordicbet"]
+
+
+URLP = "https://api.the-odds-api.com/v4/sports/basketball_nba/events/{}/odds?regions=us&markets=player_points&oddsFormat=decimal&apiKey="
+
+
+def nn(s):
+    s = "".join(ch for ch in unicodedata.normalize("NFKD", s) if not unicodedata.combining(ch)).lower()
+    s = re.sub(r"[.'’\-]", " ", s)
+    s = re.sub(r"\b(jr|sr|ii|iii|iv)\b", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def props_evento(eid, chiave):
+    with urllib.request.urlopen(URLP.format(eid) + chiave, timeout=30) as r:
+        ev = json.load(r)
+        rim = float(r.headers.get("x-requests-remaining", "nan"))
+    out = {}
+    for b in ev.get("bookmakers", []):
+        for m in b.get("markets", []):
+            if m["key"] != "player_points":
+                continue
+            per = {}
+            for o in m["outcomes"]:
+                per.setdefault(o["description"], {})[o["name"]] = o
+            for nome, x in per.items():
+                if "Over" in x and "Under" in x:
+                    e = out.setdefault(nn(nome), {"n": nome, "lib": []})
+                    e["lib"].append({"b": b["title"], "l": x["Over"]["point"], "o": x["Over"]["price"], "u": x["Under"]["price"]})
+    for e in out.values():
+        e["lib"] = e["lib"][:8]
+    return out, rim
+
+
+def props(giorno, nomi):
+    """Quote dei punti dei giocatori già salvate per oggi, solo per i giocatori che stimiamo."""
+    c = carica()
+    r = {}
+    for k, v in c.get("props", {}).items():
+        if k.startswith(giorno + "|"):
+            r[k.split("|")[1]] = {n: e for n, e in v.items() if n in nomi}
+    return r
 
 
 def carica():
@@ -43,7 +84,7 @@ def estrai(ev, info):
     b = _scegli(ev.get("bookmakers", []))
     if not h or not a or not b:
         return None, None
-    r = {"b": b["title"], "n": len(ev["bookmakers"])}
+    r = {"b": b["title"], "n": len(ev["bookmakers"]), "id": ev["id"]}
     for m in b["markets"]:
         o = {x["name"]: x for x in m["outcomes"]}
         if m["key"] == "h2h" and ev["home_team"] in o and ev["away_team"] in o:
@@ -62,7 +103,8 @@ def aggiorna(partite, info, giorno):
     ora = datetime.now(timezone.utc)
     future = [p for p in partite if ora < p[2] < ora + timedelta(hours=14)]
     ultimo = datetime.fromisoformat(c["t"]) if c.get("t") else None
-    if chiave and future and (ultimo is None or ora - ultimo > timedelta(hours=4)) and (c.get("rimasti") is None or c["rimasti"] > 60):
+    senza_id = any(v.get("id") is None for k, v in c["storico"].items() if k.startswith(giorno + "|"))
+    if chiave and future and (ultimo is None or senza_id or ora - ultimo > timedelta(hours=8)) and (c.get("rimasti") is None or c["rimasti"] > 40):
         try:
             with urllib.request.urlopen(URL + chiave, timeout=30) as r:
                 dati = json.load(r)
@@ -80,5 +122,20 @@ def aggiorna(partite, info, giorno):
             print("quote non scaricate:", e)
     elif not chiave:
         print("quote: manca ODDS_API_KEY")
+    # punti dei giocatori: una sola volta per partita, nelle 7 ore prima del via
+    c.setdefault("props", {})
+    if chiave:
+        inizi = {f"{p[0]} @ {p[1]}": p[2] for p in partite}
+        for k, q in list(c["storico"].items()):
+            if not k.startswith(giorno + "|") or k in c["props"] or not q.get("id"):
+                continue
+            gk = k.split("|")[1]
+            if gk not in inizi or not (ora < inizi[gk] < ora + timedelta(hours=7)) or (c.get("rimasti") or 999) < 80:
+                continue
+            try:
+                c["props"][k], c["rimasti"] = props_evento(q["id"], chiave)
+                print("punti giocatori", gk, len(c["props"][k]), "giocatori; crediti rimasti:", c["rimasti"])
+            except Exception as e:
+                print("punti giocatori non scaricati", gk, e)
     json.dump(c, open(FILE, "w", encoding="utf-8"), ensure_ascii=False)
     return {k.split("|")[1]: v for k, v in c["storico"].items() if k.startswith(giorno + "|")}
