@@ -1,15 +1,14 @@
-"""Quote di riferimento (mercato) da The Odds API, piano gratuito (500 crediti al mese).
-Ogni richiesta (h2h + totals, regione eu) costa 2 crediti: si scarica al massimo ogni 4 ore,
-solo se ci sono partite non ancora iniziate nelle prossime 14 ore. Dopo la palla a due la quota resta congelata."""
-import json, os, re, unicodedata, urllib.request
+"""Quote reali dei bookmaker (The Odds API, piano gratuito da 500 crediti al mese).
+Si salvano le quote vere, sito per sito, non stime. Le richieste sono dosate con un budget giornaliero
+(crediti rimasti / giorni rimasti del mese). Priorità: totale e vincente di tutte le partite (2 crediti in tutto),
+poi i due tempi (2 crediti a partita), poi i punti dei giocatori (1 credito a partita).
+Dopo la palla a due le quote restano congelate all'ultimo valore prima del via."""
+import calendar, json, os, re, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 
 FILE = "quote.json"
-URL = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey="
+BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba/"
 PREF = ["pinnacle", "betfair_ex_eu", "matchbook", "marathonbet", "williamhill", "unibet_eu", "betsson", "nordicbet"]
-
-
-URLP = "https://api.the-odds-api.com/v4/sports/basketball_nba/events/{}/odds?regions=us&markets=player_points&oddsFormat=decimal&apiKey="
 
 
 def nn(s):
@@ -19,59 +18,28 @@ def nn(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def props_evento(eid, chiave):
-    with urllib.request.urlopen(URLP.format(eid) + chiave, timeout=30) as r:
-        ev = json.load(r)
-        rim = float(r.headers.get("x-requests-remaining", "nan"))
-    out = {}
-    for b in ev.get("bookmakers", []):
-        for m in b.get("markets", []):
-            if m["key"] != "player_points":
-                continue
-            per = {}
-            for o in m["outcomes"]:
-                per.setdefault(o["description"], {})[o["name"]] = o
-            for nome, x in per.items():
-                if "Over" in x and "Under" in x:
-                    e = out.setdefault(nn(nome), {"n": nome, "lib": []})
-                    e["lib"].append({"b": b["title"], "l": x["Over"]["point"], "o": x["Over"]["price"], "u": x["Under"]["price"]})
-    for e in out.values():
-        e["lib"] = e["lib"][:8]
-    return out, rim
-
-
-def props(giorno, nomi):
-    """Quote dei punti dei giocatori già salvate per oggi, solo per i giocatori che stimiamo."""
-    c = carica()
-    r = {}
-    for k, v in c.get("props", {}).items():
-        if k.startswith(giorno + "|"):
-            r[k.split("|")[1]] = {n: e for n, e in v.items() if n in nomi}
-    return r
-
-
 def carica():
     try:
-        return json.load(open(FILE, encoding="utf-8"))
+        c = json.load(open(FILE, encoding="utf-8"))
     except Exception:
-        return {"t": None, "rimasti": None, "storico": {}}
+        c = {}
+    for k, v in (("t", None), ("rimasti", None), ("storico", {}), ("props", {}), ("tempi", {}), ("inizio", {})):
+        c.setdefault(k, v)
+    return c
+
+
+def chiama(url):
+    with urllib.request.urlopen(url, timeout=30) as r:
+        dati = json.load(r)
+        rim = float(r.headers.get("x-requests-remaining", "nan"))
+    return dati, rim
 
 
 def _sq(nome, info):
     for a, v in info.items():
-        n = v["nome"]
-        if nome == n or nome.endswith(" " + n):
+        if nome == v["nome"] or nome.endswith(" " + v["nome"]):
             return a
     return None
-
-
-def _scegli(books):
-    """Libro di riferimento: il primo preferito disponibile, altrimenti il primo."""
-    per = {b["key"]: b for b in books}
-    for k in PREF:
-        if k in per:
-            return per[k]
-    return books[0] if books else None
 
 
 def _devig(a, b):
@@ -81,61 +49,116 @@ def _devig(a, b):
 
 def estrai(ev, info):
     h, a = _sq(ev["home_team"], info), _sq(ev["away_team"], info)
-    b = _scegli(ev.get("bookmakers", []))
-    if not h or not a or not b:
+    if not h or not a:
         return None, None
-    r = {"b": b["title"], "n": len(ev["bookmakers"]), "id": ev["id"]}
-    for m in b["markets"]:
-        o = {x["name"]: x for x in m["outcomes"]}
-        if m["key"] == "h2h" and ev["home_team"] in o and ev["away_team"] in o:
-            r["qh"], r["qa"] = o[ev["home_team"]]["price"], o[ev["away_team"]]["price"]
-            r["ph"] = round(_devig(r["qh"], r["qa"]), 4)
-        if m["key"] == "totals" and "Over" in o and "Under" in o:
-            r["linea"], r["qo"], r["qu"] = o["Over"]["point"], o["Over"]["price"], o["Under"]["price"]
-            r["po"] = round(_devig(r["qo"], r["qu"]), 4)
+    lib = []
+    for b in ev.get("bookmakers", []):
+        x = {"b": b["title"], "k": b["key"]}
+        for m in b["markets"]:
+            o = {y["name"]: y for y in m["outcomes"]}
+            if m["key"] == "h2h" and ev["home_team"] in o and ev["away_team"] in o:
+                x["qh"], x["qa"] = o[ev["home_team"]]["price"], o[ev["away_team"]]["price"]
+            if m["key"] == "totals" and "Over" in o and "Under" in o:
+                x["l"], x["qo"], x["qu"] = o["Over"]["point"], o["Over"]["price"], o["Under"]["price"]
+        if len(x) > 2:
+            lib.append(x)
+    if not lib:
+        return None, None
+    per = {x["k"]: x for x in lib}
+    rif = next((per[k] for k in PREF if k in per), lib[0])
+    r = {"id": ev["id"], "b": rif["b"], "n": len(lib), "lib": lib[:14]}
+    if "qh" in rif:
+        r["qh"], r["qa"], r["ph"] = rif["qh"], rif["qa"], round(_devig(rif["qh"], rif["qa"]), 4)
+    if "l" in rif:
+        r["linea"], r["qo"], r["qu"], r["po"] = rif["l"], rif["qo"], rif["qu"], round(_devig(rif["qo"], rif["qu"]), 4)
     return f"{a} @ {h}", r
 
 
+def mercato_evento(eid, chiave, mercati, tipo):
+    """tipo 'tempi': {'h1':[{b,l,o,u}],'h2':[...]}; tipo 'punti': {nome normalizzato:{n,lib:[...]}}"""
+    ev, rim = chiama(f"{BASE}events/{eid}/odds?regions=us&markets={mercati}&oddsFormat=decimal&apiKey={chiave}")
+    out = {}
+    for b in ev.get("bookmakers", []):
+        for m in b.get("markets", []):
+            per = {}
+            for o in m["outcomes"]:
+                per.setdefault(o.get("description") or "", {})[o["name"]] = o
+            for nome, x in per.items():
+                if "Over" not in x or "Under" not in x:
+                    continue
+                riga = {"b": b["title"], "l": x["Over"]["point"], "o": x["Over"]["price"], "u": x["Under"]["price"]}
+                if tipo == "tempi" and m["key"] in ("totals_h1", "totals_h2"):
+                    out.setdefault(m["key"][-2:], []).append(riga)
+                elif tipo == "punti" and m["key"] == "player_points":
+                    out.setdefault(nn(nome), {"n": nome, "lib": []})["lib"].append(riga)
+    if tipo == "punti":
+        for e in out.values():
+            e["lib"] = e["lib"][:8]
+    return out, rim
+
+
+def disponibile(c, ora):
+    """Crediti che si possono ancora spendere oggi: rimasti / giorni rimasti del mese, meno quanto già speso oggi."""
+    oggi = ora.strftime("%Y-%m-%d")
+    rim = c["rimasti"] if c["rimasti"] is not None else 500
+    if c["inizio"].get("g") != oggi:
+        c["inizio"] = {"g": oggi, "r": rim}
+    giorni = calendar.monthrange(ora.year, ora.month)[1] - ora.day + 1
+    return c["inizio"]["r"] / giorni - (c["inizio"]["r"] - rim)
+
+
 def aggiorna(partite, info, giorno):
-    """partite: lista (away, home, inizio UTC, id). Ritorna {"A @ H": quote} per le partite di oggi."""
+    """partite: lista (away, home, inizio UTC, id). Scarica quando serve e salva in quote.json."""
     c = carica()
     chiave = os.environ.get("ODDS_API_KEY", "").strip()
     ora = datetime.now(timezone.utc)
-    future = [p for p in partite if ora < p[2] < ora + timedelta(hours=14)]
-    ultimo = datetime.fromisoformat(c["t"]) if c.get("t") else None
-    senza_id = any(v.get("id") is None for k, v in c["storico"].items() if k.startswith(giorno + "|"))
-    if chiave and future and (ultimo is None or senza_id or ora - ultimo > timedelta(hours=8)) and (c.get("rimasti") is None or c["rimasti"] > 40):
-        try:
-            with urllib.request.urlopen(URL + chiave, timeout=30) as r:
-                dati = json.load(r)
-                c["rimasti"] = float(r.headers.get("x-requests-remaining", "nan"))
-            c["t"] = ora.isoformat()
-            inizi = {f"{p[0]} @ {p[1]}": p[2] for p in partite}
-            for ev in dati:
-                k, q = estrai(ev, info)
-                if not k or k not in inizi or inizi[k] <= ora or not q:
-                    continue  # partita iniziata: resta l'ultima quota prima del fischio
-                q["t"] = ora.isoformat()
-                c["storico"][f"{giorno}|{k}"] = q
-            print("quote scaricate; crediti rimasti:", c["rimasti"])
-        except Exception as e:
-            print("quote non scaricate:", e)
-    elif not chiave:
+    inizi = {f"{p[0]} @ {p[1]}": p[2] for p in partite}
+    if not chiave:
         print("quote: manca ODDS_API_KEY")
-    # punti dei giocatori: una sola volta per partita, nelle 7 ore prima del via
-    c.setdefault("props", {})
-    if chiave:
-        inizi = {f"{p[0]} @ {p[1]}": p[2] for p in partite}
-        for k, q in list(c["storico"].items()):
-            if not k.startswith(giorno + "|") or k in c["props"] or not q.get("id"):
-                continue
-            gk = k.split("|")[1]
-            if gk not in inizi or not (ora < inizi[gk] < ora + timedelta(hours=7)) or (c.get("rimasti") or 999) < 80:
-                continue
+    else:
+        # 1) totale e vincente di tutte le partite, ogni 3 ore, da 14 ore prima del primo via
+        future = [t for t in inizi.values() if ora < t < ora + timedelta(hours=14)]
+        ultimo = datetime.fromisoformat(c["t"]) if c.get("t") else None
+        if future and (ultimo is None or ora - ultimo > timedelta(hours=3) or any("lib" not in v for k, v in c["storico"].items() if k.startswith(giorno + "|"))) and disponibile(c, ora) >= 2:
             try:
-                c["props"][k], c["rimasti"] = props_evento(q["id"], chiave)
-                print("punti giocatori", gk, len(c["props"][k]), "giocatori; crediti rimasti:", c["rimasti"])
+                dati, c["rimasti"] = chiama(BASE + "odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey=" + chiave)
+                c["t"] = ora.isoformat()
+                for ev in dati:
+                    k, q = estrai(ev, info)
+                    if not k or k not in inizi or inizi[k] <= ora:
+                        continue  # già iniziata: resta l'ultima quota prima del via
+                    q["t"] = ora.isoformat()
+                    c["storico"][f"{giorno}|{k}"] = q
+                print("quote scaricate; crediti rimasti:", c["rimasti"])
             except Exception as e:
-                print("punti giocatori non scaricati", gk, e)
+                print("quote non scaricate:", e)
+        # 2) tempi e 3) punti dei giocatori: una volta per partita, nelle 7 ore prima del via, finché il budget lo permette
+        for nome_c, mercati, tipo, costo in (("tempi", "totals_h1,totals_h2", "tempi", 2), ("props", "player_points", "punti", 1)):
+            for k, q in list(c["storico"].items()):
+                gk = k.split("|")[-1]
+                if not k.startswith(giorno + "|") or k in c[nome_c] or not q.get("id") or gk not in inizi:
+                    continue
+                if not (ora < inizi[gk] < ora + timedelta(hours=7)) or disponibile(c, ora) < costo or (c["rimasti"] or 999) < 10:
+                    continue
+                try:
+                    c[nome_c][k], c["rimasti"] = mercato_evento(q["id"], chiave, mercati, tipo)
+                    print(nome_c, gk, len(c[nome_c][k]), "voci; crediti rimasti:", c["rimasti"])
+                except Exception as e:
+                    print(nome_c, "non scaricati", gk, e)
     json.dump(c, open(FILE, "w", encoding="utf-8"), ensure_ascii=False)
     return {k.split("|")[1]: v for k, v in c["storico"].items() if k.startswith(giorno + "|")}
+
+
+def _oggi(c, nome, giorno):
+    return {k.split("|")[1]: v for k, v in c.get(nome, {}).items() if k.startswith(giorno + "|")}
+
+
+def tempi(giorno):
+    return _oggi(carica(), "tempi", giorno)
+
+
+def props(giorno, nomi):
+    r = {}
+    for gk, v in _oggi(carica(), "props", giorno).items():
+        r[gk] = {n: e for n, e in v.items() if n in nomi}
+    return r

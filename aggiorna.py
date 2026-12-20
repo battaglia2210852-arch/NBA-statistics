@@ -291,10 +291,12 @@ try:
     import quote
     D["quote"] = quote.aggiorna(partite, D["info"], giorno)
     D["props"] = quote.props(giorno, {quote.nn(p["n"]) for p in D["players"]})
+    D["tempi"] = quote.tempi(giorno)
 except Exception as e:
     print("quote non lette:", e)
     D["quote"] = {}
     D["props"] = {}
+    D["tempi"] = {}
 
 try:
     import verifica
