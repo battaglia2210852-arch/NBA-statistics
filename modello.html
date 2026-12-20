@@ -203,6 +203,7 @@ function consigliate(){const c=[];
  for(const p of attivi()){if(p.min5<26)continue;
   for(const s in ST){const x=p[s];if((s==="points"&&x.m10<14)||(s==="rebounds"&&x.m10<6)||(s==="assists"&&x.m10<5)||(s==="threes"&&x.tpa<5.5))continue;
    const r=stima(p,s),n=Math.max(1,Math.round(x.m10)),po=r.P(n),sopra=po>=.5,pr=sopra?po:1-po;
+   if(!sopra&&s==="points")continue;
    if(pr<.57||pr>.72)continue;c.push({p,s,n,pr,sopra,r})}}
  c.sort((a,b)=>b.pr-a.pr);const viste={},nomi={},versi={};
  return c.filter(x=>{const k=gioco(x.p).id;if(nomi[x.p.id]||(viste[k]||0)>=2||(versi[x.sopra]||0)>=5)return false;viste[k]=(viste[k]||0)+1;versi[x.sopra]=(versi[x.sopra]||0)+1;nomi[x.p.id]=1;return true}).slice(0,8)}
