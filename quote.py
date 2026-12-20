@@ -23,7 +23,7 @@ def carica():
         c = json.load(open(FILE, encoding="utf-8"))
     except Exception:
         c = {}
-    for k, v in (("t", None), ("rimasti", None), ("storico", {}), ("props", {}), ("tempi", {}), ("inizio", {})):
+    for k, v in (("t", None), ("rimasti", None), ("storico", {}), ("props", {}), ("tempi", {}), ("alt", {}), ("inizio", {})):
         c.setdefault(k, v)
     return c
 
@@ -82,8 +82,12 @@ def mercato_evento(eid, chiave, mercati, tipo):
         for m in b.get("markets", []):
             per = {}
             for o in m["outcomes"]:
-                per.setdefault(o.get("description") or "", {})[o["name"]] = o
-            for nome, x in per.items():
+                per.setdefault((o.get("description") or "", o.get("point")), {})[o["name"]] = o
+            for (nome, pt), x in per.items():
+                if tipo == "alt":
+                    if m["key"] == "alternate_totals" and ("Over" in x or "Under" in x):
+                        out.setdefault("alt", []).append({"b": b["title"], "l": pt, "o": x["Over"]["price"] if "Over" in x else None, "u": x["Under"]["price"] if "Under" in x else None})
+                    continue
                 if "Over" not in x or "Under" not in x:
                     continue
                 riga = {"b": b["title"], "l": x["Over"]["point"], "o": x["Over"]["price"], "u": x["Under"]["price"]}
@@ -133,7 +137,7 @@ def aggiorna(partite, info, giorno):
             except Exception as e:
                 print("quote non scaricate:", e)
         # 2) tempi e 3) punti dei giocatori: una volta per partita, nelle 7 ore prima del via, finché il budget lo permette
-        for nome_c, mercati, tipo, costo in (("tempi", "totals_h1,totals_h2", "tempi", 2), ("props", "player_points", "punti", 1)):
+        for nome_c, mercati, tipo, costo in (("alt", "alternate_totals", "alt", 1), ("tempi", "totals_h1,totals_h2", "tempi", 2), ("props", "player_points", "punti", 1)):
             for k, q in list(c["storico"].items()):
                 gk = k.split("|")[-1]
                 if not k.startswith(giorno + "|") or k in c[nome_c] or not q.get("id") or gk not in inizi:
@@ -155,6 +159,10 @@ def _oggi(c, nome, giorno):
 
 def tempi(giorno):
     return _oggi(carica(), "tempi", giorno)
+
+
+def alt(giorno):
+    return {k: v.get("alt", []) for k, v in _oggi(carica(), "alt", giorno).items()}
 
 
 def props(giorno, nomi):
