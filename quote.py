@@ -66,7 +66,7 @@ def estrai(ev, info):
         return None, None
     per = {x["k"]: x for x in lib}
     rif = next((per[k] for k in PREF if k in per), lib[0])
-    r = {"id": ev["id"], "b": rif["b"], "n": len(lib), "lib": lib[:14]}
+    r = {"id": ev["id"], "b": rif["b"], "n": len(lib), "lib": lib, "v": 2}
     if "qh" in rif:
         r["qh"], r["qa"], r["ph"] = rif["qh"], rif["qa"], round(_devig(rif["qh"], rif["qa"]), 4)
     if "l" in rif:
@@ -119,7 +119,7 @@ def aggiorna(partite, info, giorno):
         # 1) totale e vincente di tutte le partite, ogni 3 ore, da 14 ore prima del primo via
         future = [t for t in inizi.values() if ora < t < ora + timedelta(hours=14)]
         ultimo = datetime.fromisoformat(c["t"]) if c.get("t") else None
-        if future and (ultimo is None or ora - ultimo > timedelta(hours=3) or any("lib" not in v for k, v in c["storico"].items() if k.startswith(giorno + "|"))) and disponibile(c, ora) >= 2:
+        if future and (ultimo is None or ora - ultimo > timedelta(hours=3) or any(v.get("v") != 2 for k, v in c["storico"].items() if k.startswith(giorno + "|"))) and disponibile(c, ora) >= 2:
             try:
                 dati, c["rimasti"] = chiama(BASE + "odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey=" + chiave)
                 c["t"] = ora.isoformat()

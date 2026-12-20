@@ -175,7 +175,8 @@ function ragioni(a,h){const o=[],I=D.info,n=D.lega.n;
  for(const t of [h,a]){const f=assenti(t).sort((x,y)=>y.points.ass-x.points.ass);if(f.length)o.push(["giu",nome(t)+" senza "+f.slice(0,3).map(x=>x.n+" ("+it(x.points.ass)+" punti)").join(", ")+"."])}
  for(const t of [h,a])if(I[t].b2b)o.push(["giu",nome(t)+" gioca per la seconda sera di fila."]);
  return o}
-const libTot=id=>(((D.quote||{})[id]||{}).lib||[]).filter(x=>x.l!=null);
+const itFirst=(a,b)=>/\(IT\)/.test(b.b)-/\(IT\)/.test(a.b);
+const libTot=id=>(((D.quote||{})[id]||{}).lib||[]).filter(x=>x.l!=null).sort(itFirst);
 const modaLinea=(arr,rif)=>{if(!arr.length)return null;const c={};arr.forEach(x=>c[x.l]=(c[x.l]||0)+1);return +Object.keys(c).sort((a,b)=>c[b]-c[a]||(+b===rif)-(+a===rif))[0]};
 const migliore=(arr,f)=>arr.reduce((m,x)=>!m||x[f]>m[f]?x:m,null);
 const infoQ=(pr,x,f)=>x?["Quota reale più alta: "+it(x[f],2)+" ("+x.b+") → valore "+segno(100*(pr*x[f]-1),0)+"%",pr*x[f]-1>0?"ok":"no"]:null;
@@ -198,10 +199,10 @@ function partita(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]=
 function cardMercato(id,r,pc){const q=(D.quote||{})[id];if(!q||!q.lib)return"";
  const c=el("div","card",el("h3","","Quote reali dei bookmaker"),el("p","mut","Quote vere trovate sui siti, non Sisal. Sotto il valore secondo la nostra stima. Controlla poi la quota di Sisal."));
  const t=el("table","zt pt");t.innerHTML="<tr><th>Sito</th><th>Linea</th><th>Over</th><th>Under</th></tr>";
- for(const x of q.lib.filter(x=>x.l!=null)){const tr=t.insertRow(),po=1-fi((x.l-r.t)/D.team.st);tr.insertCell().textContent=x.b;tr.insertCell().textContent=it(x.l);
+ for(const x of q.lib.filter(x=>x.l!=null).sort(itFirst)){const tr=t.insertRow(),po=1-fi((x.l-r.t)/D.team.st);tr.insertCell().textContent=x.b;tr.insertCell().textContent=it(x.l);
   for(const[qq,p]of[[x.qo,po],[x.qu,1-po]]){const k=tr.insertCell(),v=p*qq-1;k.innerHTML="<b></b><small></small>";k.firstChild.textContent=it(qq,2);k.lastChild.textContent="valore "+segno(100*v,0)+"%";k.lastChild.className=v>0?"ok":"no"}}
  const u=el("table","zt pt");u.innerHTML="<tr><th>Sito</th><th>1</th><th>2</th></tr>";
- for(const x of q.lib.filter(x=>x.qh)){const tr=u.insertRow();tr.insertCell().textContent=x.b;
+ for(const x of q.lib.filter(x=>x.qh).sort(itFirst)){const tr=u.insertRow();tr.insertCell().textContent=x.b;
   for(const[qq,p]of[[x.qh,pc],[x.qa,1-pc]]){const k=tr.insertCell(),v=p*qq-1;k.innerHTML="<b></b><small></small>";k.firstChild.textContent=it(qq,2);k.lastChild.textContent="valore "+segno(100*v,0)+"%";k.lastChild.className=v>0?"ok":"no"}}
  c.append(el("h3","","Punti totali"),el("div","ovx",t),el("h3","","Vincente"),el("div","ovx",u));return c}
 function conti(a,h,r){const T=D.team,c=T.t,I=D.info,base=c["(Intercept)"]+c.somma*(T.off[h]+T.def[h]+T.off[a]+T.def[a]),somma=t=>assenti(t).reduce((v,o)=>v+o.points.ass,0);
