@@ -313,7 +313,7 @@ function vociMercato(){const V=[];
  for(const p of attivi()){if(p.min5<18||!p.points||p.points.m10<8)continue;const e=mercPunti(p);if(!e)continue;
   const R=righeMerc(p,e).sort((a,b)=>b.evO-a.evO)[0];if(R)V.push({tipo:"gioc",t:p.n,sub:gioco(p).id+" · Over "+it(R.l)+" punti a "+it(R.o,2)+" ("+R.b+")",gid:gioco(p).id,p:R.po,ev:R.evO,q:R.o,giocatore:p.n,stat:"Over "+it(R.l)+" punti",go:()=>apri(p,"points",R.n)})}
  D.games.forEach(([a,h],i)=>{const id=a+" @ "+h,r=squadre(a,h),pc=fi(r.m/D.team.sm),L=lineeGara(id),go=()=>{subM="det";avanti({m:i})},q=(D.quote||{})[id]||{lib:[]},
-  tm=(txt,p,x,f,stat)=>{if(x)V.push({tipo:"gara",gid:id,t:id,sub:txt+" a "+it(x[f],2)+" ("+x.b+")",p,ev:p*x[f]-1,q:x[f],giocatore:id,stat:stat||txt,go})};
+  tm=(txt,p,x,f,stat)=>{if(x)V.push({tipo:/tempo/.test(txt)?"tempo":"gara",gid:id,t:id,sub:txt+" a "+it(x[f],2)+" ("+x.b+")",p,ev:p*x[f]-1,q:x[f],giocatore:id,stat:stat||txt,go})};
   for(const l of [...new Set(L.map(x=>x.l))]){const po=1-fi((l-r.t)/D.team.st);tm("Over "+it(l),po,migliore(L.filter(x=>x.l===l),"qo"),"qo");tm("Under "+it(l),1-po,migliore(L.filter(x=>x.l===l),"qu"),"qu")}
   tm("Vince "+h,pc,migliore(q.lib.filter(x=>x.qh),"qh"),"qh","1 (vince "+h+")");tm("Vince "+a,1-pc,migliore(q.lib.filter(x=>x.qa),"qa"),"qa","2 (vince "+a+")");
   const T=(D.tempi||{})[id]||{};[["h1","1° tempo",(QS[0]+QS[1])*r.t],["h2","2° tempo",(QS[2]+QS[3])*r.t]].forEach(([k,n,mu])=>{const A=T[k]||[];for(const l of [...new Set(A.map(x=>x.l))]){const po=1-fi((l-mu)/12.5);tm("Over "+it(l)+" "+n,po,migliore(A.filter(x=>x.l===l),"o"),"o");tm("Under "+it(l)+" "+n,1-po,migliore(A.filter(x=>x.l===l),"u"),"u")}})});
@@ -348,11 +348,15 @@ function vEventi(){const l=consigliate(),T=vociMercato(),n=Object.keys(D.quote||
  if(evBanda==="banda")base=base.filter(x=>x.p>=BANDA[0]&&x.p<=BANDA[1]);
  const unoPerGara=L=>{const m={};for(const x of L)if(!m[x.gid]||x.p>m[x.gid].p)m[x.gid]=x;return Object.values(m).sort((a,b)=>b.p-a.p)},pos=unoPerGara(base.filter(x=>x.ev<=.1)),anom=unoPerGara(base.filter(x=>x.ev>.1));
  const out=[el("h2","","Eventi favorevoli"),el("p","mut","Per ogni partita, l'evento a favore con la probabilità più alta: la quota reale trovata sui siti paga più del rischio secondo la nostra stima (valore tra 0 e 10%). Verifica sempre la tua quota prima di giocare.")];
- out.push(el("div","flt",seg([["tutti","Tutti"],["gara","Partita"],["gioc","Giocatori"]],evTipo,v=>{evTipo=v;draw()}),seg([["tutte","Tutte le probabilità"],["banda","Fascia 68–74%"]],evBanda,v=>{evBanda=v;draw()})));
+ out.push(el("div","flt",seg([["tutti","Tutti"],["gara","Partita"],["tempo","1°/2° tempo"],["gioc","Giocatori"]],evTipo,v=>{evTipo=v;draw()}),seg([["tutte","Tutte le probabilità"],["banda","Fascia 68–74%"]],evBanda,v=>{evBanda=v;draw()})));
  if(!n)out.push(el("div","alert","Quote di mercato non ancora disponibili: arrivano poche ore prima delle partite."));
  else{const c=el("div","card",el("div","sez0",el("h3","","Valore positivo"),el("span","mut",pos.length+(pos.length===1?" partita":" partite"))));
   if(pos.length)c.append(...pos.slice(0,40).map(rigaEvento));else c.append(el("p","mut","Nessun evento favorevole con questi filtri. Le quote si aggiornano ogni 3 ore."));out.push(c);
   if(anom.length)out.push(el("details","card",el("summary","","Valore oltre il 10%: da ricontrollare ("+anom.length+")"),el("p","mut","Quando la quota batte la nostra stima di oltre il 10% quasi sempre la stima non vede qualcosa che il mercato sa (assenze, quintetti, linea diversa). Non sono consigliate."),...anom.slice(0,30).map(rigaEvento)))}
+ if(n){const H=T.filter(x=>x.tipo==="tempo"&&/1° tempo/.test(x.sub)&&x.p>=.4&&x.p<=.9),c1=el("div","card",el("h3","","1° tempo: Over/Under"),el("p","mut","Tutte le linee del 1° tempo trovate sui siti, con la nostra probabilità e il valore sulla quota migliore. Stima del 1° tempo più approssimata del totale: usa con prudenza."));
+  if(!H.length)c1.append(el("p","mut","Le quote del 1° tempo arrivano nelle ultime 7 ore prima della palla a due."));
+  else{const per={};H.sort((a,b)=>b.ev-a.ev).forEach(x=>(per[x.gid]=per[x.gid]||[]).push(x));for(const g in per)c1.append(el("div","mut",g),...per[g].slice(0,4).map(rigaEvento))}
+  out.push(c1)}
  const bd=el("div","card",el("h3","","Totale partita: linee al 68–74%"),el("p","mut","Tutte le linee del totale dove la nostra probabilità è nella fascia 68–74%, con la quota più alta trovata."));
  if(n){D.games.forEach(([a,h],i)=>bd.append(bloccoBanda(a+" @ "+h,squadre(a,h),i)));out.push(bd)}
  const d=el("details","card",el("summary","","Alta probabilità, senza quota di mercato ("+l.length+")"),el("p","mut","Non sappiamo se la quota paga abbastanza: confrontala tu con Sisal."),...(l.length?[el("div","grid",...l.map(x=>scheda(x.p,x.s,x.n,x.pr,x.sopra,perche(x.p,x.s,x.r).slice(0,3))))]:[]));
