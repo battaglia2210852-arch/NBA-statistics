@@ -288,6 +288,13 @@ def arbitri_stasera():
 D["arbitri"], D["arbstat"] = arbitri_stasera()
 
 try:
+    import quote
+    D["quote"] = quote.aggiorna(partite, D["info"], giorno)
+except Exception as e:
+    print("quote non lette:", e)
+    D["quote"] = {}
+
+try:
     import verifica
     D["verifica"] = verifica.calcola()
 except Exception as e:

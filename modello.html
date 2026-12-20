@@ -185,12 +185,21 @@ function partita(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]=
  const un=lato("un"+id,()=>"Under "+it(linea()),()=>1-pOver(),null,()=>({giocatore:id,stat:"Under "+it(linea()),avv:"",min:""}));
  const campoLinea=campo("es. "+it(Math.floor(r.t)+.5),g.lg,v=>{g.lg=v;ricorda();ov.agg();un.agg()},"Linea che vuoi giocare");
  const fav=r.m>0?h:a;
-  return[el("div","card",el("h3","","Chi vince · inclusi supplementari"),
+  return[cardMercato(id,r,pc),el("div","card",el("h3","","Chi vince · inclusi supplementari"),
    el("p","mut","Il modello vede "+nome(fav)+" avanti di "+it(Math.abs(r.m))+" punti."),el("div","duo",q1.node,q2.node)),
   el("div","card",el("h3","","Punti totali"),el("div","vs",el("span"),el("div","",el("div","mut","Previsti dal modello"),el("div","big",it(r.t))),el("span")),
    el("label","","Linea che vuoi giocare"),campoLinea,el("p"),el("div","duo",ov.node,un.node),
    ...margine(r.t,D.team.st),el("p","mut","Punti per squadra: "+nome(a)+" "+it((r.t-r.m)/2,0)+" ±"+it(Math.hypot(D.team.st,D.team.sm)/2,0)+", "+nome(h)+" "+it((r.t+r.m)/2,0)+" ±"+it(Math.hypot(D.team.st,D.team.sm)/2,0)+". La differenza tra le due non è mai una certezza: scarto atteso ±"+it(D.team.sm,0)+"."),
    el("h3","","Come si arriva a "+it(r.t)),conti(a,h,r),el("h3","","Contesto"),elenco(ragioni(a,h)))]}
+function cardMercato(id,r,pc){const q=(D.quote||{})[id];if(!q)return"";
+ const c=el("div","card",el("h3","","Mercato e noi"),el("p","mut","Quota di riferimento di "+q.b+" (probabilità senza il margine del banco). Non è Sisal: serve a capire se la nostra stima è in linea con il mercato."));
+ const t=el("table","zt");t.innerHTML="<tr><th></th><th>Mercato</th><th>Noi</th></tr>";
+ const riga=(n,m,x)=>{const tr=t.insertRow();tr.insertCell().textContent=n;tr.insertCell().textContent=m;tr.insertCell().textContent=x};
+ if(q.linea!=null){const po=1-fi((q.linea-r.t)/D.team.st);riga("Totale","linea "+it(q.linea)+" · Over "+pct(q.po),"stima "+it(r.t)+" · Over "+pct(po))}
+ if(q.ph!=null)riga("Vince "+nome(id.split(" @ ")[1]),pct(q.ph),pct(pc));
+ c.append(t);
+ if(q.linea!=null){const d=Math.abs(r.t-q.linea);c.append(el("p",d<=3?"ok":d<=6?"mut":"no",d<=3?"Totale in linea con il mercato (scarto "+it(d,1)+" punti).":d<=6?"Scarto di "+it(d,1)+" punti dal mercato: differenza normale.":"Scarto di "+it(d,1)+" punti dal mercato: grande. Il mercato può sapere di assenze o notizie che non vediamo: controlla prima di fidarti della nostra stima."))}
+ return c}
 function conti(a,h,r){const T=D.team,c=T.t,I=D.info,base=c["(Intercept)"]+c.somma*(T.off[h]+T.def[h]+T.off[a]+T.def[a]),somma=t=>assenti(t).reduce((v,o)=>v+o.points.ass,0);
  const ass=c.ass_points*somma(h)+c.ass_points_o*somma(a),sera=c.bh*(I[h].b2b?1:0)+c.bw*(I[a].b2b?1:0);
  const voci=[["","Partite dei "+nome(h)+" in stagione: "+it(I[h].pf+I[h].ps)+" punti totali di media. Dei "+nome(a)+": "+it(I[a].pf+I[a].ps)+"."],
@@ -511,6 +520,9 @@ function tabellaFasce(f){if(!f||!f.length)return el("p","mut","Ancora pochi dati
  for(const x of f){const r=t.insertRow(),d=x.obs-x.pred;r.insertCell().textContent=it(x.pred,0)+"% (fascia "+x.lo+"–"+x.hi+")";const c=r.insertCell();c.textContent=it(x.obs,0)+"%";c.style.fontWeight="800";c.className=Math.abs(d)<=4?"ok":Math.abs(d)<=9?"att":"no";r.insertCell().textContent=x.n;
   const b=r.insertCell();b.style.width="70px";const w=el("div","");w.style.cssText="height:6px;border-radius:6px;background:var(--soft);position:relative";const q=el("div","");q.style.cssText="position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--acc);width:"+Math.min(100,x.obs)+"%";const m=el("div","");m.style.cssText="position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--warn);left:"+Math.min(100,x.pred)+"%";w.append(q,m);b.append(w)}return t}
 function rigaErr(nome,o,unita){if(!o||!o.n)return[nome,"–","–","–"];return[nome,o.n,it(o.mae,1),segno(o.bias,1)]}
+function vVerMer(V){const m=V&&V.mercato;if(!m||!m.n)return null;
+ return el("div","card",el("h3","","Noi contro il mercato"),el("p","mut","Sulle partite con la quota di riferimento salvata prima del via ("+m.n+")."),
+  el("table","zt",...[["","Errore sul totale"],["Mercato",it(m.mae_mer,1)+" punti"],["Noi",it(m.mae_noi,1)+" punti"],["Scarto tra noi e mercato",it(m.diff,1)+" punti"],["Totale dalla stessa parte della linea",m.lato+" su "+m.n],["Vincente indovinato (noi / mercato)",m.vinc_n?m.vinc_noi+" / "+m.vinc_mer+" su "+m.vinc_n:"–"]].map(([x,y])=>{const r=el("tr","",el("td","",x),el("td","",y));return r})))}
 function vVerGen(){const V=D.verifica;
  if(!V||!V.giorni||!V.giorni.length)return[el("h2","","Verifica del modello"),el("div","alert","Ancora nessun dato: le previsioni vengono archiviate ogni giorno prima dell'inizio delle partite e confrontate con i risultati il giorno dopo.")];
  const np=V.giorni.reduce((t,g)=>t+g.partite,0),ng=V.gioc.points.n,out=[el("h2","","Statistiche generali"),el("p","mut","Tutti i giorni insieme: ogni giorno salviamo le previsioni prima della palla a due, non solo quelle che giochi tu, e le confrontiamo con ciò che è successo.")];
@@ -602,7 +614,7 @@ function vVerifica(){const V=D.verifica;
  out.push(vVerMie(V),vVerCons(day,V));
  const l=el("div","card",el("h3","","Le partite del "+ddmm(day.giorno)),el("p","mut","Tocca una partita per vedere stima e dati reali, giocatore per giocatore."));
  for(const p of P){const ok=(p.ph>.5)===(p.mr>0),b=el("button","gb",el("span","",el("b","",p.a+" @ "+p.h),el("div","mut",p.pa+"–"+p.pc+" · totale "+p.tr+" (stima "+it(p.tp,0)+")")),el("span",ok?"ok":"no",(ok?"✓ ":"✗ ")+"vincente"));b.onclick=()=>{verGara=p.a+" @ "+p.h;draw();scrollTo(0,0)};l.append(b)}
- out.push(l,...vVerGen());return out}
+ out.push(l,vVerMer(V),...vVerGen());return out}
 function vReg2(){const c=el("div","");return[seg([["reg","Le mie giocate"],["serie","Serie"]],regSub,v=>{regSub=v;draw()}),...(regSub==="reg"?vReg():vSerie())]}
 let regSub="reg";
 const VISTE={gare:["gare","Partite",vLista],consigli:["consigli","Consigli",vConsigli],ass:["ass","Chiedi",vAss],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Registro",vReg2]};

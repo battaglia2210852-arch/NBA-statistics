@@ -217,6 +217,21 @@ def fasce(eventi, passi=(50, 55, 60, 65, 70, 75, 80, 85)):
     return out
 
 
+def mercato(partite):
+    """Noi contro il mercato sulle partite con la quota di riferimento salvata prima della palla a due."""
+    P = [p for p in partite if p.get("mk") and p["mk"].get("linea") is not None]
+    if not P:
+        return {"n": 0}
+    noi = [abs(p["tp"] - p["tr"]) for p in P]
+    mer = [abs(p["mk"]["linea"] - p["tr"]) for p in P]
+    dif = [abs(p["tp"] - p["mk"]["linea"]) for p in P]
+    # stessa parte della linea (sopra/sotto) del totale reale?
+    stessa = sum((p["tp"] > p["mk"]["linea"]) == (p["tr"] > p["mk"]["linea"]) for p in P)
+    mw = [p for p in P if p["mk"].get("ph") is not None]
+    return {"n": len(P), "mae_noi": round(sum(noi) / len(P), 2), "mae_mer": round(sum(mer) / len(P), 2), "diff": round(sum(dif) / len(P), 2),
+            "lato": stessa, "vinc_n": len(mw), "vinc_noi": sum((p["ph"] > .5) == (p["mr"] > 0) for p in mw), "vinc_mer": sum((p["mk"]["ph"] > .5) == (p["mr"] > 0) for p in mw)}
+
+
 def calcola(oggi=None):
     files = sorted(glob.glob(f"{DIR}/*.json.gz"))
     if not files:
@@ -237,6 +252,10 @@ def calcola(oggi=None):
     cal_linea = []
     cons = []
     giorni, partite, recenti = [], [], []
+    try:
+        QS_ = json.load(open("quote.json", encoding="utf-8")).get("storico", {})
+    except Exception:
+        QS_ = {}
     for f in files:
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             sn = json.load(fh)
@@ -288,7 +307,7 @@ def calcola(oggi=None):
                                       "pa": pa, "pc": ph, "q": qp, "qp": [round(x * g["tot"], 1) for x in sn["QS"]],
                                       "fp": g.get("fou"), "fr": R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"],
                                       "lp": g.get("fta"), "lr": R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"], "g": []}
-            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp})
+            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp, "mk": QS_.get(f"{giorno}|{g['a']} @ {g['h']}")})
         for r in sn["players"]:
             gid = trov.get((next((g["a"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None), next((g["h"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)))
             if not gid:
@@ -361,6 +380,7 @@ def calcola(oggi=None):
         "cal": {k: fasce(v) for k, v in cal.items()}, "cal_linea": fasce(cal_linea),
         "cons": {"n": len(cons), "ok": sum(1 for c in cons if c["ok"]), "pred": round(100 * sum(c["pr"] for c in cons) / max(1, len(cons)), 1), "voci": cons[-80:]},
         "recenti": recenti[-3:],
+        "mercato": mercato(partite),
     }
 
 
