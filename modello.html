@@ -151,6 +151,9 @@ details.card summary{cursor:pointer;font-weight:600}
 .gb,.vsr{border-top-color:var(--line)}
 .alert{border-radius:8px}
 @media(min-width:980px){nav{background:#0c0e12;padding-top:70px}nav button{border-radius:8px}nav button[aria-pressed=true]{background:#5b9cff14}nav button[aria-pressed=true] i{background:none}}
+
+.bk{width:auto!important;height:32px!important;border-radius:8px!important;padding:0 12px 0 8px!important;display:flex;align-items:center;gap:3px;font:550 12.5px Inter,system-ui!important;background:transparent!important;color:var(--mut)!important;border:1px solid var(--line)!important}
+.bk:hover{color:var(--fg)!important;border-color:#3a4252!important}.bk svg{display:block}
 </style>
 <header><div class="w" id="top"><h1>Previsioni <b>NBA</b></h1><div id="agg"></div></div></header>
 <main class="w"><div id="old" class="alert" hidden></div><div id="view"></div>
@@ -308,9 +311,9 @@ function cardMercP(p){const e=mercPunti(p);if(!e)return null;const R=righeMerc(p
  return el("div","card",el("h3","","Quote di mercato · punti"),el("div","ovx",t),el("p","mut","Siti esteri (non Sisal). Il valore è la nostra probabilità per la quota meno 1: positivo se, secondo noi, la quota paga più del rischio. Sull'Under è solo un'informazione."))}
 function vociMercato(){const V=[];
  for(const p of attivi()){if(p.min5<18||!p.points||p.points.m10<8)continue;const e=mercPunti(p);if(!e)continue;
-  const R=righeMerc(p,e).sort((a,b)=>b.evO-a.evO)[0];if(R)V.push({tipo:"gioc",t:p.n,sub:gioco(p).id+" · Over "+it(R.l)+" punti a "+it(R.o,2)+" ("+R.b+")",p:R.po,ev:R.evO,q:R.o,giocatore:p.n,stat:"Over "+it(R.l)+" punti",go:()=>apri(p,"points",R.n)})}
+  const R=righeMerc(p,e).sort((a,b)=>b.evO-a.evO)[0];if(R)V.push({tipo:"gioc",t:p.n,sub:gioco(p).id+" · Over "+it(R.l)+" punti a "+it(R.o,2)+" ("+R.b+")",gid:gioco(p).id,p:R.po,ev:R.evO,q:R.o,giocatore:p.n,stat:"Over "+it(R.l)+" punti",go:()=>apri(p,"points",R.n)})}
  D.games.forEach(([a,h],i)=>{const id=a+" @ "+h,r=squadre(a,h),pc=fi(r.m/D.team.sm),L=lineeGara(id),go=()=>{subM="det";avanti({m:i})},q=(D.quote||{})[id]||{lib:[]},
-  tm=(txt,p,x,f,stat)=>{if(x)V.push({tipo:"gara",t:id,sub:txt+" a "+it(x[f],2)+" ("+x.b+")",p,ev:p*x[f]-1,q:x[f],giocatore:id,stat:stat||txt,go})};
+  tm=(txt,p,x,f,stat)=>{if(x)V.push({tipo:"gara",gid:id,t:id,sub:txt+" a "+it(x[f],2)+" ("+x.b+")",p,ev:p*x[f]-1,q:x[f],giocatore:id,stat:stat||txt,go})};
   for(const l of [...new Set(L.map(x=>x.l))]){const po=1-fi((l-r.t)/D.team.st);tm("Over "+it(l),po,migliore(L.filter(x=>x.l===l),"qo"),"qo");tm("Under "+it(l),1-po,migliore(L.filter(x=>x.l===l),"qu"),"qu")}
   tm("Vince "+h,pc,migliore(q.lib.filter(x=>x.qh),"qh"),"qh","1 (vince "+h+")");tm("Vince "+a,1-pc,migliore(q.lib.filter(x=>x.qa),"qa"),"qa","2 (vince "+a+")");
   const T=(D.tempi||{})[id]||{};[["h1","1° tempo",(QS[0]+QS[1])*r.t],["h2","2° tempo",(QS[2]+QS[3])*r.t]].forEach(([k,n,mu])=>{const A=T[k]||[];for(const l of [...new Set(A.map(x=>x.l))]){const po=1-fi((l-mu)/12.5);tm("Over "+it(l)+" "+n,po,migliore(A.filter(x=>x.l===l),"o"),"o");tm("Under "+it(l)+" "+n,1-po,migliore(A.filter(x=>x.l===l),"u"),"u")}})});
@@ -343,11 +346,11 @@ function vEventi(){const l=consigliate(),T=vociMercato(),n=Object.keys(D.quote||
  let base=T.filter(x=>x.ev>0&&x.p>=.4&&x.p<=.85);
  if(evTipo!=="tutti")base=base.filter(x=>x.tipo===evTipo);
  if(evBanda==="banda")base=base.filter(x=>x.p>=BANDA[0]&&x.p<=BANDA[1]);
- const pos=base.filter(x=>x.ev<=.1).sort((a,b)=>b.ev-a.ev),anom=base.filter(x=>x.ev>.1).sort((a,b)=>b.ev-a.ev);
- const out=[el("h2","","Eventi favorevoli"),el("p","mut","Giocate dove la quota reale trovata sui siti paga più del rischio secondo la nostra stima. Valore = probabilità × quota − 1, tra 0 e 10%. Verifica sempre la tua quota prima di giocare.")];
+ const unoPerGara=L=>{const m={};for(const x of L)if(!m[x.gid]||x.p>m[x.gid].p)m[x.gid]=x;return Object.values(m).sort((a,b)=>b.p-a.p)},pos=unoPerGara(base.filter(x=>x.ev<=.1)),anom=unoPerGara(base.filter(x=>x.ev>.1));
+ const out=[el("h2","","Eventi favorevoli"),el("p","mut","Per ogni partita, l'evento a favore con la probabilità più alta: la quota reale trovata sui siti paga più del rischio secondo la nostra stima (valore tra 0 e 10%). Verifica sempre la tua quota prima di giocare.")];
  out.push(el("div","flt",seg([["tutti","Tutti"],["gara","Partita"],["gioc","Giocatori"]],evTipo,v=>{evTipo=v;draw()}),seg([["tutte","Tutte le probabilità"],["banda","Fascia 68–74%"]],evBanda,v=>{evBanda=v;draw()})));
  if(!n)out.push(el("div","alert","Quote di mercato non ancora disponibili: arrivano poche ore prima delle partite."));
- else{const c=el("div","card",el("div","sez0",el("h3","","Valore positivo"),el("span","mut",pos.length+" eventi")));
+ else{const c=el("div","card",el("div","sez0",el("h3","","Valore positivo"),el("span","mut",pos.length+(pos.length===1?" partita":" partite"))));
   if(pos.length)c.append(...pos.slice(0,40).map(rigaEvento));else c.append(el("p","mut","Nessun evento favorevole con questi filtri. Le quote si aggiornano ogni 3 ore."));out.push(c);
   if(anom.length)out.push(el("details","card",el("summary","","Valore oltre il 10%: da ricontrollare ("+anom.length+")"),el("p","mut","Quando la quota batte la nostra stima di oltre il 10% quasi sempre la stima non vede qualcosa che il mercato sa (assenze, quintetti, linea diversa). Non sono consigliate."),...anom.slice(0,30).map(rigaEvento)))}
  const bd=el("div","card",el("h3","","Totale partita: linee al 68–74%"),el("p","mut","Tutte le linee del totale dove la nostra probabilità è nella fascia 68–74%, con la quota più alta trovata."));
@@ -775,7 +778,9 @@ const eur=(v,d=2)=>it(v,d)+" €",eurS=v=>segno(v,2)+" €",stk=x=>+(x.stake??pf
 function valutaReg(x){const V=D.verifica;if(!V||!V.recenti)return null;for(const d of V.recenti.filter(d=>d.giorno===x.data)){const v=valutaGioc(x,d.partite);if(v)return v}return null}
 function liquida(){let n=0;for(const x of reg){if(x.esito!=="")continue;const v=valutaReg(x);if(!v)continue;if(v.ok===null){x.esito="N";n++}else if(+x.quota>1){x.esito=v.ok?"1":"0";n++}}if(n)save("reg",reg)}
 const plx=x=>x.esito==="1"?stk(x)*(+x.quota-1):x.esito==="0"?-stk(x):0;
-function saldoPf(){const dep=pf.mov.reduce((t,m)=>t+(m.tipo==="deposito"?m.imp:-m.imp),0),pl=reg.reduce((t,x)=>t+plx(x),0),ing=reg.filter(x=>x.esito==="").reduce((t,x)=>t+stk(x),0);return{dep,pl,cap:dep+pl,ing,disp:dep+pl-ing}}
+function saldoPf(){const dep=pf.mov.reduce((t,m)=>t+(m.tipo==="deposito"?m.imp:-m.imp),0),pl=reg.reduce((t,x)=>t+plx(x),0),ing=reg.filter(x=>x.esito==="").reduce((t,x)=>t+stk(x),0);return{dep,pl,ing,cap:dep+pl-ing,pat:dep+pl}}
+const aperti=new Set(),tieni=(k,d)=>{d.open=aperti.has(k);d.ontoggle=()=>{d.open?aperti.add(k):aperti.delete(k)};return d};
+const campoC=(ph,val,f,aria)=>{const i=campo(ph,val,()=>{},aria);i.oninput=null;i.onchange=()=>{f(i.value.replace(",","."));draw()};return i};
 function curva(punti){const W=340,H=120,P=8;if(punti.length<2)return el("p","mut","La curva appare dopo la prima giornata chiusa.");
  const ys=punti.map(p=>p.v),mn=Math.min(0,...ys),mx=Math.max(0,...ys),sp=mx-mn||1,x=i=>P+(W-2*P)*i/(punti.length-1),y=v=>H-P-(H-2*P)*(v-mn)/sp;
  const svg=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",role:"img","aria-label":"Utile cumulato"});
@@ -784,14 +789,14 @@ function curva(punti){const W=340,H=120,P=8;if(punti.length<2)return el("p","mut
  return el("div","chart",svg)}
 function vPortafoglio(){liquida();const S=saldoPf(),chiuse=reg.filter(x=>x.esito==="1"||x.esito==="0"),vinte=chiuse.filter(x=>x.esito==="1").length,puntato=chiuse.reduce((t,x)=>t+stk(x),0),roi=puntato?S.pl/puntato:0,att=chiuse.reduce((t,x)=>t+(+x.p||0),0);
  const kp=(t,v,c)=>el("div","",el("span","",t),el("b",c||"",v));
- const out=[el("h2","","Portafoglio"),el("p","mut","Capitale, giocate e risultati. Le giocate registrate si chiudono da sole il giorno dopo, appena abbiamo il risultato.")];
- out.push(el("div","kp",kp("Capitale",eur(S.cap)),kp("Utile netto",eurS(S.pl),S.pl>0?"ok":S.pl<0?"no":""),kp("ROI",chiuse.length?segno(100*roi,1)+"%":"–",roi>0?"ok":roi<0?"no":""),kp("In gioco",eur(S.ing))));
+ const out=[el("h2","","Portafoglio"),el("p","mut","Capitale, giocate e risultati. Le giocate si chiudono da sole il giorno dopo, appena abbiamo il risultato. Tocca una giocata per correggere quota, puntata o esito: tutto si ricalcola.")];
+ out.push(el("div","kp",kp("Capitale",eur(S.cap)),kp("In gioco",eur(S.ing)),kp("Utile netto",eurS(S.pl),S.pl>0?"ok":S.pl<0?"no":""),kp("ROI",chiuse.length?segno(100*roi,1)+"%":"–",roi>0?"ok":roi<0?"no":"")),el("p","mut","Patrimonio totale (capitale + giocate in corso): "+eur(S.pat)+". Quando registri una giocata la puntata esce subito dal capitale; se vince rientra con la vincita."));
  // cassa
  const imp=campo("Importo €","",()=>{},"Importo in euro"),pst=campo("Puntata",String(pf.stake).replace(".",","),v=>{if(num(v)>0){pf.stake=num(v);save("pf",pf)}},"Puntata standard in euro");
  const mov=tipo=>()=>{const v=num(imp.value);if(!(v>0))return;pf.mov.push({d:new Date().toISOString().slice(0,10),tipo,imp:v,nota:""});save("pf",pf);draw()};
  const cassa=el("div","card",el("h3","","Cassa"),el("div","duo",el("div","",el("label","","Importo (€)"),imp),el("div","",el("label","","Puntata standard (€)"),pst)),el("p"),el("div","duo",btn("Deposita",mov("deposito"),"p"),btn("Preleva",mov("prelievo"))),
-  el("p","mut","Disponibile: "+eur(S.disp)+" · puntata standard = "+(S.cap>0?it(100*pf.stake/S.cap,1)+"% del capitale":"–")+". Un criterio prudente è non superare l'1–2% del capitale per giocata."));
- if(pf.mov.length)cassa.append(el("details","",el("summary","","Movimenti di cassa ("+pf.mov.length+")"),...pf.mov.map((m,i)=>el("div","vsr",el("span","",m.d+" · "+(m.tipo==="deposito"?"Deposito":"Prelievo")),el("span",m.tipo==="deposito"?"ok":"no",(m.tipo==="deposito"?"+":"−")+eur(m.imp),btn("×",()=>{pf.mov.splice(i,1);save("pf",pf);draw()}))))));
+  el("p","mut","Puntata standard = "+(S.pat>0?it(100*pf.stake/S.pat,1)+"% del patrimonio":"–")+". Un criterio prudente è non superare l'1–2% per giocata."));
+ if(pf.mov.length)cassa.append(tieni("mov",el("details","",el("summary","","Movimenti di cassa ("+pf.mov.length+")"),el("p","mut","Tocca un importo per correggerlo."),...pf.mov.map((m,i)=>{const c=campoC("€",String(m.imp).replace(".",","),v=>{if(num(v)>0){m.imp=num(v);save("pf",pf)}},"Importo");c.style.cssText="width:96px;text-align:right";return el("div","vsr",el("span","",m.d+" · "+(m.tipo==="deposito"?"Deposito":"Prelievo")),el("span","",c,btn("×",()=>{pf.mov.splice(i,1);save("pf",pf);draw()})))}))));
  out.push(cassa);
  // per giorno
  const gg={};for(const x of reg){if(x.esito===""||x.esito==="N")continue;const g=gg[x.data]||(gg[x.data]={n:0,v:0,pu:0,inc:0,pl:0});g.n++;g.v+=x.esito==="1"?1:0;g.pu+=stk(x);g.inc+=x.esito==="1"?stk(x)*+x.quota:0;g.pl+=plx(x)}
@@ -805,9 +810,9 @@ function vPortafoglio(){liquida();const S=saldoPf(),chiuse=reg.filter(x=>x.esito
  const led=el("div","card",el("div","sez0",el("h3","","Giocate"),el("span","mut",reg.length+" in archivio")));
  if(!reg.length)led.append(el("p","mut","Ancora nessuna giocata. In «Eventi» tocca «Registra» su un evento favorevole, oppure salva una giocata con la tua quota dalla pagina della partita."));
  for(const{x,i}of ord){const p=plx(x),st=x.esito==="1"?["Vinta","ok"]:x.esito==="0"?["Persa","no"]:x.esito==="N"?["Annullata","mut"]:["In corso","att"];
-  const q=campo("Quota",String(x.quota||"").replace(".",","),v=>{if(num(v)>1){x.quota=num(v);save("reg",reg)}},"Quota"),s2=campo("Puntata",String(stk(x)).replace(".",","),v=>{if(num(v)>0){x.stake=num(v);save("reg",reg)}},"Puntata");
-  led.append(el("details","mv",el("summary","",el("span","",el("b","",x.giocatore),el("div","mut",ddmm(x.data)+" · "+x.stat+" · quota "+(x.quota?it(+x.quota,2):"–")+" · "+eur(stk(x),0))),el("span","evr",el("b",st[1],st[0]),el("small",p>0?"ok":p<0?"no":"mut",x.esito==="1"||x.esito==="0"?eurS(p):""))),
-   el("div","duo",el("div","",el("label","","Quota"),q),el("div","",el("label","","Puntata (€)"),s2)),el("p"),seg([["","In corso"],["1","Vinta"],["0","Persa"],["N","Annullata"]],x.esito,v=>{x.esito=v;save("reg",reg);draw()}),el("p"),btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()})))}
+  const q=campoC("Quota",String(x.quota||"").replace(".",","),v=>{if(num(v)>1){x.quota=num(v);save("reg",reg)}},"Quota"),s2=campoC("Puntata",String(stk(x)).replace(".",","),v=>{if(num(v)>0){x.stake=num(v);save("reg",reg)}},"Puntata");
+  led.append(tieni("r"+i,el("details","mv",el("summary","",el("span","",el("b","",x.giocatore),el("div","mut",ddmm(x.data)+" · "+x.stat+" · quota "+(x.quota?it(+x.quota,2):"–")+" · "+eur(stk(x),0))),el("span","evr",el("b",st[1],st[0]),el("small",p>0?"ok":p<0?"no":"mut",x.esito==="1"||x.esito==="0"?eurS(p):""))),
+   el("div","duo",el("div","",el("label","","Quota"),q),el("div","",el("label","","Puntata (€)"),s2)),el("p"),seg([["","In corso"],["1","Vinta"],["0","Persa"],["N","Annullata"]],x.esito,v=>{x.esito=v;save("reg",reg);draw()}),el("p"),btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()}))))}
  out.push(led);
  const area=el("textarea");area.hidden=true;area.rows=5;area.style.width="100%";
  const cp=btn("Copia tutto in CSV",()=>{const k=["data","giocatore","stat","quota","stake","p","esito"];area.value=[k.join(";"),...reg.map(x=>k.map(n=>x[n]??"").join(";"))].join("\n");const ko=()=>{area.hidden=false;area.select()};try{navigator.clipboard.writeText(area.value).then(()=>cp.textContent="Copiato",ko)}catch(e){ko()}});
@@ -821,7 +826,7 @@ function draw(){disegnaNav();const y=scrollY;let v;
  if(cur&&cur.m!==undefined)v=vMatch(cur.m);else if(cur&&cur.p)v=vGiocatore(cur);else v=VISTE[tab][2]();
  $("view").replaceChildren(...v.filter(Boolean));
  const top=$("top"),b=top.querySelector(".bk");if(b)b.remove();
- if(cur){const k=btn("‹",indietro,"bk");k.setAttribute("aria-label","Indietro");top.prepend(k)}
+ if(cur){const k=btn("",indietro,"bk");k.append(sv("svg",{viewBox:"0 0 24 24",width:16,height:16,fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"},sv("path",{d:"M15 5l-7 7 7 7"})),"Indietro");k.setAttribute("aria-label","Indietro");top.prepend(k)}
  scrollTo(0,y)}
 $("agg").textContent="aggiornata il "+D.agg+" · infortuni "+D.inj;
 setInterval(()=>{if(!cur&&document.activeElement.tagName!=="INPUT"&&location.hostname.endsWith("github.io"))location.reload()},15*60e3);
