@@ -217,6 +217,16 @@ def fasce(eventi, passi=(50, 55, 60, 65, 70, 75, 80, 85)):
     return out
 
 
+def tempo1(partite):
+    """1° tempo: errore medio nostro contro la linea mediana dei bookmaker (solo partite con linea salvata e punteggio per tempo)."""
+    P = [p for p in partite if p.get("t1") is not None and p.get("q")]
+    if not P:
+        return {"n": 0}
+    r = [p["q"][0] + p["q"][1] for p in P]
+    return {"n": len(P), "noi": round(sum(abs(p["t1p"] - x) for p, x in zip(P, r)) / len(P), 2), "mer": round(sum(abs(p["t1"] - x) for p, x in zip(P, r)) / len(P), 2),
+            "bias_noi": round(sum(p["t1p"] - x for p, x in zip(P, r)) / len(P), 2), "bias_mer": round(sum(p["t1"] - x for p, x in zip(P, r)) / len(P), 2)}
+
+
 def mercato(partite):
     """Noi contro il mercato sulle partite con la quota di riferimento salvata prima della palla a due."""
     P = [p for p in partite if p.get("mk") and p["mk"].get("linea") is not None]
@@ -256,6 +266,14 @@ def calcola(oggi=None):
         QS_ = json.load(open("quote.json", encoding="utf-8")).get("storico", {})
     except Exception:
         QS_ = {}
+    try:
+        TQ_ = json.load(open("quote.json", encoding="utf-8")).get("tempi", {})
+    except Exception:
+        TQ_ = {}
+
+    def t1_linea(k):
+        L = sorted(x["l"] for x in (TQ_.get(k) or {}).get("h1", []))
+        return L[len(L) // 2] if L else None
     for f in files:
         with gzip.open(f, "rt", encoding="utf-8") as fh:
             sn = json.load(fh)
@@ -307,7 +325,7 @@ def calcola(oggi=None):
                                       "pa": pa, "pc": ph, "q": qp, "qp": [round(x * g["tot"], 1) for x in sn["QS"]],
                                       "fp": g.get("fou"), "fr": R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"],
                                       "lp": g.get("fta"), "lr": R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"], "g": []}
-            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp, "mk": QS_.get(f"{giorno}|{g['a']} @ {g['h']}")})
+            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp, "mk": QS_.get(f"{giorno}|{g['a']} @ {g['h']}"), "t1": t1_linea(f"{giorno}|{g['a']} @ {g['h']}"), "t1p": round((sn["QS"][0] + sn["QS"][1]) * g["tot"], 1)})
         for r in sn["players"]:
             gid = trov.get((next((g["a"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None), next((g["h"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)))
             if not gid:
@@ -381,6 +399,7 @@ def calcola(oggi=None):
         "cons": {"n": len(cons), "ok": sum(1 for c in cons if c["ok"]), "pred": round(100 * sum(c["pr"] for c in cons) / max(1, len(cons)), 1), "voci": cons[-80:]},
         "recenti": recenti[-3:],
         "mercato": mercato(partite),
+        "tempo1": tempo1(partite),
     }
 
 

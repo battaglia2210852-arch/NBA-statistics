@@ -228,7 +228,34 @@ def zone_squadre():
     return z
 
 
+def quota_tempo1():
+    """quota di punti segnati nel 1° tempo per squadra (ultime 20 partite), dal play-by-play già in zone.json"""
+    try:
+        R = json.load(open("zone.json", encoding="utf-8"))["righe"]
+        G = {}
+        for r in R:
+            a = r[4:]
+            pp = [2 * a[20 + p * 6] + 3 * a[22 + p * 6] + a[24 + p * 6] for p in range(5)]
+            G.setdefault(r[0], {})[r[2]] = (pp, r[1])
+        sh = {}
+        for g, v in sorted(G.items(), key=lambda kv: list(kv[1].values())[0][1]):
+            if len(v) != 2 or sum(x[0][4] for x in v.values()) > 0:
+                continue
+            t = sum(sum(x[0][:4]) for x in v.values())
+            if t <= 0:
+                continue
+            q = sum(sum(x[0][:2]) for x in v.values()) / t
+            for k in v:
+                sh.setdefault(k, []).append(q)
+        tutti = [x for v in sh.values() for x in v]
+        return {"lega": sum(tutti) / len(tutti), "sq": {k: sum(v[-20:]) / len(v[-20:]) for k, v in sh.items() if len(v) >= 10}}
+    except Exception as e:
+        print("quota 1° tempo non calcolata:", e)
+        return {}
+
+
 D["zone"] = zone_squadre()
+D["h1"] = quota_tempo1()
 _g = D["zone"].pop("gioc", {})
 D["zg"] = {p["id"]: _g[p["id"]] for p in D["players"] if p["id"] in _g and _g[p["id"]][0] >= 8}
 
