@@ -303,6 +303,10 @@ def calcola(oggi=None):
             if g.get("fou") is not None:
                 A["fou"].add(g["fou"] - (R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"]))
                 A["fta"].add(g["fta"] - (R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"]))
+            if not R.get("q") and gid:
+                _E = da_espn(gid, cache)
+                if _E and _E.get("q"):
+                    R["q"] = _E["q"]
             qp = None
             if R.get("q") and len(R["q"].get(g["a"], [])) >= 4 and len(R["q"].get(g["h"], [])) >= 4:
                 q = [R["q"][g["a"]][i] + R["q"][g["h"]][i] for i in range(4)]

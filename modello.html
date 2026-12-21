@@ -827,6 +827,13 @@ function vPortafoglio(){liquida();const S=saldoPf(),chiuse=reg.filter(x=>x.esito
   led.append(tieni("r"+i,el("details","mv",el("summary","",el("span","",el("b","",x.giocatore),el("div","mut",ddmm(x.data)+" · "+x.stat+" · quota "+(x.quota?it(+x.quota,2):"–")+" · "+eur(stk(x),0))),el("span","evr",el("b",st[1],st[0]),el("small",p>0?"ok":p<0?"no":"mut",x.esito==="1"||x.esito==="0"?eurS(p):""))),
    el("div","duo",el("div","",el("label","","Quota"),q),el("div","",el("label","","Puntata (€)"),s2)),el("p"),seg([["","In corso"],["1","Vinta"],["0","Persa"],["N","Annullata"]],x.esito,v=>{x.esito=v;save("reg",reg);draw()}),el("p"),btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()}))))}
  out.push(led);
+ const bk=el("details","card",el("summary","","Backup e altro dispositivo"),el("p","mut","Il Portafoglio vive solo nel browser di questo dispositivo: telefono e computer (o Safari e app) hanno portafogli separati. Per portare i dati altrove: copia qui, incolla nell'altro dispositivo e premi Unisci."));
+ const ar=el("textarea");ar.rows=4;ar.style.width="100%";ar.placeholder="Qui compare il backup; per importarne uno, incollalo qui";
+ const info=el("p","mut"),chiave=x=>[x.data,x.giocatore,x.stat,x.quota,x.stake].join("|");
+ bk.append(ar,el("div","duo",btn("Copia backup",()=>{ar.value=JSON.stringify({pf,reg});ar.select();try{navigator.clipboard.writeText(ar.value).then(()=>info.textContent="Copiato.",()=>info.textContent="Selezionato: copialo a mano.")}catch(e){info.textContent="Selezionato: copialo a mano."}}),btn("Unisci",()=>{try{const B=JSON.parse(ar.value);if(!Array.isArray(B.reg))throw 0;const k=new Set(reg.map(chiave));let n=0;for(const x of B.reg)if(!k.has(chiave(x))){reg.push(x);n++}
+   const km=new Set(pf.mov.map(m=>[m.d,m.tipo,m.imp].join("|")));let nm=0;for(const m of(B.pf&&B.pf.mov)||[])if(!km.has([m.d,m.tipo,m.imp].join("|"))){pf.mov.push(m);nm++}
+   save("reg",reg);save("pf",pf);info.textContent="Unite "+n+" giocate e "+nm+" movimenti di cassa.";draw()}catch(e){info.textContent="Backup non valido."}})),info);
+ out.push(bk);
  const area=el("textarea");area.hidden=true;area.rows=5;area.style.width="100%";
  const cp=btn("Copia tutto in CSV",()=>{const k=["data","giocatore","stat","quota","stake","p","esito"];area.value=[k.join(";"),...reg.map(x=>k.map(n=>x[n]??"").join(";"))].join("\n");const ko=()=>{area.hidden=false;area.select()};try{navigator.clipboard.writeText(area.value).then(()=>cp.textContent="Copiato",ko)}catch(e){ko()}});
  if(reg.length)out.push(el("p","",cp),area);
