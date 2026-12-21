@@ -782,7 +782,12 @@ function vVerifica(){const V=D.verifica;
  out.push(l,...vVerGen());return out}
 /* ---------- portafoglio ---------- */
 const eur=(v,d=2)=>it(v,d)+" €",eurS=v=>segno(v,2)+" €",stk=x=>+(x.stake??pf.stake)||0;
-function valutaReg(x){const V=D.verifica;if(!V||!V.recenti)return null;for(const d of V.recenti.filter(d=>d.giorno===x.data)){const v=valutaGioc(x,d.partite);if(v)return v}return null}
+function valutaReg(x){const V=D.verifica;if(!V||!V.recenti)return null;for(const d of V.recenti.filter(d=>d.giorno===x.data)){const v=valutaGioc(x,d.partite);if(v)return v}
+ if(String(x.giocatore||"").includes(" @ ")){const t=Date.parse(x.data);for(const d of V.recenti){if(Math.abs(Date.parse(d.giorno)-t)>2*864e5)continue;const v=valutaGioc(x,d.partite);if(v)return v}}return null}
+function motivoReg(x){const V=D.verifica;if(!V||!V.recenti)return"Verifica non disponibile.";const gg=V.recenti.map(d=>d.giorno);
+ if(!gg.includes(x.data))return x.data>gg[gg.length-1]?"In attesa: la partita del "+ddmm(x.data)+" non è ancora finita o il risultato non è arrivato.":"Giocata di "+ddmm(x.data)+": oltre gli ultimi 3 giorni di risultati, chiudila a mano.";
+ const P=V.recenti.find(d=>d.giorno===x.data).partite;if(String(x.giocatore).includes(" @ ")){const[a,h]=x.giocatore.split(" @ ");return P.find(p=>p.a===a&&p.h===h)?"Partita trovata ma tipo di giocata non riconosciuto («"+x.stat+"»): chiudila a mano.":"Partita "+x.giocatore+" non trovata tra i risultati del "+ddmm(x.data)+": controlla la data o chiudila a mano."}
+ return"Giocatore non trovato tra i risultati del "+ddmm(x.data)+": chiudila a mano."}
 function liquida(){let n=0;for(const x of reg){if(x.esito!=="")continue;const v=valutaReg(x);if(!v)continue;if(v.ok===null){x.esito="N";n++}else if(+x.quota>1){x.esito=v.ok?"1":"0";n++}}if(n)save("reg",reg)}
 const plx=x=>x.esito==="1"?stk(x)*(+x.quota-1):x.esito==="0"?-stk(x):0;
 function saldoPf(){const dep=pf.mov.reduce((t,m)=>t+(m.tipo==="deposito"?m.imp:-m.imp),0),pl=reg.reduce((t,x)=>t+plx(x),0),ing=reg.filter(x=>x.esito==="").reduce((t,x)=>t+stk(x),0);return{dep,pl,ing,cap:dep+pl-ing,pat:dep+pl}}
@@ -825,7 +830,7 @@ function vPortafoglio(){liquida();const S=saldoPf(),chiuse=reg.filter(x=>x.esito
  for(const{x,i}of ord){const p=plx(x),st=x.esito==="1"?["Vinta","ok"]:x.esito==="0"?["Persa","no"]:x.esito==="N"?["Annullata","mut"]:["In corso","att"];
   const q=campoC("Quota",String(x.quota||"").replace(".",","),v=>{if(num(v)>1){x.quota=num(v);save("reg",reg)}},"Quota"),s2=campoC("Puntata",String(stk(x)).replace(".",","),v=>{if(num(v)>0){x.stake=num(v);save("reg",reg)}},"Puntata");
   led.append(tieni("r"+i,el("details","mv",el("summary","",el("span","",el("b","",x.giocatore),el("div","mut",ddmm(x.data)+" · "+x.stat+" · quota "+(x.quota?it(+x.quota,2):"–")+" · "+eur(stk(x),0))),el("span","evr",el("b",st[1],st[0]),el("small",p>0?"ok":p<0?"no":"mut",x.esito==="1"||x.esito==="0"?eurS(p):""))),
-   el("div","duo",el("div","",el("label","","Quota"),q),el("div","",el("label","","Puntata (€)"),s2)),el("p"),seg([["","In corso"],["1","Vinta"],["0","Persa"],["N","Annullata"]],x.esito,v=>{x.esito=v;save("reg",reg);draw()}),el("p"),btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()}))))}
+   el("div","duo",el("div","",el("label","","Quota"),q),el("div","",el("label","","Puntata (€)"),s2)),x.esito===""?el("p","mut",motivoReg(x)):el("p"),seg([["","In corso"],["1","Vinta"],["0","Persa"],["N","Annullata"]],x.esito,v=>{x.esito=v;save("reg",reg);draw()}),el("p"),btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()}))))}
  out.push(led);
  const bk=el("details","card",el("summary","","Backup e altro dispositivo"),el("p","mut","Il Portafoglio vive solo nel browser di questo dispositivo: telefono e computer (o Safari e app) hanno portafogli separati. Per portare i dati altrove: copia qui, incolla nell'altro dispositivo e premi Unisci."));
  const ar=el("textarea");ar.rows=4;ar.style.width="100%";ar.placeholder="Qui compare il backup; per importarne uno, incollalo qui";
