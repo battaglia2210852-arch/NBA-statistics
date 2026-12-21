@@ -295,18 +295,7 @@ def arbitri_stasera():
             fo = 0.75 * sum(e[1] for e in eff) / len(eff)
             ft = 0.84 * sum(e[2] for e in eff) / len(eff)
             riga = f"Effetto atteso: falli {fo:+.1f}, tiri liberi {ft:+.1f} rispetto al normale. "
-        testo = f"{id_}: arbitri {', '.join(off)}. {riga}"
-        if topic:
-            try:
-                req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=testo.encode("utf-8"), method="POST",
-                                             headers={"Title": "Arbitri assegnati".encode("utf-8"), "Click": "https://battaglia2210852-arch.github.io/NBA-statistics/", "Tags": "whistle"})
-                urllib.request.urlopen(req, timeout=30).read()
-                gia[gid] = ORA.isoformat()
-                print("notifica inviata:", id_)
-            except Exception as e:
-                print("notifica non inviata:", e)
-        else:
-            gia[gid] = ORA.isoformat()
+        gia[gid] = ORA.isoformat()  # arbitri solo come informazione, nessuna notifica
     gia = {g: v for g, v in gia.items() if datetime.fromisoformat(v) > ORA - timedelta(days=5)}
     json.dump(gia, open("notificati.json", "w"))
     return out, {o: stat[o] for o in nomi if o in stat}
@@ -346,3 +335,9 @@ try:
     verifica.aggiorna_oggi("docs/index.html")
 except Exception as e:
     print("istantanea non salvata:", e)
+
+try:
+    import valore
+    valore.avvisa(verifica.esegui_istantanea("docs/index.html"), D)
+except Exception as e:
+    print("avvisi quote non inviati:", e)

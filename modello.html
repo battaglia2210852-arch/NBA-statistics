@@ -346,13 +346,13 @@ function vEventi(){const l=consigliate(),T=vociMercato(),n=Object.keys(D.quote||
  let base=T.filter(x=>x.ev>0&&x.p>=.4&&x.p<=.85);
  if(evTipo!=="tutti")base=base.filter(x=>x.tipo===evTipo);
  if(evBanda==="banda")base=base.filter(x=>x.p>=BANDA[0]&&x.p<=BANDA[1]);
- const unoPerGara=L=>{const m={};for(const x of L)if(!m[x.gid]||x.p>m[x.gid].p)m[x.gid]=x;return Object.values(m).sort((a,b)=>b.p-a.p)},pos=unoPerGara(base.filter(x=>x.ev<=.1)),anom=unoPerGara(base.filter(x=>x.ev>.1));
- const out=[el("h2","","Eventi favorevoli"),el("p","mut","Per ogni partita, l'evento a favore con la probabilità più alta: la quota reale trovata sui siti paga più del rischio secondo la nostra stima (valore tra 0 e 10%). Verifica sempre la tua quota prima di giocare.")];
+ const unoPerGara=L=>{const m={};for(const x of L)if(!m[x.gid]||x.p>m[x.gid].p)m[x.gid]=x;return Object.values(m).sort((a,b)=>b.p-a.p)},pos=unoPerGara(base.filter(x=>x.ev<=.15)),anom=unoPerGara(base.filter(x=>x.ev>.15));
+ const out=[el("h2","","Eventi favorevoli"),el("p","mut","Per ogni partita, l'evento a favore con la probabilità più alta: la quota reale trovata sui siti paga più del rischio secondo la nostra stima (valore tra 0 e 15%). Verifica sempre la tua quota prima di giocare.")];
  out.push(el("div","flt",seg([["tutti","Tutti"],["gara","Partita"],["tempo","1°/2° tempo"],["gioc","Giocatori"]],evTipo,v=>{evTipo=v;draw()}),seg([["tutte","Tutte le probabilità"],["banda","Fascia 68–74%"]],evBanda,v=>{evBanda=v;draw()})));
  if(!n)out.push(el("div","alert","Quote di mercato non ancora disponibili: arrivano poche ore prima delle partite."));
  else{const c=el("div","card",el("div","sez0",el("h3","","Valore positivo"),el("span","mut",pos.length+(pos.length===1?" partita":" partite"))));
   if(pos.length)c.append(...pos.slice(0,40).map(rigaEvento));else c.append(el("p","mut","Nessun evento favorevole con questi filtri. Le quote si aggiornano ogni 3 ore."));out.push(c);
-  if(anom.length)out.push(el("details","card",el("summary","","Valore oltre il 10%: da ricontrollare ("+anom.length+")"),el("p","mut","Quando la quota batte la nostra stima di oltre il 10% quasi sempre la stima non vede qualcosa che il mercato sa (assenze, quintetti, linea diversa). Non sono consigliate."),...anom.slice(0,30).map(rigaEvento)))}
+  if(anom.length)out.push(el("details","card",el("summary","","Valore oltre il 15%: da ricontrollare ("+anom.length+")"),el("p","mut","Tra il 10 e il 15% può essere un vero vantaggio nostro. Oltre il 15% quasi sempre la stima non vede qualcosa che il mercato sa (assenze, quintetti, linea diversa). Non sono consigliate."),...anom.slice(0,30).map(rigaEvento)))}
  if(n){const H=T.filter(x=>x.tipo==="tempo"&&/1° tempo/.test(x.sub)&&x.p>=.4&&x.p<=.9),c1=el("div","card",el("h3","","1° tempo: Over/Under"),el("p","mut","Tutte le linee del 1° tempo trovate sui siti, con la nostra probabilità e il valore sulla quota migliore. Stima del 1° tempo più approssimata del totale: usa con prudenza."));
   if(!H.length)c1.append(el("p","mut","Le quote del 1° tempo arrivano nelle ultime 7 ore prima della palla a due."));
   else{const per={};H.sort((a,b)=>b.ev-a.ev).forEach(x=>(per[x.gid]=per[x.gid]||[]).push(x));for(const g in per)c1.append(el("div","mut",g),...per[g].slice(0,4).map(rigaEvento))}
@@ -530,7 +530,7 @@ function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti
  const ev=consigliate().slice(0,3);
  if(ev.length)out.push(el("div","sez",el("h3","","In evidenza"),el("span","","giocate migliori")),el("div","grid",...ev.map(x=>scheda(x.p,x.s,x.n,x.pr,x.sopra,perche(x.p,x.s,x.r).slice(0,2)))));
  if(rc)out.push(el("div","sez",el("h3","","Ultime partite finite"),el("span","",ddmm(rc.giorno))),el("div","mcg",...rc.partite.map(p=>cardFinita(rc,p))));
- out.push(el("div","card",el("h3","","Usalo come app sul telefono"),elenco([["","iPhone: apri il sito in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Android: menu di Chrome → «Installa app»."],["","Notifiche (arbitri assegnati): installa l'app gratuita ntfy e iscriviti all'argomento che hai scelto. Le notifiche partono da GitHub, anche a computer spento."]])));
+ out.push(el("div","card",el("h3","","Usalo come app sul telefono"),elenco([["","iPhone: apri il sito in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Android: menu di Chrome → «Installa app»."],["","Notifiche (quando una quota diventa vantaggiosa): installa l'app gratuita ntfy e iscriviti all'argomento che hai scelto. Le notifiche partono da GitHub, anche a computer spento."]])));
  return out}
 const SUB=[["det","Dettagli"],["gio","Giocatori"],["sta","Statistiche"],["zon","Zone"],["qua","Quarti"],["arb","Arbitri"]];
 function vMatch(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),sq=(s,p)=>el("div","t",crest(s,"big"),el("span","",nome(s)),el("span","pc",pct(p)));
@@ -591,20 +591,15 @@ function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato
 /* ---------- arbitri ---------- */
 const ICONE={gare:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M3 12h18 M12 3v18 M5.6 6.2c2.4 2.6 2.4 8.9 0 11.6 M18.4 6.2c-2.4 2.6-2.4 8.9 0 11.6",consigli:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",ass:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",news:"M5 4h11v16H5z M16 8h3v12h-3 M8 8h5 M8 12h5 M8 16h5",oltre:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M15.5 8.5l-2 5-5 2 2-5z",serie:"M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5",reg:"M4 4h16v16H4z M8 12l3 3 5-6",ver:"M4 19h16 M7 16V9 M12 16V5 M17 16v-5"};
 const ico=k=>{const s=sv("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"none",stroke:"currentColor","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"});s.append(sv("path",{d:ICONE[k]}));return s};
-function vArb(a,h){const id=a+" @ "+h,g=quote[id]||(quote[id]={}),A=D.arbitri?.[id],S=D.arbstat||{},Ia=D.info[a].st,Ih=D.info[h].st;
+function vArb(a,h){const id=a+" @ "+h,A=D.arbitri?.[id],S=D.arbstat||{},Ia=D.info[a].st,Ih=D.info[h].st;
  if(!Ia||!Ih)return el("div","card",el("p","mut","Dati non disponibili."));
- const eff=A?A.map(o=>S[o]).filter(Boolean):[],fo=eff.length?.75*eff.reduce((t,e)=>t+e[1],0)/eff.length:0,ft=eff.length?.84*eff.reduce((t,e)=>t+e[2],0)/eff.length:0;
- const mf=Ia.fou+Ih.fou+fo,mt=Ia.fta+Ih.fta+ft,sdf=6.8,sdt=11.3;
+ const eff=A?A.map(o=>S[o]).filter(Boolean):[],fo=eff.length?.75*eff.reduce((t,e)=>t+e[1],0)/eff.length:0,ft=eff.length?.84*eff.reduce((t,e)=>t+e[2],0)/eff.length:0,pt=ft*.78;
  const top=el("div","card",el("h3","","Squadra arbitrale"));
  if(A){top.append(...A.map(o=>{const e=S[o];return el("div","vsr",el("span","",o),el("span",e?(e[1]>.3?"no":e[1]<-.3?"ok":"mut"):"mut",e?segno(e[1]*.75,1)+" falli · "+segno(e[2]*.84,1)+" liberi":"pochi dati"))}),
-  el("p",Math.abs(fo)>=.5||Math.abs(ft)>=.5?"att":"mut","Effetto atteso della squadra arbitrale: "+segno(fo,1)+" falli e "+segno(ft,1)+" tiri liberi rispetto al normale."),
-  el("p","mut","Misurato su 2.865 partite: le squadre arbitrali più fischiatrici fanno fischiare circa 1 fallo e 1 tiro libero in più, le meno fischiatrici 1 in meno. Sui punti totali l'effetto è nullo."))}
- else top.append(el("p","","Non ancora assegnata."),el("p","mut","Le squadre arbitrali vengono pubblicate poche ore prima della partita. Appena escono la pagina le mostra (si aggiorna ogni mezz'ora) e, se hai attivato le notifiche, ricevi un avviso sul telefono."));
- const blocco=(k,tit,mu,sd,un,prefisso)=>{const L=()=>num(g[k])>0?num(g[k]):Math.round(mu-.5)+.5,po=()=>1-fi((L()-mu)/sd),o=lato(k+"o"+id,()=>"Over "+it(L()),po,null,()=>({giocatore:id,stat:"Over "+it(L())+" "+un,avv:"",min:""})),u=lato(k+"u"+id,()=>"Under "+it(L()),()=>1-po(),null,()=>({giocatore:id,stat:"Under "+it(L())+" "+un,avv:"",min:""}));
-  const i=campo("es. "+it(Math.round(mu-.5)+.5),g[k],v=>{g[k]=v;ricorda();o.agg();u.agg()},"Linea "+tit);
-  return el("div","card",el("h3","",tit),el("div","vs",el("span"),el("div","",el("div","mut","Previsti"+(A?" con gli arbitri":" (arbitri non ancora noti)")),el("div","big",it(mu))),el("span")),el("label","","Linea che vuoi giocare"),i,el("p"),el("div","duo",o.node,u.node),
-   el("p","mut","Margine d'errore ±"+it(sd,0)+" "+un+". Base: falli e liberi medi delle due squadre nelle ultime 15 partite"+(A?", più l'effetto degli arbitri.":".")),...margine(mu,sd,un).slice(1))};
- return el("div","",top,blocco("lf","Falli totali (entrambe le squadre)",mf,sdf,"falli"),blocco("lt","Tiri liberi tentati (entrambe le squadre)",mt,sdt,"tiri liberi"))}
+  el("p",Math.abs(fo)>=.5||Math.abs(ft)>=.5?"att":"mut","Effetto atteso: "+segno(fo,1)+" falli e "+segno(ft,1)+" tiri liberi rispetto al normale, cioè circa "+segno(pt,1)+" punti sul totale."),
+  el("p","mut","Gli arbitri non sono un mercato: contano solo per quanto cambiano il punteggio. Misurato su 2.865 partite, le squadre arbitrali più fischiatrici fanno fischiare circa 1 fallo e 1 tiro libero in più, le meno fischiatrici 1 in meno; sul punteggio finale l'effetto è piccolo. È solo un'informazione di contorno."))}
+ else top.append(el("p","","Non ancora assegnata."),el("p","mut","Le squadre arbitrali vengono pubblicate poche ore prima della partita e la pagina le mostra appena escono."));
+ return el("div","",top)}
 function vOggi(){const n=D.games.length,c=consigliate().length,V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti[V.recenti.length-1]:null,
  k=(v,t,col)=>{const d=el("div","",el("b","",String(v)),el("span","",t));d.style.setProperty("--k",col);return d},K=[k(n,"partite oggi","#7d92ff88"),k(c,"giocate consigliate","#35c9b088")];
  if(rc){const P=rc.partite,vi=P.filter(p=>(p.ph>.5)===(p.mr>0)).length,e=P.reduce((t,p)=>t+Math.abs(p.tp-p.tr),0)/P.length;K.push(k(vi+"/"+P.length,"vincenti indovinati ("+ddmm(rc.giorno)+")","#2fbf7188"),k("±"+it(e,0),"errore sul totale ("+ddmm(rc.giorno)+")","#f2b33d88"))}
