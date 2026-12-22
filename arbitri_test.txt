@@ -1,17 +1,17 @@
-partite 2884, arbitri noti 2880, da scaricare 4
-prova: [['James Capers', 'Tyler Ricks', 'Brandon Schwab'], ['Zach Zarba', 'Mark Lindsay', 'Scott Twardoski'], ['Brent Barnaky', 'Marc Davis', 'Agon Abazi'], ['Josh Tiven', 'Eric Dalen', 'Chelisa Painter']]
-partite con arbitri: 2884
-partite con arbitri già osservati almeno 15 volte: 2171
+partite 2894, arbitri noti 2884, da scaricare 10
+prova: [['Brian Forte', 'Karl Lane', 'Dannica Baroody'], ['Tony Brothers', 'Brandon Adair', 'Jonathan Sterling'], ['James Williams', 'Simone Jelks', 'Robert Hussey'], ['Dedric Taylor', 'Ben Taylor', 'Jenna Reneau'], ['Bill Kennedy', 'Ray Acosta', 'Suyash Mehta']]
+partite con arbitri: 2894
+partite con arbitri già osservati almeno 15 volte: 2181
 arbitri diversi: 80
-falli totali ~ tendenza arbitri su fou: correlazione 0.086, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.43 (scarto tipico della squadra arbitrale), errore medio test 5.059 -> 5.029
-falli totali ~ tendenza arbitri su fou: correlazione 0.086, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.43 (scarto tipico della squadra arbitrale), errore medio test 5.059 -> 5.029
-tiri liberi totali ~ tendenza arbitri su fta: correlazione 0.078, pendenza 0.87 per unità, 1 dev.std. di tendenza = +0.74 (scarto tipico della squadra arbitrale), errore medio test 8.586 -> 8.569
-tiri liberi totali ~ tendenza arbitri su fou: correlazione 0.063, pendenza 1.08 per unità, 1 dev.std. di tendenza = +0.62 (scarto tipico della squadra arbitrale), errore medio test 8.586 -> 8.582
-punti totali ~ tendenza arbitri su pts: correlazione -0.000, pendenza -0.29 per unità, 1 dev.std. di tendenza = -0.32 (scarto tipico della squadra arbitrale), errore medio test 14.819 -> 14.831
-punti totali ~ tendenza arbitri su fou: correlazione 0.018, pendenza 0.01 per unità, 1 dev.std. di tendenza = +0.00 (scarto tipico della squadra arbitrale), errore medio test 14.819 -> 14.819
-squadre arbitrali più fischiatrici (top 10%): falli +1.12 sul previsto; meno fischiatrici (bottom 10%): -1.28
-squadre arbitrali più fischiatrici (top 10%): tiri liberi +1.03 sul previsto; meno fischiatrici (bottom 10%): -1.60
-squadre arbitrali più fischiatrici (top 10%): punti -0.12 sul previsto; meno fischiatrici (bottom 10%): -0.92
+falli totali ~ tendenza arbitri su fou: correlazione 0.086, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.44 (scarto tipico della squadra arbitrale), errore medio test 5.050 -> 5.020
+falli totali ~ tendenza arbitri su fou: correlazione 0.086, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.44 (scarto tipico della squadra arbitrale), errore medio test 5.050 -> 5.020
+tiri liberi totali ~ tendenza arbitri su fta: correlazione 0.078, pendenza 0.89 per unità, 1 dev.std. di tendenza = +0.75 (scarto tipico della squadra arbitrale), errore medio test 8.513 -> 8.498
+tiri liberi totali ~ tendenza arbitri su fou: correlazione 0.063, pendenza 1.09 per unità, 1 dev.std. di tendenza = +0.63 (scarto tipico della squadra arbitrale), errore medio test 8.513 -> 8.510
+punti totali ~ tendenza arbitri su pts: correlazione 0.001, pendenza -0.25 per unità, 1 dev.std. di tendenza = -0.28 (scarto tipico della squadra arbitrale), errore medio test 14.805 -> 14.816
+punti totali ~ tendenza arbitri su fou: correlazione 0.018, pendenza 0.07 per unità, 1 dev.std. di tendenza = +0.04 (scarto tipico della squadra arbitrale), errore medio test 14.805 -> 14.804
+squadre arbitrali più fischiatrici (top 10%): falli +1.15 sul previsto; meno fischiatrici (bottom 10%): -1.26
+squadre arbitrali più fischiatrici (top 10%): tiri liberi +1.09 sul previsto; meno fischiatrici (bottom 10%): -1.55
+squadre arbitrali più fischiatrici (top 10%): punti -0.25 sul previsto; meno fischiatrici (bottom 10%): -0.84
 arbitri con tendenza salvata: 81
-più fischiatori: [('Eric Lewis', 1.67, 32), ('Pat Fraher', 1.49, 128), ('Scott Foster', 1.34, 125), ('Phenizee Ransom', 1.32, 130), ('Michael Smith', 1.28, 81)]
-meno fischiatori: [('John Butler', -1.21, 139), ('Kevin Scott', -1.26, 137), ('David Guthrie', -1.4, 46), ('James Williams', -1.72, 139), ('Tom Washington', -1.9, 38)]
+più fischiatori: [('Eric Lewis', 1.67, 32), ('Pat Fraher', 1.49, 128), ('Scott Foster', 1.37, 126), ('Phenizee Ransom', 1.3, 131), ('Michael Smith', 1.28, 81)]
+meno fischiatori: [('John Butler', -1.24, 140), ('Kevin Scott', -1.26, 137), ('David Guthrie', -1.4, 46), ('James Williams', -1.76, 140), ('Tom Washington', -1.9, 38)]
