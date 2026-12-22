@@ -14,6 +14,7 @@ globalThis.__snap=()=>{const out={giorno:D.giorno,agg:D.agg,QS,games:[],players:
  for(const p of D.players){if(!p.ok||!gioco(p))continue;const st=stato(p);if(st==="out")continue;
   for(const s in ST){let r;try{r=stima(p,s)}catch(e){continue}const P=[];for(let n=1;n<=70;n++){const v=r.P(n);P.push(+v.toFixed(3));if(v<.02)break}
    out.players.push({id:p.id,n:p.n,sq:p.sq,s,mu:+r.mu.toFixed(2),mins:Math.round(r.mins),st,P})}}
+ try{out.oltre=intuizioni().map(o=>({id:o.p.id,s:o.s,n:o.n,pr:+o.pr.toFixed(3),tipo:o.tipo}))}catch(e){out.oltre=[]}
  try{out.cons=consigliate().map(x=>({id:x.p.id,s:x.s,n:x.n,pr:+x.pr.toFixed(3),sopra:x.sopra}))}catch(e){}
  return out};`;
 try{vm.runInContext(code,sb)}catch(e){console.error("errore script:",e.message);process.exit(3)}
