@@ -20,6 +20,29 @@ def salva(snap):
         json.dump(snap, f, separators=(",", ":"), ensure_ascii=False)
 
 
+def unisci(vecchia, nuova, ora):
+    """Aggiunge all'istantanea congelata le giocate (oltre/consigliate) comparse dopo il primo fischio, se la loro partita non è ancora iniziata."""
+    t_sq = {}
+    for g in nuova["games"]:
+        t_sq[g["a"]] = t_sq[g["h"]] = datetime.fromisoformat(g["t"])
+    righe = {(r["id"], r["s"]): r for r in nuova["players"]}
+    gia = {(r["id"], r["s"]) for r in vecchia["players"]}
+    n = 0
+    for chiave in ("oltre", "cons"):
+        presenti = {(c["id"], c["s"]) for c in vecchia.get(chiave, [])}
+        for c in nuova.get(chiave, []):
+            k = (c["id"], c["s"])
+            r = righe.get(k)
+            if k in presenti or not r or t_sq.get(r["sq"], ora) <= ora:
+                continue
+            vecchia.setdefault(chiave, []).append(c)
+            if k not in gia:
+                vecchia["players"].append(r)
+                gia.add(k)
+            n += 1
+    return n
+
+
 def aggiorna_oggi(html="docs/index.html"):
     """Salva (e tiene aggiornata) l'istantanea del giorno fino al primo fischio d'inizio, poi la congela."""
     try:
@@ -28,6 +51,16 @@ def aggiorna_oggi(html="docs/index.html"):
         print("istantanea non creata:", e)
         return
     primo = min(datetime.fromisoformat(g["t"]) for g in snap["games"])
+    f = f"{DIR}/{snap['giorno']}.json.gz"
+    if os.path.exists(f) and datetime.now(timezone.utc) >= primo:
+        try:
+            vecchia = json.load(gzip.open(f, "rt", encoding="utf-8"))
+            if unisci(vecchia, snap, datetime.now(timezone.utc)):
+                salva(vecchia)
+                print("istantanea integrata con giocate nuove", snap["giorno"])
+        except Exception as e:
+            print("integrazione non riuscita:", e)
+        return
     if datetime.now(timezone.utc) < primo or not os.path.exists(f"{DIR}/{snap['giorno']}.json.gz"):
         if datetime.now(timezone.utc) < primo + timedelta(minutes=1):
             salva(snap)
