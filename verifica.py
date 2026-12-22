@@ -411,7 +411,7 @@ def calcola(oggi=None):
         "vincente": {"n": len(vinc), "ok": corretti, "brier": round(brier, 3) if brier is not None else None, "fasce": fasce(fav, (50, 60, 70, 80))},
         "gioc": {s: {**{k: v for k, v in gioc[s]["err"].out().items()}, "min": gioc[s]["min"].out().get("mae"), "dnp": gioc[s]["dnp"], "dentro": round(100 * gioc[s]["dentro"] / max(1, gioc[s]["tot_int"]), 1)} for s in STAT},
         "cal": {k: fasce(v) for k, v in cal.items()}, "cal_linea": fasce(cal_linea),
-        "oltre": {"n": len(oltre), "ok": sum(1 for c in oltre if c["ok"]), "pred": round(100 * sum(c["pr"] for c in oltre) / max(1, len(oltre)), 1), "voci": oltre[-120:]},
+        "oltre": {"n": len(oltre), "ok": sum(1 for c in oltre if c["ok"]), "pred": round(100 * sum(c["pr"] for c in oltre) / max(1, len(oltre)), 1), "voci": oltre[-600:]},
         "cons": {"n": len(cons), "ok": sum(1 for c in cons if c["ok"]), "pred": round(100 * sum(c["pr"] for c in cons) / max(1, len(cons)), 1), "voci": cons[-80:]},
         "recenti": recenti[-3:],
         "mercato": mercato(partite),

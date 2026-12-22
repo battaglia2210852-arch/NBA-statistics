@@ -376,12 +376,12 @@ function intuizioni(){const out=[],q=(k,f)=>{const v=Object.values(D.teams).map(
 function vOltreEsiti(){const V=D.verifica&&D.verifica.oltre;
  if(!V||!V.n)return el("div","card",el("h3","","Quante volte hanno funzionato"),el("p","mut","Da oggi il sistema salva queste giocate prima della partita e a fine gara controlla se sono andate. I primi risultati compaiono domani."));
  const tipi={};V.voci.forEach(c=>{const t=tipi[c.tipo]||(tipi[c.tipo]={n:0,ok:0,pr:0});t.n++;t.ok+=c.ok?1:0;t.pr+=c.pr});
- const giorni=[...new Set(V.voci.map(c=>c.giorno))].sort().reverse().slice(0,3);
+ const giorni=[...new Set(V.voci.map(c=>c.giorno))].sort().reverse();
  return el("div","card",el("h3","","Quante volte hanno funzionato"),
   el("p","","Azzeccate "+V.ok+" su "+V.n+" ("+Math.round(100*V.ok/V.n)+"%). Dicevamo in media "+it(V.pred,0)+"%."),
   el("p","mut","Sono giocate più audaci: la probabilità è più bassa, quindi va giocata solo con quote alte. Con poche giocate la percentuale oscilla molto."),
   ...Object.entries(tipi).map(([t,x])=>el("div","vsr",el("span","",t),el("span",x.ok/x.n>=x.pr/x.n?"ok":"no",x.ok+"/"+x.n+" · previste "+it(100*x.pr/x.n,0)+"%"))),
-  ...giorni.map(g=>{const l=V.voci.filter(c=>c.giorno===g);return el("details","",el("summary","",ddmm(g)+": "+l.filter(c=>c.ok).length+" su "+l.length),...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · "+it(c.linea+.5,0)+"+ "+ST[c.s][0]+" ("+pct(c.pr)+")"),el("span",c.ok?"ok":"no","reale "+c.x))))}))}
+  ...giorni.map(g=>{const l=V.voci.filter(c=>c.giorno===g);const dt=el("details","",el("summary","",ddmm(g)+": "+l.filter(c=>c.ok).length+" su "+l.length),...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · "+it(c.linea+.5,0)+"+ "+ST[c.s][0]+" ("+pct(c.pr)+")"),el("span",c.ok?"ok":"no","reale "+c.x))));dt.open=true;return dt}))}
 function vOltre(){const l=intuizioni();
  return[el("h2","","Oltre le statistiche"),el("p","mut","Intuizioni da accoppiamenti e assenze, con linee più audaci: la probabilità è più bassa e la quota deve essere più alta."),
   l.length?el("div","grid",...l.map(o=>{const c=scheda(o.p,o.s,o.n,o.pr,true,perche(o.p,o.s,o.r).slice(1,4));c.prepend(el("h3","",o.tipo));return c})):el("div","alert","Oggi non ci sono accoppiamenti interessanti."),
