@@ -381,7 +381,7 @@ function vOltreEsiti(){const V=D.verifica&&D.verifica.oltre;
   el("p","mut","Sono giocate più audaci: la probabilità è più bassa, quindi vanno giocate solo con quote alte. Il riepilogo si aggiorna ogni giorno."));
  return el("div","",...giorni.map(g=>{const l=V.voci.filter(c=>c.giorno===g),ok=l.filter(c=>c.ok).length;
   return el("div","card",el("h3","","Giocate del "+ddmm(g)),el("p","","Azzeccate "+ok+" su "+l.length+" ("+Math.round(100*ok/l.length)+"%). Dicevamo in media "+it(100*l.reduce((t,c)=>t+c.pr,0)/l.length,0)+"%."),
-   ...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · Over "+it(c.linea)+" "+ST[c.s][0]),el("span",c.ok?"ok":"no","reale "+c.x))),
+   ...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · Over "+it(c.linea)+" "+ST[c.s][0]),el("span",c.ok?"ok":"no",(c.mu!=null?"previsti "+it(c.mu)+" · ":"")+"reale "+c.x))),
    el("p","mut","Poche giocate al giorno: il risultato oscilla molto finché i casi non sono centinaia."))}),tot)}
 function vOltre(){const l=intuizioni();
  return[el("h2","","Oltre le statistiche"),el("p","mut","Intuizioni da accoppiamenti e assenze, con linee più audaci: la probabilità è più bassa e la quota deve essere più alta."),
@@ -754,7 +754,7 @@ function vVerMie(V){const R=V.recenti,primo=R[0].giorno,tutte=reg.filter(x=>x.da
  return c}
 function vVerCons(day,V){const l=V.cons.voci.filter(c=>c.giorno===day.giorno),ok=l.filter(c=>c.ok).length;
  return el("div","card",el("h3","","Giocate consigliate"),l.length?el("p","","Azzeccate "+ok+" su "+l.length+" ("+Math.round(100*ok/l.length)+"%). Dicevamo in media "+it(100*l.reduce((t,c)=>t+c.pr,0)/l.length,0)+"%."):el("p","mut","Nessuna consigliata verificabile per questo giorno."),
-  ...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · "+(c.sopra?"Over ":"Under ")+it(c.linea)+" "+ST[c.s][0]+" ("+pct(c.pr)+")"),el("span",c.ok?"ok":"no","reale "+c.x))))}
+  ...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · "+(c.sopra?"Over ":"Under ")+it(c.linea)+" "+ST[c.s][0]+" ("+pct(c.pr)+")"),el("span",c.ok?"ok":"no",(c.mu!=null?"previsti "+it(c.mu)+" · ":"")+"reale "+c.x))))}
 function vVerSpaccato(day){const g=day.partite.find(p=>p.a+" @ "+p.h===verGara);if(!g){verGara=null;return[]}
  const out=[btn("← Tutte le partite",()=>{verGara=null;draw()})],okV=(g.ph>.5)===(g.mr>0),mie=new Set(reg.filter(x=>x.data===day.giorno).map(x=>x.giocatore));
  out.push(el("div","card",el("div","mut",ddmm(day.giorno)+" · "+g.a+" @ "+g.h),el("div","sc",g.a+" "+g.pa+" – "+g.pc+" "+g.h),

@@ -416,7 +416,7 @@ def calcola(oggi=None):
                 continue
             x = real[c["s"]]
             ok = (x >= c["n"]) == c["sopra"]
-            cons.append({"giorno": giorno, "n": r["n"] if r else "", "s": c["s"], "linea": c["n"] - .5, "sopra": c["sopra"], "pr": c["pr"], "x": x, "ok": ok})
+            cons.append({"giorno": giorno, "n": r["n"] if r else "", "s": c["s"], "linea": c["n"] - .5, "sopra": c["sopra"], "pr": c["pr"], "mu": r["mu"] if r else None, "x": x, "ok": ok})
         for c in sn.get("oltre", []):
             r = ps.get((c["id"], c["s"]))
             gid = None
@@ -426,7 +426,7 @@ def calcola(oggi=None):
             real = G[gid]["gioc"].get(c["id"]) if gid else None
             if real is None:
                 continue
-            oltre.append({"giorno": giorno, "n": r["n"] if r else "", "s": c["s"], "linea": c["n"] - .5, "tipo": c["tipo"], "pr": c["pr"], "x": real[c["s"]], "ok": real[c["s"]] >= c["n"]})
+            oltre.append({"giorno": giorno, "n": r["n"] if r else "", "s": c["s"], "linea": c["n"] - .5, "tipo": c["tipo"], "pr": c["pr"], "mu": r["mu"] if r else None, "x": real[c["s"]], "ok": real[c["s"]] >= c["n"]})
         if gd["partite"]:
             for dg in dett.values():
                 dg["g"].sort(key=lambda z: -(z["mr"] or 0))
