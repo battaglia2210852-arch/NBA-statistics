@@ -190,6 +190,11 @@ nav button[aria-pressed=true] i{background:#34d3991f}nav button[aria-pressed=tru
 .evt{flex:1;min-width:0}.evt b{display:block;font-weight:600;font-size:14px}.evt .mut{font-size:12px}
 .evv{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.evv em{font-style:normal;font:650 11.5px Inter,system-ui;padding:3px 9px;border-radius:999px;background:#34d3991f;color:var(--ok)}.evv em.att{background:#f0c05a1f;color:var(--warn)}.evv small{font-size:11.5px;color:var(--mut)}
 .evb{padding:8px 12px;font-size:12px}.evv small{display:none}.evt .mut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.crest{position:relative;background:none!important;border-radius:0;box-shadow:none!important;text-shadow:0 1px 3px #000a}
+.crest svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 4px #0006)}
+.crest span{position:relative;z-index:1;margin-top:-6%}
+.crest.big,.crest.av{border-radius:0}
 </style>
 <header><div class="w" id="top"><h1>Previsioni <b>NBA</b></h1><div id="agg"></div></div></header>
 <main class="w"><div id="old" class="alert" hidden></div><div id="view"></div>
@@ -496,7 +501,9 @@ function vNews(){const voci=D.players.filter(p=>p.amin>=18&&(p.nota||p.rientro)&
   tit.length?el("div","card",el("h3","","Titoli ESPN"),...tit.map(t=>{const a=el("a","",t.titolo);a.href=t.link;a.target="_blank";a.rel="noopener noreferrer";a.style.color="var(--acc)";return el("div","art",thumb(D.players.find(o=>o.n===t.giocatori[0])?.sq||""),el("div","",el("h4","",a),el("div","meta","ESPN · "+t.data+" · "+t.giocatori.join(", "))))})):null,
   el("div","card",el("h3","","Il dato sui rientri"),elenco([["giu","Dopo 20 o più partite saltate: nella prima gara i minuti sono il 75% della media e i punti l'80%; servono 4 gare per tornare all'85%."],["giu","Dopo 7-19 partite saltate: prima gara all'80% dei minuti, poi 88%, 92%, 95%."],["","Lutti e vita sentimentale: troppo pochi casi con date certe per misurare un effetto. Non entrano nelle stime."]]))]}
 /* ---------- grafica ---------- */
-const crest=(t,c="")=>{const d=el("div","crest "+c,t);d.style.backgroundColor=D.info[t]?.colore||"#445";d.setAttribute("aria-hidden","true");return d};
+const crest=(t,c="")=>{const i=D.info[t]||{},p=i.colore||"#445",q=i.colore2||"#fff",id="k"+t+Math.random().toString(36).slice(2,6),
+ d=el("div","crest "+c);d.setAttribute("aria-hidden","true");
+ d.innerHTML='<svg viewBox="0 0 100 100"><defs><clipPath id="'+id+'"><path d="M50 4 L90 22 V54 C90 74 72 88 50 97 C28 88 10 74 10 54 V22 Z"/></clipPath></defs><path d="M50 4 L90 22 V54 C90 74 72 88 50 97 C28 88 10 74 10 54 V22 Z" fill="'+p+'"/><g clip-path="url(#'+id+')"><path d="M0 74 L100 40 L100 58 L0 92Z" fill="'+q+'" opacity=".92"/></g><path d="M50 11 L83 26 V54 C83 70 68 82 50 90 C32 82 17 70 17 54 V26 Z" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.4"/><path d="M50 17 L77 29 V54 C77 67 65 77 50 84 C35 77 23 67 23 54 V29 Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/></svg><span>'+t+'</span>';return d};
 const iniz=n=>n.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
 const COL=r=>r<.7?"#e5484d":r<.9?"#f2994a":r<1?"#f2c94c":r<1.2?"#7fd36a":"#2fbf71";
 function barreGare(vals,linea,etich){const W=340,H=150,pad=10,n=vals.length,bw=(W-2*pad)/n,mx=Math.max(1,...vals,linea)*1.25,y=v=>H-22-(H-44)*v/mx,s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",role:"img","aria-label":"Ultime partite"});
