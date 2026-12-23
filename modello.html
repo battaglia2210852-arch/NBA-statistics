@@ -236,6 +236,16 @@ nav{background:#050a07f5;box-shadow:0 -1px 0 #1fa85526}
 .hside .evb{display:none}.hside .ev{padding:10px 12px}.lk{background:none!important;color:var(--acc);padding:0;font-size:12px}
 @media(min-width:760px){.fmg{grid-template-columns:1fr 1fr}.khs{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1180px){.home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.hside{margin-top:0;position:sticky;top:64px}.hmain .mcg{grid-template-columns:repeat(2,1fr)}}
+
+.fx-g{display:grid;grid-template-columns:1fr;gap:22px;margin-top:12px}
+.fx-h{display:flex;align-items:center;gap:11px;padding-bottom:10px}
+.fx-h .crest{width:34px;height:34px;font-size:9px;flex:none}
+.fx-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.fx-n b{font-size:15px;font-weight:600}.fx-n small{font-size:11.5px;color:var(--mut)}
+.fx-d{display:flex;gap:4px;flex:none}.fx-d i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:700 10.5px Inter,system-ui;font-style:normal}
+.fx-d i.fxw{background:#1fa855;color:#03110a}.fx-d i.fxl{background:#f4727a26;color:#f4727a}
+.fx-r{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #ffffff0d;font-size:13px}
+.fx-t{color:var(--mut)}.fx-s{font-weight:650;font-variant-numeric:tabular-nums}.fx-s{justify-self:end;text-align:right}.fx-s.fx-v{color:#4fdc8a}.fx-s.fx-p{color:#f4727a}
+@media(min-width:760px){.fx-g{grid-template-columns:1fr 1fr;gap:28px}}
 </style>
 <header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512"><defs><radialGradient id="bm" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1fa855"/><stop offset="1" stop-color="#0c4a25"/></radialGradient><clipPath id="hm"><path d="M256 40 L440 146 V366 L256 472 L72 366 V146 Z"/></clipPath></defs>
 
@@ -645,10 +655,10 @@ function vKpiHome(){const V=D.verifica||{},gg=V.giorni||[],out=[];
  out.push(kpiH("coppa","Giocate consigliate azzeccate",C&&C.n?it(100*C.ok/C.n,0)+"%":"–",C&&C.n?C.ok+" su "+C.n+" · previste "+it(C.pred,0)+"%":"",sc));
  return el("div","khs",...out)}
 function vForma(a,h){const F=D.forma||{};if(!F[a]&&!F[h])return null;
- const blocco=t=>{const l=F[t]||[],v=l.filter(x=>x[2]>x[3]).length;return el("div","fm",el("div","sq",crest(t),nome(t),el("span","mut",l.length?v+" vinte, "+(l.length-v)+" perse":"")),
-  el("div","fdots",...l.map(x=>el("i",x[2]>x[3]?"w":"l",x[2]>x[3]?"V":"P"))),
-  ...l.slice().reverse().map(x=>el("div","vsr",el("span","mut",ddmm(x[0])+" · vs "+x[1]),el("span",x[2]>x[3]?"ok":"no",(x[2]>x[3]?"V ":"P ")+x[2]+"–"+x[3]))))};
- return el("div","card",el("h3","","Ultime 5 partite"),el("div","fmg",blocco(a),blocco(h)))}
+ const blocco=t=>{const l=F[t]||[],v=l.filter(x=>x[2]>x[3]).length,pd=l.reduce((s,x)=>s+x[2]-x[3],0)/(l.length||1);
+  return el("div","fx",el("div","fx-h",crest(t),el("div","fx-n",el("b","",nome(t)),el("small","",v+" vinte · "+(l.length-v)+" perse · scarto medio "+segno(pd,1))),el("div","fx-d",...l.map(x=>el("i",x[2]>x[3]?"fxw":"fxl",x[2]>x[3]?"V":"P")))),
+   ...l.slice().reverse().map(x=>el("div","fx-r",el("span","fx-t",ddmm(x[0])),el("span","fx-o","vs "+x[1]),el("span","fx-s "+(x[2]>x[3]?"fx-v":"fx-p"),(x[2]>x[3]?"V":"P")+" "+x[2]+"–"+x[3]))))};
+ return el("div","card",el("h3","","Ultime 5 partite"),el("div","fx-g",blocco(a),blocco(h)))}
 function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti[V.recenti.length-1]:null,
  main=[el("h2","",D.titolo),vKpiHome(),el("div","sez",el("h3","","Oggi"),el("span","",D.games.length+" partite")),el("div","mcg",...D.games.map((g,i)=>cardPartita(i)))];
  const lato=[],ev=consigliate().slice(0,3);
