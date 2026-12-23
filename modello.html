@@ -557,18 +557,25 @@ function vMatch(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),s
  else if(subM==="arb")out.push(vArb(a,h));
  else out.push(vQua(a,h));
  return out}
-function vSta(a,h){const A=D.zone?.[a],H=D.zone?.[h],Q=seg([[0,"Tutto"],[1,"Q1"],[2,"Q2"],[3,"Q3"],[4,"Q4"]],qS,v=>{qS=v;draw()});Q.style.marginTop="10px";
+function vSta(a,h){const A=D.zone?.[a],H=D.zone?.[h],Q=seg([[0,"Tutto"],[5,"1° tempo"],[6,"2° tempo"],[1,"Q1"],[2,"Q2"],[3,"Q3"],[4,"Q4"]],qS,v=>{qS=v;draw()});Q.style.marginTop="10px";
  if(!A||!H)return el("div","",Q,el("div","alert","Statistiche per quarto non disponibili."));
- const get=(z,k)=>{const idx=qS===0?[0,1,2,3,4]:[qS-1],s=o=>idx.reduce((t,p)=>t+z[k][20+p*6+o],0);return{m2:s(0),a2:s(1),m3:s(2),a3:s(3),ml:s(4),al:s(5),n:z.n}},
+ const get=(z,k)=>{const idx=qS===0?[0,1,2,3,4]:qS===5?[0,1]:qS===6?[2,3]:[qS-1],s=o=>idx.reduce((t,p)=>t+z[k][20+p*6+o],0);return{m2:s(0),a2:s(1),m3:s(2),a3:s(3),ml:s(4),al:s(5),n:z.n}},
  pts=g=>(2*g.m2+3*g.m3+g.ml)/g.n;
  const cat=[["Tiri liberi",g=>[g.ml,g.al]],["Canestri da 2",g=>[g.m2,g.a2]],["Canestri da 3",g=>[g.m3,g.a3]],["Tiri dal campo",g=>[g.m2+g.m3,g.a2+g.a3]]];
  const ga=get(A,"a"),gh=get(H,"a"),sa=get(A,"s"),sh=get(H,"s");
  const dn=([t,f])=>{const[m1,a1]=f(ga),[m2,a2]=f(gh);return el("div","dn",el("div","",donut(m1/Math.max(1,a1),"var(--c1)"),el("small","",it(m1/ga.n)+"/"+it(a1/ga.n))),el("div","l",t),el("div","",donut(m2/Math.max(1,a2),"var(--c2)"),el("small","",it(m2/gh.n)+"/"+it(a2/gh.n))))};
  const row=(t,x,y,inv)=>{const tot=x+y||1,b=el("div","bb",el("i"),el("i"));b.children[0].style.cssText="width:"+x/tot*100+"%;background:var(--c1)";b.children[1].style.cssText="flex:1;background:var(--c2)";const wx=inv?x<y:x>y;return el("div","cmp",el("span","v"+(wx?" w":""),it(x)),el("div","c",t,b),el("span","v"+(!wx&&x!==y?" w":""),it(y)))};
- const nomeQ=qS?"Q"+qS:"partita";
+ const nomeQ=qS===5?"1° tempo":qS===6?"2° tempo":qS?"Q"+qS:"partita";
  return el("div","",Q,el("div","card",el("div","vs",el("div","sq",crest(a),nome(a)),el("span"),el("div","sq",crest(h),nome(h))),el("p","mut","Medie per partita, ultime 20 · "+(qS?"solo "+nomeQ:"supplementari inclusi")),...cat.map(dn),
    row("Punti segnati",pts(ga),pts(gh)),row("Punti subiti",pts(sa),pts(sh),true)),
+  qS===0?vTempi(a,h):null,
   qS===0?el("div","card",el("h3","","Confronto · ultime 15"),confronto(a,h),el("p","mut","Falli e tiri liberi: provati nel modello dei punti, non migliorano le stime. Qui solo da consultare.")):null)}
+function vTempi(a,h){const Z=D.zone||{},L=D.h1||{},pt=(z,k,ps)=>ps.reduce((t,p)=>t+2*z[k][20+p*6]+3*z[k][22+p*6]+z[k][24+p*6],0)/z.n;
+ const riga=t=>{const z=Z[t];if(!z)return null;const f1=pt(z,"s",[0,1]),s1=pt(z,"a",[0,1]),f2=pt(z,"s",[2,3]),s2=pt(z,"a",[2,3]),q=L.sq&&L.sq[t],d=q!=null&&L.lega!=null?(q-L.lega)*100:null;
+  return el("div","",el("div","sq",crest(t),nome(t)),el("div","vsr",el("span","","1° tempo: segna / subisce"),el("span","",it(f1)+" / "+it(s1))),el("div","vsr",el("span","","2° tempo: segna / subisce"),el("span","",it(f2)+" / "+it(s2))),
+   el("div","vsr",el("span","","Quota dei punti fatti nel 1° tempo"),el("span",d==null?"mut":Math.abs(d)<.8?"mut":d>0?"ok":"no",q==null?"–":it(q*100,1)+"%"+(d==null?"":" ("+segno(d,1)+" punti % sulla media)"))),
+   el("div","vsr",el("span","","Differenza 2° meno 1° tempo (scarto)"),el("span","",segno((f2-s2)-(f1-s1),1))))};
+ return el("div","card",el("h3","","Primo e secondo tempo"),el("p","mut","Medie per partita, ultime 20. «Quota 1° tempo» = che parte dei punti totali della partita cade nel 1° tempo (media di lega "+(L.lega!=null?it(L.lega*100,1)+"%":"–")+"). Sopra la media: parte forte. Sotto: costruisce nella ripresa. Uso nel modello: la quota delle due squadre sposta le stime del 1° e 2° tempo; le medie per tempo di ogni squadra provate singolarmente non miglioravano il 1° tempo."),riga(a),riga(h))}
 function vQua(a,h){const r=squadre(a,h),pa=(r.t-r.m)/2,ph=(r.t+r.m)/2,A=D.zone?.[a],H=D.zone?.[h];
  const med=(z,k,p)=>z?(2*z[k][20+p*6]+3*z[k][22+p*6]+z[k][24+p*6])/z.n:null;
  const tab=(tit,fa,fh)=>{const t=el("table","qt");t.innerHTML="<tr><th>"+tit+"</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Tot</th></tr>";
