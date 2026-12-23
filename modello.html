@@ -195,6 +195,12 @@ nav button[aria-pressed=true] i{background:#34d3991f}nav button[aria-pressed=tru
 .crest svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 4px #0006)}
 .crest span{position:relative;z-index:1;margin-top:-6%}
 .crest.big,.crest.av{border-radius:0}
+
+.pbar,.duel{height:3px!important}
+.mc .vv .m{color:var(--acc);opacity:.7}.mc .vv .m small{color:var(--mut);opacity:1}
+:root{--mut:#8db8a1}
+.kp span{text-transform:none;letter-spacing:.01em;font:500 12px Inter,system-ui;color:var(--mut)}
+.mc .pill{font-weight:600}
 </style>
 <header><div class="w" id="top"><h1>Previsioni <b>NBA</b></h1><div id="agg"></div></div></header>
 <main class="w"><div id="old" class="alert" hidden></div><div id="view"></div>
@@ -292,7 +298,7 @@ const migliore=(arr,f)=>arr.reduce((m,x)=>x[f]!=null&&(!m||x[f]>m[f])?x:m,null);
 const infoQ=(pr,x,f)=>x?["Quota reale più alta: "+it(x[f],2)+" ("+x.b+") → valore "+segno(100*(pr*x[f]-1),0)+"%",pr*x[f]-1>0?"ok":"no"]:null;
 function partita(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={});
  const pc=fi(r.m/D.team.sm),squadra=(t,p)=>el("div","",el("b","",t),el("div","mut",nome(t)),el("div","pc",pct(p)));
- const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:var(--c1)";barra.children[1].style.cssText="flex:1;background:var(--c2)";
+ const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:"+((1-pc)>=.5?"var(--acc)":"#ffffff1f");barra.children[1].style.cssText="flex:1;background:"+(pc>.5?"var(--acc)":"#ffffff1f");
   const q1=lato("1"+id,()=>"1 · "+nome(h),()=>pc,()=>infoQ(pc,migliore(((D.quote||{})[id]||{lib:[]}).lib.filter(x=>x.qh),"qh"),"qh"),()=>({giocatore:id,stat:"1 (vince "+h+")",avv:"",min:""}));
  const q2=lato("2"+id,()=>"2 · "+nome(a),()=>1-pc,()=>infoQ(1-pc,migliore(((D.quote||{})[id]||{lib:[]}).lib.filter(x=>x.qa),"qa"),"qa"),()=>({giocatore:id,stat:"2 (vince "+a+")",avv:"",min:""}));
   const mq=(D.quote||{})[id],linea=()=>num(g.lg)>0?num(g.lg):(modaLinea(libTot(id),mq&&mq.linea)??Math.floor(r.t)+.5),pOver=()=>1-fi((linea()-r.t)/D.team.st);
@@ -421,10 +427,11 @@ function vOltreEsiti(){const V=D.verifica&&D.verifica.oltre;
  const tot=el("div","card",el("h3","","Riepilogo giocate oltre le statistiche"),el("p","","Azzeccate "+V.ok+" su "+V.n+" ("+Math.round(100*V.ok/V.n)+"%). Dicevamo in media "+it(V.pred,0)+"%."),
   ...Object.entries(tipi).map(([t,x])=>el("div","vsr",el("span","",t),el("span","mut",x.ok+"/"+x.n+" · previste "+it(100*x.pr/x.n,0)+"%"))),
   el("p","mut","Sono giocate più audaci: la probabilità è più bassa, quindi vanno giocate solo con quote alte. Il riepilogo si aggiorna ogni giorno."));
- return el("div","",...giorni.map(g=>{const l=V.voci.filter(c=>c.giorno===g),ok=l.filter(c=>c.ok).length;
+ const sch=g=>{const l=V.voci.filter(c=>c.giorno===g),ok=l.filter(c=>c.ok).length;
   return el("div","card",el("h3","","Giocate del "+ddmm(g)),el("p","","Azzeccate "+ok+" su "+l.length+" ("+Math.round(100*ok/l.length)+"%). Dicevamo in media "+it(100*l.reduce((t,c)=>t+c.pr,0)/l.length,0)+"%."),
    ...l.map(c=>el("div","vsr",el("span","",(c.ok?"✓ ":"✗ ")+c.n+" · Over "+it(c.linea)+" "+ST[c.s][0]),el("span",c.ok?"ok":"no",(c.mu!=null?"previsti "+it(c.mu)+" · ":"")+"reale "+c.x))),
-   el("p","mut","Poche giocate al giorno: il risultato oscilla molto finché i casi non sono centinaia."))}),tot)}
+   el("p","mut","Poche giocate al giorno: il risultato oscilla molto finché i casi non sono centinaia."))};
+ return el("div","",...giorni.slice(0,3).map(sch),giorni.length>3?el("details","card",el("summary","","Giorni precedenti ("+(giorni.length-3)+")"),...giorni.slice(3).map(sch)):null,tot)}
 function vOltre(){const l=intuizioni();
  return[el("h2","","Oltre le statistiche"),el("p","mut","Intuizioni da accoppiamenti e assenze, con linee più audaci: la probabilità è più bassa e la quota deve essere più alta."),
   l.length?el("div","grid",...l.map(o=>{const c=scheda(o.p,o.s,o.n,o.pr,true,perche(o.p,o.s,o.r).slice(1,4));c.prepend(el("h3","",o.tipo));return c})):el("div","alert","Oggi non ci sono accoppiamenti interessanti."),
@@ -567,12 +574,12 @@ function sezioneZone(x,y){const d=zonaDati(x,y);if(!d)return el("div","card",el(
 /* ---------- partite: elenco e pagina ---------- */
 function tmCard(sq){return el("div","t",crest(sq),el("span","",nome(sq)))}
 function cardPartita(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),fav=pc>.5?h:a,pf=pc>.5?pc:1-pc,nc=nCoinc(a,h),b=el("button","mc");
- const bar=el("div","pbar",el("i"),el("i"));bar.style.height="7px";bar.children[0].style.cssText="width:"+(1-pc)*100+"%;background:var(--c1)";bar.children[1].style.cssText="flex:1;background:var(--c2)";
+ const bar=el("div","pbar",el("i"),el("i"));bar.children[0].style.cssText="width:"+(1-pc)*100+"%;background:"+((1-pc)>=.5?"var(--acc)":"#ffffff1f");bar.children[1].style.cssText="flex:1;background:"+(pc>.5?"var(--acc)":"#ffffff1f");
  b.onclick=()=>{subM="det";avanti({m:i})};
  b.append(el("div","tp",el("span","","NBA · "+ora(t)),el("span","",nc?"⚡ "+nc+(nc===1?" zona":" zone"):"")),
   el("div","vv",tmCard(a),el("div","m","VS",el("small","","totale "+it(r.t,0))),tmCard(h)),
   el("div","pp",el("span",pc<.5?"":"mut",pct(1-pc)),el("span","mut","probabilità vittoria"),el("span",pc>.5?"":"mut",pct(pc))),bar,
-  el("div","tp",el("span","pill","Previsione: "+nome(fav)+" "+pct(pf)),el("span","",Math.abs(r.m)>=.5?"margine "+it(Math.abs(r.m),0)+" pt":"")),
+  el("div","tp",el("span","pill",pf>=.6?"Favorita: "+nome(fav)+" · "+pct(pf):pf>=.54?"Leggero favorito: "+nome(fav)+" · "+pct(pf):"Partita equilibrata · "+nome(fav)+" "+pct(pf)),el("span","",Math.abs(r.m)>=.5?"scarto atteso "+it(Math.abs(r.m),0)+" pt":"")),
   el("div","go","Vedi dettagli →"));return b}
 function cardFinita(day,p){const ok=(p.ph>.5)===(p.mr>0),b=el("button","mc "+(ok?"ok":"no"));
  b.onclick=()=>{tab="ver";cur=null;pila=[];verGiorno=day.giorno;verGara=p.a+" @ "+p.h;draw();scrollTo(0,0)};
@@ -589,7 +596,7 @@ function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti
  return out}
 const SUB=[["det","Dettagli"],["gio","Giocatori"],["sta","Statistiche"],["zon","Zone"],["qua","Quarti"],["arb","Arbitri"]];
 function vMatch(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),sq=(s,p)=>el("div","t",crest(s,"big"),el("span","",nome(s)),el("span","pc",pct(p)));
- const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:var(--c1)";barra.children[1].style.cssText="flex:1;background:var(--c2)";
+ const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:"+((1-pc)>=.5?"var(--acc)":"#ffffff1f");barra.children[1].style.cssText="flex:1;background:"+(pc>.5?"var(--acc)":"#ffffff1f");
  const mh=el("div","mh",el("div","r",sq(a,1-pc),el("div","mid",el("b","",ora(t)),"previsione",el("div","","totale "+Math.round(r.t))),sq(h,pc)),barra);
  const cap=el("div","mut","");cap.style.textAlign="center";cap.style.marginTop="8px";cap.textContent=nome(r.m>0?h:a)+" avanti di "+it(Math.abs(r.m))+" punti secondo il modello";mh.append(cap);
  mh.style.background="linear-gradient(115deg,"+(D.info[a].colore||"#445")+"40,var(--card) 42%,var(--card) 58%,"+(D.info[h].colore||"#445")+"40)";
@@ -663,8 +670,8 @@ function vArb(a,h){const id=a+" @ "+h,A=D.arbitri?.[id],S=D.arbstat||{},Ia=D.inf
  else top.append(el("p","","Non ancora assegnata."),el("p","mut","Le squadre arbitrali vengono pubblicate poche ore prima della partita e la pagina le mostra appena escono."));
  return el("div","",top)}
 function vOggi(){const n=D.games.length,c=consigliate().length,V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti[V.recenti.length-1]:null,
- k=(v,t,col)=>{const d=el("div","",el("b","",String(v)),el("span","",t));d.style.setProperty("--k",col);return d},K=[k(n,"partite oggi","#34d39988"),k(c,"giocate consigliate","#35c9b088")];
- if(rc){const P=rc.partite,vi=P.filter(p=>(p.ph>.5)===(p.mr>0)).length,e=P.reduce((t,p)=>t+Math.abs(p.tp-p.tr),0)/P.length;K.push(k(vi+"/"+P.length,"vincenti indovinati ("+ddmm(rc.giorno)+")","#2fbf7188"),k("±"+it(e,0),"errore sul totale ("+ddmm(rc.giorno)+")","#f2b33d88"))}
+ k=(v,t,col)=>{const d=el("div","",el("b","",String(v)),el("span","",t));d.style.setProperty("--k",col);return d},K=[k(n,"Partite oggi","#34d39988"),k(c,"Giocate consigliate","#34d39988")];
+ if(rc){const P=rc.partite,vi=P.filter(p=>(p.ph>.5)===(p.mr>0)).length,e=P.reduce((t,p)=>t+Math.abs(p.tp-p.tr),0)/P.length;K.push(k(vi+" su "+P.length,"Vincenti azzeccati · "+ddmm(rc.giorno),"#34d39988"),k("±"+it(e,0)+" pt","Errore sul totale · "+ddmm(rc.giorno),"#f0c05a88"))}
  else{const z=D.games.reduce((t,[a,h])=>t+nCoinc(a,h),0),ar=D.games.filter(([a,h])=>D.arbitri?.[a+" @ "+h]).length;K.push(k(z,"zone ⚡","#2fbf7188"),k(ar+"/"+n,"arbitri","#f2b33d88"))}
  return el("div","kp",...K)}
 /* ---------- margine di errore ---------- */
