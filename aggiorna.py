@@ -256,6 +256,31 @@ def quota_tempo1():
 
 D["zone"] = zone_squadre()
 D["h1"] = quota_tempo1()
+
+
+def forma_squadre():
+    """ultime 5 partite di ogni squadra (esito e punteggio), dal play-by-play già in zone.json"""
+    try:
+        R = json.load(open("zone.json", encoding="utf-8"))["righe"]
+        G = {}
+        for r in R:
+            a = r[4:]
+            G.setdefault(r[0], {})[r[2]] = (sum(2 * a[20 + p * 6] + 3 * a[22 + p * 6] + a[24 + p * 6] for p in range(5)), r[1], r[3])
+        F = {}
+        for g, v in sorted(G.items(), key=lambda kv: list(kv[1].values())[0][1]):
+            if len(v) != 2:
+                continue
+            for t, (pt, d, o) in v.items():
+                po = v[o][0] if o in v else None
+                if po is not None:
+                    F.setdefault(t, []).append([d, o, pt, po])
+        return {t: l[-5:] for t, l in F.items()}
+    except Exception as e:
+        print("forma non calcolata:", e)
+        return {}
+
+
+D["forma"] = forma_squadre()
 _g = D["zone"].pop("gioc", {})
 D["zg"] = {p["id"]: _g[p["id"]] for p in D["players"] if p["id"] in _g and _g[p["id"]][0] >= 8}
 

@@ -223,6 +223,19 @@ nav{background:#050a07f5;box-shadow:0 -1px 0 #1fa85526}
 .mc .pill,.evv em{background:#1fa85528;color:#4fdc8a}
 .mc .vv .m{color:#2ec06a}
 .wm span{color:#2ec06a}
+
+.home{display:block}.hside{margin-top:6px}
+.khs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kh{border-radius:18px;padding:14px 15px;background:linear-gradient(160deg,#0f2216,#08110b);box-shadow:inset 0 0 0 1px #1fa85538;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kt{display:flex;align-items:center;gap:8px;color:var(--mut);font:500 12px/1.2 Inter,system-ui}.kt svg{color:var(--acc);flex:none}
+.kv{display:flex;align-items:flex-end;justify-content:space-between;gap:6px}.kv b{font:600 22px/1.1 Inter,system-ui;letter-spacing:-.7px;white-space:nowrap}.kv .spk{flex:none;width:72px;height:26px}
+.kh small{font-size:11.5px}
+.fmg{display:grid;gap:18px;margin-top:10px}
+.fm .sq{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}.fm .sq .crest{width:26px;height:26px;font-size:7.5px}.fm .sq .mut{margin-left:auto;font-weight:400;font-size:12px}
+.fdots{display:flex;justify-content:flex-start!important;gap:6px;margin-bottom:6px}.fdots i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11px Inter,system-ui;font-style:normal}.fdots i.w{background:#1fa85533;color:#4fdc8a;box-shadow:inset 0 0 0 1px #1fa85566}.fdots i.l{background:#f4727a22;color:#f4727a;box-shadow:inset 0 0 0 1px #f4727a55}
+.hside .evb{display:none}.hside .ev{padding:10px 12px}.lk{background:none!important;color:var(--acc);padding:0;font-size:12px}
+@media(min-width:760px){.fmg{grid-template-columns:1fr 1fr}.khs{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1180px){.home{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.hside{margin-top:0;position:sticky;top:64px}.hmain .mcg{grid-template-columns:repeat(2,1fr)}}
 </style>
 <header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512"><defs><radialGradient id="bm" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1fa855"/><stop offset="1" stop-color="#0c4a25"/></radialGradient><clipPath id="hm"><path d="M256 40 L440 146 V366 L256 472 L72 366 V146 Z"/></clipPath></defs>
 
@@ -619,12 +632,33 @@ function cardFinita(day,p){const ok=(p.ph>.5)===(p.mr>0),b=el("button","mc "+(ok
   el("div","pp",el("span","mut","previsto"),el("span","pill",(ok?"Vincente indovinato":"Vincente sbagliato")),el("span","mut","")),
   el("div","tp",el("span","","Totale: stima "+it(p.tp,0)+" · reale "+p.tr),el("span",Math.abs(p.tp-p.tr)<=1.28*D.team.st?"ok":"no",segno(p.tr-p.tp,0))),
   el("div","go","Stima e realtà, giocatore per giocatore →"));return b}
-function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti[V.recenti.length-1]:null,out=[el("h2","",D.titolo),vOggi(),el("div","sez",el("h3","","Oggi"),el("span","",D.games.length+" partite")),el("div","mcg",...D.games.map((g,i)=>cardPartita(i)))];
- const ev=consigliate().slice(0,3);
- if(ev.length)out.push(el("div","sez",el("h3","","In evidenza"),el("span","","giocate migliori")),el("div","grid",...ev.map(x=>scheda(x.p,x.s,x.n,x.pr,x.sopra,perche(x.p,x.s,x.r).slice(0,2)))));
- if(rc)out.push(el("div","sez",el("h3","","Ultime partite finite"),el("span","",ddmm(rc.giorno))),el("div","mcg",...rc.partite.map(p=>cardFinita(rc,p))));
- out.push(el("div","card",el("h3","","Usalo come app sul telefono"),elenco([["","iPhone: apri il sito in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Android: menu di Chrome → «Installa app»."],["","Notifiche (quando una quota diventa vantaggiosa): installa l'app gratuita ntfy e iscriviti all'argomento che hai scelto. Le notifiche partono da GitHub, anche a computer spento."]])));
- return out}
+function spark(v,col="var(--acc)"){const W=96,H=34;if(!v||v.length<2)return el("span");const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,P=v.map((y,i)=>[2+i*(W-4)/(v.length-1),H-3-(y-mn)/r*(H-8)]),d=P.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" "),s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,class:"spk"});
+ s.append(sv("path",{d:d+" L"+P[P.length-1][0]+" "+H+" L2 "+H+"Z",fill:col,opacity:".14"}),sv("path",{d,fill:"none",stroke:col,"stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"}));return s}
+const kpiH=(ic,t,val,sub,serie)=>{const i=ico(ic);i.setAttribute("width",18);i.setAttribute("height",18);return el("div","kh",el("div","kt",i,el("span","",t)),el("div","kv",el("b","",val),spark(serie)),el("small","mut",sub))};
+function vKpiHome(){const V=D.verifica||{},gg=V.giorni||[],out=[];
+ let ok=0,n=0;const sa=gg.map(g=>{const[x,y]=String(g.vinc||"0/0").split("/").map(Number);ok+=x||0;n+=y||0;return n?100*ok/n:0});
+ out.push(kpiH("bersaglio","Vincenti azzeccati",V.vincente&&V.vincente.n?it(100*V.vincente.ok/V.vincente.n,1)+"%":"–",V.vincente?V.vincente.ok+" su "+V.vincente.n+" partite":"",sa));
+ out.push(kpiH("riga","Errore sul totale",V.tot?"±"+it(V.tot.mae,1)+" pt":"–","media su "+(V.tot?V.tot.n:0)+" partite",gg.filter(g=>g.tot&&g.tot.n).map(g=>g.tot.mae)));
+ const ch=reg.filter(x=>x.esito==="1"||x.esito==="0"),pl=ch.reduce((t,x)=>t+plx(x),0),pu=ch.reduce((t,x)=>t+stk(x),0),per={};ch.forEach(x=>per[x.data]=(per[x.data]||0)+plx(x));let c=0;const sr=Object.keys(per).sort().map(d=>c+=per[d]);
+ out.push(kpiH("moneta","ROI portafoglio",pu?segno(100*pl/pu,1)+"%":"–",pu?segno(pl,2)+" € su "+eur(pu)+" puntati":"nessuna giocata chiusa",sr));
+ const C=V.cons;let o2=0,n2=0;const dd={};(C&&C.voci||[]).forEach(x=>{(dd[x.giorno]=dd[x.giorno]||[0,0])[0]+=x.ok?1:0;dd[x.giorno][1]++});const sc=Object.keys(dd).sort().map(d=>{o2+=dd[d][0];n2+=dd[d][1];return 100*o2/n2});
+ out.push(kpiH("coppa","Giocate consigliate azzeccate",C&&C.n?it(100*C.ok/C.n,0)+"%":"–",C&&C.n?C.ok+" su "+C.n+" · previste "+it(C.pred,0)+"%":"",sc));
+ return el("div","khs",...out)}
+function vForma(a,h){const F=D.forma||{};if(!F[a]&&!F[h])return null;
+ const blocco=t=>{const l=F[t]||[],v=l.filter(x=>x[2]>x[3]).length;return el("div","fm",el("div","sq",crest(t),nome(t),el("span","mut",l.length?v+" vinte, "+(l.length-v)+" perse":"")),
+  el("div","fdots",...l.map(x=>el("i",x[2]>x[3]?"w":"l",x[2]>x[3]?"V":"P"))),
+  ...l.slice().reverse().map(x=>el("div","vsr",el("span","mut",ddmm(x[0])+" · vs "+x[1]),el("span",x[2]>x[3]?"ok":"no",(x[2]>x[3]?"V ":"P ")+x[2]+"–"+x[3]))))};
+ return el("div","card",el("h3","","Ultime 5 partite"),el("div","fmg",blocco(a),blocco(h)))}
+function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti[V.recenti.length-1]:null,
+ main=[el("h2","",D.titolo),vKpiHome(),el("div","sez",el("h3","","Oggi"),el("span","",D.games.length+" partite")),el("div","mcg",...D.games.map((g,i)=>cardPartita(i)))];
+ const lato=[],ev=consigliate().slice(0,3);
+ const T=vociMercato().filter(x=>x.ev>0&&x.ev<=.15&&x.p>=.55&&x.p<=.85),best={};T.forEach(x=>{if(!best[x.gid]||x.p>best[x.gid].p)best[x.gid]=x});const top=Object.values(best).sort((a,b)=>b.p-a.p).slice(0,4);
+ if(top.length)lato.push(el("div","card",el("div","sez0",el("h3","","Eventi favorevoli"),el("button","lk","Tutti →")),...top.map(rigaEvento)));
+ lato[0]&&(lato[0].querySelector(".lk").onclick=()=>{tab="consigli";cur=null;draw()});
+ if(ev.length)lato.push(el("div","card",el("h3","","Giocate consigliate"),...ev.map(x=>el("div","vsr",el("span","",x.p.n+" · "+(x.sopra?"Over ":"Under ")+it(x.n-.5)+" "+ST[x.s][0]),el("span","mut",pct(x.pr))))));
+ if(rc)main.push(el("div","sez",el("h3","","Ultime partite finite"),el("span","",ddmm(rc.giorno))),el("div","mcg",...rc.partite.map(p=>cardFinita(rc,p))));
+ main.push(el("div","card",el("h3","","Usalo come app sul telefono"),elenco([["","iPhone: apri il sito in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Android: menu di Chrome → «Installa app»."],["","Notifiche (quando una quota diventa vantaggiosa): installa l'app gratuita ntfy e iscriviti all'argomento che hai scelto. Le notifiche partono da GitHub, anche a computer spento."]])));
+ return[el("div","home",el("div","hmain",...main),el("aside","hside",...lato))]}
 const SUB=[["det","Dettagli"],["gio","Giocatori"],["sta","Statistiche"],["zon","Zone"],["qua","Quarti"],["arb","Arbitri"]];
 function vMatch(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),sq=(s,p)=>el("div","t",crest(s,"big"),el("span","",nome(s)),el("span","pc",pct(p)));
  const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:"+((1-pc)>=.5?"var(--acc)":"#ffffff1f");barra.children[1].style.cssText="flex:1;background:"+(pc>.5?"var(--acc)":"#ffffff1f");
@@ -632,7 +666,7 @@ function vMatch(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),s
  const cap=el("div","mut","");cap.style.textAlign="center";cap.style.marginTop="8px";cap.textContent=nome(r.m>0?h:a)+" avanti di "+it(Math.abs(r.m))+" punti secondo il modello";mh.append(cap);
  mh.style.background="linear-gradient(115deg,"+(D.info[a].colore||"#445")+"40,var(--card) 42%,var(--card) 58%,"+(D.info[h].colore||"#445")+"40)";
  const out=[mh,tabsU(SUB.map(([k,t])=>[k,k==="zon"&&nCoinc(a,h)?t+" ⚡"+nCoinc(a,h):k==="arb"&&D.arbitri?.[a+" @ "+h]?t+" ●":t]),subM,v=>{subM=v;draw()})];
- if(subM==="det")out.push(...partita(a,h));
+ if(subM==="det")out.push(vForma(a,h),...partita(a,h));
  else if(subM==="gio")out.push(el("div","grid",rosa(a),rosa(h)));
  else if(subM==="sta")out.push(vSta(a,h));
  else if(subM==="zon")out.push(giocatoriZona(a,h),giocatoriZona(h,a),sezioneZone(a,h),sezioneZone(h,a),el("div","card",el("h3","","Quanto conta davvero"),elenco([["","Test su un'intera stagione (2.266 partite): l'incrocio tra dove tira una squadra e dove l'avversaria concede ha correlazione 0,07 con i punti segnati e non riduce l'errore del modello (9,79 punti prima e dopo). Quindi è un dato da studiare, non entra nelle stime."],["","Le zone arrivano dal play-by-play ESPN: sotto canestro = entro 4 piedi, area = corsia, angolo = tripla dal fondo. Ultime 20 partite di ogni squadra."],["","Mappe per singolo giocatore: non ancora disponibili."]])));
@@ -689,7 +723,7 @@ function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato
  if(s==="points"){const cm=cardMercP(p);if(cm)out.push(cm)}
  return out}
 /* ---------- arbitri ---------- */
-const ICONE={gare:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M3 12h18 M12 3v18 M5.6 6.2c2.4 2.6 2.4 8.9 0 11.6 M18.4 6.2c-2.4 2.6-2.4 8.9 0 11.6",consigli:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",ass:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",news:"M5 4h11v16H5z M16 8h3v12h-3 M8 8h5 M8 12h5 M8 16h5",oltre:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M15.5 8.5l-2 5-5 2 2-5z",serie:"M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5",reg:"M4 4h16v16H4z M8 12l3 3 5-6",ver:"M4 19h16 M7 16V9 M12 16V5 M17 16v-5"};
+const ICONE={gare:"M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",consigli:"M3 17l6-6 4 4 8-8 M15 7h6v6",ass:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",news:"M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2 M8 8h6 M8 12h6 M8 16h4",oltre:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M15.5 8.5l-2 5-5 2 2-5z",serie:"M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5",reg:"M3 7a2 2 0 0 1 2-2h13v4 M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2 M16 14.5h2",ver:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M8 12l3 3 5-6",bersaglio:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10Z M12 11a1 1 0 1 0 0 2a1 1 0 0 0 0-2Z",riga:"M4 19h16 M7 16V9 M12 16V5 M17 16v-5",moneta:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.7 5 1.3 5 4.1 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.6-1.2 M12 6.5V8 M12 16v1.5",coppa:"M8 4h8v5a4 4 0 0 1-8 0z M8 6H5v1a3 3 0 0 0 3 3 M16 6h3v1a3 3 0 0 1-3 3 M12 13v4 M9 20h6"};
 const ico=k=>{const s=sv("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"none",stroke:"currentColor","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"});s.append(sv("path",{d:ICONE[k]}));return s};
 function vArb(a,h){const id=a+" @ "+h,A=D.arbitri?.[id],S=D.arbstat||{},Ia=D.info[a].st,Ih=D.info[h].st;
  if(!Ia||!Ih)return el("div","card",el("p","mut","Dati non disponibili."));
@@ -940,7 +974,7 @@ function vPortafoglio(){liquida();const S=saldoPf(),chiuse=reg.filter(x=>x.esito
  return out}
 function vReg2(){const c=el("div","");return[seg([["reg","Le mie giocate"],["serie","Serie"]],regSub,v=>{regSub=v;draw()}),...(regSub==="reg"?vReg():vSerie())]}
 let regSub="reg";
-const VISTE={gare:["gare","Partite",vLista],consigli:["consigli","Eventi",vEventi],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Portafoglio",vPortafoglio]};
+const VISTE={gare:["gare","Home",vLista],consigli:["consigli","Eventi",vEventi],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Portafoglio",vPortafoglio]};
 function disegnaNav(){$("tabs").replaceChildren(...Object.entries(VISTE).map(([k,[ic,t]])=>{const b=btn("",()=>{tab=k;cur=null;pila=[];draw();scrollTo(0,0)});const i=el("i","");i.append(ico(ic));b.append(i,t+(k==="reg"&&reg.some(x=>x.esito==="")?" ("+reg.filter(x=>x.esito==="").length+")":""));b.setAttribute("aria-pressed",tab===k);return b}))}
 function draw(){disegnaNav();const y=scrollY;let v;
  if(cur&&cur.m!==undefined)v=vMatch(cur.m);else if(cur&&cur.p)v=vGiocatore(cur);else v=VISTE[tab][2]();
