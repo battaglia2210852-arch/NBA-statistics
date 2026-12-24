@@ -1,0 +1,51 @@
+name: Model research data audit
+
+on:
+  push:
+    branches: [model-testing]
+    paths:
+      - "research/**"
+      - ".github/workflows/model-research.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-research-audit
+  cancel-in-progress: false
+
+jobs:
+  audit-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: model-testing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download historical box scores
+        run: |
+          mkdir -p dati
+          for season in 2023 2024 2025 2026 2027; do
+            curl --fail --location --retry 3 --retry-delay 2 \
+              "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_${season}.csv" \
+              -o "dati/player_box_${season}.csv"
+          done
+      - name: Download current-season schedule
+        run: |
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2027.csv" \
+            -o "dati/calendario_2027.csv"
+      - name: Audit dataset integrity
+        run: |
+          python research/audit_data.py --data-dir dati --seasons 2023,2024,2025,2026,2027 --schedule dati/calendario_2027.csv
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nba-data-audit
+          path: research/data_audit.json
+          if-no-files-found: warn
+          retention-days: 14
