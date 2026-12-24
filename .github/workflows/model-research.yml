@@ -47,6 +47,8 @@ jobs:
         run: python research/walk_forward.py
       - name: Run leakage-aware live team model walk-forward
         run: python research/live_team_walk_forward.py
+      - name: Compare live core and A-E on identical games
+        run: python research/compare_live_vs_abcde.py
       - name: Upload research reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -58,5 +60,7 @@ jobs:
             research/walk_forward_predictions.csv
             research/live_team_walk_forward.json
             research/live_team_walk_forward_predictions.csv
+            research/live_vs_abcde_paired.json
+            research/live_vs_abcde_paired_predictions.csv
           if-no-files-found: warn
           retention-days: 14
