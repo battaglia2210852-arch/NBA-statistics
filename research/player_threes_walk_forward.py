@@ -84,7 +84,7 @@ def add_lag_features(d):
             lambda x: x.shift(1).rolling(15, min_periods=1).mean()
         )
     d = d.merge(
-        av[["season", "opponent_team_abbreviation", "game_id", "threes_avv", "tpa_avv"]],
+        av[["season", "opponent_team_abbreviation", "game_id", "points_avv", "threes_avv", "tpa_avv"]],
         on=["season", "opponent_team_abbreviation", "game_id"],
         how="left", validate="many_to_one"
     )
