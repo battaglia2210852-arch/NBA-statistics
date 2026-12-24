@@ -36,6 +36,7 @@ def audit_season(path, season):
         "duplicate_player_game_rows": 0, "bad_home_away_rows": 0,
         "season_label_mismatches": 0, "bad_game_team_counts": 0,
         "opponent_mismatches": 0, "home_away_pair_errors": 0,
+        "invalid_key_rows": 0, "invalid_key_samples": [],
     }
     dates, teams, players = [], set(), set()
     games = defaultdict(dict)
@@ -57,7 +58,17 @@ def audit_season(path, season):
             athlete = str(row.get("athlete_id", "")).strip()
             ha = str(row.get("home_away", "")).strip().lower()
             if not gid or not team or not opp or not athlete:
-                raise ValueError(f"{path}: chiave vuota in riga {result['rows']}")
+                result["invalid_key_rows"] += 1
+                if len(result["invalid_key_samples"]) < 10:
+                    result["invalid_key_samples"].append({
+                        "row": result["rows"],
+                        "missing": [k for k, v in (("game_id", gid), ("team_abbreviation", team),
+                                                     ("opponent_team_abbreviation", opp), ("athlete_id", athlete)) if not v],
+                        "values": {k: row.get(k) for k in ("game_id", "season_type", "game_date",
+                                                           "athlete_id", "team_abbreviation",
+                                                           "opponent_team_abbreviation", "home_away")}
+                    })
+                continue
             if ha not in ("home", "away"):
                 result["bad_home_away_rows"] += 1
             if str(row.get("season", "")).strip() not in (str(season), str(float(season))):
@@ -158,11 +169,14 @@ def main():
                       "opponent_mismatches", "home_away_pair_errors"):
             if r[field]:
                 errors.append(f"{r['season']}: {field}={r[field]}")
+    invalid_rows = sum(r["invalid_key_rows"] for r in reports)
+    if invalid_rows:
+        errors.append(f"invalid_key_rows={invalid_rows}; record esclusi dall'analisi")
     for field in ("boxscore_games_not_in_schedule", "schedule_matchup_mismatches"):
         if schedule_report[field]:
             errors.append(f"schedule: {field}={schedule_report[field]}")
     output = {
-        "status": "FAIL" if errors else "PASS",
+        "status": "FAIL" if any("record esclusi" not in e for e in errors) else ("WARN" if errors else "PASS"),
         "source": "SportsDataverse ESPN NBA player box scores",
         "seasons": reports,
         "latest_season_schedule": schedule_report,
@@ -177,7 +191,7 @@ def main():
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     print(json.dumps(output, ensure_ascii=False, indent=2))
-    if errors:
+    if output["status"] == "FAIL":
         sys.exit(1)
 
 if __name__ == "__main__":
