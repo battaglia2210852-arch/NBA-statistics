@@ -109,6 +109,13 @@ def load_matches():
             "home": h["team"], "away": a["team"],
             "home_pts": float(hp), "away_pts": float(ap),
         })
+    # Exclude exhibition/all-star pseudo-teams: real NBA teams appear in many
+    # hundreds of games across the five-season sample; exhibition sides do not.
+    appearances = defaultdict(int)
+    for m in matches:
+        appearances[m["home"]] += 1
+        appearances[m["away"]] += 1
+    matches = [m for m in matches if appearances[m["home"]] >= 100 and appearances[m["away"]] >= 100]
     matches.sort(key=lambda x: (x["date"], x["game_id"]))
     if not matches:
         raise RuntimeError("Nessuna partita valida ricostruita dai box score")
@@ -262,25 +269,31 @@ def evaluate(pred):
         ],
     }
 
-def paired_bootstrap(pred, metric, reps=1000, seed=221):
+def paired_bootstrap(pred, variant, metric, reps=1000, seed=221):
     rng = np.random.default_rng(seed)
-    base = pred[pred["model"] == "A"].reset_index(drop=True)
-    other = pred[pred["model"] == metric].reset_index(drop=True)
+    base = pred[pred["model"] == "A"].sort_values(["date", "game_id"]).reset_index(drop=True)
+    other = pred[pred["model"] == variant].sort_values(["date", "game_id"]).reset_index(drop=True)
     if len(base) != len(other) or not np.array_equal(base["game_id"].to_numpy(), other["game_id"].to_numpy()):
         return None
     if metric in ("margin_mae", "total_mae"):
         ycol, pcol = ("margin", "pred_margin") if metric == "margin_mae" else ("total", "pred_total")
         delta = np.abs(other[ycol] - other[pcol]).to_numpy() - np.abs(base[ycol] - base[pcol]).to_numpy()
     elif metric == "winner_brier":
-        delta = (other["home_win"] - other["pred_home_win"])**2 - (base["home_win"] - base["pred_home_win"])**2
-        delta = delta.to_numpy()
+        delta = ((other["home_win"] - other["pred_home_win"])**2 - (base["home_win"] - base["pred_home_win"])**2).to_numpy()
     else:
         return None
-    n = len(delta)
-    samples = np.array([rng.choice(delta, n, replace=True).mean() for _ in range(reps)])
+    # Resample ISO weeks as clusters, not individual games, to preserve same-week dependence.
+    weeks = other["date"].map(lambda d: f"{d.isocalendar().year}-{d.isocalendar().week:02d}").to_numpy()
+    clusters = [np.flatnonzero(weeks == w) for w in np.unique(weeks)]
+    samples = []
+    for _ in range(reps):
+        chosen = rng.integers(0, len(clusters), size=len(clusters))
+        idx = np.concatenate([clusters[i] for i in chosen])
+        samples.append(delta[idx].mean())
     return {"mean_delta_vs_A": float(delta.mean()),
             "ci95_low": float(np.quantile(samples, 0.025)),
             "ci95_high": float(np.quantile(samples, 0.975)),
+            "bootstrap_unit": "ISO week clusters",
             "interpretation": "negative favors variant; positive favors A"}
 
 def main():
@@ -289,7 +302,7 @@ def main():
     frame["month"] = frame["date"].map(lambda d: d.strftime("%Y-%m"))
     months = sorted(frame["month"].unique())
     all_preds = []
-    min_train_games = 1800
+    min_train_games = 2400
     for month in months:
         test = frame[frame["month"] == month].copy()
         train = frame[frame["date"] < test["date"].min()].copy()
@@ -318,9 +331,9 @@ def main():
     for model in ("B", "C", "D", "E"):
         sub = predictions[predictions["model"].isin(["A", model])]
         comparisons[model] = {
-            "margin_mae": paired_bootstrap(sub, "margin_mae"),
-            "total_mae": paired_bootstrap(sub, "total_mae"),
-            "winner_brier": paired_bootstrap(sub, "winner_brier"),
+            "margin_mae": paired_bootstrap(sub, model, "margin_mae"),
+            "total_mae": paired_bootstrap(sub, model, "total_mae"),
+            "winner_brier": paired_bootstrap(sub, model, "winner_brier"),
         }
     os.makedirs("research", exist_ok=True)
     result = {
