@@ -76,10 +76,10 @@ def add_lag_features(d):
 
     # Opponent defensive history: points/attempts allowed in prior games only.
     av = d.groupby(["season", "opponent_team_abbreviation", "game_id", "game_date"],
-                   as_index=False)[["threes", "tpa"]].sum()
+                   as_index=False)[["points", "threes", "tpa"]].sum()
     av = av.sort_values(["opponent_team_abbreviation", "season", "game_date", "game_id"])
     ag = av.groupby(["opponent_team_abbreviation", "season"], sort=False)
-    for col in ["threes", "tpa"]:
+    for col in ["points", "threes", "tpa"]:
         av[f"{col}_avv"] = ag[col].transform(
             lambda x: x.shift(1).rolling(15, min_periods=1).mean()
         )
@@ -89,7 +89,7 @@ def add_lag_features(d):
         how="left", validate="many_to_one"
     )
     # Same eligibility conditions used by the production R three-point model.
-    d = d[(d["num"] >= 10) & d["threes_avv"].notna() & d["tpa_avv"].notna()].copy()
+    d = d[(d["num"] >= 10) & d["points_avv"].notna() & d["tpa_avv"].notna()].copy()
     d["log_tpa_stima"] = np.log(d["tpa_stima"].clip(lower=0) + 1)
     d["log_threes_m10"] = np.log(d["threes_m10"].clip(lower=0) + 1)
     d["log_pct3s"] = np.log(d["pct3s"].clip(lower=1e-8))
