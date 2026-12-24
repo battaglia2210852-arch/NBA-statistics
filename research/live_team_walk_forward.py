@@ -198,35 +198,7 @@ def main():
         if len(train) < MIN_TRAIN:
             continue
         # The live formula is preserved, but historical absence proxies are
-        # deliberately removed because they are inferred from the same game's box score.
-        pm, margin_sd = fit_lm(train, test, FEATURES_MARGIN, "margin_live")
-        pt, total_sd = fit_lm(train, test, FEATURES_TOTAL, "total_live")
-        out = test[["game_id", "date", "season", "home", "away", "home_pts", "away_pts"]].copy()
-        out["pred_margin"] = pm
-        out["pred_total"] = pt
-        out["margin_sd"] = max(margin_sd, 1e-6)
-        out["total_sd"] = max(total_sd, 1e-6)
-        preds.append(out)
-    if not preds:
-        raise RuntimeError("No evaluable monthly walk-forward windows")
-    pred = pd.concat(preds, ignore_index=True)
-    pred["margin_live"] = pred["home_pts"] - pred["away_pts"]
-    pred["total_live"] = pred["home_pts"] + pred["away_pts"]
-    # Refit targets used for training must be player-summed scores, matching R's live model.
-    # Evaluation remains against the scoreboard targets stored above.
-    # (The targets are attached below from the original frame to keep the distinction explicit.)
-    target_map = frame.set_index("game_id")[["home_live_pts", "away_live_pts"]]
-    pred = pred.join(target_map, on="game_id", rsuffix="_src")
-    # Correct the training-target construction in each monthly window by using
-    # player-summed outcomes in a second pass, preserving the scoreboard evaluation.
-    # This separate block overwrites predictions with the intended live-target fit.
-    preds = []
-    for month in sorted(frame["month"].unique()):
-        test = frame[frame["month"] == month].copy()
-        train = frame[(frame["date"] < test["date"].min()) & (frame["season"] >= 2024)].copy()
-        if len(train) < MIN_TRAIN:
-            continue
-        train = train.copy()
+        # removed because they are inferred from the same game's box score.
         train["margin_live"] = train["home_live_pts"] - train["away_live_pts"]
         train["total_live"] = train["home_live_pts"] + train["away_live_pts"]
         pm, margin_sd = fit_lm(train, test, FEATURES_MARGIN, "margin_live")
@@ -237,6 +209,8 @@ def main():
         out["margin_sd"] = max(margin_sd, 1e-6)
         out["total_sd"] = max(total_sd, 1e-6)
         preds.append(out)
+    if not preds:
+        raise RuntimeError("No evaluable monthly walk-forward windows")
     pred = pd.concat(preds, ignore_index=True)
 
     result = {
