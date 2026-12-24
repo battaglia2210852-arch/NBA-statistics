@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install research dependencies
+        run: python -m pip install --disable-pip-version-check numpy pandas scikit-learn
       - name: Download historical box scores
         run: |
           mkdir -p dati
@@ -41,11 +43,16 @@ jobs:
       - name: Audit dataset integrity
         run: |
           python research/audit_data.py --data-dir dati --seasons 2023,2024,2025,2026,2027 --schedule dati/calendario_2027.csv
-      - name: Upload audit report
+      - name: Run leakage-aware walk-forward model comparison
+        run: python research/walk_forward.py
+      - name: Upload research reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nba-data-audit
-          path: research/data_audit.json
+          path: |
+            research/data_audit.json
+            research/walk_forward_metrics.json
+            research/walk_forward_predictions.csv
           if-no-files-found: warn
           retention-days: 14
