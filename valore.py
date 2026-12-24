@@ -3,7 +3,7 @@ import json, math, os, urllib.request
 from datetime import datetime, timezone
 
 FILE = "avvisi.json"
-EV_MIN, EV_MAX, P_MIN, P_MAX = 0.03, 0.15, 0.55, 0.85
+EV_MIN, EV_MAX, P_MIN, P_MAX = 0.03, 0.15, 0.68, 0.74
 
 
 def fi(x):

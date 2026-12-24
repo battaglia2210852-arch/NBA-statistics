@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "docs",
+  "buildCommand": null,
+  "installCommand": null,
+  "framework": null,
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

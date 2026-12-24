@@ -266,7 +266,7 @@ const D=__DATI__;
 const ST={points:["punti","Punti"],rebounds:["rimbalzi","Rimbalzi"],assists:["assist","Assist"],threes:["triple","Triple"]};
 const $=i=>document.getElementById(i);
 const it=(x,d=1)=>x.toFixed(d).replace(".",","),pct=x=>Math.round(x*100)+"%",segno=(x,d=1)=>(x>0?"+":"")+it(x,d),num=v=>parseFloat(String(v??"").replace(",","."));
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},hook={},save=(k,v)=>{const w=k==="reg"||k==="pf";if(w&&hook.stampa)hook.stampa();try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(w&&hook.pianifica)hook.pianifica()};
 let pf=load("pf",{mov:[],stake:10}),reg=load("reg",[]),over=load("over-"+D.giorno,{}),quote=load("quote-"+D.giorno,{}),tab="gare",nSerie=5,puntata=1,tutte=false;
 const ricorda=()=>save("quote-"+D.giorno,quote);
 function el(t,c,...k){const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!==null&&x!==undefined&&x!==false));return e}
@@ -971,6 +971,7 @@ function vPortafoglio(){liquida();const S=saldoPf(),chiuse=reg.filter(x=>x.esito
   led.append(tieni("r"+i,el("details","mv",el("summary","",el("span","",el("b","",x.giocatore),el("div","mut",ddmm(x.data)+" · "+x.stat+" · quota "+(x.quota?it(+x.quota,2):"–")+" · "+eur(stk(x),0))),el("span","evr",el("b",st[1],st[0]),el("small",p>0?"ok":p<0?"no":"mut",x.esito==="1"||x.esito==="0"?eurS(p):""))),
    el("div","duo",el("div","",el("label","","Quota"),q),el("div","",el("label","","Puntata (€)"),s2)),x.esito===""?el("p","mut",motivoReg(x)):el("p"),seg([["","In corso"],["1","Vinta"],["0","Persa"],["N","Annullata"]],x.esito,v=>{x.esito=v;x.man=1;save("reg",reg);draw()}),el("p"),btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()}))))}
  out.push(led);
+ out.push(vAccount());
  const bk=el("details","card",el("summary","","Backup e altro dispositivo"),el("p","mut","Il Portafoglio vive solo nel browser di questo dispositivo: telefono e computer (o Safari e app) hanno portafogli separati. Per portare i dati altrove: copia qui, incolla nell'altro dispositivo e premi Unisci."));
  const ar=el("textarea");ar.rows=4;ar.style.width="100%";ar.placeholder="Qui compare il backup; per importarne uno, incollalo qui";
  const info=el("p","mut"),chiave=x=>[x.data,x.giocatore,x.stat,x.quota,x.stake].join("|");
@@ -996,4 +997,61 @@ $("agg").textContent="aggiornata il "+D.agg+" · infortuni "+D.inj;
 setInterval(()=>{if(!cur&&document.activeElement.tagName!=="INPUT"&&location.hostname.endsWith("github.io"))location.reload()},15*60e3);
 if(Date.now()>Date.parse(D.games.at(-1)[2])+3*36e5){$("old").hidden=false;$("old").textContent="Queste partite sono già finite: la pagina si aggiornerà con la prossima giornata."}
 liquida();draw();
+// ---- account e sincronizzazione tra dispositivi ----
+// Sul server va solo un blocco cifrato qui (AES-GCM, chiave dalla password): senza password nessuno lo legge.
+var EP=(location.hostname.endsWith(".vercel.app")?"":(D.sync||""))+"/api/sync",SYNC_OK=location.hostname.endsWith(".vercel.app")||!!D.sync;
+var acc=load("acc",null),known=new Set(load("ids",[])),sy={msg:"",ok:null,t:0},busy=false,tmr=0,TE=new TextEncoder();
+const fnv=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const sigR=x=>{const{id,u,sg,...r}=x;return JSON.stringify(r)};
+const b64=u=>{u=new Uint8Array(u);let t="";for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t)},ub64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const fk=(r,p)=>JSON.stringify([r.map(x=>x.id+":"+x.u).sort(),p.mov.map(x=>x.id+":"+x.u).sort(),p.stake,Object.keys(p.del||{}).sort()]);
+hook.stampa=()=>{const now=Date.now(),cur=new Set(),tutti=[...reg.map(x=>[x,[x.data,x.giocatore,x.stat,x.min,x.quota,x.stake].join("|")]),...pf.mov.map(m=>[m,[m.d,m.tipo,m.imp,m.nota].join("|")])];
+ const usati=new Set(tutti.map(([x])=>x.id).filter(Boolean));
+ for(const[x,b]of tutti)if(!x.id){const i=fnv(b);let c=i,n=0;while(usati.has(c))c=i+"-"+(++n);x.id=c;usati.add(c)}
+ for(const[x]of tutti){const g=sigR(x);if(x.sg!==g){x.sg=g;x.u=now}cur.add(x.id)}
+ pf.del=pf.del||{};for(const i of known)if(!cur.has(i))pf.del[i]=now;
+ for(const[k,t]of Object.entries(pf.del))if(now-t>90*864e5)delete pf.del[k];
+ if(pf.sk===undefined){pf.sk=pf.stake;pf.su=0}else if(pf.sk!==pf.stake){pf.sk=pf.stake;pf.su=now}
+ known=cur;try{localStorage.setItem("ids",JSON.stringify([...cur]))}catch(e){}};
+hook.pianifica=()=>{if(!acc||!SYNC_OK)return;clearTimeout(tmr);tmr=setTimeout(sincronizza,2500)};
+function unisciRemoto(R){const rp=R.pf||{mov:[]},del={...(pf.del||{})};for(const[k,t]of Object.entries(rp.del||{}))if(!(del[k]>=t))del[k]=t;
+ const mrg=(a,b)=>{const m=new Map(a.map(x=>[x.id,x]));for(const y of b||[]){if(!y||!y.id)continue;const x=m.get(y.id);if(!x||(y.u||0)>(x.u||0))m.set(y.id,y)}return[...m.values()].filter(x=>!(del[x.id]>(x.u||0)))};
+ const nr=mrg(reg,R.reg),nm=mrg(pf.mov,rp.mov);reg.splice(0,reg.length,...nr);pf.mov.splice(0,pf.mov.length,...nm);pf.del=del;
+ if(rp.stake>0&&(rp.su||0)>=(pf.su||0)&&rp.stake!==pf.stake){pf.stake=rp.stake;pf.su=rp.su||0}pf.sk=pf.stake;
+ for(const x of[...reg,...pf.mov])x.sg=sigR(x);
+ known=new Set([...reg,...pf.mov].map(x=>x.id));
+ try{localStorage.setItem("reg",JSON.stringify(reg));localStorage.setItem("pf",JSON.stringify(pf));localStorage.setItem("ids",JSON.stringify([...known]))}catch(e){}}
+async function derivaAcc(nome,pw){const n=nome.trim().toLowerCase(),base=await crypto.subtle.importKey("raw",TE.encode(pw),"PBKDF2",false,["deriveBits"]);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:TE.encode("nba-portafoglio|"+n),iterations:200000},base,512));
+ const h=new Uint8Array(await crypto.subtle.digest("SHA-256",bits.slice(32)));return{u:n,id:[...h].map(b=>b.toString(16).padStart(2,"0")).join(""),k:b64(bits.slice(0,32))}}
+const chiaveAes=k=>crypto.subtle.importKey("raw",ub64(k),"AES-GCM",false,["encrypt","decrypt"]);
+async function cifra(o,k){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await chiaveAes(k),TE.encode(JSON.stringify(o)));return b64(iv)+"."+b64(ct)}
+async function decifra(t,k){const[a,b]=t.split(".");return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(a)},await chiaveAes(k),ub64(b))))}
+async function leggiRemoto(a){const r=await fetch(EP+"?id="+a.id,{cache:"no-store"});if(!r.ok)throw new Error("rete");const j=await r.json();return j.blob?await decifra(j.blob,a.k):null}
+async function scriviRemoto(a){const r=await fetch(EP,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:a.id,blob:await cifra({reg,pf:{mov:pf.mov,stake:pf.stake,su:pf.su||0,del:pf.del||{}}},a.k)})});if(!r.ok)throw new Error("rete")}
+async function sincronizza(){if(!acc||!SYNC_OK||busy)return;busy=true;try{hook.stampa();const prima=fk(reg,pf),R=await leggiRemoto(acc);
+ if(R)unisciRemoto(R);const dopo=fk(reg,pf);
+ if(!R||fk(R.reg||[],{mov:(R.pf&&R.pf.mov)||[],stake:R.pf&&R.pf.stake,del:R.pf&&R.pf.del})!==dopo)await scriviRemoto(acc);
+ sy={msg:"Sincronizzato alle "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}),ok:true,t:Date.now()};
+ if(prima!==dopo&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){liquida();draw()}}
+ catch(e){sy={msg:e&&e.name==="OperationError"?"Password non corrisponde ai dati salvati.":"Non riesco a collegarmi: riprovo tra poco.",ok:false,t:Date.now()}}
+ busy=false}
+function vAccount(){const c=el("details","card");c.open=!!acc||sy.open;c.append(el("summary","",acc?"Account · "+acc.u:"Account e altri dispositivi"));
+ if(!SYNC_OK){c.append(el("p","mut","Collegamento al server non ancora attivo: appena configurato potrai accedere con nome e password da telefono e computer e vedere le stesse giocate."));return c}
+ if(acc){c.append(el("p","mut","Le giocate e la cassa di questo dispositivo sono collegate all'account «"+acc.u+"»: accedi con lo stesso nome e la stessa password sugli altri dispositivi. I dati sul server sono cifrati."),el("p",sy.ok===false?"no":"mut",sy.msg||"In attesa della prima sincronizzazione…"),
+  el("div","duo",btn("Sincronizza ora",async()=>{sy.msg="Sincronizzo…";draw();await sincronizza();draw()}),btn("Esci",()=>{acc=null;try{localStorage.removeItem("acc")}catch(e){}sy={msg:"",ok:null,t:0};draw()})));return c}
+ const n=document.createElement("input"),w=document.createElement("input"),m=el("p","mut");n.placeholder="Nome utente";n.autocomplete="username";w.type="password";w.placeholder="Password (almeno 8 caratteri)";w.autocomplete="current-password";n.style.width=w.style.width="100%";
+ const entra=nuovo=>async()=>{const nome=n.value.trim(),pw=w.value;if(nome.length<3){m.textContent="Il nome utente deve avere almeno 3 caratteri.";m.className="no";return}
+  if(pw.length<8){m.textContent="La password deve avere almeno 8 caratteri.";m.className="no";return}
+  m.className="mut";m.textContent="Controllo…";
+  try{const a=await derivaAcc(nome,pw),R=await leggiRemoto(a);
+   if(nuovo&&R){m.textContent="Esiste già un account con questi dati: usa «Accedi».";m.className="no";return}
+   if(!nuovo&&!R){m.textContent="Account non trovato: controlla nome e password, oppure crea l'account.";m.className="no";return}
+   acc=a;localStorage.setItem("acc",JSON.stringify(a));sy={msg:"Sincronizzo…",ok:null,t:0};hook.stampa();await sincronizza();draw()}
+  catch(e){m.textContent=e&&e.name==="OperationError"?"Password errata.":"Non riesco a collegarmi al server: riprova.";m.className="no"}};
+ c.append(el("p","mut","Con un account il Portafoglio è lo stesso su telefono e computer. I dati sono cifrati con la tua password: se la perdi non si recupera. Per collegare un secondo dispositivo usa «Accedi» con gli stessi dati."),n,el("p"),w,el("p"),el("div","duo",btn("Accedi",entra(false),"p"),btn("Crea account",entra(true))),m);
+ const sw=c.querySelector("summary");sw.onclick=()=>{sy.open=true};return c}
+setInterval(()=>{if(acc&&!document.hidden)sincronizza()},90e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&acc)sincronizza()});
+if(acc)sincronizza();
 </script>

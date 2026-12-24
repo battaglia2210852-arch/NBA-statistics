@@ -148,6 +148,10 @@ try:
 except Exception as e:
     print("Notizie non scaricate:", e)
 D["giorno"] = giorno
+try:
+    D["sync"] = open("sync.txt").read().strip().rstrip("/")
+except OSError:
+    D["sync"] = ""
 D["titolo"] = f"{GIORNI[data.weekday()]} {data.day} {MESI[data.month - 1]}"
 D["agg"] = ORA.astimezone(ROMA).strftime("%d/%m alle %H:%M")
 D["inj"] = quando.astimezone(ROMA).strftime("%d/%m alle %H:%M")
