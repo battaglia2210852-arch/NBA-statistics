@@ -64,8 +64,8 @@ def load_matches():
                     continue
                 athlete = str(row.get("athlete_id", "")).strip()
                 if not athlete:
+                    # Keep valid scoring rows for team totals; exclude only from player-level use.
                     skipped_blank_id += 1
-                    continue
                 minutes = num(row.get("minutes"))
                 points = num(row.get("points"))
                 if minutes is None or minutes <= 0 or points is None:
@@ -113,9 +113,12 @@ def load_matches():
     # hundreds of games across the five-season sample; exhibition sides do not.
     appearances = defaultdict(int)
     for m in matches:
-        appearances[m["home"]] += 1
-        appearances[m["away"]] += 1
-    matches = [m for m in matches if appearances[m["home"]] >= 100 and appearances[m["away"]] >= 100]
+        appearances[(m["season"], m["home"])] += 1
+        appearances[(m["season"], m["away"])] += 1
+    # NBA franchises play ~82 games per season; all-star/exhibition sides only a handful.
+    matches = [m for m in matches
+               if appearances[(m["season"], m["home"])] >= 30
+               and appearances[(m["season"], m["away"])] >= 30]
     matches.sort(key=lambda x: (x["date"], x["game_id"]))
     if not matches:
         raise RuntimeError("Nessuna partita valida ricostruita dai box score")
