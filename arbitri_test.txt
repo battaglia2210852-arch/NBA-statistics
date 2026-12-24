@@ -1,17 +1,17 @@
-partite 2904, arbitri noti 2894, da scaricare 10
-prova: [['Scott Foster', 'Jonathan Sterling', 'Nate Cearley'], ['Marc Davis', 'Mousa Dagher', 'Biniam Maru'], ['Mitchell Ervin', 'Nick Buchert', 'Evan Scott'], ['Mark Lindsay', 'Nate Green', 'JD Ralls'], ['Curtis Blair', 'Che Flores', 'Phenizee Ransom']]
-partite con arbitri: 2904
-partite con arbitri già osservati almeno 15 volte: 2190
+partite 2907, arbitri noti 2904, da scaricare 3
+prova: [['Bill Kennedy', 'CJ Washington', 'Matt Myers'], ['James Williams', 'Natalie Sago', 'Kladji Mulla'], ['J.T. Orr', 'J.B. DeRosa', 'John Butler']]
+partite con arbitri: 2907
+partite con arbitri già osservati almeno 15 volte: 2192
 arbitri diversi: 80
-falli totali ~ tendenza arbitri su fou: correlazione 0.088, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.44 (scarto tipico della squadra arbitrale), errore medio test 5.074 -> 5.041
-falli totali ~ tendenza arbitri su fou: correlazione 0.088, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.44 (scarto tipico della squadra arbitrale), errore medio test 5.074 -> 5.041
-tiri liberi totali ~ tendenza arbitri su fta: correlazione 0.079, pendenza 0.89 per unità, 1 dev.std. di tendenza = +0.75 (scarto tipico della squadra arbitrale), errore medio test 8.560 -> 8.542
-tiri liberi totali ~ tendenza arbitri su fou: correlazione 0.065, pendenza 1.09 per unità, 1 dev.std. di tendenza = +0.62 (scarto tipico della squadra arbitrale), errore medio test 8.560 -> 8.554
-punti totali ~ tendenza arbitri su pts: correlazione 0.001, pendenza -0.26 per unità, 1 dev.std. di tendenza = -0.29 (scarto tipico della squadra arbitrale), errore medio test 14.816 -> 14.828
-punti totali ~ tendenza arbitri su fou: correlazione 0.017, pendenza 0.06 per unità, 1 dev.std. di tendenza = +0.04 (scarto tipico della squadra arbitrale), errore medio test 14.816 -> 14.815
-squadre arbitrali più fischiatrici (top 10%): falli +1.19 sul previsto; meno fischiatrici (bottom 10%): -1.26
-squadre arbitrali più fischiatrici (top 10%): tiri liberi +1.09 sul previsto; meno fischiatrici (bottom 10%): -1.55
-squadre arbitrali più fischiatrici (top 10%): punti -0.21 sul previsto; meno fischiatrici (bottom 10%): -0.84
+falli totali ~ tendenza arbitri su fou: correlazione 0.088, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.44 (scarto tipico della squadra arbitrale), errore medio test 5.077 -> 5.045
+falli totali ~ tendenza arbitri su fou: correlazione 0.088, pendenza 0.76 per unità, 1 dev.std. di tendenza = +0.44 (scarto tipico della squadra arbitrale), errore medio test 5.077 -> 5.045
+tiri liberi totali ~ tendenza arbitri su fta: correlazione 0.079, pendenza 0.89 per unità, 1 dev.std. di tendenza = +0.75 (scarto tipico della squadra arbitrale), errore medio test 8.558 -> 8.540
+tiri liberi totali ~ tendenza arbitri su fou: correlazione 0.065, pendenza 1.09 per unità, 1 dev.std. di tendenza = +0.62 (scarto tipico della squadra arbitrale), errore medio test 8.558 -> 8.553
+punti totali ~ tendenza arbitri su pts: correlazione 0.000, pendenza -0.26 per unità, 1 dev.std. di tendenza = -0.29 (scarto tipico della squadra arbitrale), errore medio test 14.824 -> 14.835
+punti totali ~ tendenza arbitri su fou: correlazione 0.017, pendenza 0.06 per unità, 1 dev.std. di tendenza = +0.04 (scarto tipico della squadra arbitrale), errore medio test 14.824 -> 14.823
+squadre arbitrali più fischiatrici (top 10%): falli +1.20 sul previsto; meno fischiatrici (bottom 10%): -1.23
+squadre arbitrali più fischiatrici (top 10%): tiri liberi +1.12 sul previsto; meno fischiatrici (bottom 10%): -1.54
+squadre arbitrali più fischiatrici (top 10%): punti -0.34 sul previsto; meno fischiatrici (bottom 10%): -0.88
 arbitri con tendenza salvata: 81
 più fischiatori: [('Eric Lewis', 1.67, 32), ('Pat Fraher', 1.49, 128), ('Scott Foster', 1.4, 127), ('Phenizee Ransom', 1.35, 132), ('Michael Smith', 1.28, 81)]
-meno fischiatori: [('John Butler', -1.24, 140), ('Kevin Scott', -1.26, 137), ('David Guthrie', -1.4, 46), ('James Williams', -1.76, 140), ('Tom Washington', -1.9, 38)]
+meno fischiatori: [('Kevin Scott', -1.26, 137), ('John Butler', -1.29, 141), ('David Guthrie', -1.4, 46), ('James Williams', -1.79, 141), ('Tom Washington', -1.9, 38)]
