@@ -895,8 +895,46 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .mx-overview .ax-highlights{order:1}
 }
 
+/* Accessible global account and compact mobile navigation. */
+#global-account{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;max-width:180px;padding:8px 13px;border:1px solid #3c7263;background:#1a302d;color:#b1f4d8;white-space:nowrap;flex-shrink:0;font-size:12px;font-weight:650}
+#global-account span{overflow:hidden;text-overflow:ellipsis;min-width:0}#global-account svg{width:20px;height:20px;flex-shrink:0}
+#global-account[data-signed-in="true"]{border-color:var(--line);background:var(--soft);color:var(--fg)}
+.account-entry{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;min-height:55px;margin:12px 0;color:var(--fg)}
+.account-entry>svg{flex-shrink:0;color:var(--c1);width:22px;height:22px}.account-entry>span{display:flex;flex-direction:column;flex:1;min-width:0;gap:3px}.account-entry strong{font-size:13px;font-weight:650;overflow-wrap:anywhere}.account-entry small{color:var(--mut);font-size:11px}.account-entry>em{font-style:normal;color:var(--c1);font-size:12px;white-space:nowrap;font-weight:650}
+#account-dialog,#bet-dialog{position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 28px);width:min(440px,calc(100% - 28px));padding:0;border:1px solid #3b5261;border-radius:17px;background:var(--card);color:var(--fg);box-shadow:0 16px 70px #0009;overflow:auto;overscroll-behavior:contain}
+#account-dialog::backdrop,#bet-dialog::backdrop{background:#070e16b8;backdrop-filter:blur(4px)}
+.account-dialog-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.account-dialog-head svg{color:var(--c1);flex-shrink:0}.account-dialog-head h2{flex:1;margin:0;font-size:21px;font-weight:750}.account-dialog-head button{min-width:44px;min-height:44px;padding:0;font-size:23px}
+.account-form{padding:18px 20px 22px;display:grid;gap:9px}.account-form p{margin:0;overflow-wrap:anywhere}.account-form label{font-size:12px;font-weight:650;color:var(--fg);margin-top:5px}.account-form input{font-size:16px;min-height:46px}.account-form .duo{margin-top:6px;gap:8px}.account-form button{min-height:44px}.account-form .mut{line-height:1.55}.account-identity{font-size:17px;font-weight:700;color:var(--fg)}
+.bet-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;text-align:left}.bet-fields>label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:11px;color:var(--mut);font-weight:600}.bet-fields input{width:100%;min-height:44px;padding:8px}.lato .bet-fair{font-size:12px;color:var(--mut);margin:0}.lato .bet-save{min-height:44px;white-space:normal;line-height:1.3}.bet-title{display:flex;flex-direction:column;gap:4px}.bet-title strong{font-size:16px;line-height:1.3}.bet-title small{color:var(--mut)}.bet-model{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:10px}.bet-model>div{display:grid;gap:3px}.bet-model b{font-size:19px;color:var(--fg)}.bet-model span{font-size:11px;color:var(--mut)}#bet-value{min-height:34px}.bet-dialog-footer{display:flex;gap:8px;align-items:center}.bet-dialog-footer button.p{flex:1}
+@media(max-width:600px){.lato .bet-fields{grid-template-columns:1fr;gap:6px}.lato .bet-fields input{font-size:16px}.lato .bet-save{font-size:11px;padding:8px 5px}.lato .bet-fair{font-size:11px}}
+.mobile-more-toggle,.mobile-more-menu{display:none!important}.nav-count{display:inline;margin-left:-7px}
+@media(min-width:980px){#agg{margin-left:auto}#global-account{margin-left:4px}}
+@media(max-width:979px){
+ header .w{gap:8px}#agg{font-size:10px;max-width:32%;min-width:0}#global-account{margin-left:0}
+ nav#tabs{overflow:visible;justify-content:space-between;gap:2px;padding:6px max(5px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+ #tabs>button{flex:1 1 0;min-width:0;max-width:none;min-height:48px;font-size:clamp(9px,2.4vw,11px);padding:4px 1px;gap:3px;white-space:nowrap}
+ #tabs>button .nav-count{display:none}#tabs>button i{padding:1px 5px}#tabs>button i svg{width:21px;height:21px}
+ #tabs>button[data-view="news"],#tabs>button[data-view="oltre"]{display:none}
+ #tabs>.mobile-more-toggle{display:flex!important;order:6}
+ #tabs>.mobile-more-menu{display:grid!important;position:absolute;right:max(7px,env(safe-area-inset-right));bottom:calc(64px + env(safe-area-inset-bottom));width:min(225px,calc(100vw - 18px));padding:7px;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 35px #0008}
+ #tabs>.mobile-more-menu button{display:flex!important;flex-direction:row;justify-content:flex-start;font-size:13px;min-height:46px;padding:8px 12px;gap:10px;max-width:none}
+ main.w{padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+ .w{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .mx-fixtures{max-width:100%;scroll-snap-type:x proximity}.mx-fixture{scroll-snap-align:start}
+}
+@media(max-width:600px){
+ header .w{flex-wrap:wrap;column-gap:8px;row-gap:4px}header h1{flex:1;min-width:0}#global-account{max-width:120px}#agg{order:3;max-width:none;width:100%;text-align:left;margin:0;font-size:10px;padding-left:1px}header .bk{width:44px;height:44px;flex:none}
+ input,textarea,select{font-size:16px}.tabs.mx-primary-tabs button,.tabs.mx-match-tabs button,.tabs.mx-secondary-tabs button,.seg button{min-height:44px}
+ .ax-shot-grid{grid-template-columns:1fr!important}.ax-shot-panel{padding:10px}.ax-shot-panel svg{max-width:100%;height:auto}.account-entry{padding:10px 11px}.account-dialog-head{padding:12px 14px}.account-form{padding:16px 14px 20px}
+ .account-entry>small{overflow-wrap:anywhere}.account-entry>em{font-size:11px}
+}
+@media(max-width:365px){#global-account{padding:8px 9px;max-width:99px}#tabs>button{font-size:8.5px}header .w{column-gap:6px}.wm span{letter-spacing:.23em}.wm b{font-size:17px}}
+
 </style>
-<header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="114" fill="#101b26"/><defs><clipPath id="nbaBallHeader"><circle cx="256" cy="256" r="151"/></clipPath></defs><circle cx="256" cy="256" r="151" fill="#74e4b7"/><g clip-path="url(#nbaBallHeader)" fill="none" stroke="#101b26" stroke-linecap="round" stroke-linejoin="round"><path d="M350 72C285 134 285 191 310 238C335 285 366 338 337 439" stroke-width="23"/><path d="M83 325L170 325L230 255L280 283L425 147" stroke-width="27"/></g></svg><span class="wm"><b>NBA</b><span>Statistics</span></span></h1><div id="agg"></div></div></header>
+<header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="114" fill="#101b26"/><defs><clipPath id="nbaBallHeader"><circle cx="256" cy="256" r="151"/></clipPath></defs><circle cx="256" cy="256" r="151" fill="#74e4b7"/><g clip-path="url(#nbaBallHeader)" fill="none" stroke="#101b26" stroke-linecap="round" stroke-linejoin="round"><path d="M350 72C285 134 285 191 310 238C335 285 366 338 337 439" stroke-width="23"/><path d="M83 325L170 325L230 255L280 283L425 147" stroke-width="27"/></g></svg><span class="wm"><b>NBA</b><span>Statistics</span></span></h1><div id="agg"></div><button id="global-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog"></button></div></header>
+<dialog id="account-dialog" aria-labelledby="account-title"><div class="account-dialog-head"><h2 id="account-title">Il tuo account</h2><button id="close-account" type="button" aria-label="Chiudi account">×</button></div><div id="account-content"></div></dialog>
+<dialog id="bet-dialog" aria-labelledby="bet-title"><div class="account-dialog-head"><h2 id="bet-title">Registra giocata</h2><button id="close-bet" type="button" aria-label="Chiudi registrazione">×</button></div><div id="bet-content"></div></dialog>
 <main class="w"><div id="old" class="alert" hidden></div><div id="view"></div>
 <footer class="mut"><p>Stime statistiche: non garantiscono guadagni. Vietato ai minori di 18 anni. Il gioco può causare dipendenza: Telefono Verde ISS 800 558822.</p><p>Loghi e ritratti: ESPN.</p></footer></main>
 <nav id="tabs" aria-label="Sezioni"></nav>
@@ -974,13 +1012,26 @@ function verdetto(pr,q,node){node.className="mut";if(!(q>1)){node.textContent="C
  else{node.className=v>0?"ok":"no";node.textContent=(v>0?"A favore: ":"Contro: ")+segno(v*100)+"%"}}
 function campo(ph,val,f,aria){const i=el("input");i.type="text";i.inputMode="decimal";i.placeholder=ph;i.value=val||"";i.setAttribute("aria-label",aria||ph);i.oninput=()=>f(i.value.replace(",","."));return i}
 function registra(voce){reg.push({data:D.giorno,finale:"",esito:"",modello:"v2",stake:pf.stake,...voce});save("reg",reg);disegnaNav()}
+const importoPuntata=v=>{const s=String(v??"").trim();if(!/^\d+(?:[.,]\d{1,2})?$/.test(s))return NaN;const n=num(s);return Number.isFinite(n)&&n>0?n:NaN};
+const quotaReale=v=>{const s=String(v??"").trim();if(!/^\d+(?:[.,]\d+)?$/.test(s))return NaN;const n=num(s);return Number.isFinite(n)&&n>1?n:NaN};
+function campoPuntata(f){return campo("€",Number.isFinite(+pf.stake)&&+pf.stake>0?it(+pf.stake,2):"",f,"Importo puntata in euro")}
+function campiGiocata(q,s){return el("div","bet-fields",el("label","","Quota reale",q),el("label","","Puntata (€)",s))}
+function registraDialog(voce,pr,mercato,quotaIniziale=""){
+ const d=$("bet-dialog"),value=el("p","mut"),q=campo("es. 1,85",quotaIniziale,()=>agg(),"Quota del tuo bookmaker"),s=campoPuntata(()=>agg());
+ value.setAttribute("aria-live","polite");value.setAttribute("id","bet-value");
+ const salva=btn("Salva nel Portafoglio",()=>{const quota=quotaReale(q.value),stake=importoPuntata(s.value);if(!Number.isFinite(quota)||!Number.isFinite(stake)||salva.disabled)return;salva.disabled=true;registra({...voce,quota,stake,p:+pr.toFixed(3)});d.close();draw()},"p");
+ function agg(){const quota=quotaReale(q.value),stake=importoPuntata(s.value);if(Number.isFinite(quota))verdetto(pr,quota,value);else{value.className="mut";value.textContent="Inserisci la tua quota per calcolare il valore."}salva.disabled=!(pr>0&&pr<=1&&Number.isFinite(quota)&&Number.isFinite(stake))}
+ $("bet-content").replaceChildren(el("section","account-form",el("div","bet-title",el("strong","",voce.giocatore),el("small","",voce.stat)),el("div","bet-model",el("div","",el("span","","Probabilità modello"),el("b","",pct(pr))),el("div","",el("span","","Quota equa"),el("b","",pr>0?it(1/pr,2):"–"))),Number.isFinite(mercato)&&mercato>1?el("p","mut","Quota rilevata: "+it(mercato,2)+". Inserisci quella del tuo bookmaker."):null,campiGiocata(q,s),value,el("div","bet-dialog-footer",salva)));
+ agg();if(!d.open)d.showModal();q.focus()
+}
 /* lato di una scommessa: pr() probabilità o null se non confrontabile */
-function lato(k,titolo,pr,sotto,voce){const v=el("p"),grande=el("div","big"),testa=el("b"),sx=typeof sotto==="function"?el("p","mut"):null,q=campo("Quota",quote[k],x=>{quote[k]=x;ricorda();agg()});
- const sv=btn("Salva",()=>{registra({...voce(),quota:num(q.value),p:+pr().toFixed(3)});sv.textContent="Salvata";sv.disabled=true},"p");
- const agg=()=>{const p=pr();testa.textContent=titolo();q.setAttribute("aria-label","Quota "+titolo());
-  grande.textContent=p===null?"–":pct(p);if(sx){const m=p===null?null:sotto();sx.hidden=!m;if(m){sx.textContent=m[0];sx.className=m[1]}}if(p===null){v.className="mut";v.textContent="Serve la linea principale"}else verdetto(p,num(q.value),v);
-  sv.disabled=p===null||!(num(q.value)>1);sv.textContent="Salva"};
- agg();return{node:el("div","lato",testa,grande,sx||(sotto?el("p","mut",sotto):null),q,v,sv),agg}}
+function lato(k,titolo,pr,sotto,voce){const v=el("p"),grande=el("div","big"),testa=el("b"),fair=el("p","bet-fair"),sx=typeof sotto==="function"?el("p","mut"):null,q=campo("Quota",quote[k],x=>{quote[k]=x;ricorda();agg()}),stake=campoPuntata(()=>agg());
+ v.setAttribute("aria-live","polite");
+ const saveBet=btn("Salva nel Portafoglio",()=>{const p=pr(),quota=quotaReale(q.value),importo=importoPuntata(stake.value);if(!Number.isFinite(p)||p<=0||p>1||!Number.isFinite(quota)||!Number.isFinite(importo)||saveBet.disabled)return;registra({...voce(),quota,stake:importo,p:+p.toFixed(3)});saveBet.textContent="Salvata";saveBet.disabled=true},"p bet-save");
+ const agg=()=>{const p=pr(),qv=quotaReale(q.value);testa.textContent=titolo();q.setAttribute("aria-label","Quota reale "+titolo());stake.setAttribute("aria-label","Puntata in euro "+titolo());
+  grande.textContent=p===null?"–":pct(p);fair.textContent=p>0?"Quota equa "+it(1/p,2):"Quota equa –";if(sx){const m=p===null?null:sotto();sx.hidden=!m;if(m){sx.textContent=m[0];sx.className=m[1]}}if(p===null){v.className="mut";v.textContent="Serve la linea principale"}else if(Number.isFinite(qv))verdetto(p,qv,v);else{v.className="mut";v.textContent="Inserisci la tua quota";}
+  saveBet.disabled=!(p>0&&p<=1&&Number.isFinite(qv)&&Number.isFinite(importoPuntata(stake.value)));saveBet.textContent="Salva nel Portafoglio"};
+ agg();return{node:el("div","lato",testa,grande,fair,sx||(sotto?el("p","mut",sotto):null),campiGiocata(q,stake),v,saveBet),agg}}
 const NS="http://www.w3.org/2000/svg";
 function sv(t,a,...k){const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e}
 /* ---------- squadre ---------- */
@@ -1093,7 +1144,7 @@ const giaReg=x=>reg.some(r=>r.data===D.giorno&&r.giocatore===x.giocatore&&r.stat
 function rigaEvento(x){const b=el("div","ev"),ok=giaReg(x),match=String(x.gid||"").split(" @ "),person=x.tipo==="gioc"?D.players.find(p=>p.n===x.giocatore&&gioco(p)?.id===x.gid):null;
  const ring=el("div","ring",el("span","",Math.round(100*x.p)+"%"));ring.style.setProperty("--p",Math.round(100*x.p));
  const l=el("button","evl",ring,el("div","evt",el("div","event-title-id",person?playerFoto(person,"compact"):match.length===2?el("span","team-pair",...match.map(t=>crest(t))):null,el("b","",x.t)),el("div","mut",x.sub)),el("div","evv",el("em",x.ev>.1?"att":"",segno(100*x.ev,1)+"%"),el("small","","quota "+it(x.q,2))));l.onclick=x.go;
- const r=btn(ok?"Registrata":"Registra",()=>{registra({giocatore:x.giocatore,stat:x.stat,avv:"",min:"",quota:+x.q.toFixed(2),p:+x.p.toFixed(3)});draw()},ok?"":"p");r.disabled=ok;r.classList.add("evb");b.append(l,r);return b}
+ const r=btn(ok?"Registrata":"Registra",()=>{registraDialog({giocatore:x.giocatore,stat:x.stat,avv:"",min:""},x.p,x.q)},ok?"":"p");r.disabled=ok;r.classList.add("evb");b.append(l,r);return b}
 function vEventi(){const l=consigliate(),T=vociMercato(),n=Object.keys(D.quote||{}).length;
  let base=T.filter(x=>x.ev>0&&x.p>=.4&&x.p<=.85);
  if(evTipo!=="tutti")base=base.filter(x=>x.tipo===evTipo);
@@ -1362,7 +1413,7 @@ function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti
  if(ev.length)lato.push(el("div","card",el("h3","","Giocate consigliate"),...ev.map(x=>el("div","vsr side-pick",identity(x.p,el("span","",x.p.n+" · "+(x.sopra?"Over ":"Under ")+it(x.n-.5)+" "+ST[x.s][0]),"compact"),el("span","mut",pct(x.pr))))));
  if(rc)main.push(el("div","sez",el("h3","","Ultime partite finite"),el("span","",ddmm(rc.giorno))),el("div","mcg",...rc.partite.map(p=>cardFinita(rc,p))));
  main.push(el("div","card",el("h3","","Usalo come app sul telefono"),elenco([["","iPhone: apri il sito in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Android: menu di Chrome → «Installa app»."],["","Notifiche (quando una quota diventa vantaggiosa): installa l'app gratuita ntfy e iscriviti all'argomento che hai scelto. Le notifiche partono da GitHub, anche a computer spento."]])));
- return[el("div","home-head",el("h2","",D.titolo),vKpiHome()),el("div","home",el("div","hmain",...main),el("aside","hside",...lato))]}
+ return[el("div","home-head",el("h2","",D.titolo),vKpiHome(),!acc?accountEntry():null),el("div","home",el("div","hmain",...main),el("aside","hside",...lato))]}
 const SUB=[["det","Panoramica"],["sta","Squadre"],["gio","Giocatori"],["h2h","Scontri diretti"],["merc","Quote e valore"],["zon","Zone"],["qua","Quarti"],["arb","Arbitri"]];
 function vMatch(i){const[a,h]=mxSelectGame(i),mh=mxHero(i,true);
  const nav=tabsU(SUB.map(([k,t])=>[k,k==="zon"&&nCoinc(a,h)?t+" · "+nCoinc(a,h):k==="arb"&&D.arbitri?.[a+" @ "+h]?t+" ●":t]),subM,mxMatchTab);nav.classList.add("mx-match-tabs");
@@ -1511,7 +1562,7 @@ function vAss(){const inp=el("input");inp.placeholder="es. Davis punti 18,5 quot
  const out=[el("h2","","Assistente"),el("p","mut","Non è un'intelligenza artificiale che chiacchiera: è un assistente a regole che usa lo stesso modello del sito. Gli dai formazioni, linee e quote, lui ricalcola e ti dice il lato più probabile, il margine e se il valore è sospetto."),
   el("div","card",log,el("p"),inp,el("p"),btn("Invia",invia,"p"),el("p","mut","Esempi: «Davis fuori» · «Davis punti 18,5 quota 1,85» · «totale WSH BOS 218,5»"))];
  if(mioEl.length)out.push(el("div","card",el("h3","","Le tue giocate, in ordine di convenienza"),...mioEl.map(({a,j})=>{const b=el("div","art");b.style.flexDirection="column";b.style.gap="6px";
-  b.append(el("b","",a.p.n+" · "+(j.m||"")+" "+it(a.linea)+" "+a.u),el("div",j.v>0?"ok":j.v===null?"mut":"no",j.pr?pct(j.pr)+(j.v!==null?" · valore "+segno(j.v*100,0)+"%":""):""),el("div","mut",j.t),(()=>{const r=el("div","duo"),s=btn("Salva nel registro",()=>{registra({giocatore:a.p.n,stat:j.m+" "+it(a.linea)+" "+a.u,avv:gioco(a.p).opp,min:"",quota:a.q,p:+j.pr.toFixed(3)});s.textContent="Salvata";s.disabled=true}),x=btn("Togli",()=>{mie=mie.filter(e=>!(e.id===a.p.id&&e.s===a.s));save("mie-"+D.giorno,mie);draw()});s.disabled=!(a.q>1);r.append(s,x);return r})());return b})));
+  b.append(el("b","",a.p.n+" · "+(j.m||"")+" "+it(a.linea)+" "+a.u),el("div",j.v>0?"ok":j.v===null?"mut":"no",j.pr?pct(j.pr)+(j.v!==null?" · valore "+segno(j.v*100,0)+"%":""):""),el("div","mut",j.t),(()=>{const r=el("div","duo"),s=btn("Salva nel registro",()=>{registraDialog({giocatore:a.p.n,stat:j.m+" "+it(a.linea)+" "+a.u,avv:gioco(a.p).opp,min:""},j.pr,null,String(a.q).replace(".",","))}),x=btn("Togli",()=>{mie=mie.filter(e=>!(e.id===a.p.id&&e.s===a.s));save("mie-"+D.giorno,mie);draw()});s.disabled=!(a.q>1);r.append(s,x);return r})());return b})));
  out.push(el("div","card",el("h3","","Le migliori che trovo io"),...cons.map(x=>{const b=btn("",()=>apri(x.p,x.s,x.n),"row");b.append(el("span","",el("b","",x.p.n)," · "+(x.sopra?"Over ":"Under ")+it(x.n-.5)+" "+ST[x.s][0],el("div","mut","Stima "+it(x.r.mu)+" · giocala da quota "+it(1/x.pr+.005,2))),el("span","n",pct(x.pr)),el("span","go","›"));return b}),cons.length?null:el("p","mut","Oggi nessuna giocata supera la soglia.")));
  return out}
 /* ---------- verifica del modello ---------- */
@@ -1666,10 +1717,10 @@ function vPortafoglio(){liquida();const S=saldoPf(),chiuse=reg.filter(x=>x.esito
  if(!reg.length)led.append(el("p","mut","Ancora nessuna giocata. In «Eventi» tocca «Registra» su un evento favorevole, oppure salva una giocata con la tua quota dalla pagina della partita."));
  for(const{x,i}of ord){const p=plx(x),st=x.esito==="1"?["Vinta","ok"]:x.esito==="0"?["Persa","no"]:x.esito==="N"?["Annullata","mut"]:["In corso","att"];
   const q=campoC("Quota",String(x.quota||"").replace(".",","),v=>{if(num(v)>1){x.quota=num(v);save("reg",reg)}},"Quota"),s2=campoC("Puntata",String(stk(x)).replace(".",","),v=>{if(num(v)>0){x.stake=num(v);save("reg",reg)}},"Puntata");
-  led.append(tieni("r"+i,el("details","mv",el("summary","",el("span","",el("b","",x.giocatore),el("div","mut",ddmm(x.data)+" · "+x.stat+" · quota "+(x.quota?it(+x.quota,2):"–")+" · "+eur(stk(x),0))),el("span","evr",el("b",st[1],st[0]),el("small",p>0?"ok":p<0?"no":"mut",x.esito==="1"||x.esito==="0"?eurS(p):""))),
+  led.append(tieni("r"+i,el("details","mv",el("summary","",el("span","",el("b","",x.giocatore),el("div","mut",ddmm(x.data)+" · "+x.stat+" · quota "+(x.quota?it(+x.quota,2):"–")+" · "+eur(stk(x),2))),el("span","evr",el("b",st[1],st[0]),el("small",p>0?"ok":p<0?"no":"mut",x.esito==="1"||x.esito==="0"?eurS(p):""))),
    el("div","duo",el("div","",el("label","","Quota"),q),el("div","",el("label","","Puntata (€)"),s2)),x.esito===""?el("p","mut",motivoReg(x)):el("p"),seg([["","In corso"],["1","Vinta"],["0","Persa"],["N","Annullata"]],x.esito,v=>{x.esito=v;x.man=1;save("reg",reg);draw()}),el("p"),btn("Elimina",()=>{reg.splice(i,1);save("reg",reg);draw()}))))}
  out.push(led);
- out.push(vAccount());
+ out.push(accountEntry());
  const bk=el("details","card",el("summary","","Backup e altro dispositivo"),el("p","mut","Il Portafoglio vive solo nel browser di questo dispositivo: telefono e computer (o Safari e app) hanno portafogli separati. Per portare i dati altrove: copia qui, incolla nell'altro dispositivo e premi Unisci."));
  const ar=el("textarea");ar.rows=4;ar.style.width="100%";ar.placeholder="Qui compare il backup; per importarne uno, incollalo qui";
  const info=el("p","mut"),chiave=x=>[x.data,x.giocatore,x.stat,x.quota,x.stake].join("|");
@@ -1912,8 +1963,14 @@ function vStatistiche(){if(MX.mode==="archive")return mxArchive();const g=mxGetG
  return[head,mxGameStrip(MX.game),mxHero(MX.game),t,MX.tab==="players"?mxPlayerScreen(MX.game):MX.tab==="h2h"?el("div","mx-context-grid",axH2HCard(a,h),el("aside","mx-context-side",mxFormCompact(a,h),axHighlights(a,h))):mxTeamAnalysis(MX.game),btn("Apri analisi quote e valore →",()=>{subM="merc";avanti({m:MX.game})},"mx-market-btn")]}
 
 const VISTE={gare:["gare","Home",vLista],stat:["riga","Statistiche",vStatistiche],consigli:["consigli","Eventi",vEventi],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Portafoglio",vPortafoglio]};
-function disegnaNav(){const mk=k=>{const [ic,t]=VISTE[k],b=btn("",()=>{tab=k;cur=null;pila=[];if(k==="stat"){MX.mode="match";MX.tab="teams";MX.teamView="overview";MX.player=null;}draw();scrollTo(0,0)});const i=el("i","");i.append(ico(ic));b.append(i,t+(k==="reg"&&reg.some(x=>x.esito==="")?" ("+reg.filter(x=>x.esito==="").length+")":""));b.setAttribute("aria-pressed",tab===k);b.setAttribute("data-view",k);return b};$("tabs").replaceChildren(el("span","nav-label","Sport NBA"),...["gare","stat","news"].map(mk),el("span","nav-label","Analisi e verifica"),...["consigli","oltre","ver","reg"].map(mk))}
-function draw(){disegnaNav();const y=scrollY;let v;
+let mobileMoreOpen=false;
+function disegnaNav(){const mk=k=>{const [ic,t]=VISTE[k],b=btn("",()=>{mobileMoreOpen=false;tab=k;cur=null;pila=[];if(k==="stat"){MX.mode="match";MX.tab="teams";MX.teamView="overview";MX.player=null;}draw();scrollTo(0,0)});const i=el("i","");i.append(ico(ic));const n=k==="reg"?reg.filter(x=>x.esito==="").length:0;b.append(i,t,n?el("span","nav-count"," ("+n+")"):null);b.setAttribute("aria-label",t+(n?" · "+n+" giocate in corso":""));b.setAttribute("aria-pressed",tab===k);b.setAttribute("data-view",k);return b};
+ const more=btn("",()=>{mobileMoreOpen=!mobileMoreOpen;disegnaNav();if(mobileMoreOpen)$("tabs").querySelector(".mobile-more-menu")?.querySelector("button")?.focus();else $("tabs").querySelector(".mobile-more-toggle")?.focus()},"mobile-more-toggle");
+ more.append(el("i","",sv("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"currentColor","aria-hidden":"true"},...[5,12,19].map(x=>sv("circle",{cx:x,cy:12,r:1.7})))),"Altro");
+ more.setAttribute("data-view","more");more.setAttribute("aria-pressed",tab==="news"||tab==="oltre");more.setAttribute("aria-expanded",mobileMoreOpen);more.setAttribute("aria-label","Altre sezioni");
+ const menu=mobileMoreOpen?el("div","mobile-more-menu",mk("news"),mk("oltre")):null;
+ $("tabs").replaceChildren(el("span","nav-label","Sport NBA"),...["gare","stat","news"].map(mk),el("span","nav-label","Analisi e verifica"),...["consigli","oltre","ver","reg"].map(mk),more,...(menu?[menu]:[]))}
+function draw(){disegnaNav();drawAccount();const y=scrollY;let v;
  if(cur&&cur.m!==undefined)v=vMatch(cur.m);else if(cur&&cur.p)v=vGiocatore(cur);else v=VISTE[tab][2]();
  $("view").setAttribute("data-view",cur?.m!==undefined?"match":cur?.p?"player":tab);
  $("view").replaceChildren(...v.filter(Boolean));
@@ -1923,7 +1980,7 @@ function draw(){disegnaNav();const y=scrollY;let v;
 $("agg").textContent="aggiornata il "+D.agg+" · infortuni "+D.inj;
 setInterval(()=>{if(!cur&&document.activeElement.tagName!=="INPUT"&&location.hostname.endsWith("github.io"))location.reload()},15*60e3);
 if(D.games.length&&Date.now()>Date.parse(D.games.at(-1)[2])+3*36e5){$("old").hidden=false;$("old").textContent="Queste partite sono già finite: la pagina si aggiornerà con la prossima giornata."}
-liquida();draw();
+liquida();
 // ---- account e sincronizzazione tra dispositivi ----
 // Sul server va solo un blocco cifrato qui (AES-GCM, chiave dalla password): senza password nessuno lo legge.
 var EP=(location.hostname.endsWith(".vercel.app")?"":(D.sync||""))+"/api/sync",SYNC_OK=location.hostname.endsWith(".vercel.app")||!!D.sync;
@@ -1962,12 +2019,18 @@ async function sincronizza(){if(!acc||!SYNC_OK||busy)return;busy=true;try{hook.s
  sy={msg:"Sincronizzato alle "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}),ok:true,t:Date.now()};
  if(prima!==dopo&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){liquida();draw()}}
  catch(e){sy={msg:e&&e.name==="OperationError"?"Password non corrisponde ai dati salvati.":"Non riesco a collegarmi: riprovo tra poco.",ok:false,t:Date.now()}}
- busy=false}
-function vAccount(){const c=el("details","card");c.open=!!acc||sy.open;c.append(el("summary","",acc?"Account · "+acc.u:"Account e altri dispositivi"));
+ busy=false;if($("account-dialog").open&&acc)drawAccount()}
+// A single account surface, available from all sections without changing navigation.
+function accountIcon(){return sv("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"none",stroke:"currentColor","stroke-width":1.8,"stroke-linecap":"round","aria-hidden":"true"},sv("circle",{cx:12,cy:8,r:3.5}),sv("path",{d:"M4.5 20v-1a7.5 7.5 0 0 1 15 0v1"}))}
+function openAccount(){mobileMoreOpen=false;disegnaNav();drawAccount();const d=$("account-dialog");if(!d.open){d.showModal();drawAccount()}}
+function drawAccount(){const b=$("global-account");b.replaceChildren(accountIcon(),el("span","",acc?"Account":"Accedi"));b.setAttribute("data-signed-in",!!acc);b.setAttribute("aria-label",acc?"Il tuo account":"Accedi al tuo account");b.onclick=openAccount;
+ if($("account-dialog").open)$("account-content").replaceChildren(vAccount())}
+function accountEntry(){const b=btn("",openAccount,"account-entry");b.append(accountIcon(),el("span","",el("strong","",acc?"Account · "+acc.u:"Il tuo account"),el("small","",acc?"Gestisci la sincronizzazione del portafoglio":"Sincronizza le giocate tra telefono e computer")),el("em","",acc?"Gestisci ›":"Accedi ›"));return b}
+function vAccount(){const c=el("section","account-form");
  if(!SYNC_OK){c.append(el("p","mut","Collegamento al server non ancora attivo: appena configurato potrai accedere con nome e password da telefono e computer e vedere le stesse giocate."));return c}
- if(acc){c.append(el("p","mut","Le giocate e la cassa di questo dispositivo sono collegate all'account «"+acc.u+"»: accedi con lo stesso nome e la stessa password sugli altri dispositivi. I dati sul server sono cifrati."),el("p",sy.ok===false?"no":"mut",sy.msg||"In attesa della prima sincronizzazione…"),
+ if(acc){c.append(el("div","account-identity",acc.u),el("p","mut","Le giocate e la cassa di questo dispositivo sono collegate all'account «"+acc.u+"»: accedi con lo stesso nome e la stessa password sugli altri dispositivi. I dati sul server sono cifrati."),el("p",sy.ok===false?"no":"mut",sy.msg||"In attesa della prima sincronizzazione…"),
   el("div","duo",btn("Sincronizza ora",async()=>{sy.msg="Sincronizzo…";draw();await sincronizza();draw()}),btn("Esci",()=>{acc=null;try{localStorage.removeItem("acc")}catch(e){}sy={msg:"",ok:null,t:0};draw()})));return c}
- const n=document.createElement("input"),w=document.createElement("input"),m=el("p","mut");n.placeholder="Nome utente";n.autocomplete="username";w.type="password";w.placeholder="Password (almeno 8 caratteri)";w.autocomplete="current-password";n.style.width=w.style.width="100%";
+ const n=document.createElement("input"),w=document.createElement("input"),m=el("p","mut");n.placeholder="Nome utente";n.autocomplete="username";w.type="password";w.placeholder="Password (almeno 8 caratteri)";w.autocomplete="current-password";n.style.width=w.style.width="100%";n.setAttribute("id","account-username");w.setAttribute("id","account-password");m.setAttribute("aria-live","polite");
  const entra=nuovo=>async()=>{const nome=n.value.trim(),pw=w.value;if(nome.length<3){m.textContent="Il nome utente deve avere almeno 3 caratteri.";m.className="no";return}
   if(pw.length<8){m.textContent="La password deve avere almeno 8 caratteri.";m.className="no";return}
   m.className="mut";m.textContent="Controllo…";
@@ -1976,9 +2039,14 @@ function vAccount(){const c=el("details","card");c.open=!!acc||sy.open;c.append(
    if(!nuovo&&!R){m.textContent="Account non trovato: controlla nome e password, oppure crea l'account.";m.className="no";return}
    acc=a;localStorage.setItem("acc",JSON.stringify(a));sy={msg:"Sincronizzo…",ok:null,t:0};hook.stampa();await sincronizza();draw()}
   catch(e){m.textContent=e&&e.name==="OperationError"?"Password errata.":"Non riesco a collegarmi al server: riprova.";m.className="no"}};
- c.append(el("p","mut","Con un account il Portafoglio è lo stesso su telefono e computer. I dati sono cifrati con la tua password: se la perdi non si recupera. Per collegare un secondo dispositivo usa «Accedi» con gli stessi dati."),n,el("p"),w,el("p"),el("div","duo",btn("Accedi",entra(false),"p"),btn("Crea account",entra(true))),m);
- const sw=c.querySelector("summary");sw.onclick=()=>{sy.open=true};return c}
+ c.append(el("p","mut","Con un account il Portafoglio è lo stesso su telefono e computer. I dati sono cifrati con la tua password: se la perdi non si recupera. Per collegare un secondo dispositivo usa «Accedi» con gli stessi dati."),el("label","","Nome utente"),n,el("label","","Password"),w,el("div","duo",btn("Accedi",entra(false),"p"),btn("Crea account",entra(true))),m);
+ c.querySelectorAll("label")[0]?.setAttribute("for","account-username");c.querySelectorAll("label")[1]?.setAttribute("for","account-password");
+ w.onkeydown=e=>{if(e.key==="Enter")entra(false)()};return c}
 setInterval(()=>{if(acc&&!document.hidden)sincronizza()},90e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&acc)sincronizza()});
+$("close-account").onclick=()=>$("account-dialog").close();
+$("close-bet").onclick=()=>$("bet-dialog").close();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mobileMoreOpen){mobileMoreOpen=false;disegnaNav()}});
+draw();
 if(acc)sincronizza();
 </script>
