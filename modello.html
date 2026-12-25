@@ -318,6 +318,49 @@ nav{background:#050a07f5;box-shadow:0 -1px 0 #1fa85526}
 .chart svg{max-width:100%;height:auto}.chart{border:1px solid var(--line)}
 @media(min-width:900px){.stat-panel{grid-template-columns:1fr 1fr}.stat-panel .stat-block{padding:14px 16px}.stat-comparison.stat-compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.stat-comparison.stat-compact .metric-row{min-width:0}.stat-bars{max-width:760px;margin:12px auto 16px}.stat-table .qt{margin-top:8px}.chart svg{max-height:300px}}
 @media(max-width:600px){.nba-player{width:31px;height:31px}.row .n{width:34px;font-size:13px}.row .identity{gap:5px}.row .identity .nba-player{width:30px;height:30px}.metric-duo,.stat-teamhead{gap:10px}.stat-panel .stat-block{padding:10px}.metric-title{font-size:11px}.metric-value b{font-size:15px}.metric-value small{font-size:10px}.stat-bar-row{grid-template-columns:56px minmax(0,1fr);gap:6px}.verify-player{min-width:106px}.verify-score{gap:6px}.verify-score .crest{width:28px;height:28px}.verify-score .sc{font-size:24px}}
+/* Dashboard: KPI in una griglia indipendente, basata sulla larghezza disponibile. */
+.home-head{container-name:nba-home-head;container-type:inline-size;min-width:0;margin:0 0 20px}
+.home-head h2{margin:8px 0 14px;line-height:1.16;font-size:clamp(23px,3vw,30px);letter-spacing:-.6px}
+.home-head .khs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;align-items:stretch}
+.home-head .kh{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:164px;padding:15px 16px;border:1px solid #293842;border-radius:12px;background:#111b20;box-shadow:none;overflow:hidden}
+.home-head .kt{align-items:flex-start;color:#bdcbd3;line-height:1.3;font-size:12px;font-weight:650;gap:8px;min-height:34px}
+.home-head .kt span{min-width:0;overflow-wrap:anywhere}
+.home-head .kt svg{margin-top:0;width:17px;height:17px;color:#67cc97}
+.home-head .kv{display:block;min-width:0;line-height:1;margin:0 0 1px}
+.home-head .kv b{display:block;font-size:clamp(25px,3vw,32px);font-weight:750;line-height:1.1;letter-spacing:-.6px;color:#f0f5f7;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.home-head .kh>.mut{color:#bac7cf;line-height:1.4;font-size:12px;min-width:0;overflow-wrap:anywhere}
+.home-head .kh-trend{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin-top:auto;padding-top:7px;min-width:0;border-top:1px solid #ffffff0f;color:#9daeb7;font-size:10px;line-height:1.2}
+.home-head .kh-trend .spk{display:block;flex:none;width:100%;max-width:100%;height:25px;overflow:hidden}
+.home-head .kh-trend .spk path{vector-effect:non-scaling-stroke}
+.home-head .kh-trend.no-trend{visibility:hidden}
+.home-head .kh-trend .trend-empty{height:25px}
+@container nba-home-head (min-width:760px){.home-head .khs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container nba-home-head (max-width:340px){.home-head .khs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-head .kh{min-height:155px;padding:11px 10px}.home-head .kt{font-size:11px;gap:5px}.home-head .kt svg{width:15px;height:15px}.home-head .kv b{font-size:23px}.home-head .kh>.mut{font-size:11px}}
+@container nba-home-head (max-width:260px){.home-head .khs{grid-template-columns:minmax(0,1fr)}}
+.home .hmain,.home .hside{min-width:0}
+.home .mcg,.home .hmain .mcg{grid-template-columns:repeat(auto-fit,minmax(min(100%,292px),1fr));gap:12px}
+.home .hmain>.sez:first-child{margin-top:0}
+.home .hside>.card:first-child{margin-top:0}
+.home .mc{background:#101a1f;border:1px solid #293842;border-radius:12px;box-shadow:none;gap:13px;padding:16px;min-width:0}
+.home .mc:hover{border-color:#4ac987;transform:none}
+.home .mc .tp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:#adbec9;line-height:1.4}
+.home .mc .vv .t{min-width:0}
+.home .mc .vv .t>span{line-height:1.25;overflow-wrap:anywhere}
+.home .mc .vv .t .crest{width:59px;height:59px}
+.home .mc .vv .m{color:#edf4f6;opacity:1;font-size:22px}
+.home .mc .vv .m>small{color:#b4c3cd;font-size:11px}
+.home .mc .pp{color:#edf4f6;gap:8px}
+.home .mc .pp .mut{color:#b0bec6;text-align:center}
+.home .mc .go{color:#edf4f6;background:#1a2931;border:1px solid #30414b;border-radius:8px}
+.home .mc .pbar{height:6px!important}
+.home .mc .pill{white-space:normal;text-align:left;border-radius:6px;font-size:11px}
+.home .mc.ok{border-left:3px solid var(--ok)}
+.home .mc.no{border-left:3px solid var(--no)}
+.home .hside .card{min-width:0;border-radius:12px;background:#111b20;border:1px solid #293842;box-shadow:none}
+.home .side-pick{align-items:center;gap:8px}
+.home .side-pick .identity{flex:1;min-width:0}
+.home .side-pick>.mut{flex:none}
+.home .side-pick .nba-player{width:34px;height:34px}
 </style>
 <header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512"><defs><radialGradient id="bm" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1fa855"/><stop offset="1" stop-color="#0c4a25"/></radialGradient><clipPath id="hm"><path d="M256 40 L440 146 V366 L256 472 L72 366 V146 Z"/></clipPath></defs>
 
@@ -740,15 +783,18 @@ function cardFinita(day,p){const ok=(p.ph>.5)===(p.mr>0),b=el("button","mc "+(ok
   el("div","go","Stima e realtà, giocatore per giocatore →"));return b}
 function spark(v,col="var(--acc)"){const W=96,H=34;if(!v||v.length<2)return el("span");const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,P=v.map((y,i)=>[2+i*(W-4)/(v.length-1),H-3-(y-mn)/r*(H-8)]),d=P.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" "),s=sv("svg",{viewBox:"0 0 "+W+" "+H,width:W,height:H,class:"spk"});
  s.append(sv("path",{d:d+" L"+P[P.length-1][0]+" "+H+" L2 "+H+"Z",fill:col,opacity:".14"}),sv("path",{d,fill:"none",stroke:col,"stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"}));return s}
-const kpiH=(ic,t,val,sub,serie)=>{const i=ico(ic);i.setAttribute("width",18);i.setAttribute("height",18);return el("div","kh",el("div","kt",i,el("span","",t)),el("div","kv",el("b","",val),spark(serie)),el("small","mut",sub))};
+const kpiH=(ic,t,val,sub,serie,trendLabel)=>{const i=ico(ic);i.setAttribute("width",18);i.setAttribute("height",18);
+ const valid=Array.isArray(serie)&&serie.length>=2&&serie.every(Number.isFinite),chart=valid?spark(serie):el("div","trend-empty");
+ if(valid){chart.setAttribute("preserveAspectRatio","none");chart.setAttribute("role","img");chart.setAttribute("aria-label",trendLabel)}
+ return el("div","kh",el("div","kt",i,el("span","",t)),el("div","kv",el("b","",val)),el("small","mut",sub),el("div","kh-trend"+(valid?"":" no-trend"),el("span","",valid?trendLabel:""),chart))};
 function vKpiHome(){const V=D.verifica||{},gg=V.giorni||[],out=[];
  let ok=0,n=0;const sa=gg.map(g=>{const[x,y]=String(g.vinc||"0/0").split("/").map(Number);ok+=x||0;n+=y||0;return n?100*ok/n:0});
- out.push(kpiH("bersaglio","Vincenti azzeccati",V.vincente&&V.vincente.n?it(100*V.vincente.ok/V.vincente.n,1)+"%":"–",V.vincente?V.vincente.ok+" su "+V.vincente.n+" partite":"",sa));
- out.push(kpiH("riga","Errore sul totale",V.tot?"±"+it(V.tot.mae,1)+" pt":"–","media su "+(V.tot?V.tot.n:0)+" partite",gg.filter(g=>g.tot&&g.tot.n).map(g=>g.tot.mae)));
+ out.push(kpiH("bersaglio","Vincenti azzeccati",V.vincente&&V.vincente.n?it(100*V.vincente.ok/V.vincente.n,1)+"%":"–",V.vincente?V.vincente.ok+" su "+V.vincente.n+" partite":"",sa,"Storico · percentuale cumulata"));
+ out.push(kpiH("riga","Errore sul totale",V.tot?"±"+it(V.tot.mae,1)+" pt":"–","media su "+(V.tot?V.tot.n:0)+" partite",gg.filter(g=>g.tot&&g.tot.n).map(g=>g.tot.mae),"Storico · errore medio giornaliero"));
  const ch=reg.filter(x=>x.esito==="1"||x.esito==="0"),pl=ch.reduce((t,x)=>t+plx(x),0),pu=ch.reduce((t,x)=>t+stk(x),0),per={};ch.forEach(x=>per[x.data]=(per[x.data]||0)+plx(x));let c=0;const sr=Object.keys(per).sort().map(d=>c+=per[d]);
- out.push(kpiH("moneta","ROI portafoglio",pu?segno(100*pl/pu,1)+"%":"–",pu?segno(pl,2)+" € su "+eur(pu)+" puntati":"nessuna giocata chiusa",sr));
+ out.push(kpiH("moneta","ROI portafoglio",pu?segno(100*pl/pu,1)+"%":"–",pu?segno(pl,2)+" € su "+eur(pu)+" puntati":"Nessuna giocata chiusa",sr,"Storico · utile cumulato (€)"));
  const C=V.cons;let o2=0,n2=0;const dd={};(C&&C.voci||[]).forEach(x=>{(dd[x.giorno]=dd[x.giorno]||[0,0])[0]+=x.ok?1:0;dd[x.giorno][1]++});const sc=Object.keys(dd).sort().map(d=>{o2+=dd[d][0];n2+=dd[d][1];return 100*o2/n2});
- out.push(kpiH("coppa","Giocate consigliate azzeccate",C&&C.n?it(100*C.ok/C.n,0)+"%":"–",C&&C.n?C.ok+" su "+C.n+" · previste "+it(C.pred,0)+"%":"",sc));
+ out.push(kpiH("coppa","Consigli azzeccati",C&&C.n?it(100*C.ok/C.n,0)+"%":"–",C&&C.n?C.ok+" su "+C.n+" · previste "+it(C.pred,0)+"%":"",sc,"Storico · percentuale cumulata"));
  return el("div","khs",...out)}
 function vForma(a,h){const F=D.forma||{};if(!F[a]&&!F[h])return null;
  const blocco=t=>{const l=F[t]||[],v=l.filter(x=>x[2]>x[3]).length,pd=l.reduce((s,x)=>s+x[2]-x[3],0)/(l.length||1);
@@ -756,15 +802,15 @@ function vForma(a,h){const F=D.forma||{};if(!F[a]&&!F[h])return null;
    ...l.slice().reverse().map(x=>el("div","fx-r",el("span","fx-t",ddmm(x[0])),el("span","fx-o","vs "+x[1]),el("span","fx-s "+(x[2]>x[3]?"fx-v":"fx-p"),(x[2]>x[3]?"V":"P")+" "+x[2]+"–"+x[3]))))};
  return el("div","card",el("h3","","Ultime 5 partite"),el("div","fx-g",blocco(a),blocco(h)))}
 function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti[V.recenti.length-1]:null,
- main=[el("h2","",D.titolo),vKpiHome(),el("div","sez",el("h3","","Oggi"),el("span","",D.games.length+" partite")),el("div","mcg",...D.games.map((g,i)=>cardPartita(i)))];
+ main=[el("div","sez",el("h3","","Oggi"),el("span","",D.games.length+" partite")),el("div","mcg",...D.games.map((g,i)=>cardPartita(i)))];
  const lato=[],ev=consigliate().slice(0,3);
  const T=vociMercato().filter(x=>x.ev>0&&x.ev<=.15&&x.p>=.55&&x.p<=.85),best={};T.forEach(x=>{if(!best[x.gid]||x.p>best[x.gid].p)best[x.gid]=x});const top=Object.values(best).sort((a,b)=>b.p-a.p).slice(0,4);
  if(top.length)lato.push(el("div","card",el("div","sez0",el("h3","","Eventi favorevoli"),el("button","lk","Tutti →")),...top.map(rigaEvento)));
  lato[0]&&(lato[0].querySelector(".lk").onclick=()=>{tab="consigli";cur=null;draw()});
- if(ev.length)lato.push(el("div","card",el("h3","","Giocate consigliate"),...ev.map(x=>el("div","vsr",el("span","",x.p.n+" · "+(x.sopra?"Over ":"Under ")+it(x.n-.5)+" "+ST[x.s][0]),el("span","mut",pct(x.pr))))));
+ if(ev.length)lato.push(el("div","card",el("h3","","Giocate consigliate"),...ev.map(x=>el("div","vsr side-pick",identity(x.p,el("span","",x.p.n+" · "+(x.sopra?"Over ":"Under ")+it(x.n-.5)+" "+ST[x.s][0]),"compact"),el("span","mut",pct(x.pr))))));
  if(rc)main.push(el("div","sez",el("h3","","Ultime partite finite"),el("span","",ddmm(rc.giorno))),el("div","mcg",...rc.partite.map(p=>cardFinita(rc,p))));
  main.push(el("div","card",el("h3","","Usalo come app sul telefono"),elenco([["","iPhone: apri il sito in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Android: menu di Chrome → «Installa app»."],["","Notifiche (quando una quota diventa vantaggiosa): installa l'app gratuita ntfy e iscriviti all'argomento che hai scelto. Le notifiche partono da GitHub, anche a computer spento."]])));
- return[el("div","home",el("div","hmain",...main),el("aside","hside",...lato))]}
+ return[el("div","home-head",el("h2","",D.titolo),vKpiHome()),el("div","home",el("div","hmain",...main),el("aside","hside",...lato))]}
 const SUB=[["det","Dettagli"],["gio","Giocatori"],["sta","Statistiche"],["zon","Zone"],["qua","Quarti"],["arb","Arbitri"]];
 function vMatch(i){const[a,h,t]=D.games[i],r=squadre(a,h),pc=fi(r.m/D.team.sm),sq=(s,p)=>el("div","t",crest(s,"big"),el("span","",nome(s)),el("span","pc",pct(p)));
  const barra=el("div","duel",el("i"),el("i"));barra.children[0].style.cssText="width:"+(1-pc)*100+"%;background:"+((1-pc)>=.5?"var(--acc)":"#ffffff1f");barra.children[1].style.cssText="flex:1;background:"+(pc>.5?"var(--acc)":"#ffffff1f");
