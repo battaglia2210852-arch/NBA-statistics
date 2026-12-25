@@ -931,6 +931,52 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 @media(max-width:365px){#global-account{padding:8px 9px;max-width:99px}#tabs>button{font-size:8.5px}header .w{column-gap:6px}.wm span{letter-spacing:.23em}.wm b{font-size:17px}}
 
+/* Period market comparison: actual bookmaker lines, independent of the model. */
+.period-market{margin:12px 0 15px;padding:14px;border:1px solid var(--line);border-radius:11px;background:#14212b;min-width:0}
+.period-market h4,.period-market-table h4{margin:0 0 5px;color:var(--fg);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.period-market .mut,.period-market-table .mut{font-size:11.5px;line-height:1.5;margin:5px 0}
+.period-market-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.period-market-kpi{padding:10px 12px;border:1px solid var(--line);background:#101a23;border-radius:9px;min-width:0}
+.period-market-kpi span,.period-market-kpi small{display:block;color:var(--mut);font-size:11px;line-height:1.4}
+.period-market-kpi strong{display:block;margin:4px 0;color:var(--fg);font-size:clamp(20px,3vw,27px);font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.period-market-kpi:first-child strong{color:var(--c1)}
+.period-market-kpi:last-child strong{color:#c6dcef}
+.period-market-selected{padding:8px 10px;background:#1a2934;border-radius:7px;line-height:1.5;font-size:12px;color:#c5d5e0;font-variant-numeric:tabular-nums}
+.period-market-selected b{color:var(--fg)}
+.period-market-table{padding-top:16px;margin-top:16px;border-top:1px solid var(--line)}
+.period-market-scroll{overflow:auto;max-width:100%;margin-top:10px;border:1px solid var(--line);border-radius:9px}
+.period-market-data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.period-market-data th,.period-market-data td{padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.period-market-data th{font-size:11px;color:var(--mut);background:#1b2a34;font-weight:650}
+.period-market-data th:first-child,.period-market-data td:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.period-market-data tbody tr:last-child td{border-bottom:0}
+.period-market-data td:first-child{font-weight:650;color:var(--fg)}
+.period-market-data td:nth-child(2){font-weight:700}
+.period-market-data td small{display:block;font-size:10px;color:var(--mut);line-height:1.4}
+.period-market-data tr[data-same-line="true"]{background:#20343f}
+.period-market-data tr[data-same-line="true"] td:first-child{box-shadow:inset 3px 0 #83b9cc}
+.period-market-data .period-market-price{color:#dfebf1}
+.period-market-data .period-market-prob{color:#b4cfdf}
+@media(max-width:600px){
+ .period-market{padding:10px;margin:9px 0 12px}
+ .period-market-kpis{gap:5px;margin:9px 0}
+ .period-market-kpi{padding:8px 6px}
+ .period-market-kpi strong{font-size:20px;letter-spacing:-.6px}
+ .period-market-kpi span,.period-market-kpi small{font-size:10px}
+ .period-market-scroll{border:0;overflow:visible}
+ .period-market-data,.period-market-data tbody{display:block}
+ .period-market-data thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .period-market-data tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0 0 7px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#15222c}
+ .period-market-data tbody tr[data-same-line="true"]{background:#20343f;border-color:#76a7bb}
+ .period-market-data tbody td{display:block;padding:7px 0;border:0;text-align:left;white-space:normal}
+ .period-market-data tbody td::before{content:attr(data-label);display:block;font-size:10px;font-weight:500;color:var(--mut);margin-bottom:3px}
+ .period-market-data tbody td:first-child{font-size:14px;align-self:start}
+ .period-market-data tbody td:nth-child(2){text-align:right;font-size:16px}
+ .period-market-data tbody td:nth-child(n+3){border-top:1px solid var(--line)}
+ .period-market-data tbody td:last-child{grid-column:1/-1}
+ .period-market-data tr[data-same-line="true"] td:first-child{box-shadow:none}
+}
+
 </style>
 <header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="114" fill="#101b26"/><defs><clipPath id="nbaBallHeader"><circle cx="256" cy="256" r="151"/></clipPath></defs><circle cx="256" cy="256" r="151" fill="#74e4b7"/><g clip-path="url(#nbaBallHeader)" fill="none" stroke="#101b26" stroke-linecap="round" stroke-linejoin="round"><path d="M350 72C285 134 285 191 310 238C335 285 366 338 337 439" stroke-width="23"/><path d="M83 325L170 325L230 255L280 283L425 147" stroke-width="27"/></g></svg><span class="wm"><b>NBA</b><span>Statistics</span></span></h1><div id="agg"></div><button id="global-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog"></button></div></header>
 <dialog id="account-dialog" aria-labelledby="account-title"><div class="account-dialog-head"><h2 id="account-title">Il tuo account</h2><button id="close-account" type="button" aria-label="Chiudi account">×</button></div><div id="account-content"></div></dialog>
@@ -1233,15 +1279,53 @@ function confronto(a,h){const A=D.info[a].st,H=D.info[h].st;if(!A||!H)return el(
  const groups=[["Realizzazione",[["pf","Punti segnati"],["fg","Tiro dal campo %"],["tp","Tiro da 3 %"],["ft","Tiri liberi %"]]],["Volume di tiro",[["tpa","Tiri da 3 tentati"],["fta","Tiri liberi tentati"]]],["Possesso",[["reb","Rimbalzi"],["ast","Assist"],["tov","Palle perse"]]],["Difesa",[["stl","Rubate"],["blk","Stoppate"],["fou","Falli commessi"]]]];
  return el("div","",statHead(a,h),el("div","analysis-groups",...groups.map(([title,R])=>el("div","analysis-block",el("h4","",title),el("div","stat-comparison stat-compact",...R.map(([k,t])=>statMetric(t,a,h,A[k],H[k],t.includes("%")?{max:100,format:v=>Number.isFinite(v)?it(v)+"%":"–"}:{})))))))}
 
+// Bookmaker data stays separate from the model. One displayed row per actual line.
+function periodoQuote(id,k){const v=D.tempi?.[id]?.[k];if(!Array.isArray(v))return[];const seen=new Set();return v.filter(x=>{
+ if(!x||typeof x.b!=="string"||!x.b.trim()||!Number.isFinite(x.l)||x.l<=0)return false;
+ const key=JSON.stringify([x.b,x.l,x.o,x.u]);if(seen.has(key))return false;seen.add(key);return true})}
+function periodoMediana(v){if(!v.length)return null;const xs=v.slice().sort((a,b)=>a-b),i=Math.floor(xs.length/2);return xs.length%2?xs[i]:(xs[i-1]+xs[i])/2}
+const periodoPunti=x=>it(x,Number.isInteger(x*10)?1:2);
+function periodoMercato(rows,mu,sd,nomeQ,isQuarter){
+ const summary=el("section","period-market",el("h4","","Modello e mercato · "+nomeQ));
+ if(!rows.length){summary.append(el("p","mut",isQuarter?"Nessuna quota raccolta per questo quarto. Il feed attuale raccoglie soltanto 1° e 2° tempo; la stima del modello e l'inserimento manuale restano disponibili.":"Nessuna linea bookmaker raccolta per questa partita e questo tempo. La stima del modello e l'inserimento manuale restano disponibili."));return{summary,table:null,update:()=>{}}}
+ const per=new Map();for(const x of rows){if(!per.has(x.b))per.set(x.b,[]);per.get(x.b).push(x.l)}
+ const bookmakerLines=[...per.values()].map(v=>periodoMediana([...new Set(v)])),med=periodoMediana(bookmakerLines),lo=Math.min(...rows.map(x=>x.l)),hi=Math.max(...rows.map(x=>x.l));
+ const kpi=(title,val,sub)=>el("div","period-market-kpi",el("span","",title),el("strong","",val),el("small","",sub));
+ const selected=el("div","period-market-selected");
+ summary.append(el("p","mut",per.size+" bookmaker · linee raccolte prima della partita, non in tempo reale."),
+  el("div","period-market-kpis",kpi("Stima modello",it(mu,1),"punti attesi"),kpi("Linea mercato",periodoPunti(med),lo===hi?"linea comune":"da "+periodoPunti(lo)+" a "+periodoPunti(hi)),kpi("Scarto mod. – merc.",segno(mu-med,1),"punti")),
+  selected,el("p","mut","La linea di mercato è la mediana delle linee per bookmaker, non una previsione esatta del risultato."));
+ const headings=["Bookmaker","Linea","Δ modello","Over","Under","Prob. Over"];
+ const head=el("thead","",el("tr","",...headings.map(t=>{const th=el("th","",t);th.setAttribute("scope","col");return th})));
+ const validPrice=q=>Number.isFinite(q)&&q>1,price=q=>validPrice(q)?it(q,2):"—";
+ const body=el("tbody",""),rendered=[];
+ for(const x of rows.slice().sort((a,b)=>a.b.localeCompare(b.b)||a.l-b.l)){
+  const market=validPrice(x.o)&&validPrice(x.u)?(1/x.o)/(1/x.o+1/x.u):null,model=1-fi((x.l-mu)/sd);
+  const td=(j,c,...children)=>{const n=el("td",c,...children);n.setAttribute("data-label",headings[j]);return n};
+  const row=el("tr","",td(0,"",x.b),td(1,"",periodoPunti(x.l)),td(2,"",segno(mu-x.l,1)+" pt"),td(3,"period-market-price",price(x.o)),td(4,"period-market-price",price(x.u)),
+   td(5,"period-market-prob",el("b","",pct(model)+" mod."),el("small","",market===null?"Mercato —":pct(market)+" merc.")));
+  body.append(row);rendered.push([x,row])
+ }
+ const table=el("section","period-market-table",el("h4","","Linee e quote per bookmaker"),el("p","mut","Δ modello = stima del modello meno la linea del singolo bookmaker. Probabilità Over di mercato ricavata dalle due quote, normalizzata senza margine; modello calcolato sulla stessa linea."),el("div","period-market-scroll",el("table","period-market-data",head,body)));
+ const update=(linea,isManual)=>{const same=rows.filter(x=>Math.abs(x.l-linea)<1e-8),count=new Set(same.map(x=>x.b)).size;
+  selected.replaceChildren(el("b","",(isManual?"Linea inserita: ":"Linea selezionata: ")+periodoPunti(linea))," · "+segno(linea-med,1)+" pt rispetto alla mediana · "+(count?count+" bookmaker sulla stessa linea":"nessun bookmaker raccolto sulla stessa linea"));
+  for(const [x,row]of rendered)row.setAttribute("data-same-line",Math.abs(x.l-linea)<1e-8)
+ };
+ return{summary,table,update}
+}
+
 function quarti(a,h){QS=QSg(a,h);const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={}),pa=(r.t-r.m)/2,ph=(r.t+r.m)/2,SDT=8.5,SDM=8.6,SDH=12.5;
  const mu=QS.map(q=>q*r.t);mu.push(mu[0]+mu[1],mu[2]+mu[3]);const SD=()=>qSel<4?SDT:SDH,pCasa=fi(-(.28*r.m+.4)/SDM);
- const TQ=((D.tempi||{})[id]||{})[qSel===4?"h1":qSel===5?"h2":""]||[],lineaQ=()=>num(g["lq"+qSel])>0?num(g["lq"+qSel]):(modaLinea(TQ.map(x=>({...x})),null)??Math.round(mu[qSel]-.5)+.5),pO=()=>1-fi((lineaQ()-mu[qSel])/SD());
+ const TQ=periodoQuote(id,["q1","q2","q3","q4","h1","h2"][qSel]),lineaQ=()=>num(g["lq"+qSel])>0?num(g["lq"+qSel]):(modaLinea(TQ.map(x=>({...x})),null)??Math.round(mu[qSel]-.5)+.5),pO=()=>1-fi((lineaQ()-mu[qSel])/SD());
  const nomeQ=qSel<4?"Q"+(qSel+1):qSel===4?"1° tempo":"2° tempo",ov=lato("qo"+id+qSel,()=>"Over "+it(lineaQ())+" "+nomeQ,pO,TQ.length?()=>infoQ(pO(),migliore(TQ.filter(x=>x.l===lineaQ()),"o"),"o"):null,()=>({giocatore:id,stat:"Over "+it(lineaQ())+" "+nomeQ,avv:"",min:""})),un=lato("qu"+id+qSel,()=>"Under "+it(lineaQ())+" "+nomeQ,()=>1-pO(),TQ.length?()=>infoQ(1-pO(),migliore(TQ.filter(x=>x.l===lineaQ()),"u"),"u"):null,()=>({giocatore:id,stat:"Under "+it(lineaQ())+" "+nomeQ,avv:"",min:""}));
- const inp=campo("es. "+it(lineaQ()),g["lq"+qSel],v=>{g["lq"+qSel]=v;ricorda();ov.agg();un.agg()},"Linea totale "+nomeQ);
+ const mercato=periodoMercato(TQ,mu[qSel],SD(),nomeQ,qSel<4);
+ const aggiornaMercato=()=>mercato.update(lineaQ(),num(g["lq"+qSel])>0);
+ const inp=campo("es. "+it(lineaQ()),g["lq"+qSel],v=>{g["lq"+qSel]=v;ricorda();ov.agg();un.agg();aggiornaMercato()},"Linea totale "+nomeQ);
+ aggiornaMercato();
  return el("div","",el("div","qs",...mu.slice(0,4).map((m,i)=>el("div","",el("span","mut","Q"+(i+1)),el("b","",it(pa*QS[i],0)+" - "+it(ph*QS[i],0)),el("div","t",it(m,0)),el("span","mut","totale"),el("div","mut","±"+it(SDT,0))))),
   el("p","mut",a+" - "+h+" per quarto. Nei test le quote proprie di ogni squadra non battono la media NBA, che è quasi piatta (25-25-25-24%): è solo il totale della partita diviso per quarti, e un quarto sbaglia di circa 8 punti."),
   el("p","",el("b","","1° tempo: "+it(mu[4],0)+" ±"+it(SDH,0)),"  ·  ",el("b","","2° tempo: "+it(mu[5],0)+" ±"+it(SDH,0)),el("div","mut","Margine d'errore: ±"+it(SDT,0)+" a quarto, ±"+it(SDH,0)+" a tempo. Il 70% di probabilità richiede una linea ad almeno "+it(.524*SD(),0)+" punti dalla stima.")),
-  seg([[0,"Q1"],[1,"Q2"],[2,"Q3"],[3,"Q4"],[4,"1° T"],[5,"2° T"]],qSel,v=>{qSel=v;draw()}),el("p"),el("label","","Linea totale "+nomeQ),inp,el("p"),el("div","duo",ov.node,un.node))}
+  seg([[0,"Q1"],[1,"Q2"],[2,"Q3"],[3,"Q4"],[4,"1° T"],[5,"2° T"]],qSel,v=>{qSel=v;draw()}),mercato.summary,el("label","","Linea totale "+nomeQ),inp,el("p"),el("div","duo",ov.node,un.node),mercato.table)}
 
 /* ---------- serie e registro ---------- */
 const nomeGara=x=>{if(x.giocatore.includes("@"))return x.giocatore;const p=D.players.find(o=>o.n===x.giocatore),g=p&&gioco(p);return g?g.id:x.giocatore};
@@ -1456,7 +1540,7 @@ function vQua(a,h){const r=squadre(a,h),pa=(r.t-r.m)/2,ph=(r.t+r.m)/2,A=D.zone?.
   for(const[s,v]of[[a,values[0]],[h,values[1]]]){const r=t.insertRow(),c=r.insertCell();c.append(crest(s),s);if(!v.every(x=>x!==null)){r.insertCell().colSpan=5;continue}v.forEach(x=>r.insertCell().textContent=it(x,0));r.insertCell().textContent=it(v.reduce((x,y)=>x+y,0),0)}return el("div","",quarterChart([0,1,2,3].map(i=>["Q"+(i+1),values[0][i],values[1][i]]),nome(a),nome(h)),el("div","stat-table",t))};
  return el("div","quarter-panel",el("div","card",el("h3","","Punti previsti per quarto"),tab("Previsti",s=>shares.map(q=>q*(s===a?pa:ph)),s=>shares.map(q=>q*(s===a?pa:ph)))),
   A&&H?el("div","card",el("h3","","Media punti segnati · ultime 20"),tab("Segnati",s=>[0,1,2,3].map(p=>med(D.zone[s],"a",p)),s=>[0,1,2,3].map(p=>med(D.zone[s],"a",p))),el("p","mut","Il totale non include i supplementari.")):null,
-  el("div","card",el("h3","","Over/Under per quarto"),quarti(a,h)))}
+  el("div","card",el("h3","","Over/Under per quarto e tempo"),quarti(a,h)))}
 /* ---------- pagina giocatore ---------- */
 function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato(p),s=c.s,out=[];
  out.push(el("div","ph player-profile-hero",playerFoto(p,"profile"),el("div","",el("h2","",p.n),el("div","mut profile-team",crest(p.sq),el("span","",nome(p.sq)+" · "+g.id+" · "+ora(g.t))),st==="out"?el("span","tag out","Fuori"):st==="dub"?el("span","tag dub","In dubbio"):null)));
