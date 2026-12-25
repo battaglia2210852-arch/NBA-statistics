@@ -214,6 +214,11 @@ def zone_squadre():
             righe = zone.righe("dati/pbp.csv")
             gioc = zone.giocatori()
             json.dump({"agg": ORA.isoformat(), "stagione": STAGIONE, "righe": righe, "gioc": gioc}, open("zone.json", "w"), separators=(",", ":"))
+            try:
+                from shot_density import export_density
+                export_density("dati/pbp.csv", D["data"], "docs/assets/nba-shot-density.js")
+            except Exception as e:
+                print("Densità tiri UX non aggiornata:", e)
             os.remove("dati/pbp.csv")
         except Exception as e:
             print("zone non aggiornate:", e)
@@ -351,6 +356,13 @@ try:
 except Exception as e:
     print("verifica non calcolata:", e)
     D["verifica"] = {}
+
+# Esportazione consultiva UX: non modifica D, quote o modello.
+try:
+    from statistiche_ux import esporta
+    esporta("dati", STAGIONE, D["data"], "zone.json", "docs/assets/nba-analytics.js")
+except Exception as e:
+    print("Statistiche UX non aggiornate:", e)
 
 pagina = open("modello.html", encoding="utf-8").read()
 dati = json.dumps(D, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
