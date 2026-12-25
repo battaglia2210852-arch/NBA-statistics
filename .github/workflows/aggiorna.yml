@@ -26,10 +26,18 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python3 aggiorna.py
+      - name: Analizza storico quote
+        if: success()
+        continue-on-error: true
+        run: |
+          if [ -d odds_history ]; then python3 -m research.odds_time_report; fi
       - name: Salva la pagina
         run: |
           git config user.name "aggiornamento automatico"
           git config user.email "actions@users.noreply.github.com"
           git add docs infortuni.json zone.json notificati.json avvisi.json risultati.json quote.json previsioni
+          if [ -d odds_history ]; then git add odds_history; fi
+          if [ -f odds_history_report.json ]; then git add odds_history_report.json; fi
           git diff --cached --quiet || git commit -m "Aggiornamento"
           git push
+

@@ -5,6 +5,8 @@ poi i due tempi (2 crediti a partita), poi i punti dei giocatori (1 credito a pa
 Dopo la palla a due le quote restano congelate all'ultimo valore prima del via."""
 import calendar, json, os, re, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit, parse_qs
+from research.odds_archive import archive_response
 
 FILE = "quote.json"
 BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba/"
@@ -32,6 +34,18 @@ def chiama(url):
     with urllib.request.urlopen(url, timeout=30) as r:
         dati = json.load(r)
         rim = float(r.headers.get("x-requests-remaining", "nan"))
+    # Archive only successful existing requests, timestamped AFTER receipt.
+    # Never log the URL (it contains the API key), and do not interrupt predictions
+    # if archival storage is temporarily unavailable.
+    try:
+        query = parse_qs(urlsplit(url).query)
+        if url.startswith(BASE) and urlsplit(url).path.endswith("/odds"):
+            path = archive_response(dati, datetime.now(timezone.utc),
+                                    query["regions"][0], query["markets"][0])
+            if path:
+                print("quote: snapshot archiviato", path)
+    except Exception as e:
+        print("ATTENZIONE: archivio quote non salvato:", type(e).__name__)
     return dati, rim
 
 
@@ -170,3 +184,4 @@ def props(giorno, nomi):
     for gk, v in _oggi(carica(), "props", giorno).items():
         r[gk] = {n: e for n, e in v.items() if n in nomi}
     return r
+

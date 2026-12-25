@@ -1,0 +1,98 @@
+{
+  "benchmark": "last recorded pregame quote; proximity unknown",
+  "date_basis": "Europe/Rome",
+  "coverage": {
+    "h2h": {
+      "families": 18,
+      "near_final": 18,
+      "with_pairs": 18
+    },
+    "totals": {
+      "families": 18,
+      "near_final": 18,
+      "with_pairs": 17
+    }
+  },
+  "results": [
+    {
+      "kind": "italy_clock",
+      "bucket": "06-12",
+      "market": "h2h",
+      "events": 18,
+      "pairs": 842,
+      "eligible_pairs": 842,
+      "matched_pct": 100.0,
+      "mean_event_price_clv_pct": -0.1124,
+      "positive_event_pct": 55.56,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "06-12",
+      "market": "totals",
+      "events": 15,
+      "pairs": 204,
+      "eligible_pairs": 600,
+      "matched_pct": 34.0,
+      "mean_event_price_clv_pct": -0.139,
+      "positive_event_pct": 40.0,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "12-18",
+      "market": "h2h",
+      "events": 15,
+      "pairs": 748,
+      "eligible_pairs": 748,
+      "matched_pct": 100.0,
+      "mean_event_price_clv_pct": -0.121,
+      "positive_event_pct": 60.0,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "12-18",
+      "market": "totals",
+      "events": 12,
+      "pairs": 182,
+      "eligible_pairs": 744,
+      "matched_pct": 24.46,
+      "mean_event_price_clv_pct": -0.1135,
+      "positive_event_pct": 41.67,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "18-24",
+      "market": "h2h",
+      "events": 1,
+      "pairs": 50,
+      "eligible_pairs": 50,
+      "matched_pct": 100.0,
+      "mean_event_price_clv_pct": -0.6503,
+      "positive_event_pct": 0,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "18-24",
+      "market": "totals",
+      "events": 1,
+      "pairs": 26,
+      "eligible_pairs": 68,
+      "matched_pct": 38.24,
+      "mean_event_price_clv_pct": -0.1579,
+      "positive_event_pct": 0,
+      "status": "exploratory"
+    }
+  ],
+  "source": {
+    "game_snapshots": 70,
+    "events": 18,
+    "nba_dates": [
+      "2026-12-22",
+      "2026-12-23"
+    ]
+  }
+}
