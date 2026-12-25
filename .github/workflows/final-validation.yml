@@ -1,0 +1,52 @@
+name: Final role and market validation
+on:
+  push:
+    branches: [model-testing]
+    paths:
+      - "final_audit/**"
+      - ".github/workflows/final-validation.yml"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research dependencies
+        run: python -m pip install --disable-pip-version-check numpy pandas scipy scikit-learn pyarrow
+      - name: Retrieve previous completed research predictions
+        uses: actions/download-artifact@v4
+        with:
+          name: nba-data-audit
+          path: prior
+          run-id: 51783255856
+          github-token: ${{ github.token }}
+      - name: Download historical box scores
+        run: |
+          mkdir -p dati research
+          for season in 2023 2024 2025 2026 2027; do
+            curl --fail --location --retry 3 --retry-delay 2 \
+              "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_${season}.csv" \
+              -o "dati/player_box_${season}.csv"
+          done
+      - name: Run final paired role and market validation
+        run: python -m final_audit.final_validation
+      - name: Archive final research results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nba-final-validation
+          path: |
+            research/final_role_audit.json
+            research/final_role_predictions.csv
+            research/final_market_audit.json
+            research/final_market_matched.csv
+          if-no-files-found: warn
+          retention-days: 30
