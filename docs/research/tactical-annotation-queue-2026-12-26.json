@@ -1,0 +1,127 @@
+{
+  "scope": "No outcomes used in selection. Reproducible sample, at most 3 per game per condition, up to 30. Blank labels; manual review on authorized full possession video needed. Evaluation key separated from queue. No videos accessed or downloaded.",
+  "seed": 426,
+  "selected": 519,
+  "coverage": {
+    "BOS": {
+      "absent": {
+        "eligible_possessions": 7690,
+        "eligible_games": 80,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "bench": {
+        "eligible_possessions": 5354,
+        "eligible_games": 218,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "on": {
+        "eligible_possessions": 16165,
+        "eligible_games": 218,
+        "sample": 30,
+        "sample_games": 30
+      }
+    },
+    "DEN": {
+      "absent": {
+        "eligible_possessions": 1427,
+        "eligible_games": 15,
+        "sample": 30,
+        "sample_games": 15
+      },
+      "bench": {
+        "eligible_possessions": 2073,
+        "eligible_games": 76,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "on": {
+        "eligible_possessions": 5612,
+        "eligible_games": 76,
+        "sample": 30,
+        "sample_games": 30
+      }
+    },
+    "IND": {
+      "absent": {
+        "eligible_possessions": 11629,
+        "eligible_games": 114,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "bench": {
+        "eligible_possessions": 5212,
+        "eligible_games": 161,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "on": {
+        "eligible_possessions": 11125,
+        "eligible_games": 161,
+        "sample": 30,
+        "sample_games": 30
+      }
+    },
+    "LAL": {
+      "absent": {
+        "eligible_possessions": 2186,
+        "eligible_games": 22,
+        "sample": 30,
+        "sample_games": 22
+      },
+      "bench": {
+        "eligible_possessions": 2272,
+        "eligible_games": 88,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "on": {
+        "eligible_possessions": 6441,
+        "eligible_games": 88,
+        "sample": 30,
+        "sample_games": 30
+      }
+    },
+    "NYK": {
+      "absent": {
+        "eligible_possessions": 283,
+        "eligible_games": 3,
+        "sample": 9,
+        "sample_games": 3
+      },
+      "bench": {
+        "eligible_possessions": 2286,
+        "eligible_games": 86,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "on": {
+        "eligible_possessions": 6105,
+        "eligible_games": 86,
+        "sample": 30,
+        "sample_games": 30
+      }
+    },
+    "OKC": {
+      "absent": {
+        "eligible_possessions": 3330,
+        "eligible_games": 33,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "bench": {
+        "eligible_possessions": 7297,
+        "eligible_games": 253,
+        "sample": 30,
+        "sample_games": 30
+      },
+      "on": {
+        "eligible_possessions": 18365,
+        "eligible_games": 253,
+        "sample": 30,
+        "sample_games": 30
+      }
+    }
+  }
+}
