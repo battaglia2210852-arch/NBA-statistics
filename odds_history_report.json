@@ -3,32 +3,32 @@
   "date_basis": "Europe/Rome",
   "coverage": {
     "h2h": {
-      "families": 4,
+      "families": 5,
       "near_final": 1,
       "with_pairs": 1
     },
     "totals": {
-      "families": 4,
+      "families": 5,
       "near_final": 1,
       "with_pairs": 1
     },
     "alternate_totals": {
-      "families": 2,
+      "families": 3,
       "near_final": 0,
       "with_pairs": 0
     },
     "totals_h1": {
-      "families": 2,
+      "families": 3,
       "near_final": 0,
       "with_pairs": 0
     },
     "totals_h2": {
-      "families": 2,
+      "families": 3,
       "near_final": 0,
       "with_pairs": 0
     },
     "player_points": {
-      "families": 2,
+      "families": 3,
       "near_final": 0,
       "with_pairs": 0
     }
