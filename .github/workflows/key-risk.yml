@@ -1,0 +1,35 @@
+name: Key player high-dependency exploratory audit
+on:
+  push:
+    branches: [key-player-impact]
+    paths:
+      - 'key_risk/**'
+      - '.github/workflows/key-risk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit-risk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas scipy scikit-learn pyarrow
+      - uses: actions/download-artifact@v4
+        with:
+          name: key-player-impact
+          path: prior_impact
+          run-id: 51928261605
+          github-token: ${{ github.token }}
+      - run: python -m key_risk.audit
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: key-player-risk-audit
+          path: key_risk/results/
+          if-no-files-found: warn
+          retention-days: 30
