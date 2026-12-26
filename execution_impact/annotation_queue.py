@@ -44,7 +44,10 @@ def main():
         p=p[~((p.state!="played")&p.on)]
         p["condition"]=np.where(p.state=="played",np.where(p.on,"on","bench"),"absent")
         p["game_id"]=p.espn_game
-        p=p.drop_duplicates(["nba_game","team","poss_num_team"],keep=False)
+        before=len(p)
+        # poss_num_team is not unique across periods/segments. Use the actual clock interval too.
+        p=p.drop_duplicates(["nba_game","team","period","start_time","end_time","poss_num_team"],keep=False)
+        print("QUEUE_INTERVAL_VALIDATION",s,"before",before,"after",len(p),flush=True)
         frames.append(p[["nba_game","game_id","date","team","opponent","coach","pid","condition","period","start_time","end_time","poss_num_team","pts_poss"]])
     d=pd.concat(frames,ignore_index=True);rng=np.random.default_rng(SEED);sample=[];coverage={}
     for (team,cohort),q in d.groupby(["team","condition"]):

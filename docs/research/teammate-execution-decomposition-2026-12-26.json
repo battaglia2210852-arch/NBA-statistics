@@ -1,0 +1,1394 @@
+{
+  "scope": "Descriptive exact arithmetic only, by observed terminal shot categories, not full sets. Reference/comparison are teammate shots excluding focal player's own attempts. Category mix is change in category shares holding raw baseline efficiency fixed; within-category effect is change in raw category efficiency holding comparison shares fixed. Matched estimate uses a different overlap sample and is not an additive component. No cause attributed.",
+  "rows": [
+    {
+      "team": "BOS",
+      "coach": "Joe Mazzulla",
+      "player": "Jayson Tatum",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -4.399501083384649,
+      "category_mix_effect": -0.5017619627182778,
+      "raw_within_category_effect": -3.897739120666357,
+      "matched_same_shooter_distance_effect": 0.9637634515085498,
+      "matched_ci": [
+        -6.788319459631441,
+        9.381283661915626
+      ],
+      "matched_min_attempts": 1836,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.04301499605367009,
+          "share_comparison": 0.040314244366342775,
+          "points_per100_reference": 152.29357798165137,
+          "points_per100_comparison": 153.84615384615387
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.01963299131807419,
+          "share_comparison": 0.02005375232582179,
+          "points_per100_reference": 174.87437185929647,
+          "points_per100_comparison": 162.88659793814432
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.15232833464877663,
+          "share_comparison": 0.18255116807938804,
+          "points_per100_reference": 112.04663212435233,
+          "points_per100_comparison": 104.4167610419026
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.14502762430939226,
+          "share_comparison": 0.18999379780855902,
+          "points_per100_reference": 107.82312925170068,
+          "points_per100_comparison": 96.19151251360174
+        },
+        {
+          "family": "running",
+          "share_reference": 0.0925414364640884,
+          "share_comparison": 0.09013851560884846,
+          "points_per100_reference": 127.93176972281451,
+          "points_per100_comparison": 119.49541284403671
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.047947908445146015,
+          "share_comparison": 0.04176142236923713,
+          "points_per100_reference": 112.75720164609054,
+          "points_per100_comparison": 121.78217821782178
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.06570639305445936,
+          "share_comparison": 0.06677692784783958,
+          "points_per100_reference": 95.64564564564564,
+          "points_per100_comparison": 91.95046439628483
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.4046961325966851,
+          "share_comparison": 0.3392598718213769,
+          "points_per100_reference": 114.60263286201852,
+          "points_per100_comparison": 117.18464351005484
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.0271310181531176,
+          "share_comparison": 0.026876162910895184,
+          "points_per100_reference": 136,
+          "points_per100_comparison": 121.53846153846153
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.001973164956590371,
+          "share_comparison": 0.0022741368616911307,
+          "points_per100_reference": 125,
+          "points_per100_comparison": 136.36363636363635
+        }
+      ]
+    },
+    {
+      "team": "BOS",
+      "coach": "Joe Mazzulla",
+      "player": "Jayson Tatum",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": -3.2324105742737714,
+      "category_mix_effect": -1.5069105942213237,
+      "raw_within_category_effect": -1.725499980052434,
+      "matched_same_shooter_distance_effect": -0.5290580767987508,
+      "matched_ci": [
+        -6.974535495110635,
+        5.312928257929349
+      ],
+      "matched_min_attempts": 2897,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.04214252320844186,
+          "share_comparison": 0.03652653342522398,
+          "points_per100_reference": 152.77337559429478,
+          "points_per100_comparison": 156.22641509433964
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.019768917384625658,
+          "share_comparison": 0.016402481047553413,
+          "points_per100_reference": 170.94594594594594,
+          "points_per100_comparison": 159.6638655462185
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.16209176517731919,
+          "share_comparison": 0.17601654031702274,
+          "points_per100_reference": 109.27070457354759,
+          "points_per100_comparison": 106.02975724353954
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.1595538636211848,
+          "share_comparison": 0.23252929014472778,
+          "points_per100_reference": 103.34868145667645,
+          "points_per100_comparison": 98.9330171902786
+        },
+        {
+          "family": "running",
+          "share_reference": 0.09176517731917451,
+          "share_comparison": 0.09000689179875948,
+          "points_per100_reference": 125.254730713246,
+          "points_per100_comparison": 129.55589586523737
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.045949375542643424,
+          "share_comparison": 0.043694004135079255,
+          "points_per100_reference": 115.40697674418605,
+          "points_per100_comparison": 122.397476340694
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.06605222734254992,
+          "share_comparison": 0.06878015161957271,
+          "points_per100_reference": 94.43882709807887,
+          "points_per100_comparison": 88.77755511022045
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.38355706939157147,
+          "share_comparison": 0.31178497587870435,
+          "points_per100_reference": 115.34041441755181,
+          "points_per100_comparison": 114.27939876215738
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.027048687637747947,
+          "share_comparison": 0.023294279807029635,
+          "points_per100_reference": 131.35802469135803,
+          "points_per100_comparison": 124.2603550295858
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.002070393374741201,
+          "share_comparison": 0.0009648518263266712,
+          "points_per100_reference": 129.03225806451613,
+          "points_per100_comparison": 257.14285714285717
+        }
+      ]
+    },
+    {
+      "team": "DEN",
+      "coach": "David Adelman",
+      "player": "Nikola Jokic",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -13.357305840610707,
+      "category_mix_effect": -5.000810782341234,
+      "raw_within_category_effect": -8.356495058269475,
+      "matched_same_shooter_distance_effect": -7.82051282051282,
+      "matched_ci": [
+        -23.610013276143786,
+        3.9242016558249437
+      ],
+      "matched_min_attempts": 429,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.07327344188658057,
+          "share_comparison": 0.041462084015275506,
+          "points_per100_reference": 153.25670498084293,
+          "points_per100_comparison": 139.4736842105263
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.01403705783267827,
+          "share_comparison": 0.005455537370430988,
+          "points_per100_reference": 160,
+          "points_per100_comparison": 160
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.1656372824256036,
+          "share_comparison": 0.2144026186579378,
+          "points_per100_reference": 105.76271186440678,
+          "points_per100_comparison": 94.65648854961832
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.1656372824256036,
+          "share_comparison": 0.1789416257501364,
+          "points_per100_reference": 104.40677966101694,
+          "points_per100_comparison": 87.8048780487805
+        },
+        {
+          "family": "running",
+          "share_reference": 0.14907355418304324,
+          "share_comparison": 0.0867430441898527,
+          "points_per100_reference": 129.94350282485877,
+          "points_per100_comparison": 116.98113207547169
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.03256597417181359,
+          "share_comparison": 0.05673758865248227,
+          "points_per100_reference": 117.24137931034481,
+          "points_per100_comparison": 123.07692307692308
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.0373385738349242,
+          "share_comparison": 0.088379705400982,
+          "points_per100_reference": 81.203007518797,
+          "points_per100_comparison": 116.0493827160494
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3309938236945536,
+          "share_comparison": 0.303873431533006,
+          "points_per100_reference": 121.45886344359627,
+          "points_per100_comparison": 106.28366247755834
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.030881527231892195,
+          "share_comparison": 0.022913256955810146,
+          "points_per100_reference": 130.9090909090909,
+          "points_per100_comparison": 128.57142857142858
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0005614823133071309,
+          "share_comparison": 0.0010911074740861974,
+          "points_per100_reference": 300,
+          "points_per100_comparison": 250
+        }
+      ]
+    },
+    {
+      "team": "DEN",
+      "coach": "David Adelman",
+      "player": "Nikola Jokic",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": -7.360544147244028,
+      "category_mix_effect": -2.415184548144806,
+      "raw_within_category_effect": -4.945359599099213,
+      "matched_same_shooter_distance_effect": -2.333525817505418,
+      "matched_ci": [
+        -10.672459633885676,
+        6.568926056481131
+      ],
+      "matched_min_attempts": 1024,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.06246524559777572,
+          "share_comparison": 0.04868316041500399,
+          "points_per100_reference": 150.14836795252228,
+          "points_per100_comparison": 147.54098360655738
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.011121408711770158,
+          "share_comparison": 0.0039904229848363925,
+          "points_per100_reference": 160,
+          "points_per100_comparison": 160
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.18220574606116774,
+          "share_comparison": 0.2011173184357542,
+          "points_per100_reference": 101.32248219735504,
+          "points_per100_comparison": 102.38095238095238
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.17015755329008342,
+          "share_comparison": 0.19872306464485234,
+          "points_per100_reference": 98.47494553376906,
+          "points_per100_comparison": 98.79518072289156
+        },
+        {
+          "family": "running",
+          "share_reference": 0.1278962001853568,
+          "share_comparison": 0.09337589784517158,
+          "points_per100_reference": 126.95652173913044,
+          "points_per100_comparison": 129.05982905982907
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.04077849860982391,
+          "share_comparison": 0.030327214684756583,
+          "points_per100_reference": 120,
+          "points_per100_comparison": 73.68421052631578
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.05468025949953661,
+          "share_comparison": 0.0853950518754988,
+          "points_per100_reference": 100.33898305084745,
+          "points_per100_comparison": 83.17757009345794
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3217794253938832,
+          "share_comparison": 0.31444533120510776,
+          "points_per100_reference": 116.58986175115207,
+          "points_per100_comparison": 109.8984771573604
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.028174235403151067,
+          "share_comparison": 0.0223463687150838,
+          "points_per100_reference": 130.26315789473685,
+          "points_per100_comparison": 135.71428571428572
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0007414272474513438,
+          "share_comparison": 0.0015961691939345571,
+          "points_per100_reference": 275,
+          "points_per100_comparison": 0
+        }
+      ]
+    },
+    {
+      "team": "DEN",
+      "coach": "Michael Malone",
+      "player": "Nikola Jokic",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -14.952800571731757,
+      "category_mix_effect": -4.050941261309625,
+      "raw_within_category_effect": -10.901859310422125,
+      "matched_same_shooter_distance_effect": -7.772504350577441,
+      "matched_ci": [
+        -18.13412821548629,
+        2.1866622949801218
+      ],
+      "matched_min_attempts": 903,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.06645885286783042,
+          "share_comparison": 0.03743738465594516,
+          "points_per100_reference": 159.8499061913696,
+          "points_per100_comparison": 140.8450704225352
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.02144638403990025,
+          "share_comparison": 0.02214605852886897,
+          "points_per100_reference": 169.7674418604651,
+          "points_per100_comparison": 169.04761904761904
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.16209476309226933,
+          "share_comparison": 0.20880569470076457,
+          "points_per100_reference": 99.84615384615385,
+          "points_per100_comparison": 93.43434343434343
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.16259351620947632,
+          "share_comparison": 0.19562351700500924,
+          "points_per100_reference": 102.60736196319019,
+          "points_per100_comparison": 96.3611859838275
+        },
+        {
+          "family": "running",
+          "share_reference": 0.13591022443890274,
+          "share_comparison": 0.09016609543896652,
+          "points_per100_reference": 130.91743119266056,
+          "points_per100_comparison": 123.9766081871345
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.044389027431421445,
+          "share_comparison": 0.05114684945953071,
+          "points_per100_reference": 123.03370786516854,
+          "points_per100_comparison": 112.37113402061856
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.05124688279301746,
+          "share_comparison": 0.074083838650145,
+          "points_per100_reference": 84.42822384428223,
+          "points_per100_comparison": 85.76512455516014
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3027431421446384,
+          "share_comparison": 0.27445293962562617,
+          "points_per100_reference": 117.58649093904448,
+          "points_per100_comparison": 97.11815561959655
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.05187032418952618,
+          "share_comparison": 0.04429211705773794,
+          "points_per100_reference": 140.3846153846154,
+          "points_per100_comparison": 116.66666666666667
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0012468827930174563,
+          "share_comparison": 0.0018455048774057474,
+          "points_per100_reference": 60,
+          "points_per100_comparison": 128.57142857142858
+        }
+      ]
+    },
+    {
+      "team": "DEN",
+      "coach": "Michael Malone",
+      "player": "Nikola Jokic",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": -7.360470368627773,
+      "category_mix_effect": -0.5517895763490864,
+      "raw_within_category_effect": -6.8086807922786665,
+      "matched_same_shooter_distance_effect": -2.0322262748869098,
+      "matched_ci": [
+        -7.56913665034027,
+        4.050165283473855
+      ],
+      "matched_min_attempts": 1955,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.057140438499957674,
+          "share_comparison": 0.05784359093012494,
+          "points_per100_reference": 155.85185185185185,
+          "points_per100_comparison": 145.6
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.021671040379243205,
+          "share_comparison": 0.022674687644608976,
+          "points_per100_reference": 169.53125,
+          "points_per100_comparison": 175.51020408163265
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.17709303309912808,
+          "share_comparison": 0.1980564553447478,
+          "points_per100_reference": 97.4187380497132,
+          "points_per100_comparison": 93.92523364485982
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.1731990180309828,
+          "share_comparison": 0.16242480333179085,
+          "points_per100_reference": 100.34213098729228,
+          "points_per100_comparison": 83.1908831908832
+        },
+        {
+          "family": "running",
+          "share_reference": 0.12122238212139169,
+          "share_comparison": 0.11568718186024989,
+          "points_per100_reference": 129.25977653631284,
+          "points_per100_comparison": 124
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.046558875814780326,
+          "share_comparison": 0.052753354928273946,
+          "points_per100_reference": 119.27272727272727,
+          "points_per100_comparison": 115.78947368421053
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.058579531025141796,
+          "share_comparison": 0.07172605275335493,
+          "points_per100_reference": 84.97109826589595,
+          "points_per100_comparison": 89.6774193548387
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.29365952763904174,
+          "share_comparison": 0.27117075428042575,
+          "points_per100_reference": 111.44422023637937,
+          "points_per100_comparison": 106.14334470989762
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.04943706086514856,
+          "share_comparison": 0.04627487274409996,
+          "points_per100_reference": 133.56164383561645,
+          "points_per100_comparison": 110.00000000000001
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0014390925251841192,
+          "share_comparison": 0.0013882461823229986,
+          "points_per100_reference": 88.23529411764706,
+          "points_per100_comparison": 166.66666666666669
+        }
+      ]
+    },
+    {
+      "team": "IND",
+      "coach": "Rick Carlisle",
+      "player": "Tyrese Haliburton",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -4.576235879057762,
+      "category_mix_effect": -1.6266823156150034,
+      "raw_within_category_effect": -2.9495535634427537,
+      "matched_same_shooter_distance_effect": -1.5880165880165873,
+      "matched_ci": [
+        -11.80597560861514,
+        9.268640871064004
+      ],
+      "matched_min_attempts": 999,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.049980322707595434,
+          "share_comparison": 0.04126913689815842,
+          "points_per100_reference": 155.38057742782152,
+          "points_per100_comparison": 159.13978494623655
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.00957628230355503,
+          "share_comparison": 0.012646993565564677,
+          "points_per100_reference": 175.34246575342465,
+          "points_per100_comparison": 164.91228070175438
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.18811491538764266,
+          "share_comparison": 0.22143332593743068,
+          "points_per100_reference": 105.29986052998606,
+          "points_per100_comparison": 104.60921843687375
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.11609602518693428,
+          "share_comparison": 0.17195473707566009,
+          "points_per100_reference": 100.90395480225989,
+          "points_per100_comparison": 90.58064516129032
+        },
+        {
+          "family": "running",
+          "share_reference": 0.12422930604748787,
+          "share_comparison": 0.10627912136676282,
+          "points_per100_reference": 133.57972544878564,
+          "points_per100_comparison": 134.23799582463465
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.04276531549258822,
+          "share_comparison": 0.04237852229864655,
+          "points_per100_reference": 127.60736196319019,
+          "points_per100_comparison": 123.56020942408377
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.06768988587170405,
+          "share_comparison": 0.08253827379631684,
+          "points_per100_reference": 103.29457364341086,
+          "points_per100_comparison": 99.73118279569893
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3497310770038043,
+          "share_comparison": 0.27801198136232524,
+          "points_per100_reference": 110.99024756189047,
+          "points_per100_comparison": 109.7366320830008
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.048930867112685295,
+          "share_comparison": 0.041491013978256046,
+          "points_per100_reference": 127.07774798927613,
+          "points_per100_comparison": 121.92513368983957
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.002886002886002886,
+          "share_comparison": 0.0019968937208786333,
+          "points_per100_reference": 154.54545454545453,
+          "points_per100_comparison": 111.11111111111111
+        }
+      ]
+    },
+    {
+      "team": "IND",
+      "coach": "Rick Carlisle",
+      "player": "Tyrese Haliburton",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": -6.611762813423681,
+      "category_mix_effect": -1.270898260172389,
+      "raw_within_category_effect": -5.340864553251288,
+      "matched_same_shooter_distance_effect": -4.845339809655829,
+      "matched_ci": [
+        -10.237131104735568,
+        0.887653692822913
+      ],
+      "matched_min_attempts": 3260,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.04674361088211047,
+          "share_comparison": 0.03795121951219512,
+          "points_per100_reference": 156.6137566137566,
+          "points_per100_comparison": 148.586118251928
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.010717230008244023,
+          "share_comparison": 0.010146341463414634,
+          "points_per100_reference": 170.76923076923077,
+          "points_per100_comparison": 161.53846153846155
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.20049464138499587,
+          "share_comparison": 0.21863414634146341,
+          "points_per100_reference": 105.01644736842107,
+          "points_per100_comparison": 101.65104863900045
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.1368507831821929,
+          "share_comparison": 0.16146341463414635,
+          "points_per100_reference": 96.08433734939759,
+          "points_per100_comparison": 93.71601208459215
+        },
+        {
+          "family": "running",
+          "share_reference": 0.11755976916735367,
+          "share_comparison": 0.10780487804878049,
+          "points_per100_reference": 133.8008415147265,
+          "points_per100_comparison": 121.26696832579185
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.042621599340478156,
+          "share_comparison": 0.042439024390243905,
+          "points_per100_reference": 126.11218568665376,
+          "points_per100_comparison": 119.08045977011494
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.07320692497938994,
+          "share_comparison": 0.0721951219512195,
+          "points_per100_reference": 101.8018018018018,
+          "points_per100_comparison": 90.67567567567568
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.32308326463314097,
+          "share_comparison": 0.3102439024390244,
+          "points_per100_reference": 110.58943608063281,
+          "points_per100_comparison": 106.00628930817611
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.046166529266281946,
+          "share_comparison": 0.03726829268292683,
+          "points_per100_reference": 125.35714285714286,
+          "points_per100_comparison": 128.2722513089005
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0025556471558120363,
+          "share_comparison": 0.0018536585365853658,
+          "points_per100_reference": 141.93548387096774,
+          "points_per100_comparison": 110.5263157894737
+        }
+      ]
+    },
+    {
+      "team": "LAL",
+      "coach": "JJ Redick",
+      "player": "Luka Doncic",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -9.890708674342491,
+      "category_mix_effect": -5.27966296172581,
+      "raw_within_category_effect": -4.611045712616679,
+      "matched_same_shooter_distance_effect": 2.0009313249109173,
+      "matched_ci": [
+        -10.947912430096594,
+        15.403439064603162
+      ],
+      "matched_min_attempts": 588,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.047927826332111644,
+          "share_comparison": 0.04676826064109301,
+          "points_per100_reference": 148.23529411764707,
+          "points_per100_comparison": 148.31460674157304
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.056667606427967296,
+          "share_comparison": 0.023121387283236993,
+          "points_per100_reference": 176.11940298507463,
+          "points_per100_comparison": 172.72727272727272
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.15477868621370172,
+          "share_comparison": 0.20283762480294273,
+          "points_per100_reference": 105.2823315118397,
+          "points_per100_comparison": 98.44559585492227
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.1060050747110234,
+          "share_comparison": 0.2002101944298476,
+          "points_per100_reference": 97.6063829787234,
+          "points_per100_comparison": 98.9501312335958
+        },
+        {
+          "family": "running",
+          "share_reference": 0.11333521285593459,
+          "share_comparison": 0.09406200735680505,
+          "points_per100_reference": 134.82587064676616,
+          "points_per100_comparison": 124.58100558659217
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.05441217930645616,
+          "share_comparison": 0.04256437204414083,
+          "points_per100_reference": 120.20725388601036,
+          "points_per100_comparison": 113.58024691358024
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.06174231745136735,
+          "share_comparison": 0.08460325801366264,
+          "points_per100_reference": 91.78082191780823,
+          "points_per100_comparison": 74.53416149068323
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.36143219622215955,
+          "share_comparison": 0.27955859169732,
+          "points_per100_reference": 113.9625585023401,
+          "points_per100_comparison": 111.09022556390977
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.042007330138144915,
+          "share_comparison": 0.02469784550709406,
+          "points_per100_reference": 126.1744966442953,
+          "points_per100_comparison": 127.65957446808511
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0016915703411333521,
+          "share_comparison": 0.0015764582238570678,
+          "points_per100_reference": 133.33333333333331,
+          "points_per100_comparison": 166.66666666666669
+        }
+      ]
+    },
+    {
+      "team": "LAL",
+      "coach": "JJ Redick",
+      "player": "Luka Doncic",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": -1.3980451466140238,
+      "category_mix_effect": -3.294428348890202,
+      "raw_within_category_effect": 1.8963832022761924,
+      "matched_same_shooter_distance_effect": 0.9139340811065473,
+      "matched_ci": [
+        -6.001713721192313,
+        8.286260781997097
+      ],
+      "matched_min_attempts": 1564,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.04752293577981651,
+          "share_comparison": 0.05231607629427793,
+          "points_per100_reference": 148.26254826254825,
+          "points_per100_comparison": 147.91666666666669
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.044954128440366975,
+          "share_comparison": 0.02561307901907357,
+          "points_per100_reference": 175.51020408163265,
+          "points_per100_comparison": 157.4468085106383
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.17155963302752295,
+          "share_comparison": 0.2016348773841962,
+          "points_per100_reference": 102.45989304812835,
+          "points_per100_comparison": 111.89189189189189
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.13889908256880734,
+          "share_comparison": 0.20272479564032697,
+          "points_per100_reference": 98.28269484808455,
+          "points_per100_comparison": 93.54838709677419
+        },
+        {
+          "family": "running",
+          "share_reference": 0.10660550458715597,
+          "share_comparison": 0.09863760217983651,
+          "points_per100_reference": 131.66953528399313,
+          "points_per100_comparison": 140.88397790055248
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.050275229357798164,
+          "share_comparison": 0.04741144414168937,
+          "points_per100_reference": 118.24817518248176,
+          "points_per100_comparison": 119.54022988505749
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.06972477064220184,
+          "share_comparison": 0.09318801089918256,
+          "points_per100_reference": 84.47368421052632,
+          "points_per100_comparison": 96.49122807017544
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3328440366972477,
+          "share_comparison": 0.25231607629427794,
+          "points_per100_reference": 113.12017640573319,
+          "points_per100_comparison": 111.44708423326134
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.03596330275229358,
+          "share_comparison": 0.02452316076294278,
+          "points_per100_reference": 126.53061224489797,
+          "points_per100_comparison": 120
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0016513761467889909,
+          "share_comparison": 0.0016348773841961854,
+          "points_per100_reference": 144.44444444444443,
+          "points_per100_comparison": 100
+        }
+      ]
+    },
+    {
+      "team": "NYK",
+      "coach": "Mike Brown",
+      "player": "Jalen Brunson",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -6.917128749292047,
+      "category_mix_effect": -1.3856857593722403,
+      "raw_within_category_effect": -5.531442989919799,
+      "matched_same_shooter_distance_effect": 0.014186028678782554,
+      "matched_ci": [
+        -13.60837032079282,
+        12.83600256854731
+      ],
+      "matched_min_attempts": 621,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.050199203187251,
+          "share_comparison": 0.04396678065461651,
+          "points_per100_reference": 159.7883597883598,
+          "points_per100_comparison": 146.66666666666666
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.017264276228419653,
+          "share_comparison": 0.014655593551538837,
+          "points_per100_reference": 166.15384615384616,
+          "points_per100_comparison": 160
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.16334661354581673,
+          "share_comparison": 0.2242305813385442,
+          "points_per100_reference": 102.76422764227642,
+          "points_per100_comparison": 105.88235294117648
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.12934926958831341,
+          "share_comparison": 0.13629702002931118,
+          "points_per100_reference": 101.02669404517455,
+          "points_per100_comparison": 81.36200716845879
+        },
+        {
+          "family": "running",
+          "share_reference": 0.11792828685258964,
+          "share_comparison": 0.10112359550561797,
+          "points_per100_reference": 130.18018018018017,
+          "points_per100_comparison": 124.63768115942028
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.05949535192563081,
+          "share_comparison": 0.0542256961406937,
+          "points_per100_reference": 116.96428571428572,
+          "points_per100_comparison": 118.91891891891892
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.05976095617529881,
+          "share_comparison": 0.05569125549584758,
+          "points_per100_reference": 78.22222222222223,
+          "points_per100_comparison": 72.80701754385966
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3747675962815405,
+          "share_comparison": 0.340009770395701,
+          "points_per100_reference": 114.52870304748406,
+          "points_per100_comparison": 106.46551724137932
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.026294820717131476,
+          "share_comparison": 0.02882266731802638,
+          "points_per100_reference": 127.27272727272727,
+          "points_per100_comparison": 152.54237288135593
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0015936254980079682,
+          "share_comparison": 0.0009770395701025891,
+          "points_per100_reference": 216.66666666666666,
+          "points_per100_comparison": 100
+        }
+      ]
+    },
+    {
+      "team": "NYK",
+      "coach": "Mike Brown",
+      "player": "Jalen Brunson",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": 0.7289785107868454,
+      "category_mix_effect": -2.501778515137018,
+      "raw_within_category_effect": 3.230757025923861,
+      "matched_same_shooter_distance_effect": 7.437866044997686,
+      "matched_ci": null,
+      "matched_min_attempts": 265,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.04800412938747419,
+          "share_comparison": 0.021660649819494584,
+          "points_per100_reference": 155.55555555555557,
+          "points_per100_comparison": 166.66666666666669
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.016345492085340675,
+          "share_comparison": 0.0036101083032490976,
+          "points_per100_reference": 164.21052631578948,
+          "points_per100_comparison": 200
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.18479008947006195,
+          "share_comparison": 0.16606498194945848,
+          "points_per100_reference": 104.09683426443203,
+          "points_per100_comparison": 95.65217391304348
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.13179628355127324,
+          "share_comparison": 0.1299638989169675,
+          "points_per100_reference": 93.86422976501305,
+          "points_per100_comparison": 94.44444444444444
+        },
+        {
+          "family": "running",
+          "share_reference": 0.11200963523743979,
+          "share_comparison": 0.1407942238267148,
+          "points_per100_reference": 128.41781874039938,
+          "points_per100_comparison": 133.33333333333331
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.05763936682725396,
+          "share_comparison": 0.061371841155234655,
+          "points_per100_reference": 117.61194029850745,
+          "points_per100_comparison": 129.41176470588235
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.05832759807295251,
+          "share_comparison": 0.09747292418772563,
+          "points_per100_reference": 76.40117994100295,
+          "points_per100_comparison": 88.88888888888889
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3625258086717137,
+          "share_comparison": 0.34657039711191334,
+          "points_per100_reference": 111.86521120075936,
+          "points_per100_comparison": 116.66666666666667
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.02718513420509291,
+          "share_comparison": 0.032490974729241874,
+          "points_per100_reference": 136.70886075949366,
+          "points_per100_comparison": 133.33333333333331
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0013764624913971094,
+          "share_comparison": 0,
+          "points_per100_reference": 187.5,
+          "points_per100_comparison": null
+        }
+      ]
+    },
+    {
+      "team": "NYK",
+      "coach": "Tom Thibodeau",
+      "player": "Jalen Brunson",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -5.096842638804318,
+      "category_mix_effect": -3.648203277428745,
+      "raw_within_category_effect": -1.448639361375584,
+      "matched_same_shooter_distance_effect": 0.8242534301856332,
+      "matched_ci": [
+        -7.974140000978217,
+        10.947067234410715
+      ],
+      "matched_min_attempts": 1180,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.04991199396530048,
+          "share_comparison": 0.03381881017032831,
+          "points_per100_reference": 161.20906801007558,
+          "points_per100_comparison": 141.6058394160584
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.014206688458637163,
+          "share_comparison": 0.01431745248086892,
+          "points_per100_reference": 169.91150442477877,
+          "points_per100_comparison": 144.82758620689654
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.18078953985416144,
+          "share_comparison": 0.23154776598370772,
+          "points_per100_reference": 98.47009735744089,
+          "points_per100_comparison": 96.37526652452026
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.10636157907970832,
+          "share_comparison": 0.1819303875586275,
+          "points_per100_reference": 87.82505910165484,
+          "points_per100_comparison": 95.38670284938942
+        },
+        {
+          "family": "running",
+          "share_reference": 0.10623585617299472,
+          "share_comparison": 0.08812638854603802,
+          "points_per100_reference": 129.58579881656803,
+          "points_per100_comparison": 129.6918767507003
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.06525018858436007,
+          "share_comparison": 0.05011108368304122,
+          "points_per100_reference": 124.47013487475915,
+          "points_per100_comparison": 127.0935960591133
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.0739250691475987,
+          "share_comparison": 0.060972599358183166,
+          "points_per100_reference": 85.8843537414966,
+          "points_per100_comparison": 80.16194331983806
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.3584360070404828,
+          "share_comparison": 0.3083189335966428,
+          "points_per100_reference": 108.76885303402315,
+          "points_per100_comparison": 106.40512409927942
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.043248679909479504,
+          "share_comparison": 0.02863490496173784,
+          "points_per100_reference": 134.30232558139534,
+          "points_per100_comparison": 118.96551724137932
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.001634397787276842,
+          "share_comparison": 0.002221673660824488,
+          "points_per100_reference": 84.61538461538461,
+          "points_per100_comparison": 111.11111111111111
+        }
+      ]
+    },
+    {
+      "team": "NYK",
+      "coach": "Tom Thibodeau",
+      "player": "Jalen Brunson",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": -3.0698702726798217,
+      "category_mix_effect": -1.4161333021949365,
+      "raw_within_category_effect": -1.6537369704848872,
+      "matched_same_shooter_distance_effect": -3.8506105804104847,
+      "matched_ci": [
+        -8.356716975404943,
+        1.5801318962707323
+      ],
+      "matched_min_attempts": 2651,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.044481466055810076,
+          "share_comparison": 0.04140570633263744,
+          "points_per100_reference": 156.17977528089887,
+          "points_per100_comparison": 151.26050420168067
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.014244064972927947,
+          "share_comparison": 0.008002783576896311,
+          "points_per100_reference": 161.4035087719298,
+          "points_per100_comparison": 156.52173913043478
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.19791753436068305,
+          "share_comparison": 0.22755741127348644,
+          "points_per100_reference": 97.64309764309765,
+          "points_per100_comparison": 105.19877675840978
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.13186172428154935,
+          "share_comparison": 0.1722338204592902,
+          "points_per100_reference": 91.34554643082754,
+          "points_per100_comparison": 91.91919191919192
+        },
+        {
+          "family": "running",
+          "share_reference": 0.10012494793835902,
+          "share_comparison": 0.11064718162839249,
+          "points_per100_reference": 129.6173044925125,
+          "points_per100_comparison": 129.874213836478
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.060141607663473554,
+          "share_comparison": 0.05149617258176757,
+          "points_per100_reference": 125.20775623268699,
+          "points_per100_comparison": 122.97297297297298
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.06955435235318617,
+          "share_comparison": 0.06437021572720947,
+          "points_per100_reference": 84.19161676646706,
+          "points_per100_comparison": 71.35135135135135
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.34152436484798,
+          "share_comparison": 0.29227557411273486,
+          "points_per100_reference": 108.04878048780489,
+          "points_per100_comparison": 101.66666666666666
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.038317367763431906,
+          "share_comparison": 0.030967292971468337,
+          "points_per100_reference": 130.43478260869566,
+          "points_per100_comparison": 116.85393258426966
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.0018325697625989172,
+          "share_comparison": 0.0010438413361169101,
+          "points_per100_reference": 95.45454545454545,
+          "points_per100_comparison": 66.66666666666666
+        }
+      ]
+    },
+    {
+      "team": "OKC",
+      "coach": "Mark Daigneault",
+      "player": "Shai Gilgeous-Alexander",
+      "mode": "on_vs_bench",
+      "raw_delta_per100_FGA": -5.650999673382614,
+      "category_mix_effect": -2.0436955579833214,
+      "raw_within_category_effect": -3.607304115399315,
+      "matched_same_shooter_distance_effect": -6.023684210526316,
+      "matched_ci": [
+        -13.461735753552414,
+        0.7239433073424286
+      ],
+      "matched_min_attempts": 1900,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.055980776076895694,
+          "share_comparison": 0.0499534595097735,
+          "points_per100_reference": 149.12559618441972,
+          "points_per100_comparison": 159.6273291925466
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.015129939480242079,
+          "share_comparison": 0.019081600992863792,
+          "points_per100_reference": 155.29411764705884,
+          "points_per100_comparison": 160.97560975609758
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.1716803132787469,
+          "share_comparison": 0.22060192367359602,
+          "points_per100_reference": 98.70399170554691,
+          "points_per100_comparison": 97.74964838255977
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.108312566749733,
+          "share_comparison": 0.1667700899782811,
+          "points_per100_reference": 97.1240755957272,
+          "points_per100_comparison": 90.97674418604652
+        },
+        {
+          "family": "running",
+          "share_reference": 0.09887860448558206,
+          "share_comparison": 0.09494260006205399,
+          "points_per100_reference": 125.92259225922592,
+          "points_per100_comparison": 129.41176470588235
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.041829832680669275,
+          "share_comparison": 0.03986968662736581,
+          "points_per100_reference": 121.27659574468086,
+          "points_per100_comparison": 113.61867704280155
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.037112851548593805,
+          "share_comparison": 0.04716103009618368,
+          "points_per100_reference": 91.12709832134293,
+          "points_per100_comparison": 82.23684210526315
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.43449626201495195,
+          "share_comparison": 0.32904126590133415,
+          "points_per100_reference": 113.17083162638264,
+          "points_per100_comparison": 105.7048561999057
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.034709861160555355,
+          "share_comparison": 0.031492398386596336,
+          "points_per100_reference": 124.61538461538461,
+          "points_per100_comparison": 120.19704433497537
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.001868992524029904,
+          "share_comparison": 0.0010859447719515978,
+          "points_per100_reference": 142.85714285714286,
+          "points_per100_comparison": 128.57142857142858
+        }
+      ]
+    },
+    {
+      "team": "OKC",
+      "coach": "Mark Daigneault",
+      "player": "Shai Gilgeous-Alexander",
+      "mode": "played_vs_absent",
+      "raw_delta_per100_FGA": -0.4265606990720272,
+      "category_mix_effect": -1.7255499047209777,
+      "raw_within_category_effect": 1.2989892056489385,
+      "matched_same_shooter_distance_effect": 4.186605339160896,
+      "matched_ci": [
+        -3.0683427161116477,
+        11.580233268932412
+      ],
+      "matched_min_attempts": 2738,
+      "details": [
+        {
+          "family": "cutting",
+          "share_reference": 0.05378350865286732,
+          "share_comparison": 0.05487603305785124,
+          "points_per100_reference": 152.6813880126183,
+          "points_per100_comparison": 151.80722891566265
+        },
+        {
+          "family": "alley_oop",
+          "share_reference": 0.016570523696414433,
+          "share_comparison": 0.008264462809917356,
+          "points_per100_reference": 157.679180887372,
+          "points_per100_comparison": 152
+        },
+        {
+          "family": "driving",
+          "share_reference": 0.18951476077366813,
+          "share_comparison": 0.251900826446281,
+          "points_per100_reference": 98.29901521933752,
+          "points_per100_comparison": 98.4251968503937
+        },
+        {
+          "family": "pullup_stepback",
+          "share_reference": 0.12962334577536477,
+          "share_comparison": 0.15041322314049588,
+          "points_per100_reference": 94.24083769633508,
+          "points_per100_comparison": 97.36263736263736
+        },
+        {
+          "family": "running",
+          "share_reference": 0.09744372808505825,
+          "share_comparison": 0.09785123966942148,
+          "points_per100_reference": 127.16192687173535,
+          "points_per100_comparison": 134.7972972972973
+        },
+        {
+          "family": "putback_tip",
+          "share_reference": 0.04111525845492591,
+          "share_comparison": 0.039008264462809916,
+          "points_per100_reference": 118.56946354883083,
+          "points_per100_comparison": 118.64406779661016
+        },
+        {
+          "family": "turnaround_fade_hook",
+          "share_reference": 0.04077593032462391,
+          "share_comparison": 0.042644628099173555,
+          "points_per100_reference": 87.37864077669903,
+          "points_per100_comparison": 77.51937984496125
+        },
+        {
+          "family": "generic_jump",
+          "share_reference": 0.39605248275082006,
+          "share_comparison": 0.33520661157024795,
+          "points_per100_reference": 110.90961016707126,
+          "points_per100_comparison": 111.93293885601578
+        },
+        {
+          "family": "other_finish",
+          "share_reference": 0.033536930211514535,
+          "share_comparison": 0.01884297520661157,
+          "points_per100_reference": 123.10286677908937,
+          "points_per100_comparison": 129.82456140350877
+        },
+        {
+          "family": "other_unknown",
+          "share_reference": 0.001583531274742676,
+          "share_comparison": 0.0009917355371900827,
+          "points_per100_reference": 139.28571428571428,
+          "points_per100_comparison": 233.33333333333334
+        }
+      ]
+    }
+  ]
+}
