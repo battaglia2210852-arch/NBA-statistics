@@ -1,0 +1,27 @@
+name: Actual lineup and play-by-play pilot
+on:
+  push:
+    branches: [key-player-impact]
+    paths:
+      - 'pbp_context/**'
+      - '.github/workflows/pbp-context.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas pyarrow
+      - run: python -m unittest pbp_context.test_study -v
+      - run: python -m pbp_context.study
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-context
+          path: pbp_context/results/report.json

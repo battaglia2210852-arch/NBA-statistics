@@ -1,0 +1,27 @@
+{
+  "scope": "Source feasibility only. Aggregates and stated date-filter requests are NOT validated as historical pregame features. On-court/off-court is not the same as absent-game comparison. Per-game tactical and coach data still needed.",
+  "manifest": [
+    {
+      "dataset": "tracking_Team_Passing",
+      "status": "unavailable",
+      "error_type": "ReadTimeout",
+      "reason": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=12)"
+    },
+    {
+      "dataset": "tracking_Team_Possessions",
+      "status": "unavailable",
+      "error_type": "ReadTimeout",
+      "reason": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=12)"
+    },
+    {
+      "dataset": "tracking_Player_Passing",
+      "status": "unavailable",
+      "error_type": "ReadTimeout",
+      "reason": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=12)"
+    },
+    {
+      "status": "stopped",
+      "reason": "three consecutive unavailable or empty responses; no bypass"
+    }
+  ]
+}
