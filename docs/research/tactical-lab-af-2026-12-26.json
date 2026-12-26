@@ -1,0 +1,2341 @@
+{
+  "scope": "Exploratory reuse of historical holdout. Fixed A-F ablation; no odds used for fitting; no named play-type labels. Prior dates only, same-season coach-segment tactical contexts; six named coach tenures and six stars with teammate-shot data, other teams use team-season proxy. TDI weights fixed, not a probability. Role histories can carry across seasons for same team, if explicit Out and within 150 observed team games. Replacement candidates not confirmed Out; uncertain statuses not assumed confirmed available. Stage counts consecutive archived report Out, not actual injury duration. Multiple tests, no causal claims. Research only.",
+  "coverage": {
+    "2023": {
+      "games": 1230,
+      "mapped_tipoff": 1230,
+      "known_pregame": 1229,
+      "report_rows": 11486,
+      "unmatched_out_rows": 0,
+      "conflicting_games": 0
+    },
+    "2024": {
+      "games": 1231,
+      "mapped_tipoff": 1230,
+      "known_pregame": 1229,
+      "report_rows": 12753,
+      "unmatched_out_rows": 0,
+      "conflicting_games": 0
+    },
+    "2025": {
+      "games": 1231,
+      "mapped_tipoff": 1225,
+      "known_pregame": 1225,
+      "report_rows": 13846,
+      "unmatched_out_rows": 0,
+      "conflicting_games": 0
+    },
+    "2026": {
+      "games": 1231,
+      "mapped_tipoff": 1225,
+      "known_pregame": 1203,
+      "report_rows": 13052,
+      "unmatched_out_rows": 0,
+      "conflicting_games": 0
+    },
+    "2027": {
+      "games": 453,
+      "mapped_tipoff": 451,
+      "known_pregame": 446,
+      "report_rows": 4327,
+      "unmatched_out_rows": 0,
+      "conflicting_games": 0
+    }
+  },
+  "audit": {
+    "missing_key_contexts": 4127,
+    "possession_supported": 3477,
+    "teammate_supported": 219,
+    "replacement_supported": 4114,
+    "replacement_absent_history_supported": 3681,
+    "adaptation_supported": 1203
+  },
+  "profiles": {
+    "BOS": [
+      {
+        "name": "Jayson Tatum",
+        "coach": "Joe Mazzulla",
+        "role_score": 0.835089968796628,
+        "out": false,
+        "tdi": 28.90505780927643,
+        "coverage": 0.9,
+        "creation": 0.25279657919340753,
+        "usage": 0.24898649396622624,
+        "effect_ppp": 0.005749801011631222,
+        "effect_support": 0.345023365085886,
+        "teammate_shot_delta": -2.1523928256046068,
+        "teammate_support": 0.49214141009372425,
+        "replacement": "Derrick White",
+        "replacement_creation_gap": 0.07353623644857926,
+        "replacement_out_history_n": 2,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "PHI": [
+      {
+        "name": "Tyrese Maxey",
+        "coach": "unverified",
+        "role_score": 0.6944709477840463,
+        "out": false,
+        "tdi": 22.17157457440409,
+        "coverage": 0.75,
+        "creation": 0.20414877495955908,
+        "usage": 0.19717427568697934,
+        "effect_ppp": -0.0003759776135467442,
+        "effect_support": 0.558125852048504,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "VJ Edgecombe",
+        "replacement_creation_gap": 0.01858791209020849,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "LeBron James",
+        "coach": "unverified",
+        "role_score": 0.6843028037785467,
+        "out": true,
+        "tdi": 30.118930408705157,
+        "coverage": 0.75,
+        "creation": 0.25552317273293745,
+        "usage": 0.15886565265888128,
+        "effect_ppp": 0.03032890858562463,
+        "effect_support": 0.4941234367762853,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Tyrese Maxey",
+        "replacement_creation_gap": 0.05137439777337838,
+        "replacement_out_history_n": 3,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 1
+      }
+    ],
+    "GSW": [
+      {
+        "name": "Stephen Curry",
+        "coach": "unverified",
+        "role_score": 0.6059172494010721,
+        "out": false,
+        "tdi": 33.075267941869896,
+        "coverage": 0.75,
+        "creation": 0.1480620350750391,
+        "usage": 0.19733915474206373,
+        "effect_ppp": -0.06576863196371756,
+        "effect_support": 0.5756737677809903,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Draymond Green",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 8,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Jimmy Butler III",
+        "coach": "unverified",
+        "role_score": 0.5745314924457667,
+        "out": true,
+        "tdi": 25.401306304916393,
+        "coverage": 0.5,
+        "creation": 0.16934204203277597,
+        "usage": 0.1557615505947994,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Draymond Green",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 17,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 44
+      }
+    ],
+    "LAL": [
+      {
+        "name": "Luka Doncic",
+        "coach": "JJ Redick",
+        "role_score": 1.0126000299985858,
+        "out": false,
+        "tdi": 41.39440636912084,
+        "coverage": 0.9,
+        "creation": 0.3149180937579444,
+        "usage": 0.31136122606754485,
+        "effect_ppp": -0.0070101153514437,
+        "effect_support": 0.41521045154261127,
+        "teammate_shot_delta": -4.647130716539239,
+        "teammate_support": 0.341301196600631,
+        "replacement": "Austin Reaves",
+        "replacement_creation_gap": 0.11292805928409369,
+        "replacement_out_history_n": 5,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "DET": [
+      {
+        "name": "Cade Cunningham",
+        "coach": "unverified",
+        "role_score": 0.805981760591433,
+        "out": true,
+        "tdi": 35.67703302221269,
+        "coverage": 0.85,
+        "creation": 0.31534780078655816,
+        "usage": 0.19428947417904294,
+        "effect_ppp": 0.0066147207824593475,
+        "effect_support": 0.5634607346862954,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Ausar Thompson",
+        "replacement_creation_gap": 0.10011589514833391,
+        "replacement_out_history_n": 13,
+        "adapt_delta": 0.001704727611466676,
+        "adapt_support": 0.10489510489510488,
+        "absence_stage": 14
+      }
+    ],
+    "ORL": [
+      {
+        "name": "Franz Wagner",
+        "coach": "unverified",
+        "role_score": 0.8278458068762601,
+        "out": true,
+        "tdi": 34.9221382298494,
+        "coverage": 0.75,
+        "creation": 0.2756129049903946,
+        "usage": 0.22920154739650342,
+        "effect_ppp": 0.03438730991282331,
+        "effect_support": 0.43386132719798565,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Anthony Black",
+        "replacement_creation_gap": 0.08280953697161184,
+        "replacement_out_history_n": 5,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 6
+      },
+      {
+        "name": "Paolo Banchero",
+        "coach": "unverified",
+        "role_score": 0.7112540025915148,
+        "out": true,
+        "tdi": 35.18094458839728,
+        "coverage": 0.5,
+        "creation": 0.2148990364384764,
+        "usage": 0.20086687940439635,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Anthony Black",
+        "replacement_creation_gap": 0.022095668419693654,
+        "replacement_out_history_n": 23,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 27
+      }
+    ],
+    "IND": [
+      {
+        "name": "Tyrese Haliburton",
+        "coach": "Rick Carlisle",
+        "role_score": 0.7411768922372768,
+        "out": true,
+        "tdi": 32.74605391940204,
+        "coverage": 1,
+        "creation": 0.32197738302002693,
+        "usage": 0.15329651983710116,
+        "effect_ppp": -0.02400123241244731,
+        "effect_support": 0.5450344048474889,
+        "teammate_shot_delta": 3.432282003710574,
+        "teammate_support": 0.18258212375859434,
+        "replacement": "Andrew Nembhard",
+        "replacement_creation_gap": 0.04606216080690401,
+        "replacement_out_history_n": 16,
+        "adapt_delta": -0.00526682719846561,
+        "adapt_support": 0.2,
+        "absence_stage": 4
+      },
+      {
+        "name": "Andrew Nembhard",
+        "coach": "Rick Carlisle",
+        "role_score": 0.6774497046987982,
+        "out": false,
+        "tdi": 55.75443520164355,
+        "coverage": 0.75,
+        "creation": 0.2759152222131229,
+        "usage": 0.1402337053768563,
+        "effect_ppp": -0.05095989152750425,
+        "effect_support": 0.42436528413156127,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Pascal Siakam",
+        "replacement_creation_gap": 0.15758311000527586,
+        "replacement_out_history_n": 2,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "WAS": [
+      {
+        "name": "Trae Young",
+        "coach": "unverified",
+        "role_score": 0.8026515213417272,
+        "out": false,
+        "tdi": 78.7301112965181,
+        "coverage": 0.5,
+        "creation": 0.3598703053022345,
+        "usage": 0.15620132210141172,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Kyshawn George",
+        "replacement_creation_gap": 0.1856217412588719,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "ATL": [
+      {
+        "name": "Jalen Johnson",
+        "coach": "unverified",
+        "role_score": 0.6584982544228494,
+        "out": true,
+        "tdi": 20.331742520913394,
+        "coverage": 0.75,
+        "creation": 0.20331742520913396,
+        "usage": 0.17990652260327766,
+        "effect_ppp": 0.01160446729222449,
+        "effect_support": 0.4346029818063622,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Dyson Daniels",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 5,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 5
+      },
+      {
+        "name": "Nickeil Alexander-Walker",
+        "coach": "unverified",
+        "role_score": 0.5421053013421586,
+        "out": false,
+        "tdi": 15.202836056498745,
+        "coverage": 0.5,
+        "creation": 0.10135224037665833,
+        "usage": 0.18196318693764535,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Dyson Daniels",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "HOU": [
+      {
+        "name": "Alperen Sengun",
+        "coach": "unverified",
+        "role_score": 0.7263057791126211,
+        "out": false,
+        "tdi": 31.5107958515497,
+        "coverage": 0.75,
+        "creation": 0.25990016632877044,
+        "usage": 0.1814322991628823,
+        "effect_ppp": 0.018437634752611586,
+        "effect_support": 0.21826097842567221,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Fred VanVleet",
+        "replacement_creation_gap": 0.06210876621006742,
+        "replacement_out_history_n": 2,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "BKN": [
+      {
+        "name": "Julius Randle",
+        "coach": "unverified",
+        "role_score": 0.6457507739915859,
+        "out": false,
+        "tdi": 24.133674961969565,
+        "coverage": 0.5,
+        "creation": 0.16089116641313045,
+        "usage": 0.2005889854787607,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Day'Ron Sharpe",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "NOP": [
+      {
+        "name": "Jeremiah Fears",
+        "coach": "unverified",
+        "role_score": 0.670247707722731,
+        "out": false,
+        "tdi": 43.60058111879148,
+        "coverage": 0.5,
+        "creation": 0.24228795758981192,
+        "usage": 0.1610604705191664,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Jalen Green",
+        "replacement_creation_gap": 0.054430406102397744,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Jalen Green",
+        "coach": "unverified",
+        "role_score": 0.5867597863399912,
+        "out": false,
+        "tdi": 28.178632723112123,
+        "coverage": 0.5,
+        "creation": 0.18785755148741418,
+        "usage": 0.15243331192420365,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Jeremiah Fears",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "MIA": [
+      {
+        "name": "Davion Mitchell",
+        "coach": "unverified",
+        "role_score": 0.7194830506849981,
+        "out": false,
+        "tdi": 45.35105182995125,
+        "coverage": 0.75,
+        "creation": 0.31221926013806195,
+        "usage": 0.13372674531569795,
+        "effect_ppp": -0.009834189108188719,
+        "effect_support": 0.22926100049829928,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Giannis Antetokounmpo",
+        "replacement_creation_gap": 0.12822082446854227,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Giannis Antetokounmpo",
+        "coach": "unverified",
+        "role_score": 0.6882675228685156,
+        "out": false,
+        "tdi": 18.522040593910905,
+        "coverage": 0.75,
+        "creation": 0.18399843566951968,
+        "usage": 0.2136600026485258,
+        "effect_ppp": -0.0004399092970521718,
+        "effect_support": 0.3546485260770975,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Davion Mitchell",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 2,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "CHI": [
+      {
+        "name": "Josh Giddey",
+        "coach": "unverified",
+        "role_score": 0.6755361912655489,
+        "out": false,
+        "tdi": 60.197954276768634,
+        "coverage": 0.75,
+        "creation": 0.3073677494065814,
+        "usage": 0.12578677321588033,
+        "effect_ppp": -0.03272341419972591,
+        "effect_support": 0.3467633442179793,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Norman Powell",
+        "replacement_creation_gap": 0.2291775981570995,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "TOR": [
+      {
+        "name": "Scottie Barnes",
+        "coach": "unverified",
+        "role_score": 0.731062418597891,
+        "out": true,
+        "tdi": 28.85809088717208,
+        "coverage": 0.75,
+        "creation": 0.20175626418409906,
+        "usage": 0.22305660592999504,
+        "effect_ppp": -0.031256872087543804,
+        "effect_support": 0.6181737263731086,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Immanuel Quickley",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 5,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 4
+      },
+      {
+        "name": "Immanuel Quickley",
+        "coach": "unverified",
+        "role_score": 0.6991612417904852,
+        "out": false,
+        "tdi": 29.55734404320175,
+        "coverage": 0.75,
+        "creation": 0.2609704528388621,
+        "usage": 0.16307420149263968,
+        "effect_ppp": 0.00964544550234481,
+        "effect_support": 0.3516413244280233,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Jamal Shead",
+        "replacement_creation_gap": 0.03892836104229977,
+        "replacement_out_history_n": 3,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "CLE": [
+      {
+        "name": "Donovan Mitchell",
+        "coach": "unverified",
+        "role_score": 0.7259291088485879,
+        "out": false,
+        "tdi": 20.755684277018215,
+        "coverage": 0.75,
+        "creation": 0.20755684277018216,
+        "usage": 0.2162691721284733,
+        "effect_ppp": 0.024717911496292648,
+        "effect_support": 0.22664966422395283,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "James Harden",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "James Harden",
+        "coach": "unverified",
+        "role_score": 0.6976590951272579,
+        "out": false,
+        "tdi": 29.959184739349737,
+        "coverage": 0.75,
+        "creation": 0.2562812569825255,
+        "usage": 0.16483360913637543,
+        "effect_ppp": 0.009073357204401908,
+        "effect_support": 0.35751420024313635,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Donovan Mitchell",
+        "replacement_creation_gap": 0.04872441421234336,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "MEM": [
+      {
+        "name": "Ty Jerome",
+        "coach": "unverified",
+        "role_score": 0.6689038941563686,
+        "out": true,
+        "tdi": 20.919770868879244,
+        "coverage": 0.85,
+        "creation": 0.21871854602761093,
+        "usage": 0.18776997548506902,
+        "effect_ppp": 0.019244374197003734,
+        "effect_support": 0.6184255345795198,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Cam Spencer",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 11,
+        "adapt_delta": -0.013779142864765389,
+        "adapt_support": 0.1111111111111111,
+        "absence_stage": 8
+      },
+      {
+        "name": "Cam Spencer",
+        "coach": "unverified",
+        "role_score": 0.5832277524337334,
+        "out": false,
+        "tdi": 45.77079744861023,
+        "coverage": 0.5,
+        "creation": 0.23824890411571023,
+        "usage": 0.12181656599500312,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Cameron Boozer",
+        "replacement_creation_gap": 0.07525096373440271,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "NYK": [
+      {
+        "name": "Jalen Brunson",
+        "coach": "Mike Brown",
+        "role_score": 0.797146660306131,
+        "out": false,
+        "tdi": 31.512411517184113,
+        "coverage": 0.9,
+        "creation": 0.23390332206119624,
+        "usage": 0.23817420158893957,
+        "effect_ppp": -0.01835536105288692,
+        "effect_support": 0.5604395604395604,
+        "teammate_shot_delta": -3.137802170309915,
+        "teammate_support": 0.4840041279669763,
+        "replacement": "Josh Hart",
+        "replacement_creation_gap": 0.057848782318219494,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "MIN": [
+      {
+        "name": "LaMelo Ball",
+        "coach": "unverified",
+        "role_score": 0.7148884478358325,
+        "out": false,
+        "tdi": 32.74290640851071,
+        "coverage": 0.75,
+        "creation": 0.24133193419123375,
+        "usage": 0.19398755178820032,
+        "effect_ppp": -0.004942178940961674,
+        "effect_support": 0.5423006695069994,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Jaden McDaniels",
+        "replacement_creation_gap": 0.08141496194010228,
+        "replacement_out_history_n": 6,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Anthony Edwards",
+        "coach": "unverified",
+        "role_score": 0.690169286056141,
+        "out": true,
+        "tdi": 22.02617716032341,
+        "coverage": 0.5,
+        "creation": 0.14684118106882274,
+        "usage": 0.23583308626747307,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "LaMelo Ball",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 18,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 27
+      }
+    ],
+    "OKC": [
+      {
+        "name": "Shai Gilgeous-Alexander",
+        "coach": "Mark Daigneault",
+        "role_score": 0.8335499509668104,
+        "out": false,
+        "tdi": 40.474719918917934,
+        "coverage": 0.9,
+        "creation": 0.22735889280121904,
+        "usage": 0.26763944818983987,
+        "effect_ppp": -0.061165620623209904,
+        "effect_support": 0.5445891802861995,
+        "teammate_shot_delta": -2.2047244094488243,
+        "teammate_support": 0.4438976377952756,
+        "replacement": "Isaiah Hartenstein",
+        "replacement_creation_gap": 0.06641653391475741,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "SAS": [
+      {
+        "name": "Stephon Castle",
+        "coach": "unverified",
+        "role_score": 0.7192690895488503,
+        "out": false,
+        "tdi": 46.997739392104165,
+        "coverage": 0.75,
+        "creation": 0.2679181214932962,
+        "usage": 0.17298244833639742,
+        "effect_ppp": -0.03843051495985269,
+        "effect_support": 0.6221640247855333,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Dylan Harper",
+        "replacement_creation_gap": 0.10722132223167394,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Victor Wembanyama",
+        "coach": "unverified",
+        "role_score": 0.6639644977261621,
+        "out": false,
+        "tdi": 10.908765307544359,
+        "coverage": 0.75,
+        "creation": 0.1090876530754436,
+        "usage": 0.2521256796305086,
+        "effect_ppp": 0.03605913860390283,
+        "effect_support": 0.4368000333748128,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Stephon Castle",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 3,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "CHA": [
+      {
+        "name": "Coby White",
+        "coach": "unverified",
+        "role_score": 0.6052731045976103,
+        "out": false,
+        "tdi": 30.424558208093504,
+        "coverage": 0.5,
+        "creation": 0.19057798331133374,
+        "usage": 0.17329595843193496,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Dennis Schroder",
+        "replacement_creation_gap": 0.013783955335450848,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Brandon Miller",
+        "coach": "unverified",
+        "role_score": 0.6039197193547969,
+        "out": false,
+        "tdi": 14.048453217672545,
+        "coverage": 0.75,
+        "creation": 0.1404845321767255,
+        "usage": 0.1946000163437223,
+        "effect_ppp": 0.01632812399770534,
+        "effect_support": 0.339379021778774,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Coby White",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 2,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "UTA": [
+      {
+        "name": "Keyonte George",
+        "coach": "unverified",
+        "role_score": 0.7187114034175202,
+        "out": false,
+        "tdi": 40.553686004401506,
+        "coverage": 0.75,
+        "creation": 0.24693938885499742,
+        "usage": 0.18290859178018726,
+        "effect_ppp": -0.0022609410574247427,
+        "effect_support": 0.22685302302049076,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Lauri Markkanen",
+        "replacement_creation_gap": 0.17135671428319244,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "DEN": [
+      {
+        "name": "Nikola Jokic",
+        "coach": "David Adelman",
+        "role_score": 0.8414177384351607,
+        "out": false,
+        "tdi": 46.2003409447612,
+        "coverage": 0.9,
+        "creation": 0.31580414956311315,
+        "usage": 0.2059547531147751,
+        "effect_ppp": -0.03227034104007297,
+        "effect_support": 0.5447700451406023,
+        "teammate_shot_delta": -2.9488788955751035,
+        "teammate_support": 0.47102888565383183,
+        "replacement": "Jamal Murray",
+        "replacement_creation_gap": 0.12334693531191951,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Jamal Murray",
+        "coach": "David Adelman",
+        "role_score": 0.6914456370056998,
+        "out": false,
+        "tdi": 29.315165869563803,
+        "coverage": 0.75,
+        "creation": 0.19245721425119364,
+        "usage": 0.20122931560763602,
+        "effect_ppp": -0.03625,
+        "effect_support": 0.21875,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Nikola Jokic",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "PHX": [
+      {
+        "name": "Devin Booker",
+        "coach": "unverified",
+        "role_score": 0.7568049293872721,
+        "out": false,
+        "tdi": 42.71460839333751,
+        "coverage": 0.5,
+        "creation": 0.20518339128844257,
+        "usage": 0.23331858151733603,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Oso Ighodaro",
+        "replacement_creation_gap": 0.08952824775053343,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "DAL": [
+      {
+        "name": "Cooper Flagg",
+        "coach": "unverified",
+        "role_score": 0.8603494848963437,
+        "out": false,
+        "tdi": 70.23262673103157,
+        "coverage": 0.5,
+        "creation": 0.29696208733239776,
+        "usage": 0.2313407136843162,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Caleb Martin",
+        "replacement_creation_gap": 0.19266235223378925,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "SAC": [
+      {
+        "name": "Darius Acuff Jr.",
+        "coach": "unverified",
+        "role_score": 0.8992042030594362,
+        "out": false,
+        "tdi": 65.01876490281508,
+        "coverage": 0.5,
+        "creation": 0.3083246574203203,
+        "usage": 0.2456739699603103,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Domantas Sabonis",
+        "replacement_creation_gap": 0.14077549717325286,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ],
+    "POR": [
+      {
+        "name": "Deni Avdija",
+        "coach": "unverified",
+        "role_score": 0.7557003016030125,
+        "out": false,
+        "tdi": 43.76824759351477,
+        "coverage": 0.5,
+        "creation": 0.2457525292870034,
+        "usage": 0.20854795427739664,
+        "effect_ppp": 0,
+        "effect_support": 0,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Jrue Holiday",
+        "replacement_creation_gap": 0.051790261503481955,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      },
+      {
+        "name": "Ja Morant",
+        "coach": "unverified",
+        "role_score": 0.6194364598048838,
+        "out": true,
+        "tdi": 20.684708940796302,
+        "coverage": 0.75,
+        "creation": 0.20684708940796304,
+        "usage": 0.1611136447440429,
+        "effect_ppp": 0.040594533618185144,
+        "effect_support": 0.2948027149150171,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Deni Avdija",
+        "replacement_creation_gap": 0,
+        "replacement_out_history_n": 0,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 1
+      }
+    ],
+    "MIL": [
+      {
+        "name": "Tyler Herro",
+        "coach": "unverified",
+        "role_score": 0.6195352451314428,
+        "out": true,
+        "tdi": 17.817067205437414,
+        "coverage": 0.75,
+        "creation": 0.1718068819460602,
+        "usage": 0.18138888832755115,
+        "effect_ppp": 0.005433480904588597,
+        "effect_support": 0.4361773636511137,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Ryan Rollins",
+        "replacement_creation_gap": 0.007159263871853172,
+        "replacement_out_history_n": 4,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 4
+      }
+    ],
+    "LAC": [
+      {
+        "name": "Darius Garland",
+        "coach": "unverified",
+        "role_score": 0.7331812377569495,
+        "out": false,
+        "tdi": 52.852848750832685,
+        "coverage": 0.75,
+        "creation": 0.27289133810949645,
+        "usage": 0.1796147321955958,
+        "effect_ppp": -0.05593933509039624,
+        "effect_support": 0.22689231053775372,
+        "teammate_shot_delta": 0,
+        "teammate_support": 0,
+        "replacement": "Brandon Ingram",
+        "replacement_creation_gap": 0.11278137091619592,
+        "replacement_out_history_n": 1,
+        "adapt_delta": 0,
+        "adapt_support": 0,
+        "absence_stage": 0
+      }
+    ]
+  },
+  "results": {
+    "all": {
+      "n": 1335,
+      "models": {
+        "A_CORE": {
+          "n": 1335,
+          "accuracy": 0.6816479400749064,
+          "logloss": 0.6042283027460837,
+          "brier": 0.20840498542750263,
+          "margin_mae": 11.317439510113246,
+          "total_mae": 15.213646911951084
+        },
+        "B_POINTS": {
+          "n": 1335,
+          "accuracy": 0.6823970037453183,
+          "logloss": 0.5987850832243938,
+          "brier": 0.20611091926158942,
+          "margin_mae": 11.187365581064622,
+          "total_mae": 15.220483787741106
+        },
+        "C_TACTICAL": {
+          "n": 1335,
+          "accuracy": 0.6741573033707865,
+          "logloss": 0.5990103147370083,
+          "brier": 0.20646141764134457,
+          "margin_mae": 11.2105179186484,
+          "total_mae": 15.02520187441682
+        },
+        "D_REPLACEMENT": {
+          "n": 1335,
+          "accuracy": 0.6741573033707865,
+          "logloss": 0.5986432201939414,
+          "brier": 0.20628772028558995,
+          "margin_mae": 11.209386799383497,
+          "total_mae": 15.027610842052706
+        },
+        "E_ADAPTATION": {
+          "n": 1335,
+          "accuracy": 0.6756554307116105,
+          "logloss": 0.5983979485010651,
+          "brier": 0.20622381278540688,
+          "margin_mae": 11.209521143939481,
+          "total_mae": 14.982188220565567
+        },
+        "F_MATCHUP": {
+          "n": 1335,
+          "accuracy": 0.6771535580524345,
+          "logloss": 0.5996396487872281,
+          "brier": 0.20676192318660197,
+          "margin_mae": 11.235521792485109,
+          "total_mae": 15.031011542580801
+        }
+      },
+      "vs_B": {
+        "A_CORE": {
+          "logloss": {
+            "delta_logloss": 0.005443219521689837,
+            "ci95_week": [
+              -0.0001608351718023089,
+              0.011459558717521722
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.006836875790017703,
+            "ci95_week": [
+              -0.07566888070199863,
+              0.06118466637029269
+            ]
+          }
+        },
+        "C_TACTICAL": {
+          "logloss": {
+            "delta_logloss": 0.0002252315126144404,
+            "ci95_week": [
+              -0.00239428200958328,
+              0.0029043028778160673
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.19528191332428338,
+            "ci95_week": [
+              -0.4545802157523987,
+              0.047579391419559296
+            ]
+          }
+        },
+        "D_REPLACEMENT": {
+          "logloss": {
+            "delta_logloss": -0.0001418630304524873,
+            "ci95_week": [
+              -0.003009359915001529,
+              0.0027182113081294624
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.1928729456884011,
+            "ci95_week": [
+              -0.4511841926331491,
+              0.043280149966331984
+            ]
+          }
+        },
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00038713472332879093,
+            "ci95_week": [
+              -0.0043239319240233965,
+              0.0034635449193394746
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23829556717553949,
+            "ci95_week": [
+              -0.49439692018285325,
+              0.002487590571410275
+            ]
+          }
+        },
+        "F_MATCHUP": {
+          "logloss": {
+            "delta_logloss": 0.0008545655628343188,
+            "ci95_week": [
+              -0.0036493255374347657,
+              0.005197920366519083
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.18947224516030198,
+            "ci95_week": [
+              -0.4396691394725345,
+              0.041932728370144175
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "B_POINTS": {
+          "logloss": {
+            "delta_logloss": -0.005443219521689837,
+            "ci95_week": [
+              -0.011459558717521724,
+              0.00016083517180230883
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.006836875790017703,
+            "ci95_week": [
+              -0.0611846663702927,
+              0.07566888070199862
+            ]
+          }
+        },
+        "C_TACTICAL": {
+          "logloss": {
+            "delta_logloss": 0.0002252315126144404,
+            "ci95_week": [
+              -0.00239428200958328,
+              0.0029043028778160673
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.19528191332428338,
+            "ci95_week": [
+              -0.4545802157523987,
+              0.047579391419559296
+            ]
+          }
+        },
+        "D_REPLACEMENT": {
+          "logloss": {
+            "delta_logloss": -0.00036709454306692736,
+            "ci95_week": [
+              -0.0023307988723059525,
+              0.0015148847800890107
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.0024089676358822545,
+            "ci95_week": [
+              -0.05118070419601202,
+              0.05563471623056777
+            ]
+          }
+        },
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.0002452716928763042,
+            "ci95_week": [
+              -0.0025556127018654317,
+              0.0023062578069990313
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.0454226214871384,
+            "ci95_week": [
+              -0.09725805853899278,
+              0.0044576731062504924
+            ]
+          }
+        },
+        "F_MATCHUP": {
+          "logloss": {
+            "delta_logloss": 0.00124170028616311,
+            "ci95_week": [
+              -0.00031710043572160074,
+              0.0027473629535975748
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.048823322015237536,
+            "ci95_week": [
+              -0.02518817109256257,
+              0.119379580752538
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "A_CORE": {
+          "ece": 0.01286229952362187,
+          "bins": [
+            {
+              "n": 32,
+              "mean_p": 0.15947203531742737,
+              "win_rate": 0.125
+            },
+            {
+              "n": 270,
+              "mean_p": 0.31270997100484477,
+              "win_rate": 0.2777777777777778
+            },
+            {
+              "n": 461,
+              "mean_p": 0.5026434330685908,
+              "win_rate": 0.5010845986984815
+            },
+            {
+              "n": 425,
+              "mean_p": 0.6934961730283606,
+              "win_rate": 0.6823529411764706
+            },
+            {
+              "n": 147,
+              "mean_p": 0.8491028817626136,
+              "win_rate": 0.8571428571428571
+            }
+          ]
+        },
+        "B_POINTS": {
+          "ece": 0.015845894787809647,
+          "bins": [
+            {
+              "n": 34,
+              "mean_p": 0.1494420542435164,
+              "win_rate": 0.08823529411764706
+            },
+            {
+              "n": 277,
+              "mean_p": 0.3031618645023939,
+              "win_rate": 0.2743682310469314
+            },
+            {
+              "n": 447,
+              "mean_p": 0.5050842225763292,
+              "win_rate": 0.49440715883668906
+            },
+            {
+              "n": 420,
+              "mean_p": 0.6951973950743748,
+              "win_rate": 0.6880952380952381
+            },
+            {
+              "n": 157,
+              "mean_p": 0.851325797404926,
+              "win_rate": 0.8726114649681529
+            }
+          ]
+        },
+        "C_TACTICAL": {
+          "ece": 0.010898078958216734,
+          "bins": [
+            {
+              "n": 44,
+              "mean_p": 0.15252463686469017,
+              "win_rate": 0.1590909090909091
+            },
+            {
+              "n": 278,
+              "mean_p": 0.3055372424583711,
+              "win_rate": 0.2805755395683453
+            },
+            {
+              "n": 426,
+              "mean_p": 0.5036264843410955,
+              "win_rate": 0.5023474178403756
+            },
+            {
+              "n": 434,
+              "mean_p": 0.6927547430510921,
+              "win_rate": 0.6797235023041475
+            },
+            {
+              "n": 153,
+              "mean_p": 0.8554233646120398,
+              "win_rate": 0.8627450980392157
+            }
+          ]
+        },
+        "D_REPLACEMENT": {
+          "ece": 0.011489248320265936,
+          "bins": [
+            {
+              "n": 42,
+              "mean_p": 0.14584301520094092,
+              "win_rate": 0.16666666666666666
+            },
+            {
+              "n": 280,
+              "mean_p": 0.3048009892508596,
+              "win_rate": 0.2714285714285714
+            },
+            {
+              "n": 431,
+              "mean_p": 0.5047693630384077,
+              "win_rate": 0.5011600928074246
+            },
+            {
+              "n": 427,
+              "mean_p": 0.6933355346507242,
+              "win_rate": 0.6955503512880562
+            },
+            {
+              "n": 155,
+              "mean_p": 0.8555997031100604,
+              "win_rate": 0.8387096774193549
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.008478334817006408,
+          "bins": [
+            {
+              "n": 50,
+              "mean_p": 0.15039713400330737,
+              "win_rate": 0.14
+            },
+            {
+              "n": 268,
+              "mean_p": 0.304547289515758,
+              "win_rate": 0.2835820895522388
+            },
+            {
+              "n": 425,
+              "mean_p": 0.5020468148707745,
+              "win_rate": 0.49411764705882355
+            },
+            {
+              "n": 438,
+              "mean_p": 0.6912812387120505,
+              "win_rate": 0.6872146118721462
+            },
+            {
+              "n": 154,
+              "mean_p": 0.8573309598334921,
+              "win_rate": 0.8571428571428571
+            }
+          ]
+        },
+        "F_MATCHUP": {
+          "ece": 0.010047811058098469,
+          "bins": [
+            {
+              "n": 48,
+              "mean_p": 0.14941802371341842,
+              "win_rate": 0.125
+            },
+            {
+              "n": 272,
+              "mean_p": 0.3059239474564412,
+              "win_rate": 0.28308823529411764
+            },
+            {
+              "n": 420,
+              "mean_p": 0.5033546369667411,
+              "win_rate": 0.49523809523809526
+            },
+            {
+              "n": 440,
+              "mean_p": 0.691619630749271,
+              "win_rate": 0.6886363636363636
+            },
+            {
+              "n": 155,
+              "mean_p": 0.8600571861964829,
+              "win_rate": 0.8516129032258064
+            }
+          ]
+        }
+      }
+    },
+    "key_out_original": {
+      "n": 504,
+      "models": {
+        "A_CORE": {
+          "n": 504,
+          "accuracy": 0.7003968253968254,
+          "logloss": 0.6039252530949634,
+          "brier": 0.20768655746032835,
+          "margin_mae": 11.653435630396528,
+          "total_mae": 15.046098731985174
+        },
+        "B_POINTS": {
+          "n": 504,
+          "accuracy": 0.6904761904761905,
+          "logloss": 0.5925055727966485,
+          "brier": 0.20379670880071438,
+          "margin_mae": 11.476296073506301,
+          "total_mae": 15.010765718136298
+        },
+        "C_TACTICAL": {
+          "n": 504,
+          "accuracy": 0.6646825396825397,
+          "logloss": 0.5914735266118346,
+          "brier": 0.20346218420978138,
+          "margin_mae": 11.4601722390892,
+          "total_mae": 14.678186168739753
+        },
+        "D_REPLACEMENT": {
+          "n": 504,
+          "accuracy": 0.6785714285714286,
+          "logloss": 0.590040984075489,
+          "brier": 0.20289487648319576,
+          "margin_mae": 11.455346204347363,
+          "total_mae": 14.717832843528647
+        },
+        "E_ADAPTATION": {
+          "n": 504,
+          "accuracy": 0.6884920634920635,
+          "logloss": 0.589175674037557,
+          "brier": 0.2025207680370406,
+          "margin_mae": 11.427466240859365,
+          "total_mae": 14.666722699346403
+        },
+        "F_MATCHUP": {
+          "n": 504,
+          "accuracy": 0.6845238095238095,
+          "logloss": 0.590350800711469,
+          "brier": 0.20305811914428623,
+          "margin_mae": 11.478041695975499,
+          "total_mae": 14.726113604538225
+        }
+      },
+      "vs_B": {
+        "A_CORE": {
+          "logloss": {
+            "delta_logloss": 0.01141968029831469,
+            "ci95_week": [
+              -0.0033240448918866344,
+              0.024246995241130737
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.035333013848877895,
+            "ci95_week": [
+              -0.06690493517851547,
+              0.13827849535475784
+            ]
+          }
+        },
+        "C_TACTICAL": {
+          "logloss": {
+            "delta_logloss": -0.0010320461848140603,
+            "ci95_week": [
+              -0.007050709603289299,
+              0.004825719749357629
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.3325795493965455,
+            "ci95_week": [
+              -0.7081684725162358,
+              0.020102286298655108
+            ]
+          }
+        },
+        "D_REPLACEMENT": {
+          "logloss": {
+            "delta_logloss": -0.002464588721159555,
+            "ci95_week": [
+              -0.009547867004930278,
+              0.004013947159347112
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.2929328746076513,
+            "ci95_week": [
+              -0.6639921504477826,
+              0.05106928118862247
+            ]
+          }
+        },
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.0033298987590915183,
+            "ci95_week": [
+              -0.012711809723192006,
+              0.004660263393862029
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.34404301878989485,
+            "ci95_week": [
+              -0.7357491270340115,
+              0.04692578732912184
+            ]
+          }
+        },
+        "F_MATCHUP": {
+          "logloss": {
+            "delta_logloss": -0.002154772085179744,
+            "ci95_week": [
+              -0.01261135982448067,
+              0.0063488493551411285
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.2846521135980729,
+            "ci95_week": [
+              -0.6628322873482365,
+              0.08755390148630776
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "B_POINTS": {
+          "logloss": {
+            "delta_logloss": -0.01141968029831469,
+            "ci95_week": [
+              -0.02424699524113074,
+              0.0033240448918866318
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.035333013848877895,
+            "ci95_week": [
+              -0.13827849535475784,
+              0.06690493517851544
+            ]
+          }
+        },
+        "C_TACTICAL": {
+          "logloss": {
+            "delta_logloss": -0.0010320461848140603,
+            "ci95_week": [
+              -0.007050709603289299,
+              0.004825719749357629
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.3325795493965455,
+            "ci95_week": [
+              -0.7081684725162358,
+              0.020102286298655108
+            ]
+          }
+        },
+        "D_REPLACEMENT": {
+          "logloss": {
+            "delta_logloss": -0.0014325425363454953,
+            "ci95_week": [
+              -0.005895679021250286,
+              0.0032665651519570523
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.03964667478889422,
+            "ci95_week": [
+              -0.07218536557924406,
+              0.16462015422945026
+            ]
+          }
+        },
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.0008653100379319637,
+            "ci95_week": [
+              -0.005388781887687747,
+              0.0037590134959463823
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.05111014418224359,
+            "ci95_week": [
+              -0.17856416109542503,
+              0.07739939034991854
+            ]
+          }
+        },
+        "F_MATCHUP": {
+          "logloss": {
+            "delta_logloss": 0.0011751266739117759,
+            "ci95_week": [
+              -0.0019353073760363416,
+              0.004372694217916087
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.05939090519182199,
+            "ci95_week": [
+              -0.08493338739394969,
+              0.18865798426806685
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "A_CORE": {
+          "ece": 0.01669024329191394,
+          "bins": [
+            {
+              "n": 18,
+              "mean_p": 0.16684475985129998,
+              "win_rate": 0.16666666666666666
+            },
+            {
+              "n": 95,
+              "mean_p": 0.31337557077076245,
+              "win_rate": 0.30526315789473685
+            },
+            {
+              "n": 173,
+              "mean_p": 0.4981261131757177,
+              "win_rate": 0.45664739884393063
+            },
+            {
+              "n": 167,
+              "mean_p": 0.6955233550262465,
+              "win_rate": 0.6946107784431138
+            },
+            {
+              "n": 51,
+              "mean_p": 0.8566709833373242,
+              "win_rate": 0.8627450980392157
+            }
+          ]
+        },
+        "B_POINTS": {
+          "ece": 0.023868272794881164,
+          "bins": [
+            {
+              "n": 20,
+              "mean_p": 0.14961434470596108,
+              "win_rate": 0.15
+            },
+            {
+              "n": 102,
+              "mean_p": 0.2943420075832103,
+              "win_rate": 0.24509803921568626
+            },
+            {
+              "n": 166,
+              "mean_p": 0.5047232311303257,
+              "win_rate": 0.5
+            },
+            {
+              "n": 154,
+              "mean_p": 0.6992184928399117,
+              "win_rate": 0.6753246753246753
+            },
+            {
+              "n": 62,
+              "mean_p": 0.8623337525117513,
+              "win_rate": 0.9032258064516129
+            }
+          ]
+        },
+        "C_TACTICAL": {
+          "ece": 0.030047237838641848,
+          "bins": [
+            {
+              "n": 26,
+              "mean_p": 0.14839987052470202,
+              "win_rate": 0.23076923076923078
+            },
+            {
+              "n": 105,
+              "mean_p": 0.2991554614935114,
+              "win_rate": 0.24761904761904763
+            },
+            {
+              "n": 158,
+              "mean_p": 0.49990242517100025,
+              "win_rate": 0.5126582278481012
+            },
+            {
+              "n": 155,
+              "mean_p": 0.695646114163072,
+              "win_rate": 0.6709677419354839
+            },
+            {
+              "n": 60,
+              "mean_p": 0.8708280578459843,
+              "win_rate": 0.9
+            }
+          ]
+        },
+        "D_REPLACEMENT": {
+          "ece": 0.01939303110062655,
+          "bins": [
+            {
+              "n": 24,
+              "mean_p": 0.13971341714635174,
+              "win_rate": 0.25
+            },
+            {
+              "n": 113,
+              "mean_p": 0.29893205546227775,
+              "win_rate": 0.24778761061946902
+            },
+            {
+              "n": 159,
+              "mean_p": 0.5060550795251302,
+              "win_rate": 0.5094339622641509
+            },
+            {
+              "n": 148,
+              "mean_p": 0.6999235082263716,
+              "win_rate": 0.7027027027027027
+            },
+            {
+              "n": 60,
+              "mean_p": 0.8733220713498255,
+              "win_rate": 0.8666666666666667
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.016740267775329668,
+          "bins": [
+            {
+              "n": 29,
+              "mean_p": 0.14585421376510374,
+              "win_rate": 0.20689655172413793
+            },
+            {
+              "n": 103,
+              "mean_p": 0.29515511981269577,
+              "win_rate": 0.2524271844660194
+            },
+            {
+              "n": 156,
+              "mean_p": 0.4985483500870241,
+              "win_rate": 0.5064102564102564
+            },
+            {
+              "n": 158,
+              "mean_p": 0.6946419565907576,
+              "win_rate": 0.6962025316455697
+            },
+            {
+              "n": 58,
+              "mean_p": 0.8757389926234818,
+              "win_rate": 0.8620689655172413
+            }
+          ]
+        },
+        "F_MATCHUP": {
+          "ece": 0.01556669574489254,
+          "bins": [
+            {
+              "n": 28,
+              "mean_p": 0.1432640380441557,
+              "win_rate": 0.17857142857142858
+            },
+            {
+              "n": 106,
+              "mean_p": 0.2982859841611578,
+              "win_rate": 0.27358490566037735
+            },
+            {
+              "n": 150,
+              "mean_p": 0.49733871969424037,
+              "win_rate": 0.49333333333333335
+            },
+            {
+              "n": 162,
+              "mean_p": 0.6928697941779052,
+              "win_rate": 0.7037037037037037
+            },
+            {
+              "n": 58,
+              "mean_p": 0.8772895190045527,
+              "win_rate": 0.8448275862068966
+            }
+          ]
+        }
+      }
+    },
+    "key_out_expanded": {
+      "n": 819,
+      "models": {
+        "A_CORE": {
+          "n": 819,
+          "accuracy": 0.6776556776556777,
+          "logloss": 0.6127931865396078,
+          "brier": 0.21188498954336382,
+          "margin_mae": 11.487710925745361,
+          "total_mae": 15.423200213884483
+        },
+        "B_POINTS": {
+          "n": 819,
+          "accuracy": 0.6752136752136753,
+          "logloss": 0.6023230732534268,
+          "brier": 0.20797061376995676,
+          "margin_mae": 11.306430690647273,
+          "total_mae": 15.391456954930284
+        },
+        "C_TACTICAL": {
+          "n": 819,
+          "accuracy": 0.6691086691086691,
+          "logloss": 0.6011849751276401,
+          "brier": 0.20771356983846687,
+          "margin_mae": 11.324038563242443,
+          "total_mae": 15.121605260140946
+        },
+        "D_REPLACEMENT": {
+          "n": 819,
+          "accuracy": 0.6691086691086691,
+          "logloss": 0.600425989121391,
+          "brier": 0.20737645005918764,
+          "margin_mae": 11.322067622824466,
+          "total_mae": 15.125819446396939
+        },
+        "E_ADAPTATION": {
+          "n": 819,
+          "accuracy": 0.6715506715506715,
+          "logloss": 0.6000608898847682,
+          "brier": 0.20731702585804368,
+          "margin_mae": 11.326289551725361,
+          "total_mae": 15.058409128474816
+        },
+        "F_MATCHUP": {
+          "n": 819,
+          "accuracy": 0.673992673992674,
+          "logloss": 0.6001807922412885,
+          "brier": 0.2073316764864437,
+          "margin_mae": 11.349040320142903,
+          "total_mae": 15.147049961052362
+        }
+      },
+      "vs_B": {
+        "A_CORE": {
+          "logloss": {
+            "delta_logloss": 0.010470113286180964,
+            "ci95_week": [
+              0.0019630113963222044,
+              0.01913730936889282
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.031743258954198356,
+            "ci95_week": [
+              -0.04952860191055085,
+              0.12366589442703689
+            ]
+          }
+        },
+        "C_TACTICAL": {
+          "logloss": {
+            "delta_logloss": -0.0011380981257867984,
+            "ci95_week": [
+              -0.005324590332371788,
+              0.0036279230771767866
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.2698516947893407,
+            "ci95_week": [
+              -0.5971628677045463,
+              0.02847141417456204
+            ]
+          }
+        },
+        "D_REPLACEMENT": {
+          "logloss": {
+            "delta_logloss": -0.0018970841320359773,
+            "ci95_week": [
+              -0.00658951624864077,
+              0.0025990684945591787
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.2656375085333465,
+            "ci95_week": [
+              -0.5683266421213549,
+              0.03326693006912438
+            ]
+          }
+        },
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.002262183368658569,
+            "ci95_week": [
+              -0.009444113599844928,
+              0.00367169225410103
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.33304782645546943,
+            "ci95_week": [
+              -0.6675425658358206,
+              0.004014055739047859
+            ]
+          }
+        },
+        "F_MATCHUP": {
+          "logloss": {
+            "delta_logloss": -0.0021422810121382876,
+            "ci95_week": [
+              -0.009726391062988445,
+              0.0049004737701651
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.2444069938779249,
+            "ci95_week": [
+              -0.559152722564847,
+              0.062068951762512176
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "B_POINTS": {
+          "logloss": {
+            "delta_logloss": -0.010470113286180964,
+            "ci95_week": [
+              -0.019137309368892824,
+              -0.0019630113963222113
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.031743258954198356,
+            "ci95_week": [
+              -0.1236658944270369,
+              0.04952860191055085
+            ]
+          }
+        },
+        "C_TACTICAL": {
+          "logloss": {
+            "delta_logloss": -0.0011380981257867984,
+            "ci95_week": [
+              -0.005324590332371788,
+              0.0036279230771767866
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.2698516947893407,
+            "ci95_week": [
+              -0.5971628677045463,
+              0.02847141417456204
+            ]
+          }
+        },
+        "D_REPLACEMENT": {
+          "logloss": {
+            "delta_logloss": -0.000758986006249179,
+            "ci95_week": [
+              -0.003933864589010901,
+              0.002272114355301924
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.0042141862559941755,
+            "ci95_week": [
+              -0.08416993837862712,
+              0.09075439957943061
+            ]
+          }
+        },
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.0003650992366225918,
+            "ci95_week": [
+              -0.004220741774593919,
+              0.003821542553925485
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.06741031792212293,
+            "ci95_week": [
+              -0.14722937522358165,
+              0.012417000712727918
+            ]
+          }
+        },
+        "F_MATCHUP": {
+          "logloss": {
+            "delta_logloss": 0.00011990235652028132,
+            "ci95_week": [
+              -0.0017352019172771557,
+              0.0020980634721139125
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.08864083257754457,
+            "ci95_week": [
+              -0.01460065639439165,
+              0.18840584028334267
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "A_CORE": {
+          "ece": 0.026633092985356155,
+          "bins": [
+            {
+              "n": 21,
+              "mean_p": 0.1593418869173788,
+              "win_rate": 0.14285714285714285
+            },
+            {
+              "n": 159,
+              "mean_p": 0.3126730861789329,
+              "win_rate": 0.2830188679245283
+            },
+            {
+              "n": 277,
+              "mean_p": 0.49785769467710034,
+              "win_rate": 0.4620938628158845
+            },
+            {
+              "n": 278,
+              "mean_p": 0.6982820851138266,
+              "win_rate": 0.6762589928057554
+            },
+            {
+              "n": 84,
+              "mean_p": 0.8538369254772716,
+              "win_rate": 0.8452380952380952
+            }
+          ]
+        },
+        "B_POINTS": {
+          "ece": 0.029765494406249607,
+          "bins": [
+            {
+              "n": 24,
+              "mean_p": 0.1446929369199603,
+              "win_rate": 0.125
+            },
+            {
+              "n": 170,
+              "mean_p": 0.297478220607957,
+              "win_rate": 0.25882352941176473
+            },
+            {
+              "n": 266,
+              "mean_p": 0.5035889084165065,
+              "win_rate": 0.4774436090225564
+            },
+            {
+              "n": 260,
+              "mean_p": 0.700439451540704,
+              "win_rate": 0.6692307692307692
+            },
+            {
+              "n": 99,
+              "mean_p": 0.8559080314150209,
+              "win_rate": 0.8787878787878788
+            }
+          ]
+        },
+        "C_TACTICAL": {
+          "ece": 0.026941969270370538,
+          "bins": [
+            {
+              "n": 32,
+              "mean_p": 0.14647442332592317,
+              "win_rate": 0.21875
+            },
+            {
+              "n": 171,
+              "mean_p": 0.2999247383480689,
+              "win_rate": 0.2631578947368421
+            },
+            {
+              "n": 252,
+              "mean_p": 0.500430942710041,
+              "win_rate": 0.49603174603174605
+            },
+            {
+              "n": 262,
+              "mean_p": 0.6966462870083407,
+              "win_rate": 0.6526717557251909
+            },
+            {
+              "n": 102,
+              "mean_p": 0.8611333270806631,
+              "win_rate": 0.8529411764705882
+            }
+          ]
+        },
+        "D_REPLACEMENT": {
+          "ece": 0.02629201517796146,
+          "bins": [
+            {
+              "n": 32,
+              "mean_p": 0.13938033784524673,
+              "win_rate": 0.21875
+            },
+            {
+              "n": 175,
+              "mean_p": 0.2997504035368818,
+              "win_rate": 0.2571428571428571
+            },
+            {
+              "n": 256,
+              "mean_p": 0.5034930531751145,
+              "win_rate": 0.4921875
+            },
+            {
+              "n": 249,
+              "mean_p": 0.697215281525802,
+              "win_rate": 0.6827309236947792
+            },
+            {
+              "n": 107,
+              "mean_p": 0.8601512514961682,
+              "win_rate": 0.8130841121495327
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.021921602441106202,
+          "bins": [
+            {
+              "n": 40,
+              "mean_p": 0.1462205698195423,
+              "win_rate": 0.175
+            },
+            {
+              "n": 165,
+              "mean_p": 0.2991134492998633,
+              "win_rate": 0.2727272727272727
+            },
+            {
+              "n": 248,
+              "mean_p": 0.49877321416550635,
+              "win_rate": 0.4879032258064516
+            },
+            {
+              "n": 261,
+              "mean_p": 0.6939935072188386,
+              "win_rate": 0.6666666666666666
+            },
+            {
+              "n": 105,
+              "mean_p": 0.8630555577181693,
+              "win_rate": 0.8380952380952381
+            }
+          ]
+        },
+        "F_MATCHUP": {
+          "ece": 0.023147547725316325,
+          "bins": [
+            {
+              "n": 36,
+              "mean_p": 0.14114633179182676,
+              "win_rate": 0.16666666666666666
+            },
+            {
+              "n": 170,
+              "mean_p": 0.2996722620950997,
+              "win_rate": 0.2647058823529412
+            },
+            {
+              "n": 240,
+              "mean_p": 0.49792610787368796,
+              "win_rate": 0.48333333333333334
+            },
+            {
+              "n": 269,
+              "mean_p": 0.6933783404763982,
+              "win_rate": 0.6728624535315985
+            },
+            {
+              "n": 104,
+              "mean_p": 0.8660940913224677,
+              "win_rate": 0.8365384615384616
+            }
+          ]
+        }
+      }
+    }
+  },
+  "market": {
+    "all": {
+      "n": 1329,
+      "book": {
+        "accuracy": 0.6824680210684725,
+        "logloss": 0.5764253047887472,
+        "brier": 0.19724073488161595
+      },
+      "models": {
+        "A_CORE": {
+          "n": 1329,
+          "accuracy": 0.6832204665161776,
+          "logloss": 0.6030822389779835,
+          "brier": 0.20788168646163316,
+          "margin_mae": 11.306441611980285,
+          "total_mae": 15.209246700554116
+        },
+        "B_POINTS": {
+          "n": 1329,
+          "accuracy": 0.6839729119638827,
+          "logloss": 0.5971992100798368,
+          "brier": 0.20543438665296243,
+          "margin_mae": 11.167930679080069,
+          "total_mae": 15.21601697174505
+        },
+        "C_TACTICAL": {
+          "n": 1329,
+          "accuracy": 0.6756960120391272,
+          "logloss": 0.5975070677891487,
+          "brier": 0.20581074524657136,
+          "margin_mae": 11.1922347717909,
+          "total_mae": 15.022120094638188
+        },
+        "D_REPLACEMENT": {
+          "n": 1329,
+          "accuracy": 0.6756960120391272,
+          "logloss": 0.5971886831238163,
+          "brier": 0.2056509374637548,
+          "margin_mae": 11.191631155309478,
+          "total_mae": 15.023532766420605
+        },
+        "E_ADAPTATION": {
+          "n": 1329,
+          "accuracy": 0.6772009029345373,
+          "logloss": 0.5969220181033225,
+          "brier": 0.20557947639810928,
+          "margin_mae": 11.191310558360732,
+          "total_mae": 14.977758127109519
+        },
+        "F_MATCHUP": {
+          "n": 1329,
+          "accuracy": 0.6787057938299473,
+          "logloss": 0.598154668417437,
+          "brier": 0.20610819178759004,
+          "margin_mae": 11.216730567557375,
+          "total_mae": 15.02465971193906
+        }
+      }
+    },
+    "key_out_expanded": {
+      "n": 815,
+      "book": {
+        "accuracy": 0.6871165644171779,
+        "logloss": 0.5791044237799041,
+        "brier": 0.19847101464970113
+      },
+      "models": {
+        "A_CORE": {
+          "n": 815,
+          "accuracy": 0.6797546012269938,
+          "logloss": 0.6113571361605521,
+          "brier": 0.2112410186025895,
+          "margin_mae": 11.46455088517403,
+          "total_mae": 15.404868198528044
+        },
+        "B_POINTS": {
+          "n": 815,
+          "accuracy": 0.6773006134969325,
+          "logloss": 0.600362302000227,
+          "brier": 0.20714629380576466,
+          "margin_mae": 11.274943480130322,
+          "total_mae": 15.372785793817954
+        },
+        "C_TACTICAL": {
+          "n": 815,
+          "accuracy": 0.6711656441717792,
+          "logloss": 0.599369737064169,
+          "brier": 0.2069341657393501,
+          "margin_mae": 11.294199235029797,
+          "total_mae": 15.103867718282556
+        },
+        "D_REPLACEMENT": {
+          "n": 815,
+          "accuracy": 0.6711656441717792,
+          "logloss": 0.5986836634556877,
+          "brier": 0.20661732163424495,
+          "margin_mae": 11.293191834557994,
+          "total_mae": 15.106287945923707
+        },
+        "E_ADAPTATION": {
+          "n": 815,
+          "accuracy": 0.6736196319018405,
+          "logloss": 0.5982790564603874,
+          "brier": 0.20654407064498143,
+          "margin_mae": 11.296750158384215,
+          "total_mae": 15.03822103764709
+        },
+        "F_MATCHUP": {
+          "n": 815,
+          "accuracy": 0.6760736196319018,
+          "logloss": 0.5983490957682335,
+          "brier": 0.20652972052782648,
+          "margin_mae": 11.31813132237705,
+          "total_mae": 15.12423612124903
+        }
+      }
+    }
+  },
+  "case_lal": [],
+  "verification": {
+    "run_id": 51940557289,
+    "job_id": 160589895546,
+    "artifact_id": 17909705498,
+    "unit_tests_passed": 4,
+    "case_lal_available": false,
+    "notes": "No Dec 25 LAL–PHI row in this replay's case output. Do not invent a forecast. Profiles are latest pregame state observed within historical dataset, not live official injury statuses. Same holdout as prior research."
+  }
+}
