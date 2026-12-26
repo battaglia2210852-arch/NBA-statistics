@@ -1,0 +1,40 @@
+name: Teammate tactical execution research
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['execution_impact/study.py','execution_impact/test_study.py','.github/workflows/execution-impact.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy scikit-learn pyarrow
+      - run: python -m unittest execution_impact.test_study -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-tactical-db
+          path: prior_tactical
+          run-id: 51933598232
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-tactical-followup
+          path: prior_followup
+          run-id: 51934029498
+          github-token: ${{ github.token }}
+      - run: python -m execution_impact.study
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: teammate-execution-impact
+          path: execution_impact/results/
+          if-no-files-found: warn
+          retention-days: 30
