@@ -1,0 +1,37 @@
+name: Tactical set-play annotation queue
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['execution_impact/annotation_queue.py','.github/workflows/tactical-annotation-queue.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy scikit-learn pyarrow
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-tactical-db
+          path: prior_tactical
+          run-id: 51933598232
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-tactical-followup
+          path: prior_followup
+          run-id: 51934029498
+          github-token: ${{ github.token }}
+      - run: python -m execution_impact.annotation_queue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tactical-annotation-queue
+          path: execution_impact/annotation/
+          retention-days: 30
