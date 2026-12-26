@@ -979,6 +979,54 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .period-market-data tr[data-same-line="true"] td:first-child{box-shadow:none}
 }
 
+/* Risk Management: compact scenario, explicit caps and responsive daily ledger. */
+.risk-inline{border:1px solid #334956;background:#14232d;border-radius:10px;padding:10px;display:grid;gap:7px;text-align:left;min-width:0;margin:6px 0}
+.risk-inline-head{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;color:var(--mut);flex-wrap:wrap}
+.risk-inline-head b{color:#c6dce9;font-size:12px}
+.risk-inline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.risk-inline-kpi{padding:7px 8px;border:1px solid #354a57;background:#101b24;border-radius:7px;min-width:0}
+.risk-inline-kpi small{display:block;color:var(--mut);font-size:10px;line-height:1.35}
+.risk-inline-kpi strong{display:block;color:var(--fg);font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums;margin:4px 0 0}
+.risk-inline-kpi:last-child strong{color:#b4d7e5}
+.risk-inline p{font-size:11px!important;line-height:1.45!important;margin:0!important;text-align:left;overflow-wrap:anywhere}
+.risk-inline .risk-warning{color:#efd195}
+.risk-dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.risk-tile{background:#121f29;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.risk-tile small{display:block;color:var(--mut);font-size:11px;line-height:1.35}
+.risk-tile strong{display:block;font-size:clamp(20px,3vw,27px);font-variant-numeric:tabular-nums;color:var(--fg);font-weight:750;margin:5px 0}
+.risk-tile p{font-size:11px;margin:0;color:var(--mut);line-height:1.35}
+.risk-budget-meter{height:8px;overflow:hidden;border-radius:999px;background:#25343e;margin:12px 0 8px}
+.risk-budget-meter i{display:block;height:100%;background:#79b2c1;border-radius:999px}
+.risk-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.risk-controls>label{display:flex;flex-direction:column;gap:5px;color:var(--mut);font-size:12px;font-weight:650;min-width:0}
+.risk-controls input,.risk-controls select{width:100%;min-height:44px;font-size:16px}
+.risk-ledger{display:grid;gap:7px;margin:12px 0}
+.risk-ledger-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:#16232d;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.risk-ledger-row>div:first-child{min-width:0;flex:1}
+.risk-ledger-row small{display:block;color:var(--mut);font-size:11px;line-height:1.4;margin:3px 0}
+.risk-ledger-row .risk-ledger-amount{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.risk-ledger-row .risk-ledger-amount b{font-size:17px}
+.risk-ledger-row .risk-ledger-amount small{font-size:10px}
+.risk-study{margin:8px 0;color:var(--mut);font-size:12px;line-height:1.55}
+.risk-forecast .rk-row{font-size:12px}
+.risk-forecast .rk-row>span{min-width:0;overflow-wrap:anywhere}
+.risk-forecast .rk-hd{font-size:10px}
+.risk-forecast .rk-row{grid-template-columns:1.35fr 1fr 1fr;gap:5px}
+.risk-detail-link{color:var(--mut);font-size:11px}
+@media(max-width:600px){
+ .risk-inline{padding:7px;gap:5px}
+ .risk-inline-grid{grid-template-columns:1fr;gap:4px}
+ .risk-inline-kpi strong{font-size:17px;margin-top:3px}
+ .risk-inline-kpi{padding:6px}
+ .risk-inline-head{font-size:10px}
+ .risk-inline-head b{font-size:11px}
+ .risk-dash{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .risk-tile{padding:10px}
+ .risk-controls{gap:9px}
+ .risk-ledger-row{padding:9px 10px}
+ .risk-forecast .rk-row{font-size:11px}
+}
+
 </style>
 <header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="114" fill="#101b26"/><defs><clipPath id="nbaBallHeader"><circle cx="256" cy="256" r="151"/></clipPath></defs><circle cx="256" cy="256" r="151" fill="#74e4b7"/><g clip-path="url(#nbaBallHeader)" fill="none" stroke="#101b26" stroke-linecap="round" stroke-linejoin="round"><path d="M350 72C285 134 285 191 310 238C335 285 366 338 337 439" stroke-width="23"/><path d="M83 325L170 325L230 255L280 283L425 147" stroke-width="27"/></g></svg><span class="wm"><b>NBA</b><span>Statistics</span></span></h1><div id="agg"></div><button id="global-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog"></button></div></header>
 <dialog id="account-dialog" aria-labelledby="account-title"><div class="account-dialog-head"><h2 id="account-title">Il tuo account</h2><button id="close-account" type="button" aria-label="Chiudi account">×</button></div><div id="account-content"></div></dialog>
@@ -1059,27 +1107,27 @@ function verdetto(pr,q,node){node.className="mut";if(!(q>1)){node.textContent="C
  if(v>.1){node.className="att";node.textContent="Valore "+segno(v*100)+"%: troppo alto, probabile errore della stima. Ricontrolla linea e formazioni."}
  else{node.className=v>0?"ok":"no";node.textContent=(v>0?"A favore: ":"Contro: ")+segno(v*100)+"%"}}
 function campo(ph,val,f,aria){const i=el("input");i.type="text";i.inputMode="decimal";i.placeholder=ph;i.value=val||"";i.setAttribute("aria-label",aria||ph);i.oninput=()=>f(i.value.replace(",","."));return i}
-function registra(voce){reg.push({data:D.giorno,finale:"",esito:"",modello:"v2",stake:pf.stake,...voce});save("reg",reg);disegnaNav()}
+function registra(voce){const gid=riskGid(voce);reg.push({data:D.giorno,finale:"",esito:"",modello:"v2",stake:pf.stake,...voce,...(gid?{gid}: {})});save("reg",reg);disegnaNav();refreshRiskPanels()}
 const importoPuntata=v=>{const s=String(v??"").trim();if(!/^\d+(?:[.,]\d{1,2})?$/.test(s))return NaN;const n=num(s);return Number.isFinite(n)&&n>0?n:NaN};
 const quotaReale=v=>{const s=String(v??"").trim();if(!/^\d+(?:[.,]\d+)?$/.test(s))return NaN;const n=num(s);return Number.isFinite(n)&&n>1?n:NaN};
 function campoPuntata(f){return campo("€",Number.isFinite(+pf.stake)&&+pf.stake>0?it(+pf.stake,2):"",f,"Importo puntata in euro")}
 function campiGiocata(q,s){return el("div","bet-fields",el("label","","Quota reale",q),el("label","","Puntata (€)",s))}
 function registraDialog(voce,pr,mercato,quotaIniziale=""){
  const d=$("bet-dialog"),value=el("p","mut"),q=campo("es. 1,85",quotaIniziale,()=>agg(),"Quota del tuo bookmaker"),s=campoPuntata(()=>agg());
- value.setAttribute("aria-live","polite");value.setAttribute("id","bet-value");
+ value.setAttribute("aria-live","polite");value.setAttribute("id","bet-value");const risk=makeRiskPanel(()=>voce,()=>pr,q,s);
  const salva=btn("Salva nel Portafoglio",()=>{const quota=quotaReale(q.value),stake=importoPuntata(s.value);if(!Number.isFinite(quota)||!Number.isFinite(stake)||salva.disabled)return;salva.disabled=true;registra({...voce,quota,stake,p:+pr.toFixed(3)});d.close();draw()},"p");
- function agg(){const quota=quotaReale(q.value),stake=importoPuntata(s.value);if(Number.isFinite(quota))verdetto(pr,quota,value);else{value.className="mut";value.textContent="Inserisci la tua quota per calcolare il valore."}salva.disabled=!(pr>0&&pr<=1&&Number.isFinite(quota)&&Number.isFinite(stake))}
- $("bet-content").replaceChildren(el("section","account-form",el("div","bet-title",el("strong","",voce.giocatore),el("small","",voce.stat)),el("div","bet-model",el("div","",el("span","","Probabilità modello"),el("b","",pct(pr))),el("div","",el("span","","Quota equa"),el("b","",pr>0?it(1/pr,2):"–"))),Number.isFinite(mercato)&&mercato>1?el("p","mut","Quota rilevata: "+it(mercato,2)+". Inserisci quella del tuo bookmaker."):null,campiGiocata(q,s),value,el("div","bet-dialog-footer",salva)));
+ function agg(){const quota=quotaReale(q.value),stake=importoPuntata(s.value);if(Number.isFinite(quota))verdetto(pr,quota,value);else{value.className="mut";value.textContent="Inserisci la tua quota per calcolare il valore."}salva.disabled=!(pr>0&&pr<=1&&Number.isFinite(quota)&&Number.isFinite(stake));risk.update()}
+ $("bet-content").replaceChildren(el("section","account-form",el("div","bet-title",el("strong","",voce.giocatore),el("small","",voce.stat)),el("div","bet-model",el("div","",el("span","","Probabilità modello"),el("b","",pct(pr))),el("div","",el("span","","Quota equa"),el("b","",pr>0?it(1/pr,2):"–"))),Number.isFinite(mercato)&&mercato>1?el("p","mut","Quota rilevata: "+it(mercato,2)+". Inserisci quella del tuo bookmaker."):null,campiGiocata(q,s),value,risk.node,el("div","bet-dialog-footer",salva)));
  agg();if(!d.open)d.showModal();q.focus()
 }
 /* lato di una scommessa: pr() probabilità o null se non confrontabile */
 function lato(k,titolo,pr,sotto,voce){const v=el("p"),grande=el("div","big"),testa=el("b"),fair=el("p","bet-fair"),sx=typeof sotto==="function"?el("p","mut"):null,q=campo("Quota",quote[k],x=>{quote[k]=x;ricorda();agg()}),stake=campoPuntata(()=>agg());
- v.setAttribute("aria-live","polite");
+ v.setAttribute("aria-live","polite");const risk=makeRiskPanel(voce,pr,q,stake);
  const saveBet=btn("Salva nel Portafoglio",()=>{const p=pr(),quota=quotaReale(q.value),importo=importoPuntata(stake.value);if(!Number.isFinite(p)||p<=0||p>1||!Number.isFinite(quota)||!Number.isFinite(importo)||saveBet.disabled)return;registra({...voce(),quota,stake:importo,p:+p.toFixed(3)});saveBet.textContent="Salvata";saveBet.disabled=true},"p bet-save");
  const agg=()=>{const p=pr(),qv=quotaReale(q.value);testa.textContent=titolo();q.setAttribute("aria-label","Quota reale "+titolo());stake.setAttribute("aria-label","Puntata in euro "+titolo());
   grande.textContent=p===null?"–":pct(p);fair.textContent=p>0?"Quota equa "+it(1/p,2):"Quota equa –";if(sx){const m=p===null?null:sotto();sx.hidden=!m;if(m){sx.textContent=m[0];sx.className=m[1]}}if(p===null){v.className="mut";v.textContent="Serve la linea principale"}else if(Number.isFinite(qv))verdetto(p,qv,v);else{v.className="mut";v.textContent="Inserisci la tua quota";}
-  saveBet.disabled=!(p>0&&p<=1&&Number.isFinite(qv)&&Number.isFinite(importoPuntata(stake.value)));saveBet.textContent="Salva nel Portafoglio"};
- agg();return{node:el("div","lato",testa,grande,fair,sx||(sotto?el("p","mut",sotto):null),campiGiocata(q,stake),v,saveBet),agg}}
+  saveBet.disabled=!(p>0&&p<=1&&Number.isFinite(qv)&&Number.isFinite(importoPuntata(stake.value)));saveBet.textContent="Salva nel Portafoglio";risk.update()};
+ agg();return{node:el("div","lato",testa,grande,fair,sx||(sotto?el("p","mut",sotto):null),campiGiocata(q,stake),v,risk.node,saveBet),agg}}
 const NS="http://www.w3.org/2000/svg";
 function sv(t,a,...k){const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e}
 /* ---------- squadre ---------- */
@@ -1192,7 +1240,7 @@ const giaReg=x=>reg.some(r=>r.data===D.giorno&&r.giocatore===x.giocatore&&r.stat
 function rigaEvento(x){const b=el("div","ev"),ok=giaReg(x),match=String(x.gid||"").split(" @ "),person=x.tipo==="gioc"?D.players.find(p=>p.n===x.giocatore&&gioco(p)?.id===x.gid):null;
  const ring=el("div","ring",el("span","",Math.round(100*x.p)+"%"));ring.style.setProperty("--p",Math.round(100*x.p));
  const l=el("button","evl",ring,el("div","evt",el("div","event-title-id",person?playerFoto(person,"compact"):match.length===2?el("span","team-pair",...match.map(t=>crest(t))):null,el("b","",x.t)),el("div","mut",x.sub)),el("div","evv",el("em",x.ev>.1?"att":"",segno(100*x.ev,1)+"%"),el("small","","quota "+it(x.q,2))));l.onclick=x.go;
- const r=btn(ok?"Registrata":"Registra",()=>{registraDialog({giocatore:x.giocatore,stat:x.stat,avv:"",min:""},x.p,x.q)},ok?"":"p");r.disabled=ok;r.classList.add("evb");b.append(l,r);return b}
+ const r=btn(ok?"Registrata":"Registra",()=>{registraDialog({giocatore:x.giocatore,stat:x.stat,avv:"",min:"",gid:x.gid},x.p,x.q)},ok?"":"p");r.disabled=ok;r.classList.add("evb");b.append(l,r);return b}
 function vEventi(){const l=consigliate(),T=vociMercato(),n=Object.keys(D.quote||{}).length;
  let base=T.filter(x=>x.ev>0&&x.p>=.4&&x.p<=.85);
  if(evTipo!=="tutti")base=base.filter(x=>x.tipo===evTipo);
@@ -2084,13 +2132,16 @@ function rkIstogramma(a,b,T){const K=9,lo=-T,hi=Math.max(...a.pf,...b.pf,T*.5)+1
  const mx=Math.max(...bins.flat(),.01),c=el("div","rk-h");
  bins.forEach((x,i)=>{const v0=lo+i*w,v1=v0+w,mid=(v0+v1)/2,r=el("div","rk-r",el("span","rk-l",(mid>=0?"+":"−")+it(Math.abs(mid),0)+" €"),el("div","rk-b",...[0,1].map(k=>{const s=el("i",k?"rk-p":"rk-e");s.style.width=(100*x[k]/mx)+"%";s.title=pct(x[k]);return s})),el("span","rk-v",pct(x[1])));c.append(r)});return c}
 function rkTab(nomi,righe){return el("div","rk-t",...righe.map((r,i)=>{const d=el("div","rk-row"+(i===0?" rk-hd":""),...r.map((c,j)=>el("span",j===0?"rk-k":"",String(c))));d.style.gridTemplateColumns="1.5fr "+"1fr ".repeat(r.length-1);return d}))}
-function rkEsposizione(S0){const aperte=reg.filter(x=>x.esito===""&&+x.quota>1&&+x.p>0&&+x.p<1).slice(0,12);if(!aperte.length)return null;
- const mot=rkMotore(aperte.map(x=>+x.p),aperte.map(x=>+x.quota)),m=mot.met(aperte.map(x=>stk(x))),perc=S0.pat>0?m.T/S0.pat:0;
- return el("div","card",el("h3","","Rischio delle giocate in corso"),el("p","mut",aperte.length+" giocate aperte, "+eur(m.T)+" in gioco"+(S0.pat>0?" ("+it(100*perc,1)+"% del patrimonio)":"")+". "+(perc>.05?"Sopra il 5% del patrimonio in una volta: è una quota alta.":"Regola prudente: restare sotto il 5% del patrimonio per giornata.")),
-  rkTab(0,[["","Valore atteso","Perdi tutto","Chiudi in perdita"],["Adesso",eurS(m.ev),pct(m.pAll),pct(m.pL)]]),
-  el("p","mut","Una volta su 10 si chiude peggio di "+eurS(m.q10)+"; nei casi peggiori (20%) la perdita media è "+eurS(m.cvar)+"."))}
+function rkEsposizione(S0){const aperte=reg.filter(x=>x.esito==="");if(!aperte.length)return null;
+ const T=aperte.reduce((a,x)=>a+stk(x),0),c=el("div","card",el("h3","","Esposizione complessiva · tutte le giornate"),el("p","mut",aperte.length+" giocate aperte · "+eur(T)+" in gioco"+(S0.pat>0?" ("+it(100*T/S0.pat,1)+"% del patrimonio)":"")+"."));
+ if(aperte.length>12||!aperte.every(riskEligible)||!riskUniqueOpen(aperte)){c.append(el("p","mut","Probabilità congiunte non disponibili: dipendenze, dati insufficienti, possibili push o troppe posizioni. Perdita massima lorda: "+eur(T)+"."));return c}
+ const m=rkMotore(aperte.map(x=>+x.p),aperte.map(x=>+x.quota)).met(aperte.map(x=>stk(x)));
+ c.append(rkTab(0,[["Ipotesi indipendenza","EV","Prob. perdita"],["Aperte",eurS(m.ev),pct(m.pL)]]),el("p","mut","10° percentile del profitto: "+eurS(m.q10)+". Risultato medio del 20% peggiore: "+eurS(m.cvar)+". Perdita massima lorda: "+eur(T)+"."));return c}
 // ---- Piano della giornata: giocate già fatte + come investire il resto ----
-let rkTot=load("rkTot",15),rkK=3,rkPri=.6,rkTgt=40,rkPianoMemo={};
+function riskSetting(k,otherwise){try{const v=JSON.parse(localStorage.getItem(k));return v===null?otherwise:v}catch(e){return otherwise}}
+let rkTot=Number(riskSetting("rkTot",15)),rkCount=Number(riskSetting("rkCount",4)),rkStressPP=Number(riskSetting("rkStressPP",5));
+if(!Number.isFinite(rkTot)||rkTot<0)rkTot=15;if(!Number.isInteger(rkCount)||rkCount<1||rkCount>8)rkCount=4;if(![0,3,5,8].includes(rkStressPP))rkStressPP=5;
+let rkK=3,rkPri=.6,rkTgt=40,rkPianoMemo={};
 const rkPe=(p,q)=>rkFid==="nostra"?p:(p+1/q)/2;
 function rkCombos(n,k){const out=[],c=[];(function r(s){if(c.length===k){out.push(c.slice());return}for(let i=s;i<n;i++){c.push(i);r(i+1);c.pop()}})(0);return out}
 const rkCosto=(m,B,w)=>-(m.cvar/B)-w*m.pT+1000*Math.max(0,-m.ev);
@@ -2111,28 +2162,137 @@ function rkCalcola(anc,pool,k,R,B,tg,w){const Fa=anc.map(x=>stk(x)),Pa=anc.map(x
   .map(x=>({...x,c:rkCosto(x.m,B,w)})).sort((a,b)=>a.c-b.c).slice(0,3)}
 function rkScenari(d,n){const g=Array.from({length:n+1},()=>[0,0]);d.pf.forEach((v,m)=>{let w=0;for(let i=0;i<n;i++)w+=m>>i&1;const L=n-w;g[L][0]+=d.pr[m];g[L][1]+=d.pr[m]*v});
  return g.map(([p,s],L)=>({L,p,v:p?s/p:0})).filter(x=>x.p>.004)}
-function rkCardPiano(pl,i,anc,B,R,tg){const m=pl.m,me=pl.me,c=el("div","card",el("h3","",i?"Alternativa "+i:"Piano consigliato"));
+function rkCardPiano(pl,i,anc,B,R,tg){const m=pl.m,me=pl.me,c=el("div","card",el("h3","",i?"Ipotesi alternativa "+i:"Ipotesi a budget pieno"));
  const lista=el("div","rk-s");
  anc.forEach(x=>lista.append(el("div","vsr",el("span","",el("b","",x.giocatore),el("div","mut",x.stat+" · "+pct(+x.p)+" · quota "+it(+x.quota,2))),el("span","rk-x",el("small","mut","già giocata"),el("b","",eur(stk(x),1))))));
- pl.sel.forEach((x,j)=>lista.append(el("div","vsr",el("span","",el("b","",x.t),el("div","mut",x.sub+" · "+pct(rkPe(x.p,x.q))+" · quota "+it(x.q,2))),el("span","rk-x",el("small","mut","da giocare"),el("b","ok",eur(pl.S[j],1))))));
- c.append(lista,rkTab(0,[["","Uguale","Consigliato"],["Valore atteso",eurS(me.ev),eurS(m.ev)],["ROI atteso",segno(100*me.roi,1)+"%",segno(100*m.roi,1)+"%"],
+ pl.sel.forEach((x,j)=>lista.append(el("div","vsr",el("span","",el("b","",x.t),el("div","mut",x.sub+" · "+pct(rkPe(x.p,x.q))+" · quota "+it(x.q,2))),el("span","rk-x",el("small","mut","ipotetica"),el("b","ok",eur(pl.S[j],1))))));
+ c.append(lista,rkTab(0,[["","Uguale","Simulato"],["Valore atteso",eurS(me.ev),eurS(m.ev)],["ROI atteso",segno(100*me.roi,1)+"%",segno(100*m.roi,1)+"%"],
   ["Raggiungi +"+it(rkTgt,0)+"%",pct(me.pT),pct(m.pT)],["Chiudi in perdita",pct(me.pL),pct(m.pL)],["Perdi tutto",pct(me.pAll),pct(m.pAll)],
   ["1 volta su 10 peggio di",eurS(me.q10),eurS(m.q10)],["Perdita media casi peggiori",eurS(me.cvar),eurS(m.cvar)]]));
  const sc=rkScenari(pl.dist,pl.n);
  c.append(el("h3","","Se ne sbagli qualcuna"),el("div","rk-t",...sc.map(x=>{const r=el("div","rk-row",el("span","rk-k",x.L===0?"Tutte vinte":x.L===1?"Ne sbagli 1":"Ne sbagli "+x.L),el("span","",pct(x.p)),el("span",x.v>=0?"ok":"no",eurS(x.v)+" ("+segno(100*x.v/B,0)+"%)"));r.style.gridTemplateColumns="1.2fr 1fr 1.4fr";return r})));
  return c}
+// --- Risk sizing v1 (experimental): budget ceiling + fractional Kelly, no automatic stake or wagering. ---
+// Daily budget counts all registered entries for NBA day; void/closed stakes are not recycled.
+// A positive-model EV is not proof of edge. The stress haircut is an explicit scenario, not a calibrated interval.
+function riskGid(x){if(!x)return null;if(typeof x.gid==="string"&&x.gid.includes(" @ "))return x.gid;
+ if(typeof x.giocatore==="string"&&x.giocatore.includes(" @ "))return x.giocatore;
+ if(x.data&&x.data!==D.giorno)return null;
+ const p=D.players.find(y=>y.n===x.giocatore);return p&&gioco(p)?.id||null}
+function riskGameTime(gid){const g=D.games.find(([a,h])=>a+" @ "+h===gid);return g?Date.parse(g[2]):NaN}
+const riskFloor=x=>Math.max(0,Math.floor((x+1e-8)*100)/100);
+const riskFiniteStake=x=>Number.isFinite(stk(x))&&stk(x)>0;
+const riskPush=x=>{const m=String(x?.stat||"").match(/\b(?:over|under)\s+(\d+(?:[.,]\d+)?)/i);return !!m&&Number.isInteger(num(m[1]))};
+const riskPess=p=>Math.max(0,p-rkStressPP/100);
+function riskContext(now=Date.now()){
+ const today=reg.filter(x=>x.data===D.giorno),open=today.filter(x=>x.esito===""),s=saldoPf();
+ const used=riskFloor(today.reduce((t,x)=>t+(riskFiniteStake(x)?stk(x):0),0)),budget=riskFloor(rkTot),rem=riskFloor(Math.max(0,budget-used)),slots=Math.max(0,rkCount-today.length);
+ const ids=today.map(riskGid),games=new Set(ids.filter(Boolean)),uncertain=today.some(x=>!riskFiniteStake(x))||ids.some(x=>!x);
+ const cashKnown=pf.mov.some(x=>x.tipo==="deposito"&&Number.isFinite(+x.imp)&&+x.imp>0)&&Number.isFinite(s.cap);
+ const cash=cashKnown?riskFloor(Math.max(0,s.cap)):null,share=slots?riskFloor(rem/slots):0;
+ const realized=today.reduce((t,x)=>t+plx(x),0),closed=today.filter(x=>x.esito==="1"||x.esito==="0"),closedStake=closed.reduce((t,x)=>t+(riskFiniteStake(x)?stk(x):0),0);
+ return{today,open,used,budget,rem,slots,games,uncertain,cashKnown,cash,share,realized,closedStake,now}
+}
+function riskSizing(voce,p,q,c=riskContext()){
+ const gid=riskGid(voce),pOK=Number.isFinite(p)&&p>0&&p<1,qOK=Number.isFinite(q)&&q>1;
+ const ps=pOK?riskPess(p):null,ev=pOK&&qOK?p*q-1:null,stress=ps!==null&&qOK?ps*q-1:null;
+ const maxSlot=c.cashKnown?Math.min(c.share,c.slots?riskFloor(c.cash/c.slots):0):c.share;
+ const ret={gid,ps,ev,stress,share:c.share,maxSlot,amount:null,reason:"",c,kelly:null};
+ const zero=reason=>({...ret,amount:0,reason});
+ if(c.rem<=0||c.slots<=0)return zero(c.rem<=0?"Limite giornaliero esaurito.":"Numero di giocate previsto raggiunto.");
+ if(c.uncertain)return {...ret,reason:"Una registrazione ha importo o partita non identificabili: verifica il Portafoglio."};
+ if(!gid||!Number.isFinite(riskGameTime(gid)))return {...ret,reason:"Partita non identificata: nessuna stima di importo."};
+ if(c.games.has(gid))return zero("Partita già presente nel piano della giornata: rischio di concentrazione.");
+ if(c.now>=riskGameTime(gid))return zero("Partita iniziata: il modello di sizing usa esclusivamente dati pre-partita.");
+ if(riskPush(voce))return {...ret,reason:"Linea intera: possibile rimborso (push), non modellato nel calcolo binario."};
+ if(!pOK||!qOK)return {...ret,reason:"Inserisci la tua quota reale per simulare l'importo."};
+ if(ev>.10+1e-10)return {...ret,reason:"EV superiore al 10%: valore anomalo da ricontrollare prima di simulare un importo."};
+ if(stress<=1e-10)return zero("Il margine non resta positivo nello scenario prudente.");
+ if(!c.cashKnown)return {...ret,reason:"Cassa del Portafoglio non impostata. La quota budget è solo un tetto; Kelly richiede il capitale disponibile."};
+ if(c.cash<=0||maxSlot<=0)return zero("Cassa disponibile insufficiente o quota budget troppo piccola.");
+ const f=Math.max(0,(ps*q-1)/(q-1)),kelly=riskFloor(.25*f*c.cash),amount=riskFloor(Math.min(maxSlot,kelly));
+ return {...ret,kelly,amount,reason:amount>0?"Simulazione sperimentale: ¼ Kelly su cassa libera, limitato alla quota di budget e ai posti residui.":"L'importo simulato è inferiore a un centesimo."}
+}
+function riskKpi(t,v){return el("div","risk-inline-kpi",el("small","",t),el("strong","",v))}
+function makeRiskPanel(voce,pr,q,stake){
+ const node=el("section","risk-inline");node.setAttribute("aria-label","Risk Management della giocata");
+ const update=()=>{const r=riskSizing(voce(),pr(),quotaReale(q.value)),s=importoPuntata(stake.value),c=r.c;
+  const warning=Number.isFinite(s)&&(s>c.rem+1e-8||c.slots<=0||c.cashKnown&&s>c.cash+1e-8)?"L'importo inserito supera budget, posti o cassa disponibile. Puoi registrare una giocata già effettuata, ma non rientra nel piano.":Number.isFinite(s)&&r.amount!==null&&s>r.amount+1e-8?"Importo inserito superiore alla simulazione.":Number.isFinite(s)&&s>c.share+1e-8?"Importo superiore alla quota di budget per posto residuo.":null;
+  node.replaceChildren(...[el("div","risk-inline-head",el("b","","Risk Management"),el("span","",eur(c.rem)+" residui · "+c.slots+" posti")),
+   el("div","risk-inline-grid",riskKpi("Tetto budget per posto",eur(r.share)),riskKpi("Importo simulato",r.amount===null?"–":eur(r.amount))),
+   r.ev!==null?el("p","mut","EV modello "+segno(100*r.ev,1)+"% · EV stress "+segno(100*r.stress,1)+"% (p −"+rkStressPP+" punti %)."):el("p","mut","Tetto di spesa giornaliero: "+eur(c.budget)+"."),
+   el("p","mut",r.reason),warning?el("p","risk-warning",warning):null].filter(Boolean));
+ };
+ node.riskRefresh=update;return{node,update}
+}
+function refreshRiskPanels(){for(const n of document.querySelectorAll?.(".risk-inline")||[])n.riskRefresh?.()}
+function riskEligible(x){return Number.isFinite(+x.p)&&+x.p>0&&+x.p<1&&Number.isFinite(+x.quota)&&+x.quota>1&&riskFiniteStake(x)&&!riskPush(x)}
+function riskUniqueOpen(arr){
+ const ids=arr.map(x=>riskGid(x));return ids.every(Boolean)&&new Set(ids.map((id,i)=>(arr[i].data||D.giorno)+"|"+id)).size===ids.length}
+function riskCandidates(c){
+ const by=new Map();for(const x of vociMercato()){if(!(x.ev>0&&x.ev<=.15&&x.p>=.4&&x.p<=.85))continue;
+  const r=riskSizing({giocatore:x.giocatore,stat:x.stat,gid:x.gid},x.p,x.q,c);if(!(r.amount>0))continue;
+  const y={...x,r,score:r.amount*r.stress},old=by.get(x.gid);
+  if(!old||y.score>old.score||y.score===old.score&&x.p>old.p)by.set(x.gid,y)
+ }
+ return [...by.values()].sort((a,b)=>b.score-a.score||b.p-a.p||a.gid.localeCompare(b.gid)).slice(0,c.slots)
+}
+function riskMetrics(P,Q,S){return rkMotore(P,Q).met(S)}
+// Comonotonic stress: identical uniform driver U, preserving marginals; not estimated correlations.
+function riskCommonTail(P,Q,S){
+ const bounds=[...new Set([0,...P,1])].sort((a,b)=>a-b),d=[];const T=S.reduce((a,b)=>a+b,0);
+ for(let i=1;i<bounds.length;i++){const mid=(bounds[i]+bounds[i-1])/2,w=bounds[i]-bounds[i-1];if(w>0)d.push({w,profit:P.reduce((t,p,j)=>t+(mid<p?Q[j]*S[j]:0),-T)})}
+ d.sort((a,b)=>a.profit-b.profit);let rem=.2,tail=0;for(const x of d){const w=Math.min(rem,x.w);tail+=w*x.profit;rem-=w;if(rem<1e-10)break}return tail/.2
+}
+function riskTile(t,v,sub){return el("div","risk-tile",el("small","",t),el("strong","",v),el("p","",sub))}
+function riskSettingsView(c){
+ const b=campoC("€",it(rkTot,2),v=>{const str=String(v).trim(),n=num(str);if(/^\d+(?:[.]\d{1,2})?$/.test(str)&&Number.isFinite(n)&&n>=0){rkTot=riskFloor(n);save("rkTot",rkTot)}},"Tetto budget giornaliero in euro");
+ const sel=el("select","",...Array.from({length:8},(_,i)=>{const o=el("option","",String(i+1));o.value=String(i+1);return o}));sel.value=String(rkCount);sel.setAttribute("aria-label","Numero totale giocate previste");sel.onchange=()=>{rkCount=+sel.value;save("rkCount",rkCount);draw()};
+ const progress=el("i");progress.style.width=(c.budget>0?Math.min(100,100*c.used/c.budget):c.used>0?100:0)+"%";
+ return el("div","card",el("h3","","Budget della giornata · "+ddmm(D.giorno)),
+  el("div","risk-controls",el("label","","Tetto giornaliero (€)",b),el("label","","Numero totale di giocate",sel)),
+  el("div","risk-budget-meter",progress),el("p","mut","Il budget è un limite di perdita, non una somma da spendere obbligatoriamente. Si contano tutte le registrazioni della giornata NBA, incluse quelle chiuse o annullate."),
+  el("div","risk-dash",riskTile("Registrato",eur(c.used),c.today.length+" giocate"),riskTile("Residuo",eur(c.rem),"limite giornaliero"),riskTile("Posti residui",String(c.slots),"su "+rkCount+" previsti"),riskTile("Cassa libera",c.cashKnown?eur(c.cash):"–",c.cashKnown?"Portafoglio":"imposta la cassa")),
+  c.used>c.budget?el("div","alert","Il totale registrato supera il tetto giornaliero. Nessuna nuova allocazione simulata."):null,
+  el("p","mut","Stress probabilità: riduzione ipotetica in punti percentuali; non è un intervallo di confidenza. Impostazione sperimentale (¼ Kelly su cassa libera, non sull'intero budget)."),
+  seg([[0,"0 pp"],[3,"−3 pp"],[5,"−5 pp"],[8,"−8 pp"]],rkStressPP,v=>{rkStressPP=v;save("rkStressPP",v);draw()}),
+  el("p","risk-study","Budget e preferenze conservati sul dispositivo; le giocate continuano a sincronizzarsi tramite l'account esistente."))
+}
+function riskDailyLedger(c){
+ const card=el("div","card",el("h3","","Giocate della giornata"),el("div","risk-dash",riskTile("Risultato realizzato",eurS(c.realized),"solo esiti chiusi"),riskTile("ROI osservato",c.closedStake?segno(100*c.realized/c.closedStake,1)+"%":"–","su chiuse vinte/perse"),riskTile("Aperte",String(c.open.length),"giornata NBA"),riskTile("In gioco oggi",eur(c.open.reduce((a,x)=>a+stk(x),0)),"esposizione lorda")));
+ if(!c.today.length){card.append(el("p","mut","Nessuna registrazione nella giornata NBA."));return card}
+ const led=el("div","risk-ledger");for(const x of c.today){const st=x.esito==="1"?"Vinta":x.esito==="0"?"Persa":x.esito==="N"?"Annullata":"In corso";led.append(el("div","risk-ledger-row",el("div","",el("b","",x.giocatore),el("small","",x.stat+" · "+st)),el("div","risk-ledger-amount",el("b","",eur(stk(x))),el("small","",Number.isFinite(+x.quota)?it(+x.quota,2):"–"))))}card.append(led);return card
+}
+function riskPlanView(c){
+ const box=el("div","card",el("h3","","Piano sperimentale · esposizione possibile"),el("p","mut","Una partita per evento; soltanto quote pre-partita del feed. La tua quota effettiva può differire. Nessun obbligo di riempire il budget o tutti i posti."));
+ const plan=riskCandidates(c),T=riskFloor(plan.reduce((a,x)=>a+x.r.amount,0));
+ box.append(el("div","risk-dash",riskTile("Quota per posto",eur(c.share),"residuo / posti"),riskTile("Esposizione ipotetica",eur(T),plan.length+" nuove simulazioni"),riskTile("Residuo non allocato",eur(Math.max(0,c.rem-T)),"non impegnato"),riskTile("Scenario peggiore nuove",eurS(-T),"se tutte perdono")));
+ if(!plan.length){box.append(el("p","mut",!c.cashKnown?"Impostare la cassa è necessario per una simulazione Kelly; puoi comunque vedere il tetto di budget nelle schede.":!c.slots||!c.rem?"Il limite della giornata è raggiunto.":c.uncertain?"Verifica i dati delle giocate registrate.":"Nessun evento pre-partita supera i criteri dello scenario scelto. Il residuo resta non allocato."));if(!c.open.length)return box}
+ const led=el("div","risk-ledger");for(const x of plan){const row=el("div","risk-ledger-row",el("div","",el("b","",x.t),el("small","",x.stat+" · "+x.gid),el("small","",pct(x.p)+" modello · "+it(x.q,2)+" quota feed · EV stress "+segno(100*x.r.stress,1)+"%")),el("div","risk-ledger-amount",el("b","",eur(x.r.amount)),el("small","","simulato")));
+ led.append(row)}box.append(led);
+ const all=c.open.concat(plan.map(x=>({giocatore:x.giocatore,gid:x.gid,stat:x.stat,p:x.p,quota:x.q,stake:x.r.amount,data:D.giorno})));
+ if(all.length>12||!all.every(riskEligible)||!riskUniqueOpen(all)){box.append(el("div","alert","Non mostro probabilità congiunte: giocate correlate, dati non validi, possibili rimborsi o troppe posizioni. Le esposizioni in euro restano visibili."));return box}
+ const P=all.map(x=>+x.p),Q=all.map(x=>+x.quota),S=all.map(x=>stk(x)),Ps=P.map(riskPess),m=riskMetrics(P,Q,S),ms=riskMetrics(Ps,Q,S),es=riskCommonTail(Ps,Q,S);
+ box.append(el("section","risk-forecast",el("h3","","Rischio delle aperte di oggi + ipotesi"),
+  el("p","mut","Distribuzione binaria a ipotesi di indipendenza tra partite: le probabilità non sono risultati osservati. Lo stress comune simula dipendenza positiva estrema, non una correlazione stimata."),
+  rkTab(0,[["Metrica","Modello","Stress "+rkStressPP+" pp"],["EV futuro",eurS(m.ev),eurS(ms.ev)],["ROI atteso",segno(100*m.roi,1)+"%",segno(100*ms.roi,1)+"%"],["Prob. perdita",pct(m.pL),pct(ms.pL)],["Prob. perdita intera esposiz.",pct(m.pAll),pct(ms.pAll)],["10° percentile",eurS(m.q10),eurS(ms.q10)],["Media 20% peggiori",eurS(m.cvar),eurS(ms.cvar)]]),
+  el("p","risk-study","Stress a dipendenza comune: risultato medio del 20% peggiore "+eurS(es)+". Perdita massima dell'esposizione aperta + simulata: "+eur(m.T)+". Il risultato già realizzato è separato sopra.")));
+ return box
+}
+
 function rkPianoView(){const out=[],S0=saldoPf();
- const anc=reg.filter(x=>x.esito===""&&+x.quota>1&&+x.p>0&&+x.p<1).slice(0,6),sAnc=anc.reduce((t,x)=>t+stk(x),0);
- const gia=new Set(anc.map(x=>x.giocatore)),pool=rkLista().filter(x=>!gia.has(x.gid)&&!giaReg({giocatore:x.gid,stat:x.stat})).slice(0,9);
- const bud=campoC("€",String(rkTot).replace(".",","),v=>{if(num(v)>0){rkTot=num(v);save("rkTot",rkTot)}},"Budget totale della giornata"),tgt=campoC("%",String(rkTgt).replace(".",","),v=>{if(num(v)>=0&&num(v)<=300)rkTgt=num(v)},"Margine da raggiungere in percentuale");
- out.push(el("div","card",el("h3","","Piano della giornata"),el("p","mut","Le giocate che registri dagli Eventi compaiono qui da sole. Indica quanto vuoi investire in tutto oggi: il resto viene diviso tra nuove giocate in modo da contenere la perdita."),
-  el("div","duo",el("div","",el("label","","Budget totale di oggi (€)"),bud),el("div","",el("label","","Margine obiettivo (%)"),tgt)),
+ const cx=riskContext(),anc=cx.open,sAnc=anc.reduce((t,x)=>t+stk(x),0);
+ if(anc.length>6||!anc.every(riskEligible)||!riskUniqueOpen(anc)||cx.uncertain)return [el("div","alert","Simulazione a budget pieno non disponibile: verifica dati, possibili rimborsi, partite condivise o numero di posizioni aperte.")];
+ const gia=cx.games,pool=rkLista().filter(x=>!gia.has(x.gid)&&Number.isFinite(riskGameTime(x.gid))&&riskGameTime(x.gid)>cx.now&&!riskPush(x)).slice(0,9);
+ const tgt=campoC("%",String(rkTgt).replace(".",","),v=>{if(num(v)>=0&&num(v)<=300)rkTgt=num(v)},"Margine da raggiungere in percentuale");
+ out.push(el("div","card",el("h3","","Simulazione storica a budget pieno"),el("p","mut","Confronto ipotetico con il precedente metodo: assume di allocare tutto il residuo disponibile. Non è il piano prudente, né un obiettivo di rendimento. Perdite e guadagni già realizzati sono esclusi dalle metriche future."),
+  el("div","",el("label","","Margine ipotetico (%)"),tgt),
   el("label","","Quante nuove giocate"),seg([[1,"1"],[2,"2"],[3,"3"],[4,"4"]],rkK,v=>{rkK=v;draw()}),el("p"),
   el("label","","Cosa conta di più"),seg([[.15,"Meno perdita"],[.6,"Equilibrio"],[1.5,"Più margine"]],rkPri,v=>{rkPri=v;draw()}),el("p"),
   el("label","","Probabilità usate"),seg([["nostra","Nostre"],["prud","Prudenti"]],rkFid,v=>{rkFid=v;draw()})));
- const R=Math.floor((rkTot-sAnc)*2)/2,k=Math.min(rkK,8-anc.length,pool.length);
- out.push(el("p","mut",anc.length?"Già giocate: "+anc.length+" per "+eur(sAnc,1)+". Restano "+eur(Math.max(0,rkTot-sAnc),1)+" da investire.":"Nessuna giocata in corso: il piano parte da zero."));
- if(R<1){out.push(el("div","alert","Il budget è già tutto investito: alza il budget totale per avere un piano per le nuove giocate."));return out}
+ const R=Math.floor(Math.min(cx.rem,cx.cashKnown?cx.cash:cx.rem)*2)/2,k=Math.min(rkK,cx.slots,8-anc.length,pool.length);
+ out.push(el("p","mut",cx.today.length?"Registrate oggi: "+cx.today.length+" per "+eur(cx.used,2)+". Residuo "+eur(cx.rem,2)+".":"Nessuna registrazione oggi."));
+ if(R<1){out.push(el("div","alert","Residuo insufficiente per questa simulazione; non serve aumentare il budget."));return out}
  if(k<1){out.push(el("div","alert",pool.length?"Ci sono già troppe giocate aperte per aggiungerne altre.":"Per ora non ci sono eventi con quota reale e valore positivo da aggiungere: arrivano poche ore prima delle partite."));return out}
  if(k<rkK)out.push(el("p","mut","Gli eventi disponibili sono "+pool.length+": il piano usa "+k+" nuove giocate."));
  const B=sAnc+R,tg=rkTgt/100*B,key=JSON.stringify([anc.map(x=>[x.p,x.quota,x.stake]),pool.map(x=>[x.id,x.p,x.q]),k,R,rkTgt,rkPri,rkFid]);
@@ -2143,9 +2303,13 @@ function rkPianoView(){const out=[],S0=saldoPf();
  if(piani.length>1)out.push(el("details","card",el("summary","","Altre due combinazioni"),...piani.slice(1).map((p,i)=>rkCardPiano(p,i+1,anc,B,R,tg))));
  out.push(el("p","mut","Nel caso peggiore perdi tutti i "+eur(B,0)+(S0.pat>0?" ("+it(100*B/S0.pat,0)+"% del patrimonio)":"")+". Nessun piano elimina il rischio: ne contiene la parte più pesante. Non è una garanzia di guadagno."));
  return out}
-function vRischio(){const S0=saldoPf(),out=[el("h2","","Rischio"),el("p","mut","Come dividere i soldi tra più giocate per contenere la perdita senza rinunciare al margine. Le probabilità sono le nostre stime e le giocate sono trattate come indipendenti.")],e=rkEsposizione(S0);
- if(e)out.push(e);out.push(...rkPianoView());
- const d=el("details","card",el("summary","","Confronta giocate a mano"));d.append(...rkManuale());out.push(d);return out}
+function vRischio(){const c=riskContext(),S0=saldoPf(),out=[el("h2","","Risk Management"),el("p","mut","Budget, esposizione, risultati osservati e simulazioni. Le probabilità del motore non sono garanzie; l'importo simulato è un riferimento sperimentale, non una raccomandazione validata.")];
+ out.push(riskSettingsView(c),riskDailyLedger(c),riskPlanView(c));const e=rkEsposizione(S0);if(e)out.push(e);
+ const old=el("details","card",el("summary","","Confronto con il piano a budget pieno (metodo precedente)"));old.open=aperti.has("risk-full");if(old.open)old.append(...rkPianoView());
+ old.ontoggle=()=>{if(old.open){aperti.add("risk-full");if(old.children.length===1)old.append(...rkPianoView())}else aperti.delete("risk-full")};
+ const d=el("details","card",el("summary","","Confronta giocate a mano"));d.open=aperti.has("risk-manual");if(d.open)d.append(...rkManuale());
+ d.ontoggle=()=>{if(d.open){aperti.add("risk-manual");if(d.children.length===1)d.append(...rkManuale())}else aperti.delete("risk-manual")};
+ out.push(old,d,el("p","risk-study","Metodi: Kelly frazionario (simulazione), diversificazione per partita, distribuzione esatta dei risultati binari e Expected Shortfall. Sizing e stress da validare fuori campione prima di interpretarli come affidabili."));return out}
 function rkManuale(){const out=[];
  // 2) scelta delle giocate
  const lista=[...rkLista(),...rkMan],scelte=lista.filter(x=>rkSel[x.id]);
@@ -2170,7 +2334,7 @@ function rkManuale(){const out=[];
  const{mot,S:Sp}=rkMemo[key],Seq=rkRound(P.map(()=>B/P.length),B),me=mot.met(Seq),mp=mot.met(Sp);
  const gid=new Map();let stessa=false;for(const x of scelte){if(x.gid){if(gid.has(x.gid))stessa=true;gid.set(x.gid,1)}}
  const c=el("div","card",el("h3","","Come dividere "+eur(B,0)));
- if(stessa)c.append(el("div","alert","Due giocate sono sulla stessa partita: non sono indipendenti (se una va male, spesso va male anche l'altra). Il rischio vero è più alto di quello calcolato."));
+ if(stessa)c.append(el("div","alert","Due giocate sono sulla stessa partita: l'indipendenza non è validata. Le metriche qui sono soltanto uno scenario ipotetico."));
  if(!(me.ev>0))c.append(el("div","alert","Con queste probabilità e quote il valore atteso non è positivo: dividere meglio la cifra riduce il rischio ma non crea un vantaggio."));
  const stakes=el("div","rk-s");scelte.forEach((x,i)=>stakes.append(el("div","vsr",el("span","",el("b","",x.t),el("div","mut",pct(P[i])+" · quota "+it(x.q,2))),el("span","rk-x",el("small","mut","uguale "+eur(Seq[i],1)),el("b","ok",eur(Sp[i],1))))));
  c.append(el("p","mut","Puntata consigliata per ogni giocata (a destra), confrontata con la divisione in parti uguali."),stakes);
@@ -2184,7 +2348,7 @@ function rkManuale(){const out=[];
  c.append(el("p","",frase),el("h3","","Come possono andare le cose"),el("p","mut","Probabilità di chiudere in ciascuna fascia di utile/perdita (grigio: parti uguali, verde: consigliata)."),rkIstogramma(mot.dist(Seq),mot.dist(Sp),mp.T));
  c.append(el("p","mut","Le puntate sono arrotondate a 0,50 €. La stima dipende dalle nostre probabilità: se sono ottimistiche, il rischio reale è più alto. Non è una garanzia di guadagno."));out.push(c);return out}
 
-const VISTE={gare:["gare","Home",vLista],stat:["riga","Statistiche",vStatistiche],consigli:["consigli","Eventi",vEventi],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Portafoglio",vPortafoglio],risk:["risk","Rischio",vRischio]};
+const VISTE={gare:["gare","Home",vLista],stat:["riga","Statistiche",vStatistiche],consigli:["consigli","Eventi",vEventi],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Portafoglio",vPortafoglio],risk:["risk","Risk Management",vRischio]};
 let mobileMoreOpen=false;
 function disegnaNav(){const mk=k=>{const [ic,t]=VISTE[k],b=btn("",()=>{mobileMoreOpen=false;tab=k;cur=null;pila=[];if(k==="stat"){MX.mode="match";MX.tab="teams";MX.teamView="overview";MX.player=null;}draw();scrollTo(0,0)});const i=el("i","");i.append(ico(ic));const n=k==="reg"?reg.filter(x=>x.esito==="").length:0;b.append(i,t);if(n)b.append(el("span","nav-count"," ("+n+")"));b.setAttribute("aria-label",t+(n?" · "+n+" giocate in corso":""));b.setAttribute("aria-pressed",tab===k);b.setAttribute("data-view",k);return b};
  const more=btn("",()=>{mobileMoreOpen=!mobileMoreOpen;disegnaNav();if(mobileMoreOpen)$("tabs").querySelector(".mobile-more-menu")?.querySelector("button")?.focus();else $("tabs").querySelector(".mobile-more-toggle")?.focus()},"mobile-more-toggle");
