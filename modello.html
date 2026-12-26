@@ -990,6 +990,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .risk-inline-kpi:last-child strong{color:#b4d7e5}
 .risk-inline p{font-size:11px!important;line-height:1.45!important;margin:0!important;text-align:left;overflow-wrap:anywhere}
 .risk-inline .risk-warning{color:#efd195}
+.risk-compare{display:grid;gap:4px;padding-top:5px;border-top:1px solid #334956}
+.risk-compare-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;min-width:0}
+.risk-compare-row>div{flex:1;min-width:0}
+.risk-compare-row b{display:block;font-size:11px;line-height:1.35;color:var(--fg)}
+.risk-compare-row small{display:block;color:var(--mut);font-size:11px;line-height:1.35}
+.risk-compare-row strong{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.4}
+.risk-compare-row strong.ok,.risk-guide strong.ok{color:#8ed6b7}
+.risk-compare-row strong.no,.risk-guide strong.no{color:#f58b91}
+.risk-threshold{background:#101b24;border-radius:6px;padding:6px 7px}
+.risk-guide{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:#14212c;text-align:left}
+.risk-guide summary{cursor:pointer;color:var(--fg);font-weight:650;font-size:13px;line-height:1.4}
+.risk-guide p{font-size:12px;line-height:1.5;margin:8px 0}
+.risk-guide-example{display:grid;gap:6px;margin:10px 0}
+.risk-guide-example .risk-compare-row{border-bottom:1px solid #30424f;padding:5px 0}
+.risk-scenario-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.risk-scenario-options button{min-width:0;min-height:44px;padding:7px 4px;line-height:1.3;white-space:normal}
+.risk-plain-heading{margin-top:12px;font-size:13px;color:var(--fg);font-weight:650}
+@media(max-width:600px){.risk-compare-row{flex-wrap:wrap;gap:2px}.risk-compare-row>div{flex:1 1 100%}.risk-scenario-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#view .risk-guide summary:focus-visible{outline:2px solid #8bb5ff;outline-offset:3px}
 .risk-dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
 .risk-tile{background:#121f29;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
 .risk-tile small{display:block;color:var(--mut);font-size:11px;line-height:1.35}
@@ -2203,24 +2222,33 @@ function riskSizing(voce,p,q,c=riskContext()){
  if(c.uncertain)return {...ret,reason:"Una registrazione ha importo o partita non identificabili: verifica il Portafoglio."};
  if(!gid||!Number.isFinite(riskGameTime(gid)))return {...ret,reason:"Partita non identificata: nessuna stima di importo."};
  if(c.games.has(gid))return zero("Partita già presente nel piano della giornata: rischio di concentrazione.");
- if(c.now>=riskGameTime(gid))return zero("Partita iniziata: il modello di sizing usa esclusivamente dati pre-partita.");
- if(riskPush(voce))return {...ret,reason:"Linea intera: possibile rimborso (push), non modellato nel calcolo binario."};
+ if(c.now>=riskGameTime(gid))return zero("Partita iniziata: la simulazione dell’importo vale solo prima dell’inizio.");
+ if(riskPush(voce))return {...ret,reason:"Linea intera: potrebbe esserci un rimborso, che questa simulazione non considera."};
  if(!pOK||!qOK)return {...ret,reason:"Inserisci la tua quota reale per simulare l'importo."};
- if(ev>.10+1e-10)return {...ret,reason:"EV superiore al 10%: valore anomalo da ricontrollare prima di simulare un importo."};
- if(stress<=1e-10)return zero("Il margine non resta positivo nello scenario prudente.");
- if(!c.cashKnown)return {...ret,reason:"Cassa del Portafoglio non impostata. La quota budget è solo un tetto; Kelly richiede il capitale disponibile."};
+ if(ev>.10+1e-10)return {...ret,reason:"Valore atteso superiore al 10%: dato da ricontrollare; non simulo un importo."};
+ if(stress<=1e-10)return zero("Il valore atteso non resta positivo se la probabilità è più bassa (o è già non positivo nella stima originale).");
+ if(!c.cashKnown)return {...ret,reason:"Cassa del Portafoglio non impostata: vedi il tetto di spesa, ma non posso simulare l’importo senza conoscere il capitale disponibile."};
  if(c.cash<=0||maxSlot<=0)return zero("Cassa disponibile insufficiente o quota budget troppo piccola.");
  const f=Math.max(0,(ps*q-1)/(q-1)),kelly=riskFloor(.25*f*c.cash),amount=riskFloor(Math.min(maxSlot,kelly));
- return {...ret,kelly,amount,reason:amount>0?"Simulazione sperimentale: ¼ Kelly su cassa libera, limitato alla quota di budget e ai posti residui.":"L'importo simulato è inferiore a un centesimo."}
+ return {...ret,kelly,amount,reason:amount>0?"Importo sperimentale, limitato dalla cassa, dal budget e dalle giocate ancora previste.":"L'importo simulato è inferiore a un centesimo."}
 }
 function riskKpi(t,v){return el("div","risk-inline-kpi",el("small","",t),el("strong","",v))}
+function riskCompareRow(label,p,ev){return el("div","risk-compare-row",el("div","",el("b","",label),el("small","","Probabilità "+it(p*100,1)+"%")),el("strong",ev>1e-10?"ok":ev< -1e-10?"no":"",segno(ev*100,1)+"%"))}
+function riskExplainCompare(r,p,q){
+ const threshold=1/q;
+ return el("div","risk-compare",el("p","mut","Rendimento medio teorico (EV)"),
+  riskCompareRow("Stima del modello",p,r.ev),
+  riskCompareRow(rkStressPP?"Se la stima scende di "+rkStressPP+" punti":"Stima invariata",r.ps,r.stress),
+  el("div","risk-threshold",el("p","","Pareggio a quota "+it(q,2)+": serve almeno "+it(threshold*100,1)+"% di probabilità.")),
+  el("p","mut","È una prova ipotetica, non una nuova previsione. Il rendimento è una media su molte giocate simili, non il risultato della singola giocata."));
+}
 function makeRiskPanel(voce,pr,q,stake){
  const node=el("section","risk-inline");node.setAttribute("aria-label","Risk Management della giocata");
- const update=()=>{const r=riskSizing(voce(),pr(),quotaReale(q.value)),s=importoPuntata(stake.value),c=r.c;
+ const update=()=>{const p=pr(),price=quotaReale(q.value),r=riskSizing(voce(),p,price),s=importoPuntata(stake.value),c=r.c;
   const warning=Number.isFinite(s)&&(s>c.rem+1e-8||c.slots<=0||c.cashKnown&&s>c.cash+1e-8)?"L'importo inserito supera budget, posti o cassa disponibile. Puoi registrare una giocata già effettuata, ma non rientra nel piano.":Number.isFinite(s)&&r.amount!==null&&s>r.amount+1e-8?"Importo inserito superiore alla simulazione.":Number.isFinite(s)&&s>c.share+1e-8?"Importo superiore alla quota di budget per posto residuo.":null;
   node.replaceChildren(...[el("div","risk-inline-head",el("b","","Risk Management"),el("span","",eur(c.rem)+" residui · "+c.slots+" posti")),
-   el("div","risk-inline-grid",riskKpi("Tetto budget per posto",eur(r.share)),riskKpi("Importo simulato",r.amount===null?"–":eur(r.amount))),
-   r.ev!==null?el("p","mut","EV modello "+segno(100*r.ev,1)+"% · EV stress "+segno(100*r.stress,1)+"% (p −"+rkStressPP+" punti %)."):el("p","mut","Tetto di spesa giornaliero: "+eur(c.budget)+"."),
+   el("div","risk-inline-grid",riskKpi("Tetto per giocata",eur(r.share)),riskKpi("Importo simulato",r.amount===null?"–":eur(r.amount))),
+   r.ev!==null?riskExplainCompare(r,p,price):el("p","mut","Inserisci la quota reale per confrontare il valore atteso con una probabilità più bassa."),
    el("p","mut",r.reason),warning?el("p","risk-warning",warning):null].filter(Boolean));
  };
  node.riskRefresh=update;return{node,update}
@@ -2245,6 +2273,16 @@ function riskCommonTail(P,Q,S){
  d.sort((a,b)=>a.profit-b.profit);let rem=.2,tail=0;for(const x of d){const w=Math.min(rem,x.w);tail+=w*x.profit;rem-=w;if(rem<1e-10)break}return tail/.2
 }
 function riskTile(t,v,sub){return el("div","risk-tile",el("small","",t),el("strong","",v),el("p","",sub))}
+function riskGuide(){
+ const d=el("details","risk-guide",el("summary","","Come leggere il valore atteso e la prova prudente"),
+  el("p","","Il valore atteso (EV) dice quanto si guadagnerebbe o perderebbe in media per euro puntato, ripetendo molte volte giocate con la stessa probabilità e quota. Non dice quanto vincerai stasera."),
+  el("p","","La prova prudente abbassa ipoteticamente la probabilità: con −5 punti, il 63% diventa 58%. Non cambia la previsione del motore e non misura il suo errore reale."),
+  el("p","mut","Esempio didattico · quota 1,62 (non dati di oggi)"),
+  el("div","risk-guide-example",riskCompareRow("Stima del modello",.63,.63*1.62-1),riskCompareRow("Se la stima scende di 5 punti",.58,.58*1.62-1)),
+  el("p","","A quota 1,62, la probabilità di pareggio è 61,7%: sopra questa soglia il valore atteso è positivo, sotto è negativo. Puoi comunque perdere con ogni singola giocata."),
+  el("p","mut","La simulazione dell’importo usa una frazione prudente di Kelly, la cassa libera e i limiti impostati. Lo scenario e il metodo sono sperimentali, da validare sullo storico."));
+ return tieni("risk-guide",d)
+}
 function riskSettingsView(c){
  const b=campoC("€",it(rkTot,2),v=>{const str=String(v).trim(),n=num(str);if(/^\d+(?:[.]\d{1,2})?$/.test(str)&&Number.isFinite(n)&&n>=0){rkTot=riskFloor(n);save("rkTot",rkTot)}},"Tetto budget giornaliero in euro");
  const sel=el("select","",...Array.from({length:8},(_,i)=>{const o=el("option","",String(i+1));o.value=String(i+1);return o}));sel.value=String(rkCount);sel.setAttribute("aria-label","Numero totale giocate previste");sel.onchange=()=>{rkCount=+sel.value;save("rkCount",rkCount);draw()};
@@ -2254,8 +2292,11 @@ function riskSettingsView(c){
   el("div","risk-budget-meter",progress),el("p","mut","Il budget è un limite di perdita, non una somma da spendere obbligatoriamente. Si contano tutte le registrazioni della giornata NBA, incluse quelle chiuse o annullate."),
   el("div","risk-dash",riskTile("Registrato",eur(c.used),c.today.length+" giocate"),riskTile("Residuo",eur(c.rem),"limite giornaliero"),riskTile("Posti residui",String(c.slots),"su "+rkCount+" previsti"),riskTile("Cassa libera",c.cashKnown?eur(c.cash):"–",c.cashKnown?"Portafoglio":"imposta la cassa")),
   c.used>c.budget?el("div","alert","Il totale registrato supera il tetto giornaliero. Nessuna nuova allocazione simulata."):null,
-  el("p","mut","Stress probabilità: riduzione ipotetica in punti percentuali; non è un intervallo di confidenza. Impostazione sperimentale (¼ Kelly su cassa libera, non sull'intero budget)."),
-  seg([[0,"0 pp"],[3,"−3 pp"],[5,"−5 pp"],[8,"−8 pp"]],rkStressPP,v=>{rkStressPP=v;save("rkStressPP",v);draw()}),
+  el("div","risk-plain-heading","E se la previsione fosse troppo ottimista?"),
+  el("p","mut","Scegli di quanti punti percentuali abbassare la stima per provare la sua tenuta. È un’ipotesi, non un errore misurato."),
+  el("div","risk-scenario-options seg",...[[0,"Invariata"],[3,"−3 punti"],[5,"−5 punti"],[8,"−8 punti"]].map(([v,t])=>{const b=btn(t,()=>{rkStressPP=v;save("rkStressPP",v);draw()});b.setAttribute("aria-pressed",rkStressPP===v);return b})),
+  el("p","risk-threshold",rkStressPP?"Esempio: stima del 63% → ipotesi del "+(63-rkStressPP)+"%.":"Esempio: stima del 63% → rimane 63%."),
+  riskGuide(),
   el("p","risk-study","Budget e preferenze conservati sul dispositivo; le giocate continuano a sincronizzarsi tramite l'account esistente."))
 }
 function riskDailyLedger(c){
@@ -2268,15 +2309,16 @@ function riskPlanView(c){
  const plan=riskCandidates(c),T=riskFloor(plan.reduce((a,x)=>a+x.r.amount,0));
  box.append(el("div","risk-dash",riskTile("Quota per posto",eur(c.share),"residuo / posti"),riskTile("Esposizione ipotetica",eur(T),plan.length+" nuove simulazioni"),riskTile("Residuo non allocato",eur(Math.max(0,c.rem-T)),"non impegnato"),riskTile("Scenario peggiore nuove",eurS(-T),"se tutte perdono")));
  if(!plan.length){box.append(el("p","mut",!c.cashKnown?"Impostare la cassa è necessario per una simulazione Kelly; puoi comunque vedere il tetto di budget nelle schede.":!c.slots||!c.rem?"Il limite della giornata è raggiunto.":c.uncertain?"Verifica i dati delle giocate registrate.":"Nessun evento pre-partita supera i criteri dello scenario scelto. Il residuo resta non allocato."));if(!c.open.length)return box}
- const led=el("div","risk-ledger");for(const x of plan){const row=el("div","risk-ledger-row",el("div","",el("b","",x.t),el("small","",x.stat+" · "+x.gid),el("small","",pct(x.p)+" modello · "+it(x.q,2)+" quota feed · EV stress "+segno(100*x.r.stress,1)+"%")),el("div","risk-ledger-amount",el("b","",eur(x.r.amount)),el("small","","simulato")));
+ const led=el("div","risk-ledger");for(const x of plan){const row=el("div","risk-ledger-row",el("div","",el("b","",x.t),el("small","",x.stat+" · "+x.gid),el("small","",pct(x.p)+" modello · "+it(x.q,2)+" quota feed · valore atteso con stima più bassa "+segno(100*x.r.stress,1)+"%")),el("div","risk-ledger-amount",el("b","",eur(x.r.amount)),el("small","","simulato")));
  led.append(row)}box.append(led);
  const all=c.open.concat(plan.map(x=>({giocatore:x.giocatore,gid:x.gid,stat:x.stat,p:x.p,quota:x.q,stake:x.r.amount,data:D.giorno})));
  if(all.length>12||!all.every(riskEligible)||!riskUniqueOpen(all)){box.append(el("div","alert","Non mostro probabilità congiunte: giocate correlate, dati non validi, possibili rimborsi o troppe posizioni. Le esposizioni in euro restano visibili."));return box}
  const P=all.map(x=>+x.p),Q=all.map(x=>+x.quota),S=all.map(x=>stk(x)),Ps=P.map(riskPess),m=riskMetrics(P,Q,S),ms=riskMetrics(Ps,Q,S),es=riskCommonTail(Ps,Q,S);
  box.append(el("section","risk-forecast",el("h3","","Rischio delle aperte di oggi + ipotesi"),
-  el("p","mut","Distribuzione binaria a ipotesi di indipendenza tra partite: le probabilità non sono risultati osservati. Lo stress comune simula dipendenza positiva estrema, non una correlazione stimata."),
-  rkTab(0,[["Metrica","Modello","Stress "+rkStressPP+" pp"],["EV futuro",eurS(m.ev),eurS(ms.ev)],["ROI atteso",segno(100*m.roi,1)+"%",segno(100*ms.roi,1)+"%"],["Prob. perdita",pct(m.pL),pct(ms.pL)],["Prob. perdita intera esposiz.",pct(m.pAll),pct(ms.pAll)],["10° percentile",eurS(m.q10),eurS(ms.q10)],["Media 20% peggiori",eurS(m.cvar),eurS(ms.cvar)]]),
-  el("p","risk-study","Stress a dipendenza comune: risultato medio del 20% peggiore "+eurS(es)+". Perdita massima dell'esposizione aperta + simulata: "+eur(m.T)+". Il risultato già realizzato è separato sopra.")));
+  el("p","mut","Confronto tra probabilità del modello e probabilità ipoteticamente ridotte. Le partite sono considerate indipendenti in entrambe le colonne: è un’ipotesi, non un fatto."),
+  rkTab(0,[["Metrica","Stima modello",rkStressPP?"Stima −"+rkStressPP+" punti":"Stima invariata"],["Risultato medio atteso",eurS(m.ev),eurS(ms.ev)],["ROI atteso",segno(100*m.roi,1)+"%",segno(100*ms.roi,1)+"%"],["Prob. perdita",pct(m.pL),pct(ms.pL)],["Prob. perdere tutto",pct(m.pAll),pct(ms.pAll)],["Soglia del 10% peggiore",eurS(m.q10),eurS(ms.q10)],["Media del 20% peggiore",eurS(m.cvar),eurS(ms.cvar)]]),
+  el("details","risk-guide",el("summary","","Cosa significano questi numeri?"),el("p","","Risultato medio atteso: profitto o perdita media teorica in euro. ROI atteso: lo stesso risultato medio espresso in percentuale dell’esposizione. Non sono previsioni del saldo finale."),el("p","","Soglia del 10% peggiore: valore sotto o uguale al quale cade almeno il 10% dei risultati simulati. Media del 20% peggiore: risultato medio nella coda più sfavorevole."),el("p","","Le partite possono anche essere legate da fattori comuni. La simulazione di dipendenza estrema sotto mostra cosa succede se gli esiti tendono a muoversi tutti insieme.")),
+  el("p","risk-study","Se gli esiti si muovessero tutti insieme (ipotesi estrema): media del 20% peggiore "+eurS(es)+". Perdita massima dell'esposizione aperta + simulata: "+eur(m.T)+". Il risultato già realizzato è separato sopra.")));
  return box
 }
 
