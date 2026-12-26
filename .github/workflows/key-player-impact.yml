@@ -1,0 +1,51 @@
+name: Key player dependency audit
+on:
+  push:
+    branches: [key-player-impact]
+    paths:
+      - 'key_impact/**'
+      - '.github/workflows/key-player-impact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install research dependencies
+        run: python -m pip install --disable-pip-version-check numpy pandas scipy scikit-learn pyarrow
+      - name: Run pregame and temporal leakage tests
+        run: python -m unittest key_impact.test_study -v
+      - name: Retrieve prior closing benchmark
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: nba-final-validation
+          path: prior
+          run-id: 51784428775
+          github-token: ${{ github.token }}
+      - name: Download historical schedules and player data
+        run: |
+          mkdir -p dati
+          for season in 2023 2024 2025 2026 2027; do
+            curl --fail --location --retry 3 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_${season}.csv" -o "dati/player_box_${season}.csv"
+            curl --fail --location --retry 3 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_${season}.csv" -o "dati/schedule_${season}.csv"
+          done
+      - name: Test key-player dependencies
+        run: python -m key_impact.study
+      - name: Save audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: key-player-impact
+          path: key_impact/results/
+          if-no-files-found: warn
+          retention-days: 30
