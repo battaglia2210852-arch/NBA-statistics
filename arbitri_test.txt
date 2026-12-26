@@ -1,5 +1,4 @@
-partite 2922, arbitri noti 2907, da scaricare 15
-prova: [['Phenizee Ransom', 'Nick Buchert', 'Brandon Schwab'], ['Brent Barnaky', 'Eric Lewis', 'Brett Nansel'], ['Marat Kogut', 'Scott Foster', 'Gina Catanzariti'], ['Marc Davis', 'Che Flores', "Pat O'Connell"], ['Mitchell Ervin', 'Ray Acosta', 'Chelisa Painter']]
+partite 2922, arbitri noti 2922, da scaricare 0
 partite con arbitri: 2922
 partite con arbitri già osservati almeno 15 volte: 2206
 arbitri diversi: 81
