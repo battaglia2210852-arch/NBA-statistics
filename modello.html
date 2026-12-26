@@ -1046,6 +1046,40 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .risk-forecast .rk-row{font-size:11px}
 }
 
+/* Portfolio Optimizer: responsive, explicit simulation, comparable risk outcomes. */
+.po-card{display:grid;gap:12px}
+.po-card h4{margin:0;font-size:13px;font-weight:680;line-height:1.4}
+.po-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.po-top h3{margin:0}
+.po-tag{font-size:10px;font-weight:700;letter-spacing:.07em;color:#bbcad5;background:#23333f;border:1px solid #405565;border-radius:4px;padding:4px 7px}
+.po-card>.mut{margin:0}
+.po-card .po-summary{margin:0}
+.po-controls{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px}
+.po-control{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);min-width:0}
+.po-control input{font-size:16px;min-height:44px;width:100%}
+.po-control .seg{margin:0;height:44px}
+.po-control button{min-height:43px}
+.po-threshold,.po-outcomes{padding:10px;border:1px solid var(--line);border-radius:8px;background:#15222c;min-width:0}
+.po-threshold .rk-row,.po-outcomes .rk-row{font-size:11px;gap:5px}
+.po-threshold .rk-row>span,.po-outcomes .rk-row>span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.po-threshold .rk-hd,.po-outcomes .rk-hd{font-size:10px;line-height:1.35}
+.po-status{display:grid;gap:8px;background:#14232d;border:1px solid #405565;border-radius:9px;padding:11px}
+.po-status-main{display:grid;gap:4px;color:var(--fg)}
+.po-status-main b{font-size:16px}
+.po-status-main small{font-size:12px;color:#bfced9}
+.po-status p{margin:0;font-size:12px;line-height:1.5}
+.po-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.po-scenario{display:grid;align-content:start;gap:8px;background:#14212b;border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.po-scenario h4{min-height:34px}
+.po-scenario.po-selected{border-color:#6f9daa;background:#182a36}
+.po-amount{font-size:23px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums}
+.po-pair{display:flex;justify-content:space-between;align-items:baseline;gap:7px;border-top:1px solid #31424f;padding-top:7px;font-size:11px;color:var(--mut);line-height:1.3}
+.po-pair strong{color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650}
+.po-scenario p{font-size:11px}
+.po-allocation{display:grid;gap:7px}
+.po-card .risk-guide{margin:0}
+@media(max-width:700px){.po-compare{grid-template-columns:1fr}.po-scenario h4{min-height:0}.po-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.po-controls>:first-child{grid-column:1/-1}.po-pair{font-size:12px}.po-scenario{gap:7px}}
+
 </style>
 <header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="114" fill="#101b26"/><defs><clipPath id="nbaBallHeader"><circle cx="256" cy="256" r="151"/></clipPath></defs><circle cx="256" cy="256" r="151" fill="#74e4b7"/><g clip-path="url(#nbaBallHeader)" fill="none" stroke="#101b26" stroke-linecap="round" stroke-linejoin="round"><path d="M350 72C285 134 285 191 310 238C335 285 366 338 337 439" stroke-width="23"/><path d="M83 325L170 325L230 255L280 283L425 147" stroke-width="27"/></g></svg><span class="wm"><b>NBA</b><span>Statistics</span></span></h1><div id="agg"></div><button id="global-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog"></button></div></header>
 <dialog id="account-dialog" aria-labelledby="account-title"><div class="account-dialog-head"><h2 id="account-title">Il tuo account</h2><button id="close-account" type="button" aria-label="Chiudi account">×</button></div><div id="account-content"></div></dialog>
@@ -2345,8 +2379,132 @@ function rkPianoView(){const out=[],S0=saldoPf();
  if(piani.length>1)out.push(el("details","card",el("summary","","Altre due combinazioni"),...piani.slice(1).map((p,i)=>rkCardPiano(p,i+1,anc,B,R,tg))));
  out.push(el("p","mut","Nel caso peggiore perdi tutti i "+eur(B,0)+(S0.pat>0?" ("+it(100*B/S0.pat,0)+"% del patrimonio)":"")+". Nessun piano elimina il rischio: ne contiene la parte più pesante. Non è una garanzia di guadagno."));
  return out}
+// Portfolio optimizer: conditional, paper-only scenarios. No market lookup, no saved bets.
+// Probability and quote are user-defined hypotheses; they are never inferred from this search.
+let poProb=Number(riskSetting("poProb",70)),poOdds=Number(riskSetting("poOdds",1.5)),poMin=Number(riskSetting("poMin",68));
+if(!Number.isFinite(poProb)||poProb<=0||poProb>=100)poProb=70;
+if(!Number.isFinite(poOdds)||poOdds<=1||poOdds>10)poOdds=1.5;
+if(![68,70].includes(poMin))poMin=68;
+const poEps=1e-8;
+function poStats(P,Q,S,R,detail=false){
+ const d=rkMotore(P,Q).dist(S),exposure=S.reduce((a,b)=>a+b,0),values=[];
+ let positive=0,even=0,loss=0,ev=0;
+ const err=Array.from({length:P.length+1},()=>({w:0,profit:0,min:Infinity,max:-Infinity}));
+ for(let i=0;i<d.pr.length;i++){
+  const w=d.pr[i],v=R+d.pf[i];if(w<=0)continue;
+  ev+=w*v;if(v>poEps)positive+=w;else if(v< -poEps)loss+=w;else even+=w;
+  values.push([v,w]);
+  if(detail){let wins=0,z=i;while(z){z&=z-1;wins++}const e=err[P.length-wins];e.w+=w;e.profit+=w*v;e.min=Math.min(e.min,v);e.max=Math.max(e.max,v)}
+ }
+ values.sort((a,b)=>a[0]-b[0]);let quota=.2,tail=0;for(const [v,w] of values){const part=Math.min(quota,w);tail+=part*v;quota-=part;if(quota<1e-12)break}
+ return {positive,even,loss,ev,es:tail/.2,worst:R-exposure,err:detail?err:[]}
+}
+// An explicit extreme dependence scenario (one common uniform variable), not an estimated correlation.
+function poCommon(P,Q,S,R){
+ const bounds=[...new Set([0,...P,1])].sort((a,b)=>a-b),T=S.reduce((a,b)=>a+b,0);
+ let positive=0,even=0,loss=0,ev=0;
+ for(let i=1;i<bounds.length;i++){const w=bounds[i]-bounds[i-1],u=(bounds[i]+bounds[i-1])/2,v=R-T+P.reduce((a,p,j)=>a+(u<p?S[j]*Q[j]:0),0);
+ ev+=w*v;if(v>poEps)positive+=w;else if(v< -poEps)loss+=w;else even+=w}
+ return{positive,even,loss,ev}
+}
+function poRequirements(q,d){return 1/q+d/100}
+function poInputs(c){
+ if(c.uncertain||!Number.isFinite(c.realized)||!c.open.every(riskEligible)||!riskUniqueOpen(c.open))return{error:"Mancano dati affidabili, ci sono possibili rimborsi o più giocate sulla stessa partita. Non simulo una probabilità congiunta."};
+ if(c.open.length>8)return{error:"Troppe posizioni aperte per questa simulazione (massimo 8). Il Portafoglio resta disponibile."};
+ const P=c.open.map(x=>+x.p),Q=c.open.map(x=>+x.quota),S=c.open.map(stk),n=Math.max(0,Math.min(4,c.slots,8-P.length));
+ const rem=riskFloor(Math.max(0,Math.min(c.rem,c.cashKnown?c.cash:c.rem))),cap=n?riskFloor(Math.min(c.share,rem/n)):0;
+ return{P,Q,S,R:c.realized,rem,cap,n}
+}
+function poAnalyze(c,p,q,minimum=poMin/100,haircut=rkStressPP){
+ if(!(p>0&&p<1&&q>1&&q<=10))return{error:"Inserisci una probabilità tra 0 e 100% e una quota fra 1 e 10."};
+ const b=poInputs(c);if(b.error)return b;
+ const ps=Math.max(0,p-haircut/100),discount=x=>Math.max(0,x-haircut/100),P0=b.P.map(discount),ev=p*q-1,stress=ps*q-1;
+ const scenario=(A,detail=true)=>{const P=b.P.concat(A.map(()=>p)),Q=b.Q.concat(A.map(()=>q)),S=b.S.concat(A),Ps=P.map(discount);
+  return{A,total:A.reduce((a,v)=>a+v,0),base:poStats(P,Q,S,b.R,detail),low:poStats(Ps,Q,S,b.R,detail),common:poCommon(Ps,Q,S,b.R)}};
+ const base=scenario([]),equal=scenario(b.n&&b.cap>0?Array(b.n).fill(b.cap):[]);
+ let best={A:[],total:0,low:base.low},reason="",examined=1;
+ const allowed=p>=minimum-poEps&&ev<=.10+poEps&&stress>poEps&&b.n>0&&b.cap>0;
+ // Same notional future event, hence sorted amounts avoid redundant permutations.
+ // Bounded grid: <=9 whole steps + the exact cap. Existing stakes stay fixed.
+ const step=Math.max(.5,Math.ceil(b.cap/8*2)/2),amounts=[];
+ for(let a=step;a<=b.cap+poEps;a+=step)amounts.push(riskFloor(a));
+ if(b.cap>0&&(!amounts.length||b.cap-amounts.at(-1)>.0001))amounts.push(b.cap);
+ function better(m,t,z){
+  if(m.positive>z.low.positive+poEps)return true;
+  if(m.positive<z.low.positive-poEps)return false;
+  if(m.loss<z.low.loss-poEps)return true;
+  if(m.loss>z.low.loss+poEps)return false;
+  if(m.es>z.low.es+poEps)return true;
+  if(m.es<z.low.es-poEps)return false;
+  return t<z.total-poEps;
+ }
+ if(allowed){
+  for(let n=1;n<=b.n;n++){
+   const P=P0.concat(Array(n).fill(ps)),Q=b.Q.concat(Array(n).fill(q));
+   const rec=(A,from,t)=>{
+    if(A.length===n){const m=poStats(P,Q,b.S.concat(A),b.R);examined++;if(better(m,t,best))best={A:A.slice(),total:t,low:m};return}
+    for(let i=from;i<amounts.length;i++){const a=amounts[i];if(t+a>b.rem+poEps)break;rec(A.concat(a),i,t+a)}
+   };rec([],0,0)
+  }
+  reason=best.A.length?"Tra le allocazioni esplorate, questo piano dà la maggiore probabilità di giornata positiva nella prova prudente. A pari probabilità preferisce meno giornate in perdita, una coda meno sfavorevole e poi minore spesa.":"Nessuna nuova esposizione migliora la continuità rispetto a fermarsi con le giocate già registrate."
+ } else if(!b.n||!b.cap)reason="Limite di spesa o numero di giocate raggiunto: nessuna nuova esposizione simulata.";
+ else if(p<minimum-poEps)reason="La probabilità ipotizzata è sotto la soglia del profilo Continuità.";
+ else if(ev>.10+poEps)reason="Il valore atteso teorico supera il 10%: ipotesi da verificare. Non attribuisco un importo.";
+ else reason="Il rendimento medio non è positivo nella prova prudente. Il piano non aggiunge esposizione; la ripartizione uniforme rimane visibile solo per confronto.";
+ const chosen=scenario(best.A);
+ return{p,q,ps,ev,stress,b,base,equal,chosen,reason,examined,step,allowed};
+}
+function poScenarioCard(title,x,c,kind){
+ const card=el("div","po-scenario "+kind,el("h4","",title),el("div","po-amount",eur(x.total)),el("small","mut","nuova esposizione · "+x.A.length+" ipotesi"),
+  el("div","po-pair",el("span","","Giornata in utile"),el("strong","",it(x.base.positive*100,1)+"%")),
+  el("div","po-pair",el("span","","In utile · stima ridotta"),el("strong","",it(x.low.positive*100,1)+"%")),
+  el("div","po-pair",el("span","","In perdita · stima ridotta"),el("strong","",it(x.low.loss*100,1)+"%")),
+  el("div","po-pair",el("span","","Risultato medio prudente"),el("strong","",eurS(x.low.ev))),
+  el("div","po-pair",el("span","","Media 20% peggiori"),el("strong","",eurS(x.low.es))),
+  el("div","po-pair",el("span","","Peggior risultato possibile"),el("strong","",eurS(x.low.worst))),
+  el("p","mut","Budget non impegnato: "+eur(Math.max(0,c.rem-x.total))));
+ return card
+}
+function poView(c){
+ const panel=el("section","card po-card",el("div","po-top",el("h3","","Portfolio Optimizer · Continuità"),el("span","po-tag","SIMULAZIONE")),
+  el("p","mut","Parti dalle giocate già registrate e confronta strategie dell'intera giornata, anche senza quote del mercato. Le ipotesi non sono eventi reali: nessuna puntata viene inserita nel Portafoglio."));
+ const min=seg([[68,"68%"],[70,"70%"]],poMin,v=>{poMin=v;save("poMin",v);draw()});
+ const p=campoC("%",it(poProb,1),v=>{const n=num(v);if(Number.isFinite(n)&&n>0&&n<100){poProb=n;save("poProb",n)}},"Probabilità ipotizzata delle nuove giocate");
+ const q=campoC("Quota",it(poOdds,2),v=>{const n=num(v);if(Number.isFinite(n)&&n>1&&n<=10){poOdds=n;save("poOdds",n)}},"Quota ipotetica delle nuove giocate");
+ panel.append(el("div","risk-dash po-summary",riskTile("Già registrato",eur(c.used),c.today.length+" giocate"),riskTile("Budget residuo",eur(c.rem),c.slots+" posti residui"),riskTile("Risultato già chiuso",Number.isFinite(c.realized)?eurS(c.realized):"–","oggi"),riskTile("Probabilità minima",poMin+"%","profilo Continuità")),
+  el("div","po-controls",el("div","po-control",el("label","","Probabilità minima del profilo"),min),el("label","po-control","Probabilità ipotizzata (%)",p),el("label","po-control","Quota ipotetica",q)),
+  el("p","mut","Tutte le nuove ipotesi hanno la stessa probabilità e quota, su partite diverse. Il margine in caso di vincita è "+it((poOdds-1)*100,1)+"%; non è il ROI medio."),el("p","mut",rkStressPP?"Prova prudente selezionata: −"+rkStressPP+" punti sulla probabilità (anche sulle aperte).":"Prova prudente invariata: nessuna riduzione della probabilità."));
+ const p0=poProb/100,threshold=el("div","po-threshold",el("h4","","Quale combinazione di probabilità e quota?"),el("p","mut","Soglie teoriche: il valore atteso diventa positivo solo sopra la probabilità di pareggio. La colonna prudente include la riduzione selezionata. Non sono probabilità del motore."),
+  rkTab(0,[["Quota ipotetica","Pareggio","Stima minima con prova prudente","Valore prudente"],...[...new Set([1.4,1.45,1.5,poOdds])].sort((a,b)=>a-b).map(q=>[it(q,2),it(100/q,1)+"%",poRequirements(q,rkStressPP)>=1?"Non possibile":it(100*poRequirements(q,rkStressPP),1)+"%",segno(100*(Math.max(0,p0-rkStressPP/100)*q-1),1)+"%"])]));
+ panel.append(threshold);
+ const r=poAnalyze(c,p0,poOdds);
+ if(r.error){panel.append(el("div","alert",r.error));return panel}
+const alternatives=[...new Set([1.4,1.45,1.5,poOdds])].sort((a,b)=>a-b).map(q=>q===poOdds?r:poAnalyze(c,p0,q));
+ panel.append(el("div","po-threshold",el("h4","","Confronto delle quote ipotetiche"),el("p","mut","La probabilità delle nuove ipotesi resta "+it(100*p0,1)+"%. Non scegliamo una quota del bookmaker: confrontiamo cosa cambierebbe a parità di probabilità."),
+  rkTab(0,[["Quota","Totale nuove ipotesi","Giornata in utile (prudente)","Risultato medio prudente"],...alternatives.map(a=>[it(a.q,2),eur(a.chosen.total),it(100*a.chosen.low.positive,1)+"%",eurS(a.chosen.low.ev)])])));
+ const maxGain=r.b.cap*r.b.n*(r.q-1),allLoseDay=r.b.R-r.b.S.reduce((a,b)=>a+b,0);
+ if(c.open.length&&maxGain+allLoseDay<=poEps)panel.append(el("p","risk-threshold","Anche se tutte le nuove ipotesi vincessero, con la quota scelta e il tetto per posta non ci sarebbe un risultato giornaliero positivo se tutte le aperte già registrate perdessero. È un limite matematico, non un invito a modificare il rischio."));
+ panel.append(el("div","po-status",el("div","po-status-main",el("span","mut","Scenario: "+it(100*r.p,1)+"% · quota "+it(r.q,2)),el("b","","Stima ridotta: "+it(100*r.ps,1)+"%"),el("small","", "Valore medio teorico: "+segno(100*r.ev,1)+"% · con stima ridotta "+segno(100*r.stress,1)+"%")),
+  el("p","",r.reason)));
+ panel.append(el("div","po-compare",poScenarioCard("Nessuna nuova giocata",r.base,c,""),poScenarioCard("Ripartizione uniforme · confronto",r.equal,c,""),poScenarioCard("Piano Continuità · simulato",r.chosen,c,"po-selected")));
+ const allocation=el("div","po-allocation",el("h4","","Nuove ipotesi del piano"));
+ if(r.chosen.A.length){for(let i=0;i<r.chosen.A.length;i++)allocation.append(el("div","risk-ledger-row",el("div","",el("b","","Ipotesi "+(i+1)+" · partita diversa"),el("small","",it(100*r.p,1)+"% · quota "+it(r.q,2)+" · rendimento teorico prudente "+segno(100*r.stress,1)+"%")),el("div","risk-ledger-amount",el("b","",eur(r.chosen.A[i])),el("small","","simulato"))))}
+ else allocation.append(el("p","mut","Nessun importo aggiuntivo simulato con queste impostazioni."));
+ panel.append(allocation);
+ const rows=r.chosen.low.err.map((e,i)=>e.w>1e-12?[String(i),it(100*e.w,1)+"%",eurS(e.profit/e.w),eurS(e.min)+" / "+eurS(e.max)]:null).filter(Boolean);
+ panel.append(el("div","po-outcomes",el("h4","","Se qualcuna va male"),el("p","mut","Tra le "+(c.open.length+r.chosen.A.length)+" giocate aperte e ipotetiche. I risultati già chiusi sono inclusi negli euro. Probabilità della prova prudente, sotto ipotesi di indipendenza."),
+  rkTab(0,[["Sbagliate","Probabilità","Risultato medio","Min / max"],...rows]),
+  el("p","risk-study","Se gli esiti si muovessero tutti insieme (ipotesi estrema): probabilità di perdita "+it(r.chosen.common.loss*100,1)+"%. La dipendenza reale non è misurata.")));
+ panel.append(el("details","risk-guide",el("summary","","Come è scelto il piano (metodo sperimentale)"),
+  el("p","","Esplora fino a quattro nuove ipotesi e otto posizioni complessive. Confronta importi su una griglia da "+eur(r.step)+" e il tetto per posto; considera anche zero. Il budget residuo è un limite, non un obiettivo di spesa."),
+  el("p","","Cerca la maggiore probabilità di un risultato giornaliero strettamente positivo nello scenario prudente; a parità riduce probabilità di perdita, gravità delle giornate peggiori, poi denaro impegnato. Il piano non aggiunge posizioni se il rendimento teorico prudente non è positivo, se la stima è sotto la soglia del profilo o se l’EV supera il 10%."),
+  el("p","","Confronti esplorati: "+r.examined+". I risultati sono condizionati alle probabilità ipotizzate e all'indipendenza, non sono previsioni reali. Una strategia che massimizza la frequenza di giorni positivi può avere perdite più alte nei giorni negativi; per questo mostriamo anche la perdita massima e la coda peggiore."),
+  el("p","",c.cashKnown?"Il limite tiene conto della cassa libera del Portafoglio.":"Nessuna cassa registrata: calcolo puramente virtuale basato sul tetto scelto; non indica denaro realmente disponibile.")));
+ return panel
+}
+
 function vRischio(){const c=riskContext(),S0=saldoPf(),out=[el("h2","","Risk Management"),el("p","mut","Budget, esposizione, risultati osservati e simulazioni. Le probabilità del motore non sono garanzie; l'importo simulato è un riferimento sperimentale, non una raccomandazione validata.")];
- out.push(riskSettingsView(c),riskDailyLedger(c),riskPlanView(c));const e=rkEsposizione(S0);if(e)out.push(e);
+ out.push(riskSettingsView(c),riskDailyLedger(c),poView(c),riskPlanView(c));const e=rkEsposizione(S0);if(e)out.push(e);
  const old=el("details","card",el("summary","","Confronto con il piano a budget pieno (metodo precedente)"));old.open=aperti.has("risk-full");if(old.open)old.append(...rkPianoView());
  old.ontoggle=()=>{if(old.open){aperti.add("risk-full");if(old.children.length===1)old.append(...rkPianoView())}else aperti.delete("risk-full")};
  const d=el("details","card",el("summary","","Confronta giocate a mano"));d.open=aperti.has("risk-manual");if(d.open)d.append(...rkManuale());
