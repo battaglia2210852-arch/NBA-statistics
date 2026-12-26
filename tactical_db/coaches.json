@@ -1,0 +1,12 @@
+{
+  "scope": "Six pilot franchises. Appointed head coach by tenure; temporary single-game substitutions are not verified. Other teams use team-season segmentation (not a named coach).",
+  "teams": {
+    "LAL": [{"from":"2024-06-20","coach":"JJ Redick","source":"https://www.nba.com/lakers/team/coaching-staff"}],
+    "DEN": [{"from":"2022-10-01","to":"2025-04-08","coach":"Michael Malone","source":"https://www.nba.com/nuggets/news/denver-nuggets-relieve-head-coach-michael-malone-of-duties"},{"from":"2025-04-08","coach":"David Adelman","source":"https://www.nba.com/nuggets/news/denver-nuggets-name-david-adelman-head-coach"}],
+    "NYK": [{"from":"2022-10-01","to":"2025-06-03","coach":"Tom Thibodeau","source":"https://www.nba.com/news/knicks-coach-tom-thibodeau-part-ways"},{"from":"2025-07-07","coach":"Mike Brown","source":"https://www.nba.com/news/knicks-mike-brown-new-coach"}],
+    "BOS": [{"from":"2022-10-01","coach":"Joe Mazzulla","source":"https://www.nba.com/celtics/news/press-release-20261022-boston-celtics-to-face-new-york-knicks-for-home-opener-presented-by-td"}],
+    "OKC": [{"from":"2022-10-01","coach":"Mark Daigneault","source":"https://www.nba.com/gamenotes/thunder.pdf"}],
+    "IND": [{"from":"2022-10-01","coach":"Rick Carlisle","source":"https://www.nba.com/team/1610612754/pacers"}]
+  },
+  "players":{"LAL":["1629029","Luka Doncic"],"DEN":["203999","Nikola Jokic"],"NYK":["1628973","Jalen Brunson"],"BOS":["1628369","Jayson Tatum"],"OKC":["1628983","Shai Gilgeous-Alexander"],"IND":["1630169","Tyrese Haliburton"]}
+}
