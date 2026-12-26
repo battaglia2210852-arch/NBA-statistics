@@ -710,7 +710,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none;gap:2px;padding:6px 5px calc(5px + env(safe-area-inset-bottom))}
  nav button{flex:1 0 61px;max-width:none;font-size:10px;gap:2px;padding:5px 4px;min-height:46px}
  nav button i{padding:2px 6px}nav button i svg{width:20px;height:20px}
- nav button[data-view="gare"]{order:1}nav button[data-view="stat"]{order:2}nav button[data-view="consigli"]{order:3}nav button[data-view="ver"]{order:4}nav button[data-view="reg"]{order:5}nav button[data-view="news"]{order:6}nav button[data-view="oltre"]{order:7}
+ nav button[data-view="gare"]{order:1}nav button[data-view="stat"]{order:2}nav button[data-view="consigli"]{order:3}nav button[data-view="ver"]{order:4}nav button[data-view="reg"]{order:5}nav button[data-view="news"]{order:6}nav button[data-view="oltre"]{order:7}nav button[data-view="risk"]{order:8}
  .card{padding:15px}
  .ax-explorer-grid{grid-template-columns:minmax(270px,.87fr) minmax(0,1.25fr)}
 }
@@ -906,6 +906,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .account-dialog-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .account-dialog-head svg{color:var(--c1);flex-shrink:0}.account-dialog-head h2{flex:1;margin:0;font-size:21px;font-weight:750}.account-dialog-head button{min-width:44px;min-height:44px;padding:0;font-size:23px}
 .account-form{padding:18px 20px 22px;display:grid;gap:9px}.account-form p{margin:0;overflow-wrap:anywhere}.account-form label{font-size:12px;font-weight:650;color:var(--fg);margin-top:5px}.account-form input{font-size:16px;min-height:46px}.account-form .duo{margin-top:6px;gap:8px}.account-form button{min-height:44px}.account-form .mut{line-height:1.55}.account-identity{font-size:17px;font-weight:700;color:var(--fg)}
+.rk-t{margin:10px 0}.rk-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px;align-items:center}.rk-row>span:not(.rk-k){text-align:right;font-weight:650}.rk-hd{border-top:0;color:var(--mut);font-size:11px;font-weight:600}.rk-k{color:var(--mut)}
+.rk-x{display:flex;flex-direction:column;align-items:flex-end;gap:1px}.rk-h{display:grid;gap:4px;margin:8px 0}.rk-r{display:grid;grid-template-columns:62px 1fr 42px;gap:8px;align-items:center;font-size:11.5px}.rk-l{color:var(--mut)}.rk-v{text-align:right}.rk-b{display:flex;flex-direction:column;gap:2px}.rk-b i{display:block;height:6px;border-radius:4px;min-width:1px}.rk-e{background:#5d6b63}.rk-p{background:var(--acc)}
 .bet-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;text-align:left}.bet-fields>label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:11px;color:var(--mut);font-weight:600}.bet-fields input{width:100%;min-height:44px;padding:8px}.lato .bet-fair{font-size:12px;color:var(--mut);margin:0}.lato .bet-save{min-height:44px;white-space:normal;line-height:1.3}.bet-title{display:flex;flex-direction:column;gap:4px}.bet-title strong{font-size:16px;line-height:1.3}.bet-title small{color:var(--mut)}.bet-model{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:10px}.bet-model>div{display:grid;gap:3px}.bet-model b{font-size:19px;color:var(--fg)}.bet-model span{font-size:11px;color:var(--mut)}#bet-value{min-height:34px}.bet-dialog-footer{display:flex;gap:8px;align-items:center}.bet-dialog-footer button.p{flex:1}
 @media(max-width:600px){.lato .bet-fields{grid-template-columns:1fr;gap:6px}.lato .bet-fields input{font-size:16px}.lato .bet-save{font-size:11px;padding:8px 5px}.lato .bet-fair{font-size:11px}}
 .mobile-more-toggle,.mobile-more-menu{display:none!important}.nav-count{display:inline;margin-left:-7px}
@@ -915,7 +917,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  nav#tabs{overflow:visible;justify-content:space-between;gap:2px;padding:6px max(5px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
  #tabs>button{flex:1 1 0;min-width:0;max-width:none;min-height:48px;font-size:clamp(9px,2.4vw,11px);padding:4px 1px;gap:3px;white-space:nowrap}
  #tabs>button .nav-count{display:none}#tabs>button i{padding:1px 5px}#tabs>button i svg{width:21px;height:21px}
- #tabs>button[data-view="news"],#tabs>button[data-view="oltre"]{display:none}
+ #tabs>button[data-view="news"],#tabs>button[data-view="oltre"],#tabs>button[data-view="risk"]{display:none}
  #tabs>.mobile-more-toggle{display:flex!important;order:6}
  #tabs>.mobile-more-menu{display:grid!important;position:absolute;right:max(7px,env(safe-area-inset-right));bottom:calc(64px + env(safe-area-inset-bottom));width:min(225px,calc(100vw - 18px));padding:7px;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 35px #0008}
  #tabs>.mobile-more-menu button{display:flex!important;flex-direction:row;justify-content:flex-start;font-size:13px;min-height:46px;padding:8px 12px;gap:10px;max-width:none}
@@ -1566,7 +1568,7 @@ function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato
  if(s==="points"){const cm=cardMercP(p);if(cm)out.push(cm)}
  return out}
 /* ---------- arbitri ---------- */
-const ICONE={gare:"M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",consigli:"M3 17l6-6 4 4 8-8 M15 7h6v6",ass:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",news:"M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2 M8 8h6 M8 12h6 M8 16h4",oltre:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M15.5 8.5l-2 5-5 2 2-5z",serie:"M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5",reg:"M3 7a2 2 0 0 1 2-2h13v4 M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2 M16 14.5h2",ver:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M8 12l3 3 5-6",bersaglio:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10Z M12 11a1 1 0 1 0 0 2a1 1 0 0 0 0-2Z",riga:"M4 19h16 M7 16V9 M12 16V5 M17 16v-5",moneta:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.7 5 1.3 5 4.1 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.6-1.2 M12 6.5V8 M12 16v1.5",coppa:"M8 4h8v5a4 4 0 0 1-8 0z M8 6H5v1a3 3 0 0 0 3 3 M16 6h3v1a3 3 0 0 1-3 3 M12 13v4 M9 20h6"};
+const ICONE={risk:"M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z M9 12l2 2 4-4",gare:"M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",consigli:"M3 17l6-6 4 4 8-8 M15 7h6v6",ass:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5",news:"M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z M18 8h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2 M8 8h6 M8 12h6 M8 16h4",oltre:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M15.5 8.5l-2 5-5 2 2-5z",serie:"M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5",reg:"M3 7a2 2 0 0 1 2-2h13v4 M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2 M16 14.5h2",ver:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M8 12l3 3 5-6",bersaglio:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10Z M12 11a1 1 0 1 0 0 2a1 1 0 0 0 0-2Z",riga:"M4 19h16 M7 16V9 M12 16V5 M17 16v-5",moneta:"M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.7 5 1.3 5 4.1 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.6-1.2 M12 6.5V8 M12 16v1.5",coppa:"M8 4h8v5a4 4 0 0 1-8 0z M8 6H5v1a3 3 0 0 0 3 3 M16 6h3v1a3 3 0 0 1-3 3 M12 13v4 M9 20h6"};
 const ico=k=>{const s=sv("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"none",stroke:"currentColor","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"});s.append(sv("path",{d:ICONE[k]}));return s};
 function vArb(a,h){const id=a+" @ "+h,A=D.arbitri?.[id],S=D.arbstat||{},Ia=D.info[a].st,Ih=D.info[h].st;
  if(!Ia||!Ih)return el("div","card",el("p","mut","Dati non disponibili."));
@@ -2046,14 +2048,94 @@ function vStatistiche(){if(MX.mode==="archive")return mxArchive();const g=mxGetG
  const t=tabsU([["teams","Squadre"],["players","Giocatori"],["h2h","Scontri diretti"]],MX.tab,v=>mxTab(MX.game,v));t.classList.add("mx-primary-tabs");
  return[head,mxGameStrip(MX.game),mxHero(MX.game),t,MX.tab==="players"?mxPlayerScreen(MX.game):MX.tab==="h2h"?el("div","mx-context-grid",axH2HCard(a,h),el("aside","mx-context-side",mxFormCompact(a,h),axHighlights(a,h))):mxTeamAnalysis(MX.game),btn("Apri analisi quote e valore →",()=>{subM="merc";avanti({m:MX.game})},"mx-market-btn")]}
 
-const VISTE={gare:["gare","Home",vLista],stat:["riga","Statistiche",vStatistiche],consigli:["consigli","Eventi",vEventi],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Portafoglio",vPortafoglio]};
+// ---- Gestione del rischio: come dividere una cifra tra più giocate ----
+let rkSel={},rkMan=[],rkB=10,rkRho=1,rkFid="nostra",rkMsg="",rkMemo={};
+const rkId=x=>x.gid+"|"+x.stat;
+function rkLista(){const m={};for(const x of vociMercato().filter(x=>x.ev>0&&x.ev<=.15&&x.p>=.4&&x.p<=.85))if(!m[x.gid]||x.p>m[x.gid].p)m[x.gid]=x;
+ return Object.values(m).sort((a,b)=>b.p-a.p).slice(0,12).map(x=>({id:rkId(x),t:x.t,sub:x.sub,p:x.p,q:x.q,gid:x.gid}))}
+function rkMotore(P,Q){const n=P.length,N=1<<n,pr=new Float64Array(N),pf=new Float64Array(N),W=new Float64Array(N),idx=Array.from({length:N},(_,i)=>i);
+ for(let m=0;m<N;m++){let v=1;for(let i=0;i<n;i++)v*=(m>>i&1)?P[i]:1-P[i];pr[m]=v}
+ const prof=S=>{let T=0;for(let i=0;i<n;i++)T+=S[i];W[0]=0;for(let m=1;m<N;m++){const b=m&-m;W[m]=W[m&(m-1)]+Q[31-Math.clz32(b)]*S[31-Math.clz32(b)]}for(let m=0;m<N;m++)pf[m]=W[m]-T;return T};
+ const met=S=>{const T=prof(S);let ev=0,v=0,pAll=0,pL=0;
+  for(let m=0;m<N;m++){ev+=pr[m]*pf[m];if(pf[m]<=-T+1e-9)pAll+=pr[m];if(pf[m]<-1e-9)pL+=pr[m]}
+  for(let m=0;m<N;m++)v+=pr[m]*(pf[m]-ev)**2;
+  const o=idx.slice().sort((a,b)=>pf[a]-pf[b]);let c=0,cv=0,q10=null;
+  for(const m of o){const take=Math.min(pr[m],Math.max(0,.2-c));cv+=take*pf[m];c+=pr[m];if(q10===null&&c>=.1)q10=pf[m]}
+  return{S:S.slice(),T,ev,roi:T?ev/T:0,sd:Math.sqrt(v),pAll,pL,q10:q10===null?pf[o[0]]:q10,cvar:cv/.2}};
+ const dist=S=>{prof(S);return{pf:Array.from(pf),pr:Array.from(pr)}};
+ return{met,dist}}
+function rkRound(S,B){const u=.5,f=S.map(x=>Math.floor(x/u+1e-9)*u);let r=Math.round((B-f.reduce((a,b)=>a+b,0))/u);
+ const o=S.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]);for(let k=0;k<o.length&&r>0;k++,r--)f[o[k][1]]+=u;return f}
+function rkOttimizza(mot,P,B,rho){const n=P.length,eq=P.map(()=>B/n),me=mot.met(eq),target=me.ev>0?rho*me.ev:me.ev,fl=Math.min(.1*B,.5*B/n);
+ if(n===1)return rkRound(eq,B);
+ let sd=2463534242;const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296};
+ const cost=S=>{const m=mot.met(S);return-m.cvar+1000*Math.max(0,target-m.ev)};
+ const starts=[eq.slice()];for(let i=0;i<n;i++){const s=P.map(()=>fl);s[i]=B-fl*(n-1);starts.push(s)}
+ let best=null,bc=Infinity;
+ for(const s0 of starts){let S=s0.slice(),c=cost(S);const it=Math.round(1400/Math.max(1,n/3));
+  for(let k=0;k<it;k++){const i=Math.floor(rnd()*n);let j=Math.floor(rnd()*n);if(j===i)j=(j+1)%n;const d=rnd()*Math.max(0,S[i]-fl)*(k<it/2?.9:.25);if(d<=0)continue;
+   S[i]-=d;S[j]+=d;const c2=cost(S);if(c2<c-1e-12){c=c2}else{S[i]+=d;S[j]-=d}}
+  if(c<bc){bc=c;best=S.slice()}}
+ let R=rkRound(best,B);
+ // se l'arrotondamento fa scendere il valore atteso sotto la soglia, tieni la divisione uguale arrotondata
+ const mr=mot.met(R);if(me.ev>0&&mr.ev<target-.02)R=rkRound(eq,B);return R}
+function rkIstogramma(a,b,T){const K=9,lo=-T,hi=Math.max(...a.pf,...b.pf,T*.5)+1e-9,w=(hi-lo)/K,bins=Array.from({length:K},()=>[0,0]);
+ const add=(d,k)=>d.pf.forEach((v,m)=>{bins[Math.min(K-1,Math.max(0,Math.floor((v-lo)/w)))][k]+=d.pr[m]});add(a,0);add(b,1);
+ const mx=Math.max(...bins.flat(),.01),c=el("div","rk-h");
+ bins.forEach((x,i)=>{const v0=lo+i*w,v1=v0+w,mid=(v0+v1)/2,r=el("div","rk-r",el("span","rk-l",(mid>=0?"+":"−")+it(Math.abs(mid),0)+" €"),el("div","rk-b",...[0,1].map(k=>{const s=el("i",k?"rk-p":"rk-e");s.style.width=(100*x[k]/mx)+"%";s.title=pct(x[k]);return s})),el("span","rk-v",pct(x[1])));c.append(r)});return c}
+function rkTab(nomi,righe){return el("div","rk-t",...righe.map((r,i)=>{const d=el("div","rk-row"+(i===0?" rk-hd":""),...r.map((c,j)=>el("span",j===0?"rk-k":"",String(c))));d.style.gridTemplateColumns="1.5fr "+"1fr ".repeat(r.length-1);return d}))}
+function vRischio(){const S0=saldoPf(),out=[el("h2","","Rischio"),el("p","mut","Come dividere una cifra tra più giocate per perdere il meno possibile senza rinunciare al ROI. Le probabilità sono le nostre stime: le giocate sono trattate come indipendenti.")];
+ // 1) esposizione attuale
+ const aperte=reg.filter(x=>x.esito===""&&+x.quota>1&&+x.p>0&&+x.p<1).slice(0,12);
+ if(aperte.length){const mot=rkMotore(aperte.map(x=>+x.p),aperte.map(x=>+x.quota)),m=mot.met(aperte.map(x=>stk(x))),perc=S0.pat>0?m.T/S0.pat:0;
+  out.push(el("div","card",el("h3","","Rischio delle giocate in corso"),el("p","mut",aperte.length+" giocate aperte, "+eur(m.T)+" in gioco"+(S0.pat>0?" ("+it(100*perc,1)+"% del patrimonio)":"")+". "+(perc>.05?"Sopra il 5% del patrimonio in una volta: è una quota alta.":"Regola prudente: restare sotto il 5% del patrimonio per giornata.")),
+   rkTab(0,[["","Valore atteso","Perdi tutto","Chiudi in perdita"],["Adesso",eurS(m.ev),pct(m.pAll),pct(m.pL)]]),
+   el("p","mut","Una volta su 10 si chiude peggio di "+eurS(m.q10)+"; nei casi peggiori (20%) la perdita media è "+eurS(m.cvar)+".")))}
+ // 2) scelta delle giocate
+ const lista=[...rkLista(),...rkMan],scelte=lista.filter(x=>rkSel[x.id]);
+ const sel=el("div","card",el("div","sez0",el("h3","","Scegli le giocate"),el("span","mut",scelte.length+" su max 8")),el("p","mut","Una per partita, tra quelle con valore positivo (le stesse della pagina Eventi). Puoi aggiungerne una a mano. Ogni giocata scelta riceve almeno il 10% della cifra: il calcolo ridistribuisce, non esclude."));
+ if(!lista.length)sel.append(el("p","mut","Per ora non ci sono eventi con quota reale: aggiungi a mano le giocate che vuoi confrontare."));
+ for(const x of lista){const on=!!rkSel[x.id],b=el("button","gb",el("span","",el("b","",x.t),el("div","mut",x.sub||("quota "+it(x.q,2)))),el("span",on?"ok":"mut",on?"✓ "+pct(x.p):pct(x.p)));b.setAttribute("aria-pressed",on);b.onclick=()=>{if(!on&&scelte.length>=8){rkMsg="Massimo 8 giocate.";draw();return}rkMsg="";rkSel[x.id]=!on;draw()};sel.append(b)}
+ const nm=campo("Nome (es. Over 220,5)","",()=>{},"Nome della giocata"),pp=campo("Probabilità % (es. 70)","",()=>{},"Probabilità in percentuale"),qq=campo("Quota (es. 1,45)","",()=>{},"Quota");
+ const msg=el("p","no");msg.textContent=rkMsg;
+ sel.append(el("details","",el("summary","","Aggiungi una giocata a mano"),nm,el("p"),el("div","duo",pp,qq),el("p"),btn("Aggiungi",()=>{const p=num(String(pp.value).replace(",","."))/100,q=num(String(qq.value).replace(",","."));
+  if(!(p>0&&p<1)||!(q>1)){rkMsg="Servono una probabilità tra 1 e 99 e una quota maggiore di 1.";draw();return}
+  if(scelte.length>=8){rkMsg="Massimo 8 giocate.";draw();return}
+  const id="m"+Date.now();rkMan.push({id,t:nm.value.trim()||"Giocata "+(rkMan.length+1),sub:"inserita a mano",p,q});rkSel[id]=true;rkMsg="";draw()},"p")),msg);
+ out.push(sel);
+ // 3) parametri e risultato
+ const bud=campoC("€",String(rkB).replace(".",","),v=>{if(num(v)>0)rkB=num(v)},"Cifra da dividere in euro");
+ out.push(el("div","card",el("h3","","Quanto vuoi investire"),el("div","duo",el("div","",el("label","","Cifra da dividere (€)"),bud),el("div","",el("label","","Probabilità usate"),seg([["nostra","Nostre"],["prud","Prudenti"]],rkFid,v=>{rkFid=v;draw()}))),
+  el("p","mut","«Prudenti»: media tra la nostra stima e quella che dice la quota. Utile quando temi di aver sopravvalutato un evento."),
+  el("label","","ROI che accetti di cedere per ridurre il rischio"),el("p","mut","Il calcolo ne cede solo se serve davvero: spesso spostare soldi sulle giocate più sicure riduce il rischio senza costare ROI."),seg([[1,"Nessuno"],[.9,"Fino al 10%"],[.8,"Fino al 20%"],[.7,"Fino al 30%"]],rkRho,v=>{rkRho=v;draw()})));
+ if(scelte.length<2){out.push(el("div","card",el("p","mut","Scegli almeno due giocate per confrontare come dividere la cifra.")));return out}
+ const P=scelte.map(x=>rkFid==="nostra"?x.p:(x.p+1/x.q)/2),Q=scelte.map(x=>x.q),B=rkB;
+ const key=JSON.stringify([P,Q,B,rkRho]);if(!rkMemo[key]){const mot=rkMotore(P,Q);rkMemo={[key]:{mot,S:rkOttimizza(mot,P,B,rkRho)}}}
+ const{mot,S:Sp}=rkMemo[key],Seq=rkRound(P.map(()=>B/P.length),B),me=mot.met(Seq),mp=mot.met(Sp);
+ const gid=new Map();let stessa=false;for(const x of scelte){if(x.gid){if(gid.has(x.gid))stessa=true;gid.set(x.gid,1)}}
+ const c=el("div","card",el("h3","","Come dividere "+eur(B,0)));
+ if(stessa)c.append(el("div","alert","Due giocate sono sulla stessa partita: non sono indipendenti (se una va male, spesso va male anche l'altra). Il rischio vero è più alto di quello calcolato."));
+ if(!(me.ev>0))c.append(el("div","alert","Con queste probabilità e quote il valore atteso non è positivo: dividere meglio la cifra riduce il rischio ma non crea un vantaggio."));
+ const stakes=el("div","rk-s");scelte.forEach((x,i)=>stakes.append(el("div","vsr",el("span","",el("b","",x.t),el("div","mut",pct(P[i])+" · quota "+it(x.q,2))),el("span","rk-x",el("small","mut","uguale "+eur(Seq[i],1)),el("b","ok",eur(Sp[i],1))))));
+ c.append(el("p","mut","Puntata consigliata per ogni giocata (a destra), confrontata con la divisione in parti uguali."),stakes);
+ const d=(a,b)=>{const x=a-b;return Math.abs(x)<.005?"":" ("+(x>0?"+":"−")+it(Math.abs(x),2)+")"};
+ c.append(rkTab(0,[["","Uguale","Consigliata"],
+  ["Valore atteso",eurS(me.ev),eurS(mp.ev)],["ROI atteso",segno(100*me.roi,1)+"%",segno(100*mp.roi,1)+"%"],
+  ["Perdi tutto",pct(me.pAll),pct(mp.pAll)],["Chiudi in perdita",pct(me.pL),pct(mp.pL)],
+  ["1 volta su 10 peggio di",eurS(me.q10),eurS(mp.q10)],["Perdita media nei casi peggiori",eurS(me.cvar),eurS(mp.cvar)],
+  ["Variabilità (σ)",eur(me.sd),eur(mp.sd)]]));
+ const dd=Math.round(100*(me.pAll-mp.pAll));const frase=mp.cvar>me.cvar+.01?"Nei casi peggiori perdi in media "+eur(mp.cvar-me.cvar)+" in meno rispetto alla divisione uguale"+(mp.roi<me.roi-.002?", cedendo "+it(100*(me.roi-mp.roi),1)+" punti di ROI.":"."):"La divisione in parti uguali è già vicina alla migliore per questa scelta.";
+ c.append(el("p","",frase),el("h3","","Come possono andare le cose"),el("p","mut","Probabilità di chiudere in ciascuna fascia di utile/perdita (grigio: parti uguali, verde: consigliata)."),rkIstogramma(mot.dist(Seq),mot.dist(Sp),mp.T));
+ c.append(el("p","mut","Le puntate sono arrotondate a 0,50 €. La stima dipende dalle nostre probabilità: se sono ottimistiche, il rischio reale è più alto. Non è una garanzia di guadagno."));out.push(c);return out}
+
+const VISTE={gare:["gare","Home",vLista],stat:["riga","Statistiche",vStatistiche],consigli:["consigli","Eventi",vEventi],news:["news","News",vNews],oltre:["oltre","Oltre",vOltre],ver:["ver","Verifica",vVerifica],reg:["reg","Portafoglio",vPortafoglio],risk:["risk","Rischio",vRischio]};
 let mobileMoreOpen=false;
 function disegnaNav(){const mk=k=>{const [ic,t]=VISTE[k],b=btn("",()=>{mobileMoreOpen=false;tab=k;cur=null;pila=[];if(k==="stat"){MX.mode="match";MX.tab="teams";MX.teamView="overview";MX.player=null;}draw();scrollTo(0,0)});const i=el("i","");i.append(ico(ic));const n=k==="reg"?reg.filter(x=>x.esito==="").length:0;b.append(i,t);if(n)b.append(el("span","nav-count"," ("+n+")"));b.setAttribute("aria-label",t+(n?" · "+n+" giocate in corso":""));b.setAttribute("aria-pressed",tab===k);b.setAttribute("data-view",k);return b};
  const more=btn("",()=>{mobileMoreOpen=!mobileMoreOpen;disegnaNav();if(mobileMoreOpen)$("tabs").querySelector(".mobile-more-menu")?.querySelector("button")?.focus();else $("tabs").querySelector(".mobile-more-toggle")?.focus()},"mobile-more-toggle");
  more.append(el("i","",sv("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"currentColor","aria-hidden":"true"},...[5,12,19].map(x=>sv("circle",{cx:x,cy:12,r:1.7})))),"Altro");
- more.setAttribute("data-view","more");more.setAttribute("aria-pressed",tab==="news"||tab==="oltre");more.setAttribute("aria-expanded",mobileMoreOpen);more.setAttribute("aria-label","Altre sezioni");
- const menu=mobileMoreOpen?el("div","mobile-more-menu",mk("news"),mk("oltre")):null;
- $("tabs").replaceChildren(el("span","nav-label","Sport NBA"),...["gare","stat","news"].map(mk),el("span","nav-label","Analisi e verifica"),...["consigli","oltre","ver","reg"].map(mk),more,...(menu?[menu]:[]))}
+ more.setAttribute("data-view","more");more.setAttribute("aria-pressed",tab==="news"||tab==="oltre"||tab==="risk");more.setAttribute("aria-expanded",mobileMoreOpen);more.setAttribute("aria-label","Altre sezioni");
+ const menu=mobileMoreOpen?el("div","mobile-more-menu",mk("news"),mk("oltre"),mk("risk")):null;
+ $("tabs").replaceChildren(el("span","nav-label","Sport NBA"),...["gare","stat","news"].map(mk),el("span","nav-label","Analisi e verifica"),...["consigli","risk","oltre","ver","reg"].map(mk),more,...(menu?[menu]:[]))}
 function draw(){disegnaNav();drawAccount();const y=scrollY;let v;
  if(cur&&cur.m!==undefined)v=vMatch(cur.m);else if(cur&&cur.p)v=vGiocatore(cur);else v=VISTE[tab][2]();
  $("view").setAttribute("data-view",cur?.m!==undefined?"match":cur?.p?"player":tab);
