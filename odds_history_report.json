@@ -3,58 +3,154 @@
   "date_basis": "Europe/Rome",
   "coverage": {
     "h2h": {
-      "families": 6,
-      "near_final": 1,
-      "with_pairs": 1
+      "families": 7,
+      "near_final": 2,
+      "with_pairs": 2
     },
     "totals": {
-      "families": 6,
-      "near_final": 1,
-      "with_pairs": 1
+      "families": 7,
+      "near_final": 2,
+      "with_pairs": 2
     },
     "alternate_totals": {
-      "families": 4,
+      "families": 5,
       "near_final": 0,
       "with_pairs": 0
     },
     "totals_h1": {
-      "families": 4,
+      "families": 5,
       "near_final": 0,
       "with_pairs": 0
     },
     "totals_h2": {
-      "families": 4,
+      "families": 5,
       "near_final": 0,
       "with_pairs": 0
     },
     "player_points": {
-      "families": 4,
+      "families": 5,
       "near_final": 0,
       "with_pairs": 0
     }
   },
   "results": [
     {
-      "kind": "time_to_start",
-      "bucket": "3-6h",
+      "kind": "italy_clock",
+      "bucket": "06-12",
       "market": "h2h",
       "events": 1,
-      "pairs": 44,
-      "eligible_pairs": 44,
+      "pairs": 48,
+      "eligible_pairs": 48,
       "matched_pct": 100.0,
-      "mean_event_price_clv_pct": -0.0729,
+      "mean_event_price_clv_pct": 0.5093,
+      "positive_event_pct": 100,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "06-12",
+      "market": "totals",
+      "events": 1,
+      "pairs": 14,
+      "eligible_pairs": 36,
+      "matched_pct": 38.89,
+      "mean_event_price_clv_pct": -0.9706,
+      "positive_event_pct": 0,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "12-18",
+      "market": "h2h",
+      "events": 1,
+      "pairs": 50,
+      "eligible_pairs": 50,
+      "matched_pct": 100.0,
+      "mean_event_price_clv_pct": 0.6802,
+      "positive_event_pct": 100,
+      "status": "exploratory"
+    },
+    {
+      "kind": "italy_clock",
+      "bucket": "12-18",
+      "market": "totals",
+      "events": 1,
+      "pairs": 22,
+      "eligible_pairs": 54,
+      "matched_pct": 40.74,
+      "mean_event_price_clv_pct": -0.6101,
+      "positive_event_pct": 0,
+      "status": "exploratory"
+    },
+    {
+      "kind": "time_to_start",
+      "bucket": "12-24h",
+      "market": "h2h",
+      "events": 1,
+      "pairs": 48,
+      "eligible_pairs": 48,
+      "matched_pct": 100.0,
+      "mean_event_price_clv_pct": 0.5093,
+      "positive_event_pct": 100,
+      "status": "exploratory"
+    },
+    {
+      "kind": "time_to_start",
+      "bucket": "12-24h",
+      "market": "totals",
+      "events": 1,
+      "pairs": 14,
+      "eligible_pairs": 36,
+      "matched_pct": 38.89,
+      "mean_event_price_clv_pct": -0.9706,
       "positive_event_pct": 0,
       "status": "exploratory"
     },
     {
       "kind": "time_to_start",
       "bucket": "3-6h",
+      "market": "h2h",
+      "events": 2,
+      "pairs": 94,
+      "eligible_pairs": 94,
+      "matched_pct": 100.0,
+      "mean_event_price_clv_pct": 0.2438,
+      "positive_event_pct": 50.0,
+      "status": "exploratory"
+    },
+    {
+      "kind": "time_to_start",
+      "bucket": "3-6h",
+      "market": "totals",
+      "events": 2,
+      "pairs": 36,
+      "eligible_pairs": 72,
+      "matched_pct": 50.0,
+      "mean_event_price_clv_pct": -0.0334,
+      "positive_event_pct": 0,
+      "status": "exploratory"
+    },
+    {
+      "kind": "time_to_start",
+      "bucket": "6-12h",
+      "market": "h2h",
+      "events": 1,
+      "pairs": 50,
+      "eligible_pairs": 50,
+      "matched_pct": 100.0,
+      "mean_event_price_clv_pct": 0.6802,
+      "positive_event_pct": 100,
+      "status": "exploratory"
+    },
+    {
+      "kind": "time_to_start",
+      "bucket": "6-12h",
       "market": "totals",
       "events": 1,
-      "pairs": 10,
-      "eligible_pairs": 36,
-      "matched_pct": 27.78,
-      "mean_event_price_clv_pct": -0.0119,
+      "pairs": 22,
+      "eligible_pairs": 54,
+      "matched_pct": 40.74,
+      "mean_event_price_clv_pct": -0.6101,
       "positive_event_pct": 0,
       "status": "exploratory"
     }
