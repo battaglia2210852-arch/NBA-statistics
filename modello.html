@@ -2052,16 +2052,16 @@ function vStatistiche(){if(MX.mode==="archive")return mxArchive();const g=mxGetG
 let rkSel={},rkMan=[],rkB=10,rkRho=1,rkFid="nostra",rkMsg="",rkMemo={};
 const rkId=x=>x.gid+"|"+x.stat;
 function rkLista(){const m={};for(const x of vociMercato().filter(x=>x.ev>0&&x.ev<=.15&&x.p>=.4&&x.p<=.85))if(!m[x.gid]||x.p>m[x.gid].p)m[x.gid]=x;
- return Object.values(m).sort((a,b)=>b.p-a.p).slice(0,12).map(x=>({id:rkId(x),t:x.t,sub:x.sub,p:x.p,q:x.q,gid:x.gid}))}
+ return Object.values(m).sort((a,b)=>b.p-a.p).slice(0,12).map(x=>({id:rkId(x),t:x.t,sub:x.sub,p:x.p,q:x.q,gid:x.gid,stat:x.stat}))}
 function rkMotore(P,Q){const n=P.length,N=1<<n,pr=new Float64Array(N),pf=new Float64Array(N),W=new Float64Array(N),idx=Array.from({length:N},(_,i)=>i);
  for(let m=0;m<N;m++){let v=1;for(let i=0;i<n;i++)v*=(m>>i&1)?P[i]:1-P[i];pr[m]=v}
  const prof=S=>{let T=0;for(let i=0;i<n;i++)T+=S[i];W[0]=0;for(let m=1;m<N;m++){const b=m&-m;W[m]=W[m&(m-1)]+Q[31-Math.clz32(b)]*S[31-Math.clz32(b)]}for(let m=0;m<N;m++)pf[m]=W[m]-T;return T};
- const met=S=>{const T=prof(S);let ev=0,v=0,pAll=0,pL=0;
-  for(let m=0;m<N;m++){ev+=pr[m]*pf[m];if(pf[m]<=-T+1e-9)pAll+=pr[m];if(pf[m]<-1e-9)pL+=pr[m]}
+ const met=(S,tg)=>{const T=prof(S);let ev=0,v=0,pAll=0,pL=0,pT=0;
+  for(let m=0;m<N;m++){ev+=pr[m]*pf[m];if(pf[m]<=-T+1e-9)pAll+=pr[m];if(pf[m]<-1e-9)pL+=pr[m];if(tg!==undefined&&pf[m]>=tg-1e-9)pT+=pr[m]}
   for(let m=0;m<N;m++)v+=pr[m]*(pf[m]-ev)**2;
   const o=idx.slice().sort((a,b)=>pf[a]-pf[b]);let c=0,cv=0,q10=null;
   for(const m of o){const take=Math.min(pr[m],Math.max(0,.2-c));cv+=take*pf[m];c+=pr[m];if(q10===null&&c>=.1)q10=pf[m]}
-  return{S:S.slice(),T,ev,roi:T?ev/T:0,sd:Math.sqrt(v),pAll,pL,q10:q10===null?pf[o[0]]:q10,cvar:cv/.2}};
+  return{S:S.slice(),T,ev,roi:T?ev/T:0,sd:Math.sqrt(v),pAll,pL,pT,q10:q10===null?pf[o[0]]:q10,cvar:cv/.2}};
  const dist=S=>{prof(S);return{pf:Array.from(pf),pr:Array.from(pr)}};
  return{met,dist}}
 function rkRound(S,B){const u=.5,f=S.map(x=>Math.floor(x/u+1e-9)*u);let r=Math.round((B-f.reduce((a,b)=>a+b,0))/u);
@@ -2084,13 +2084,69 @@ function rkIstogramma(a,b,T){const K=9,lo=-T,hi=Math.max(...a.pf,...b.pf,T*.5)+1
  const mx=Math.max(...bins.flat(),.01),c=el("div","rk-h");
  bins.forEach((x,i)=>{const v0=lo+i*w,v1=v0+w,mid=(v0+v1)/2,r=el("div","rk-r",el("span","rk-l",(mid>=0?"+":"−")+it(Math.abs(mid),0)+" €"),el("div","rk-b",...[0,1].map(k=>{const s=el("i",k?"rk-p":"rk-e");s.style.width=(100*x[k]/mx)+"%";s.title=pct(x[k]);return s})),el("span","rk-v",pct(x[1])));c.append(r)});return c}
 function rkTab(nomi,righe){return el("div","rk-t",...righe.map((r,i)=>{const d=el("div","rk-row"+(i===0?" rk-hd":""),...r.map((c,j)=>el("span",j===0?"rk-k":"",String(c))));d.style.gridTemplateColumns="1.5fr "+"1fr ".repeat(r.length-1);return d}))}
-function vRischio(){const S0=saldoPf(),out=[el("h2","","Rischio"),el("p","mut","Come dividere una cifra tra più giocate per perdere il meno possibile senza rinunciare al ROI. Le probabilità sono le nostre stime: le giocate sono trattate come indipendenti.")];
- // 1) esposizione attuale
- const aperte=reg.filter(x=>x.esito===""&&+x.quota>1&&+x.p>0&&+x.p<1).slice(0,12);
- if(aperte.length){const mot=rkMotore(aperte.map(x=>+x.p),aperte.map(x=>+x.quota)),m=mot.met(aperte.map(x=>stk(x))),perc=S0.pat>0?m.T/S0.pat:0;
-  out.push(el("div","card",el("h3","","Rischio delle giocate in corso"),el("p","mut",aperte.length+" giocate aperte, "+eur(m.T)+" in gioco"+(S0.pat>0?" ("+it(100*perc,1)+"% del patrimonio)":"")+". "+(perc>.05?"Sopra il 5% del patrimonio in una volta: è una quota alta.":"Regola prudente: restare sotto il 5% del patrimonio per giornata.")),
-   rkTab(0,[["","Valore atteso","Perdi tutto","Chiudi in perdita"],["Adesso",eurS(m.ev),pct(m.pAll),pct(m.pL)]]),
-   el("p","mut","Una volta su 10 si chiude peggio di "+eurS(m.q10)+"; nei casi peggiori (20%) la perdita media è "+eurS(m.cvar)+".")))}
+function rkEsposizione(S0){const aperte=reg.filter(x=>x.esito===""&&+x.quota>1&&+x.p>0&&+x.p<1).slice(0,12);if(!aperte.length)return null;
+ const mot=rkMotore(aperte.map(x=>+x.p),aperte.map(x=>+x.quota)),m=mot.met(aperte.map(x=>stk(x))),perc=S0.pat>0?m.T/S0.pat:0;
+ return el("div","card",el("h3","","Rischio delle giocate in corso"),el("p","mut",aperte.length+" giocate aperte, "+eur(m.T)+" in gioco"+(S0.pat>0?" ("+it(100*perc,1)+"% del patrimonio)":"")+". "+(perc>.05?"Sopra il 5% del patrimonio in una volta: è una quota alta.":"Regola prudente: restare sotto il 5% del patrimonio per giornata.")),
+  rkTab(0,[["","Valore atteso","Perdi tutto","Chiudi in perdita"],["Adesso",eurS(m.ev),pct(m.pAll),pct(m.pL)]]),
+  el("p","mut","Una volta su 10 si chiude peggio di "+eurS(m.q10)+"; nei casi peggiori (20%) la perdita media è "+eurS(m.cvar)+"."))}
+// ---- Piano della giornata: giocate già fatte + come investire il resto ----
+let rkTot=load("rkTot",15),rkK=3,rkPri=.6,rkTgt=40,rkPianoMemo={};
+const rkPe=(p,q)=>rkFid==="nostra"?p:(p+1/q)/2;
+function rkCombos(n,k){const out=[],c=[];(function r(s){if(c.length===k){out.push(c.slice());return}for(let i=s;i<n;i++){c.push(i);r(i+1);c.pop()}})(0);return out}
+const rkCosto=(m,B,w)=>-(m.cvar/B)-w*m.pT+1000*Math.max(0,-m.ev);
+function rkOtt2(mot,F,k,R,tg,B,w){const fl=Math.min(.1*R,.5*R/k),cost=x=>rkCosto(mot.met(F.concat(x),tg),B,w);
+ if(k===1)return[R];
+ let sd=88172645;const rnd=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296};
+ const starts=[Array(k).fill(R/k)];for(let i=0;i<k;i++){const s=Array(k).fill(fl);s[i]=R-fl*(k-1);starts.push(s)}
+ let best=null,bc=Infinity;
+ for(const s0 of starts){let S=s0.slice(),c=cost(S);const it=500;
+  for(let q=0;q<it;q++){const i=Math.floor(rnd()*k);let j=Math.floor(rnd()*k);if(j===i)j=(j+1)%k;const d=rnd()*Math.max(0,S[i]-fl)*(q<it/2?.9:.25);if(d<=0)continue;S[i]-=d;S[j]+=d;const c2=cost(S);if(c2<c-1e-12)c=c2;else{S[i]+=d;S[j]-=d}}
+  if(c<bc){bc=c;best=S.slice()}}
+ const R2=rkRound(best,R),eq=rkRound(Array(k).fill(R/k),R);return cost(R2)<=cost(eq)?R2:eq}
+function rkCalcola(anc,pool,k,R,B,tg,w){const Fa=anc.map(x=>stk(x)),Pa=anc.map(x=>rkPe(+x.p,+x.quota)),Qa=anc.map(x=>+x.quota),L=[];
+ for(const cb of rkCombos(pool.length,k)){const sel=cb.map(i=>pool[i]),mot=rkMotore([...Pa,...sel.map(x=>rkPe(x.p,x.q))],[...Qa,...sel.map(x=>x.q)]),eqS=rkRound(Array(k).fill(R/k),R);
+  L.push({sel,mot,eqS,c:rkCosto(mot.met(Fa.concat(eqS),tg),B,w)})}
+ L.sort((a,b)=>a.c-b.c);
+ return L.slice(0,5).map(b=>{const S=rkOtt2(b.mot,Fa,k,R,tg,B,w),all=Fa.concat(S),eq=Fa.concat(b.eqS);return{sel:b.sel,S,m:b.mot.met(all,tg),me:b.mot.met(eq,tg),dist:b.mot.dist(all),n:all.length}})
+  .map(x=>({...x,c:rkCosto(x.m,B,w)})).sort((a,b)=>a.c-b.c).slice(0,3)}
+function rkScenari(d,n){const g=Array.from({length:n+1},()=>[0,0]);d.pf.forEach((v,m)=>{let w=0;for(let i=0;i<n;i++)w+=m>>i&1;const L=n-w;g[L][0]+=d.pr[m];g[L][1]+=d.pr[m]*v});
+ return g.map(([p,s],L)=>({L,p,v:p?s/p:0})).filter(x=>x.p>.004)}
+function rkCardPiano(pl,i,anc,B,R,tg){const m=pl.m,me=pl.me,c=el("div","card",el("h3","",i?"Alternativa "+i:"Piano consigliato"));
+ const lista=el("div","rk-s");
+ anc.forEach(x=>lista.append(el("div","vsr",el("span","",el("b","",x.giocatore),el("div","mut",x.stat+" · "+pct(+x.p)+" · quota "+it(+x.quota,2))),el("span","rk-x",el("small","mut","già giocata"),el("b","",eur(stk(x),1))))));
+ pl.sel.forEach((x,j)=>lista.append(el("div","vsr",el("span","",el("b","",x.t),el("div","mut",x.sub+" · "+pct(rkPe(x.p,x.q))+" · quota "+it(x.q,2))),el("span","rk-x",el("small","mut","da giocare"),el("b","ok",eur(pl.S[j],1))))));
+ c.append(lista,rkTab(0,[["","Uguale","Consigliato"],["Valore atteso",eurS(me.ev),eurS(m.ev)],["ROI atteso",segno(100*me.roi,1)+"%",segno(100*m.roi,1)+"%"],
+  ["Raggiungi +"+it(rkTgt,0)+"%",pct(me.pT),pct(m.pT)],["Chiudi in perdita",pct(me.pL),pct(m.pL)],["Perdi tutto",pct(me.pAll),pct(m.pAll)],
+  ["1 volta su 10 peggio di",eurS(me.q10),eurS(m.q10)],["Perdita media casi peggiori",eurS(me.cvar),eurS(m.cvar)]]));
+ const sc=rkScenari(pl.dist,pl.n);
+ c.append(el("h3","","Se ne sbagli qualcuna"),el("div","rk-t",...sc.map(x=>{const r=el("div","rk-row",el("span","rk-k",x.L===0?"Tutte vinte":x.L===1?"Ne sbagli 1":"Ne sbagli "+x.L),el("span","",pct(x.p)),el("span",x.v>=0?"ok":"no",eurS(x.v)+" ("+segno(100*x.v/B,0)+"%)"));r.style.gridTemplateColumns="1.2fr 1fr 1.4fr";return r})));
+ return c}
+function rkPianoView(){const out=[],S0=saldoPf();
+ const anc=reg.filter(x=>x.esito===""&&+x.quota>1&&+x.p>0&&+x.p<1).slice(0,6),sAnc=anc.reduce((t,x)=>t+stk(x),0);
+ const gia=new Set(anc.map(x=>x.giocatore)),pool=rkLista().filter(x=>!gia.has(x.gid)&&!giaReg({giocatore:x.gid,stat:x.stat})).slice(0,9);
+ const bud=campoC("€",String(rkTot).replace(".",","),v=>{if(num(v)>0){rkTot=num(v);save("rkTot",rkTot)}},"Budget totale della giornata"),tgt=campoC("%",String(rkTgt).replace(".",","),v=>{if(num(v)>=0&&num(v)<=300)rkTgt=num(v)},"Margine da raggiungere in percentuale");
+ out.push(el("div","card",el("h3","","Piano della giornata"),el("p","mut","Le giocate che registri dagli Eventi compaiono qui da sole. Indica quanto vuoi investire in tutto oggi: il resto viene diviso tra nuove giocate in modo da contenere la perdita."),
+  el("div","duo",el("div","",el("label","","Budget totale di oggi (€)"),bud),el("div","",el("label","","Margine obiettivo (%)"),tgt)),
+  el("label","","Quante nuove giocate"),seg([[1,"1"],[2,"2"],[3,"3"],[4,"4"]],rkK,v=>{rkK=v;draw()}),el("p"),
+  el("label","","Cosa conta di più"),seg([[.15,"Meno perdita"],[.6,"Equilibrio"],[1.5,"Più margine"]],rkPri,v=>{rkPri=v;draw()}),el("p"),
+  el("label","","Probabilità usate"),seg([["nostra","Nostre"],["prud","Prudenti"]],rkFid,v=>{rkFid=v;draw()})));
+ const R=Math.floor((rkTot-sAnc)*2)/2,k=Math.min(rkK,8-anc.length,pool.length);
+ out.push(el("p","mut",anc.length?"Già giocate: "+anc.length+" per "+eur(sAnc,1)+". Restano "+eur(Math.max(0,rkTot-sAnc),1)+" da investire.":"Nessuna giocata in corso: il piano parte da zero."));
+ if(R<1){out.push(el("div","alert","Il budget è già tutto investito: alza il budget totale per avere un piano per le nuove giocate."));return out}
+ if(k<1){out.push(el("div","alert",pool.length?"Ci sono già troppe giocate aperte per aggiungerne altre.":"Per ora non ci sono eventi con quota reale e valore positivo da aggiungere: arrivano poche ore prima delle partite."));return out}
+ if(k<rkK)out.push(el("p","mut","Gli eventi disponibili sono "+pool.length+": il piano usa "+k+" nuove giocate."));
+ const B=sAnc+R,tg=rkTgt/100*B,key=JSON.stringify([anc.map(x=>[x.p,x.quota,x.stake]),pool.map(x=>[x.id,x.p,x.q]),k,R,rkTgt,rkPri,rkFid]);
+ if(!rkPianoMemo[key])rkPianoMemo={[key]:rkCalcola(anc,pool,k,R,B,tg,rkPri)};
+ const piani=rkPianoMemo[key];
+ if(!piani[0]||!(piani[0].me.ev>0))out.push(el("div","alert","Con queste quote il valore atteso non è positivo: il piano riduce il rischio ma non crea un vantaggio."));
+ piani.slice(0,1).forEach(p=>out.push(rkCardPiano(p,0,anc,B,R,tg)));
+ if(piani.length>1)out.push(el("details","card",el("summary","","Altre due combinazioni"),...piani.slice(1).map((p,i)=>rkCardPiano(p,i+1,anc,B,R,tg))));
+ out.push(el("p","mut","Nel caso peggiore perdi tutti i "+eur(B,0)+(S0.pat>0?" ("+it(100*B/S0.pat,0)+"% del patrimonio)":"")+". Nessun piano elimina il rischio: ne contiene la parte più pesante. Non è una garanzia di guadagno."));
+ return out}
+function vRischio(){const S0=saldoPf(),out=[el("h2","","Rischio"),el("p","mut","Come dividere i soldi tra più giocate per contenere la perdita senza rinunciare al margine. Le probabilità sono le nostre stime e le giocate sono trattate come indipendenti.")],e=rkEsposizione(S0);
+ if(e)out.push(e);out.push(...rkPianoView());
+ const d=el("details","card",el("summary","","Confronta giocate a mano"));d.append(...rkManuale());out.push(d);return out}
+function rkManuale(){const out=[];
  // 2) scelta delle giocate
  const lista=[...rkLista(),...rkMan],scelte=lista.filter(x=>rkSel[x.id]);
  const sel=el("div","card",el("div","sez0",el("h3","","Scegli le giocate"),el("span","mut",scelte.length+" su max 8")),el("p","mut","Una per partita, tra quelle con valore positivo (le stesse della pagina Eventi). Puoi aggiungerne una a mano. Ogni giocata scelta riceve almeno il 10% della cifra: il calcolo ridistribuisce, non esclude."));
