@@ -1,0 +1,65 @@
+name: Tactical lab A-F research backtest
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['tactical_lab/**','.github/workflows/tactical-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy scikit-learn pyarrow
+      - run: python -m unittest tactical_lab.test_study -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: key-player-impact
+          path: prior_impact
+          run-id: 51928261605
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-tactical-db
+          path: prior_tactical
+          run-id: 51933598232
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-tactical-followup
+          path: prior_followup
+          run-id: 51934029498
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: teammate-execution-impact
+          path: prior_execution
+          run-id: 51936057019
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: nba-final-validation
+          path: prior
+          run-id: 51784428775
+          github-token: ${{ github.token }}
+      - run: |
+          mkdir -p dati
+          for season in 2023 2024 2025 2026 2027; do
+            curl --fail --location --retry 3 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_${season}.csv" -o "dati/player_box_${season}.csv"
+            curl --fail --location --retry 3 "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_${season}.csv" -o "dati/schedule_${season}.csv"
+          done
+      - run: python -m tactical_lab.study
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tactical-lab-af
+          path: tactical_lab/results/
+          if-no-files-found: warn
+          retention-days: 30
