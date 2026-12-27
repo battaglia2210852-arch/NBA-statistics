@@ -2954,7 +2954,8 @@ const tags={target:'Miglior compromesso esplorato per l’obiettivo',outside:'So
 
 // ---- Simulazione aperta: resta salvata e confronta il consigliato con quanto trovato davvero ----
 let open=riskSetting('go-open',null),frozen=riskSetting('go-frozen',null);
-function freeze(){frozen={giorno:D.giorno,ts:Date.now(),sel:selected,nOpen:state.c.open.length,c:state.c,r:state.r};save('go-frozen',frozen)}
+const goSig=()=>JSON.stringify([context.open.map(x=>[stk(x),+x.quota,+x.p]),round(context.rem),round(context.realized||0),context.budget,context.slots]);
+function freeze(){frozen={sig:goSig(),giorno:D.giorno,ts:Date.now(),sel:selected,nOpen:state.c.open.length,c:state.c,r:state.r};save('go-frozen',frozen)}
 function persistOpen(){save('go-open',open)}
 function autoOpen(){if(open)return;const r=state.r,s=r.target||r.candidate;if(s&&s.A.length)fillOpen(s,r.target?tags.target:tags.candidate)}
 function fillOpen(s,label){open={ts:Date.now(),giorno:D.giorno,scen:label,budget:context.budget,slots:s.A.map(b=>({s:b.s,q:b.q,p:b.p,t:'',fq:'',fp:'',fs:'',reg:false}))};persistOpen();renderOpen()}
@@ -3077,7 +3078,8 @@ renderOpen();
 {const started=(frozen&&frozen.nOpen>0)||(open&&open.slots.some(x=>x.reg)),finita=started&&context.open.length===0;
  if(frozen&&(frozen.giorno!==D.giorno||finita)){frozen=null;save('go-frozen',null)}
  if(open&&(open.giorno!==D.giorno||finita)){open=null;persistOpen();renderOpen()}
- if(frozen){state={c:frozen.c,r:frozen.r};selected=frozen.sel||'target';const d=new Date(frozen.ts);$('tested').textContent=state.r.tested.toLocaleString('it-IT')+' scenari · quote 0,01 · importi 0,05 €';renderProfiles();$('dirty').textContent='Piano fissato il '+d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' alle '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+': resta uguale finché non premi di nuovo Calcola o finiscono le giocate.';showResult()}}
+ if(frozen&&frozen.sig!==goSig()){selected=frozen.sel||'target';$('result').textContent='Hai cambiato le giocate registrate: aggiorno il piano…';setTimeout(()=>{if(root.isConnected)schedule()},0)}
+ else if(frozen){state={c:frozen.c,r:frozen.r};selected=frozen.sel||'target';const d=new Date(frozen.ts);$('tested').textContent=state.r.tested.toLocaleString('it-IT')+' scenari · quote 0,01 · importi 0,05 €';renderProfiles();$('dirty').textContent='Piano fissato il '+d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' alle '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+': resta uguale finché non premi di nuovo Calcola o finiscono le giocate.';showResult()}}
 // The objective comparison is shown only when calculated and labelled.
 
  return root;
