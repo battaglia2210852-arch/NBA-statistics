@@ -282,6 +282,24 @@ def quota_tempo1():
 
 D["zone"] = zone_squadre()
 D["h1"] = quota_tempo1()
+# First-half scoring has its own chronological history, supplemented on every
+# refresh by verified final ESPN line scores (including games missing from PBP).
+try:
+    from first_half import forecast
+    try:
+        rows_h1 = json.load(open("zone.json",encoding="utf-8"))["righe"]
+    except Exception:
+        rows_h1 = []
+    D["h1model"] = forecast(rows_h1, freshness.get("period_games", []), giorno,
+                           D["games"], freshness.get("checked", False),
+                           freshness.get("final_game_ids", []))
+    print("First half:", {k:v for k,v in D["h1model"].items() if k != "games"})
+except Exception as exc:
+    D["h1model"] = {"fresh":False,"games":{}}
+    print("First half unavailable:", exc)
+# Keep raw scores out of the web payload; the model carries its provenance.
+D["freshness"].pop("period_games",None)
+D["freshness"].pop("final_game_ids",None)
 
 
 def forma_squadre():
@@ -400,3 +418,4 @@ try:
         valore.avvisa(verifica.esegui_istantanea("docs/index.html"), D)
 except Exception as e:
     print("avvisi quote non inviati:", e)
+
