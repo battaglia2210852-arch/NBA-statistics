@@ -5,12 +5,20 @@
     "published_date": "2026-10-16",
     "observed_date": "2026-12-27",
     "source_url": "https://www.nba.com/watch/video/coaches-corner-powered-by-aws-jj-redick",
-    "evidence_level": "official_episode_description_only",
+    "evidence_level": "official_episode_description_and_auto_caption_review",
     "video_reviewed": false,
     "player_named": "Luka Dončić",
     "mechanism": "early_offense",
     "research_hypothesis": "Transition initiation, early advantage and shot quality; test early-possession output by creator.",
-    "eligible_for_training": false
+    "eligible_for_training": false,
+    "transcript_reviewed": true,
+    "transcript_source_url": "https://www.youtube.com/watch?v=XLzK9kE2JNk",
+    "transcript_quality": "auto_generated_unverified_speaker_labels",
+    "additional_mechanisms": [
+      "defensive_rebound_to_transition",
+      "low_man_rotation",
+      "rim_pressure_and_corner_spacing"
+    ]
   },
   {
     "team": "DET",
