@@ -45,4 +45,6 @@ jobs:
               print('PHI corrected:',d['info'].get('PHI'))
           PY
       - name: Snapshot smoke test
-        run: node snapshot.js docs/index.html > /tmp/snapshot.json
+        run: |
+          node snapshot.js docs/index.html > /tmp/snapshot.json
+          python3 -c 'import json; d=json.load(open("/tmp/snapshot.json")); print("Snapshot games",len(d["games"]),"players",len(d["players"])); print("PHI @ LAC",next((g for g in d["games"] if g["a"]=="PHI" and g["h"]=="LAC"),None))'
