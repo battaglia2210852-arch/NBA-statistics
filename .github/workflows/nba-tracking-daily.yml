@@ -1,0 +1,36 @@
+name: NBA daily tracking archive
+on:
+  schedule:
+    - cron: '35 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nba-tracking-daily.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nba-tracking-daily
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      # Run the reviewed collector from the immutable research commit.
+      # Do not check out or modify production files and do not write to Git.
+      - uses: actions/checkout@v4
+        with:
+          ref: '16e036424996b8a0269f315f37da8e0beff15bbc'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas pyarrow
+      - run: python -m tracking_research.snapshot --out tracking_research/snapshot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nba-tracking-daily-${{ github.run_id }}-${{ github.run_attempt }}
+          path: tracking_research/snapshot/
+          if-no-files-found: error
+          retention-days: 90
