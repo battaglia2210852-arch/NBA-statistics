@@ -1,0 +1,59 @@
+name: NBA shot quality retrospective validation
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['tracking_research/study.py','tracking_research/test_study.py','.github/workflows/tracking-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy scikit-learn pyarrow
+      - run: python -m unittest tracking_research.test_study -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: tactical-lab-af
+          path: prior_lab
+          run-id: 51940557289
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-tactical-db
+          path: prior_tactical
+          run-id: 51933598232
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: league-execution
+          path: prior_league
+          run-id: 52092842094
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: offensive-quality
+          path: prior_quality
+          run-id: 52095279956
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: nba-final-validation
+          path: prior
+          run-id: 51784428775
+          github-token: ${{ github.token }}
+      - run: python -m tracking_research.study
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tracking-research
+          path: tracking_research/results/
+          if-no-files-found: warn
+          retention-days: 90
