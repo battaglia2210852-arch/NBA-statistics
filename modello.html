@@ -2953,7 +2953,8 @@ function manualEval(c){const A=manual.filter(x=>x.s>0).map(x=>({s:x.s,q:x.q,p:x.
 const tags={target:'Miglior compromesso esplorato per l’obiettivo',outside:'Solo confronto · fuori vincoli',base:'Fermarsi',candidate:'Alternativa con margine ridotto',mixed:'Combinazione di quote diverse',full:'Esempio con tutto il residuo',manual:'La tua prova manuale'};
 
 // ---- Simulazione aperta: resta salvata e confronta il consigliato con quanto trovato davvero ----
-let open=riskSetting('go-open',null);
+let open=riskSetting('go-open',null),frozen=riskSetting('go-frozen',null);
+function freeze(){frozen={giorno:D.giorno,ts:Date.now(),sel:selected,nOpen:state.c.open.length,c:state.c,r:state.r};save('go-frozen',frozen)}
 function persistOpen(){save('go-open',open)}
 function autoOpen(){if(open)return;const r=state.r,s=r.target||r.candidate;if(s&&s.A.length)fillOpen(s,r.target?tags.target:tags.candidate)}
 function fillOpen(s,label){open={ts:Date.now(),giorno:D.giorno,scen:label,budget:context.budget,slots:s.A.map(b=>({s:b.s,q:b.q,p:b.p,t:'',fq:'',fp:'',fs:'',reg:false}))};persistOpen();renderOpen()}
@@ -3008,7 +3009,7 @@ function renderOpen(){
 function riskColor(n){return n>EPS?'green':n<-EPS?'red':''}
 function metric(label,value,cls='',sub=''){return '<div class="metric"><span>'+label+'</span><b class="'+cls+'">'+value+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'}
 function showResult(){
- if(!state)return;const {c,r}=state,s=r[selected];save('go-calc',{on:1,sel:selected});
+ if(!state)return;const {c,r}=state,s=r[selected];if(frozen&&frozen.r===state.r&&frozen.sel!==selected){frozen.sel=selected;save('go-frozen',frozen)}
  renderTargetSummary();
  $$('[data-tab]').forEach(x=>{x.hidden=x.dataset.tab==='outside'&&!r.outside;x.disabled=['target','manual'].includes(x.dataset.tab)?false:!r[x.dataset.tab];x.setAttribute('aria-selected',x.dataset.tab===selected)});
  $('manualBox').hidden=selected!=='manual';
@@ -3045,7 +3046,7 @@ function update(){
  try{syncProfiles();const c=params(),key=JSON.stringify([c,profiles.map(x=>[x.q,x.p,x.on])]);let r;if(goMemo&&goMemo.key===key)r=goMemo.r;else{r=search(c);goMemo={key,r}}
  try{manual=manualRead();r.manual=manualEval(c)}catch(e){if(selected==='manual')throw e;r.manual=null}
  state={c,r};for(const k of ['minProb','goal','lossChance','maxStake','maxLoss','maxShare','lossBand'])save('go-'+k,Number($(k).value));for(const k of ['countMode','budgetMode','oneCap','severeChance'])save('go-'+k,$(k).value);save('go-probability-weighted',$('descending').checked);save('go-balanced',$('balanced').checked);
- $('tested').textContent=r.tested.toLocaleString('it-IT')+' scenari · quote 0,01 · importi 0,05 €';renderProfiles();error('');$('dirty').textContent='Simulazione aggiornata';if(selected==='target'&&!r.target&&r.candidate)selected='candidate';else if(!r[selected]&&!['target','manual'].includes(selected))selected='target';showResult();autoOpen()
+ $('tested').textContent=r.tested.toLocaleString('it-IT')+' scenari · quote 0,01 · importi 0,05 €';renderProfiles();error('');$('dirty').textContent='Simulazione aggiornata';if(selected==='target'&&!r.target&&r.candidate)selected='candidate';else if(!r[selected]&&!['target','manual'].includes(selected))selected='target';showResult();autoOpen();freeze()
  }catch(e){error(e.message);$('dirty').textContent='Simulazione sospesa: controlla dati e vincoli.'}
 }
 function schedule(){if($('run').disabled)return;$('run').disabled=true;$('dirty').textContent='Calcolo delle combinazioni…';setTimeout(()=>{if(!root.isConnected)return;try{update()}finally{$('run').disabled=false}},20)}
@@ -3073,7 +3074,10 @@ $('result').textContent='Premi Calcola ripartizione: quote, probabilità richies
 $$('[data-tab]').forEach(x=>x.disabled=true);
 
 renderOpen();
-const gc=riskSetting('go-calc',null);if(gc&&gc.on){selected=gc.sel||'target';$('result').textContent='Aggiorno la simulazione con i dati di adesso…';setTimeout(()=>{if(root.isConnected)schedule()},0)}
+{const started=(frozen&&frozen.nOpen>0)||(open&&open.slots.some(x=>x.reg)),finita=started&&context.open.length===0;
+ if(frozen&&(frozen.giorno!==D.giorno||finita)){frozen=null;save('go-frozen',null)}
+ if(open&&(open.giorno!==D.giorno||finita)){open=null;persistOpen();renderOpen()}
+ if(frozen){state={c:frozen.c,r:frozen.r};selected=frozen.sel||'target';const d=new Date(frozen.ts);$('tested').textContent=state.r.tested.toLocaleString('it-IT')+' scenari · quote 0,01 · importi 0,05 €';renderProfiles();$('dirty').textContent='Piano fissato il '+d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' alle '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+': resta uguale finché non premi di nuovo Calcola o finiscono le giocate.';showResult()}}
 // The objective comparison is shown only when calculated and labelled.
 
  return root;
