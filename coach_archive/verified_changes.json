@@ -1,0 +1,21 @@
+{
+  "scope": "Partial registry of dated public official appointments (not a complete tenure table); evidence to reconcile inaccurate season snapshot labels. Announcement date is not necessarily first game; never assign same-day game without timing verification.",
+  "events": [
+    {"team":"HOU","announcement_date":"2023-04-25","incoming":"Ime Udoka","outgoing":"Stephen Silas","source":"https://www.nba.com/rockets/news/rockets-name-ime-udoka-head-coach","outgoing_source":"https://www.nba.com/rockets/news/houston-rockets-decline-option-for-stephen-silas"},
+    {"team":"PHX","announcement_date":"2025-06-06","incoming":"Jordan Ott","source":"https://www.nba.com/suns/news/phoenix-suns-name-jordan-ott-head-coach"},
+    {"team":"WAS","announcement_date":"2026-11-28","incoming":"Adam Caporn","outgoing":"Brian Keefe","interim":true,"source":"https://www.nba.com/wizards/news/wizards-relieve-brian-keefe-of-coaching-duties"},
+    {"team":"SAC","announcement_date":"2026-12-03","incoming":"Mike Woodson","outgoing":"Doug Christie","interim":true,"source":"https://www.nba.com/news/kings-fire-coach-doug-christie-after-2-plus-years-in-sacramento"}
+  ],
+  "2026_offseason_tracker": {
+    "known_by":"2026-06-23",
+    "source":"https://www.nba.com/news/2026-coaching-tracker",
+    "appointments":[
+      {"team":"CHI","incoming":"Tiago Splitter","outgoing":"Billy Donovan"},
+      {"team":"DAL","incoming":"Dusty May","outgoing":"Jason Kidd"},
+      {"team":"ORL","incoming":"Sean Sweeney","outgoing":"Jamahl Mosley"},
+      {"team":"MIL","incoming":"Taylor Jenkins","outgoing":"Doc Rivers"},
+      {"team":"NOP","incoming":"Jamahl Mosley","outgoing":"James Borrego"},
+      {"team":"POR","incoming":"Micah Nori","outgoing":"Tiago Splitter"}
+    ]
+  }
+}

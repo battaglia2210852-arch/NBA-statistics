@@ -13,14 +13,14 @@ def audit_frame(d,tm):
     req={'team_id','coach_name','coach_type','season'}
     if not req<=set(d):raise ValueError('missing documented coach fields')
     x=d.copy();x['team']=x.team_id.astype(str).map(tm)
-    types=x.coach_type.astype(str).str.strip().str.lower()
+    types=x.coach_type.fillna('').astype(str).str.strip().str.lower()
     # Do not infer role from an ambiguous assistant code or sorting order.
     head=x[types.isin(['head coach','interim head coach'])].copy()
     # This is a season staff snapshot, not per-game data. Retain all explicit head-coach candidates
     # across source season_type values; do not silently discard rows with a non-game label.
-    season_types=sorted(set(d.season_type.astype(str))) if 'season_type' in d else []
+    season_types=sorted(set(d.season_type.dropna().astype(str))) if 'season_type' in d else []
     names=head.dropna(subset=['team','coach_name']).groupby('team').coach_name.agg(lambda x:sorted(set(x))).to_dict()
-    return {'columns':list(d.columns),'role_values':sorted(set(types)),'season_type_values':season_types,'raw_rows':len(d),'head_rows':len(head),'teams':len(names),
+    return {'columns':list(d.columns),'role_values':sorted(set(types)),'season_type_values':season_types,'season_type_missing':int(d.season_type.isna().sum()) if 'season_type' in d else None,'raw_rows':len(d),'head_rows':len(head),'teams':len(names),
             'single_head_teams':sum(len(v)==1 for v in names.values()),'multiple_heads':{k:v for k,v in names.items() if len(v)>1},
             'head_candidates':names,'game_id_present':'game_id' in d.columns,'game_level_usable':bool('game_id' in d.columns and head.game_id.notna().all() and len(head)>0)},head
 def main():
@@ -37,5 +37,5 @@ def main():
         print('COACH_SEASON',s,json.dumps(summary[str(s)],ensure_ascii=True),flush=True)
     if rows:pd.concat(rows).to_csv(OUT/'coach_season_candidates.csv',index=False)
     report={'scope':'Archive of explicit head coach candidates by team-season. Season snapshots are NOT game-day tenure evidence; mid-season changes and temporary substitutions require date-stamped releases or game records. No model feature changes.','seasons':summary}
-    (OUT/'report.json').write_text(json.dumps(report,indent=2));print('COACH_ARCHIVE_BEGIN',flush=True);print(json.dumps(report),flush=True);print('COACH_ARCHIVE_END',flush=True)
+    (OUT/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False));print('COACH_ARCHIVE_BEGIN',flush=True);print(json.dumps(report,allow_nan=False),flush=True);print('COACH_ARCHIVE_END',flush=True)
 if __name__=='__main__':main()

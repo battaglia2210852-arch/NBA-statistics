@@ -1,0 +1,745 @@
+{
+  "scope": "Archive of explicit head coach candidates by team-season. Season snapshots are NOT game-day tenure evidence; mid-season changes and temporary substitutions require date-stamped releases or game records. No model feature changes.",
+  "seasons": {
+    "2023": {
+      "columns": [
+        "team_id",
+        "season",
+        "coach_id",
+        "first_name",
+        "last_name",
+        "coach_name",
+        "is_assistant",
+        "coach_type",
+        "sort_sequence",
+        "sub_sort_sequence",
+        "season_type"
+      ],
+      "role_values": [
+        "assistant coach",
+        "assistant coach for player development",
+        "assistant trainer",
+        "associate head coach",
+        "head coach",
+        "lead assistant coach",
+        "trainer"
+      ],
+      "season_type_values": [
+        "1610612737",
+        "1610612738",
+        "1610612739",
+        "1610612740",
+        "1610612741",
+        "1610612742",
+        "1610612744",
+        "1610612745",
+        "1610612746",
+        "1610612747",
+        "1610612748",
+        "1610612749",
+        "1610612750",
+        "1610612751",
+        "1610612752",
+        "1610612753",
+        "1610612754",
+        "1610612755",
+        "1610612756",
+        "1610612757",
+        "1610612758",
+        "1610612759",
+        "1610612760",
+        "1610612761",
+        "1610612762",
+        "1610612764",
+        "1610612765",
+        "1610612766"
+      ],
+      "raw_rows": 239,
+      "head_rows": 28,
+      "teams": 28,
+      "single_head_teams": 28,
+      "multiple_heads": {},
+      "head_candidates": {
+        "ATL": [
+          "Quin Snyder"
+        ],
+        "BKN": [
+          "Jacque Vaughn"
+        ],
+        "BOS": [
+          "Joe Mazzulla"
+        ],
+        "CHA": [
+          "Steve Clifford"
+        ],
+        "CHI": [
+          "Billy Donovan"
+        ],
+        "CLE": [
+          "J.B. Bickerstaff"
+        ],
+        "DAL": [
+          "Jason Kidd"
+        ],
+        "DET": [
+          "Monty Williams"
+        ],
+        "GSW": [
+          "Steve Kerr"
+        ],
+        "HOU": [
+          "Ime Udoka"
+        ],
+        "IND": [
+          "Rick Carlisle"
+        ],
+        "LAC": [
+          "Tyronn Lue"
+        ],
+        "LAL": [
+          "Darvin Ham"
+        ],
+        "MIA": [
+          "Erik Spoelstra"
+        ],
+        "MIL": [
+          "Adrian Griffin"
+        ],
+        "MIN": [
+          "Chris Finch"
+        ],
+        "NOP": [
+          "Willie Green"
+        ],
+        "NYK": [
+          "Tom Thibodeau"
+        ],
+        "OKC": [
+          "Mark Daigneault"
+        ],
+        "ORL": [
+          "Jamahl Mosley"
+        ],
+        "PHI": [
+          "Nick Nurse"
+        ],
+        "PHX": [
+          "Frank Vogel"
+        ],
+        "POR": [
+          "Chauncey Billups"
+        ],
+        "SAC": [
+          "Mike Brown"
+        ],
+        "SAS": [
+          "Gregg Popovich"
+        ],
+        "TOR": [
+          "Darko Rajakovic"
+        ],
+        "UTA": [
+          "Will Hardy"
+        ],
+        "WAS": [
+          "Wes Unseld"
+        ]
+      },
+      "game_id_present": false,
+      "game_level_usable": false,
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_coaches/coaches_2023.parquet",
+      "sha256": "3f2f6dc0bd6267a85c4703934b0ed2209bebbfe3f1d8c4cbfc6580f2effa19a1"
+    },
+    "2024": {
+      "columns": [
+        "team_id",
+        "season",
+        "coach_id",
+        "first_name",
+        "last_name",
+        "coach_name",
+        "is_assistant",
+        "coach_type",
+        "sort_sequence",
+        "sub_sort_sequence",
+        "season_type"
+      ],
+      "role_values": [
+        "assistant coach",
+        "assistant coach for player development",
+        "assistant trainer",
+        "associate head coach",
+        "head coach",
+        "lead assistant coach",
+        "strength and conditioning coach",
+        "trainer"
+      ],
+      "season_type_values": [
+        "1610612737",
+        "1610612738",
+        "1610612739",
+        "1610612740",
+        "1610612741",
+        "1610612742",
+        "1610612743",
+        "1610612744",
+        "1610612745",
+        "1610612746",
+        "1610612747",
+        "1610612748",
+        "1610612749",
+        "1610612750",
+        "1610612751",
+        "1610612752",
+        "1610612753",
+        "1610612754",
+        "1610612755",
+        "1610612756",
+        "1610612757",
+        "1610612758",
+        "1610612760",
+        "1610612761",
+        "1610612762",
+        "1610612763",
+        "1610612764",
+        "1610612765",
+        "1610612766"
+      ],
+      "raw_rows": 232,
+      "head_rows": 27,
+      "teams": 27,
+      "single_head_teams": 27,
+      "multiple_heads": {},
+      "head_candidates": {
+        "ATL": [
+          "Quin Snyder"
+        ],
+        "BKN": [
+          "Jordi Fernandez"
+        ],
+        "BOS": [
+          "Joe Mazzulla"
+        ],
+        "CHA": [
+          "Steve Clifford"
+        ],
+        "CHI": [
+          "Billy Donovan"
+        ],
+        "CLE": [
+          "J.B. Bickerstaff"
+        ],
+        "DAL": [
+          "Jason Kidd"
+        ],
+        "DEN": [
+          "Michael Malone"
+        ],
+        "GSW": [
+          "Steve Kerr"
+        ],
+        "HOU": [
+          "Ime Udoka"
+        ],
+        "IND": [
+          "Rick Carlisle"
+        ],
+        "LAC": [
+          "Tyronn Lue"
+        ],
+        "MEM": [
+          "Taylor Jenkins"
+        ],
+        "MIA": [
+          "Erik Spoelstra"
+        ],
+        "MIL": [
+          "Doc Rivers"
+        ],
+        "MIN": [
+          "Chris Finch"
+        ],
+        "NOP": [
+          "Willie Green"
+        ],
+        "NYK": [
+          "Tom Thibodeau"
+        ],
+        "OKC": [
+          "Mark Daigneault"
+        ],
+        "ORL": [
+          "Jamahl Mosley"
+        ],
+        "PHI": [
+          "Nick Nurse"
+        ],
+        "PHX": [
+          "Mike Budenholzer"
+        ],
+        "POR": [
+          "Chauncey Billups"
+        ],
+        "SAC": [
+          "Mike Brown"
+        ],
+        "TOR": [
+          "Darko Rajakovic"
+        ],
+        "UTA": [
+          "Will Hardy"
+        ],
+        "WAS": [
+          "Brian Keefe"
+        ]
+      },
+      "game_id_present": false,
+      "game_level_usable": false,
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_coaches/coaches_2024.parquet",
+      "sha256": "a81717f8907e29110e23686f399861c426e51ebfa81857b4b19cf2a5a207299c"
+    },
+    "2025": {
+      "columns": [
+        "team_id",
+        "season",
+        "coach_id",
+        "first_name",
+        "last_name",
+        "coach_name",
+        "is_assistant",
+        "coach_type",
+        "sort_sequence",
+        "sub_sort_sequence",
+        "season_type"
+      ],
+      "role_values": [
+        "assistant coach",
+        "assistant coach for player development",
+        "assistant trainer",
+        "associate head coach",
+        "head coach",
+        "lead assistant coach",
+        "strength and conditioning coach",
+        "trainer"
+      ],
+      "season_type_values": [
+        "1610612737",
+        "1610612738",
+        "1610612739",
+        "1610612740",
+        "1610612742",
+        "1610612743",
+        "1610612744",
+        "1610612745",
+        "1610612746",
+        "1610612747",
+        "1610612748",
+        "1610612749",
+        "1610612750",
+        "1610612751",
+        "1610612752",
+        "1610612753",
+        "1610612754",
+        "1610612755",
+        "1610612756",
+        "1610612757",
+        "1610612759",
+        "1610612760",
+        "1610612761",
+        "1610612762",
+        "1610612763",
+        "1610612764",
+        "1610612765",
+        "1610612766"
+      ],
+      "raw_rows": 248,
+      "head_rows": 27,
+      "teams": 27,
+      "single_head_teams": 27,
+      "multiple_heads": {},
+      "head_candidates": {
+        "ATL": [
+          "Quin Snyder"
+        ],
+        "BKN": [
+          "Jordi Fernandez"
+        ],
+        "BOS": [
+          "Joe Mazzulla"
+        ],
+        "CHA": [
+          "Charles Lee"
+        ],
+        "CLE": [
+          "Kenny Atkinson"
+        ],
+        "DAL": [
+          "Jason Kidd"
+        ],
+        "DEN": [
+          "David Adelman"
+        ],
+        "DET": [
+          "J.B. Bickerstaff"
+        ],
+        "GSW": [
+          "Steve Kerr"
+        ],
+        "HOU": [
+          "Ime Udoka"
+        ],
+        "IND": [
+          "Rick Carlisle"
+        ],
+        "LAC": [
+          "Tyronn Lue"
+        ],
+        "LAL": [
+          "JJ Redick"
+        ],
+        "MEM": [
+          "Tuomas Iisalo"
+        ],
+        "MIA": [
+          "Erik Spoelstra"
+        ],
+        "MIL": [
+          "Doc Rivers"
+        ],
+        "MIN": [
+          "Chris Finch"
+        ],
+        "NOP": [
+          "Willie Green"
+        ],
+        "OKC": [
+          "Mark Daigneault"
+        ],
+        "ORL": [
+          "Jamahl Mosley"
+        ],
+        "PHI": [
+          "Nick Nurse"
+        ],
+        "PHX": [
+          "Jordan Ott"
+        ],
+        "POR": [
+          "Chauncey Billups"
+        ],
+        "SAS": [
+          "Mitch Johnson"
+        ],
+        "TOR": [
+          "Darko Rajakovic"
+        ],
+        "UTA": [
+          "Will Hardy"
+        ],
+        "WAS": [
+          "Brian Keefe"
+        ]
+      },
+      "game_id_present": false,
+      "game_level_usable": false,
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_coaches/coaches_2025.parquet",
+      "sha256": "cbbfd033bc83ca3769533cfd1812c71a289fa7957098e3c4fc0f5a93fad35283"
+    },
+    "2026": {
+      "columns": [
+        "team_id",
+        "season",
+        "coach_id",
+        "first_name",
+        "last_name",
+        "coach_name",
+        "is_assistant",
+        "coach_type",
+        "sort_sequence",
+        "sub_sort_sequence",
+        "season_type"
+      ],
+      "role_values": [
+        "assistant coach",
+        "assistant coach for player development",
+        "assistant trainer",
+        "associate head coach",
+        "director of athletic development",
+        "head coach",
+        "interim head coach",
+        "lead assistant coach",
+        "strength and conditioning coach",
+        "trainer"
+      ],
+      "season_type_values": [
+        "1610612737",
+        "1610612738",
+        "1610612739",
+        "1610612740",
+        "1610612741",
+        "1610612742",
+        "1610612743",
+        "1610612744",
+        "1610612745",
+        "1610612746",
+        "1610612748",
+        "1610612749",
+        "1610612750",
+        "1610612751",
+        "1610612752",
+        "1610612753",
+        "1610612754",
+        "1610612755",
+        "1610612756",
+        "1610612757",
+        "1610612758",
+        "1610612759",
+        "1610612760",
+        "1610612761",
+        "1610612762",
+        "1610612763",
+        "1610612764",
+        "1610612765"
+      ],
+      "raw_rows": 267,
+      "head_rows": 27,
+      "teams": 27,
+      "single_head_teams": 27,
+      "multiple_heads": {},
+      "head_candidates": {
+        "ATL": [
+          "Quin Snyder"
+        ],
+        "BKN": [
+          "Jordi Fernandez"
+        ],
+        "BOS": [
+          "Joe Mazzulla"
+        ],
+        "CLE": [
+          "Kenny Atkinson"
+        ],
+        "DAL": [
+          "Jason Kidd"
+        ],
+        "DEN": [
+          "David Adelman"
+        ],
+        "DET": [
+          "J.B. Bickerstaff"
+        ],
+        "GSW": [
+          "Steve Kerr"
+        ],
+        "HOU": [
+          "Ime Udoka"
+        ],
+        "IND": [
+          "Rick Carlisle"
+        ],
+        "LAC": [
+          "Tyronn Lue"
+        ],
+        "MEM": [
+          "Tuomas Iisalo"
+        ],
+        "MIA": [
+          "Erik Spoelstra"
+        ],
+        "MIL": [
+          "Doc Rivers"
+        ],
+        "MIN": [
+          "Chris Finch"
+        ],
+        "NOP": [
+          "James Borrego"
+        ],
+        "NYK": [
+          "Mike Brown"
+        ],
+        "OKC": [
+          "Mark Daigneault"
+        ],
+        "ORL": [
+          "Jamahl Mosley"
+        ],
+        "PHI": [
+          "Nick Nurse"
+        ],
+        "PHX": [
+          "Jordan Ott"
+        ],
+        "POR": [
+          "Chauncey Billups"
+        ],
+        "SAC": [
+          "Doug Christie"
+        ],
+        "SAS": [
+          "Mitch Johnson"
+        ],
+        "TOR": [
+          "Darko Rajakovic"
+        ],
+        "UTA": [
+          "Will Hardy"
+        ],
+        "WAS": [
+          "Brian Keefe"
+        ]
+      },
+      "game_id_present": false,
+      "game_level_usable": false,
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_coaches/coaches_2026.parquet",
+      "sha256": "31f27ed59065fc649ee79047f7fb77c536fcfe49ebf043501cab9170db8ee66e"
+    },
+    "2027": {
+      "columns": [
+        "team_id",
+        "season",
+        "coach_id",
+        "first_name",
+        "last_name",
+        "coach_name",
+        "is_assistant",
+        "coach_type",
+        "sort_sequence",
+        "sub_sort_sequence",
+        "season_type"
+      ],
+      "role_values": [
+        "assistant coach",
+        "assistant coach for player development",
+        "assistant trainer",
+        "associate head coach",
+        "head coach",
+        "interim head coach",
+        "lead assistant coach",
+        "strength and conditioning coach",
+        "trainer"
+      ],
+      "season_type_values": [
+        null
+      ],
+      "raw_rows": 293,
+      "head_rows": 30,
+      "teams": 30,
+      "single_head_teams": 30,
+      "multiple_heads": {},
+      "head_candidates": {
+        "ATL": [
+          "Quin Snyder"
+        ],
+        "BKN": [
+          "Jordi Fernandez"
+        ],
+        "BOS": [
+          "Joe Mazzulla"
+        ],
+        "CHA": [
+          "Charles Lee"
+        ],
+        "CHI": [
+          "Tiago Splitter"
+        ],
+        "CLE": [
+          "Kenny Atkinson"
+        ],
+        "DAL": [
+          "Dusty May"
+        ],
+        "DEN": [
+          "David Adelman"
+        ],
+        "DET": [
+          "J.B. Bickerstaff"
+        ],
+        "GSW": [
+          "Steve Kerr"
+        ],
+        "HOU": [
+          "Ime Udoka"
+        ],
+        "IND": [
+          "Rick Carlisle"
+        ],
+        "LAC": [
+          "Tyronn Lue"
+        ],
+        "LAL": [
+          "JJ Redick"
+        ],
+        "MEM": [
+          "Tuomas Iisalo"
+        ],
+        "MIA": [
+          "Erik Spoelstra"
+        ],
+        "MIL": [
+          "Taylor Jenkins"
+        ],
+        "MIN": [
+          "Chris Finch"
+        ],
+        "NOP": [
+          "Jamahl Mosley"
+        ],
+        "NYK": [
+          "Mike Brown"
+        ],
+        "OKC": [
+          "Mark Daigneault"
+        ],
+        "ORL": [
+          "Sean Sweeney"
+        ],
+        "PHI": [
+          "Nick Nurse"
+        ],
+        "PHX": [
+          "Jordan Ott"
+        ],
+        "POR": [
+          "Micah Nori"
+        ],
+        "SAC": [
+          "Mike Woodson"
+        ],
+        "SAS": [
+          "Mitch Johnson"
+        ],
+        "TOR": [
+          "Darko Rajakovic"
+        ],
+        "UTA": [
+          "Will Hardy"
+        ],
+        "WAS": [
+          "Adam Caporn"
+        ]
+      },
+      "game_id_present": false,
+      "game_level_usable": false,
+      "source": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_coaches/coaches_2027.parquet",
+      "sha256": "87a2afb1011f72244be3b75e9a055bfb459c038bf0a7f1317954bd785df31f1f"
+    }
+  },
+  "source_quality": {
+    "status": "rejected_for_automatic_historical_coach_assignment",
+    "reasons": [
+      "No game_id in any season; season_type holds numeric team IDs or missing, not documented season type.",
+      "2023 snapshot assigns Ime Udoka to Houston although appointment was 2023-04-25, after the 2022-23 regular season.",
+      "2025 snapshot assigns Jordan Ott to Phoenix although appointment was 2025-06-06, after 2024-25 regular season.",
+      "2027 snapshot includes Adam Caporn and Mike Woodson: official mid-season appointments 2026-11-28 and 2026-12-03, not valid for earlier games."
+    ],
+    "official_refs": [
+      "https://www.nba.com/rockets/news/rockets-name-ime-udoka-head-coach",
+      "https://www.nba.com/suns/news/phoenix-suns-name-jordan-ott-head-coach",
+      "https://www.nba.com/wizards/news/wizards-relieve-brian-keefe-of-coaching-duties",
+      "https://www.nba.com/news/kings-fire-coach-doug-christie-after-2-plus-years-in-sacramento"
+    ],
+    "run_id": 52093227698,
+    "notes": "JSON log contained NaN for missing season_type, normalized to null when archiving. Fixed serializer for next run; no game labels changed."
+  }
+}
