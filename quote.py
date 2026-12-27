@@ -157,7 +157,8 @@ def aggiorna(partite, info, giorno):
             gk = k.split("|")[-1]
             if not k.startswith(giorno+"|") or gk not in inizi or not q.get("id") or k not in c["tempi"]:
                 continue
-            if not (timedelta(minutes=5) < inizi[gk]-ora <= timedelta(hours=1)):
+            now = datetime.now(timezone.utc)
+            if not (timedelta(minutes=5) < inizi[gk]-now <= timedelta(hours=1)):
                 continue
             meta = c["tempi_meta"].setdefault(k, {})
             if meta.get("late") or disponibile(c, ora) < 1 or (c["rimasti"] is not None and c["rimasti"] < 10):
@@ -167,8 +168,8 @@ def aggiorna(partite, info, giorno):
                 continue
             try:
                 fresh, c["rimasti"] = mercato_evento(q["id"], chiave, "totals_h1", "tempi")
-                meta["late"] = ora.isoformat()
-                if fresh.get("h1"):
+                meta["late"] = now.isoformat()
+                if fresh.get("h1") and datetime.now(timezone.utc) < inizi[gk]:
                     c["tempi"][k]["h1"] = fresh["h1"]
             except Exception as e:
                 print("aggiornamento H1 non riuscito:", type(e).__name__)
@@ -179,12 +180,16 @@ def aggiorna(partite, info, giorno):
                 gk = k.split("|")[-1]
                 if not k.startswith(giorno + "|") or k in c[nome_c] or not q.get("id") or gk not in inizi:
                     continue
-                if not (ora < inizi[gk] < ora + timedelta(hours=7)) or disponibile(c, ora) < costo or (c["rimasti"] or 999) < 10:
+                now = datetime.now(timezone.utc)
+                if not (now < inizi[gk] < now + timedelta(hours=7)) or disponibile(c, ora) < costo or (c["rimasti"] or 999) < 10:
                     continue
                 try:
-                    c[nome_c][k], c["rimasti"] = mercato_evento(q["id"], chiave, mercati, tipo)
+                    fresh, c["rimasti"] = mercato_evento(q["id"], chiave, mercati, tipo)
+                    if datetime.now(timezone.utc) >= inizi[gk]:
+                        continue
+                    c[nome_c][k] = fresh
                     if nome_c == "tempi":
-                        c["tempi_meta"][k] = {"initial": ora.isoformat()}
+                        c["tempi_meta"][k] = {"initial": now.isoformat()}
                     print(nome_c, gk, len(c[nome_c][k]), "voci; crediti rimasti:", c["rimasti"])
                 except Exception as e:
                     print(nome_c, "non scaricati", gk, e)
