@@ -1,0 +1,411 @@
+{
+  "quality": [
+    {
+      "season": 2025,
+      "schedule_final": 1234,
+      "pbp_games": 1234,
+      "accepted": 1231,
+      "rejected": {
+        "bad_schedule_scores": 3
+      },
+      "possession_gap_mean": 0.5020308692120228
+    },
+    {
+      "season": 2026,
+      "schedule_final": 1235,
+      "pbp_games": 1234,
+      "accepted": 1229,
+      "rejected": {
+        "bad_schedule_scores": 4,
+        "final_score_mismatch": 1
+      },
+      "possession_gap_mean": 0.5052888527257934
+    },
+    {
+      "season": 2027,
+      "schedule_final": 466,
+      "pbp_games": 466,
+      "accepted": 465,
+      "rejected": {
+        "final_score_mismatch": 1
+      },
+      "possession_gap_mean": 0.5096774193548387
+    }
+  ],
+  "official_games": 2928,
+  "counts": {
+    "training": 1105,
+    "development": 1229,
+    "holdout": 465,
+    "paired_current": 341
+  },
+  "selected": "ridge_500",
+  "selection_2026": {
+    "ridge_10": {
+      "n": 1229,
+      "mae": 10.249,
+      "rmse": 12.844,
+      "bias": -2.025,
+      "sd": 12.688,
+      "err15": 298
+    },
+    "ridge_100": {
+      "n": 1229,
+      "mae": 10.157,
+      "rmse": 12.741,
+      "bias": -1.645,
+      "sd": 12.639,
+      "err15": 298
+    },
+    "ridge_500": {
+      "n": 1229,
+      "mae": 10.037,
+      "rmse": 12.589,
+      "bias": -1.083,
+      "sd": 12.547,
+      "err15": 294
+    },
+    "hgb_small": {
+      "n": 1229,
+      "mae": 10.126,
+      "rmse": 12.737,
+      "bias": -1.574,
+      "sd": 12.645,
+      "err15": 296
+    }
+  },
+  "development": {
+    "league": {
+      "n": 1229,
+      "mae": 10.072,
+      "rmse": 12.632,
+      "bias": -0.404,
+      "sd": 12.63,
+      "err15": 287
+    },
+    "direct_all": {
+      "n": 1229,
+      "mae": 9.948,
+      "rmse": 12.491,
+      "bias": -0.494,
+      "sd": 12.486,
+      "err15": 283
+    },
+    "poss_model": {
+      "n": 1229,
+      "mae": 9.948,
+      "rmse": 12.491,
+      "bias": -0.487,
+      "sd": 12.486,
+      "err15": 282
+    },
+    "context": {
+      "n": 1229,
+      "mae": 10.037,
+      "rmse": 12.589,
+      "bias": -1.083,
+      "sd": 12.547,
+      "err15": 294
+    }
+  },
+  "holdout": {
+    "league": {
+      "n": 465,
+      "mae": 9.543,
+      "rmse": 12.0,
+      "bias": 1.316,
+      "sd": 11.94,
+      "err15": 98
+    },
+    "direct_all": {
+      "n": 465,
+      "mae": 9.459,
+      "rmse": 11.818,
+      "bias": 1.754,
+      "sd": 11.699,
+      "err15": 94
+    },
+    "poss_model": {
+      "n": 465,
+      "mae": 9.459,
+      "rmse": 11.817,
+      "bias": 1.756,
+      "sd": 11.698,
+      "err15": 94
+    },
+    "context": {
+      "n": 465,
+      "mae": 9.488,
+      "rmse": 11.822,
+      "bias": 2.248,
+      "sd": 11.618,
+      "err15": 93
+    }
+  },
+  "paired_2026": {
+    "current": {
+      "n": 1105,
+      "mae": 9.884,
+      "rmse": 12.424,
+      "bias": -0.082,
+      "sd": 12.429,
+      "err15": 247
+    },
+    "league": {
+      "n": 1105,
+      "mae": 10.061,
+      "rmse": 12.639,
+      "bias": -0.114,
+      "sd": 12.644,
+      "err15": 257
+    },
+    "direct_all": {
+      "n": 1105,
+      "mae": 9.885,
+      "rmse": 12.447,
+      "bias": -0.199,
+      "sd": 12.451,
+      "err15": 251
+    },
+    "poss_model": {
+      "n": 1105,
+      "mae": 9.884,
+      "rmse": 12.447,
+      "bias": -0.193,
+      "sd": 12.451,
+      "err15": 251
+    },
+    "context": {
+      "n": 1105,
+      "mae": 9.925,
+      "rmse": 12.494,
+      "bias": -0.812,
+      "sd": 12.474,
+      "err15": 261
+    }
+  },
+  "paired_2027": {
+    "current": {
+      "n": 341,
+      "mae": 9.135,
+      "rmse": 11.435,
+      "bias": 0.061,
+      "sd": 11.452,
+      "err15": 63
+    },
+    "league": {
+      "n": 341,
+      "mae": 9.229,
+      "rmse": 11.571,
+      "bias": 0.611,
+      "sd": 11.572,
+      "err15": 66
+    },
+    "direct_all": {
+      "n": 341,
+      "mae": 9.207,
+      "rmse": 11.459,
+      "bias": 1.19,
+      "sd": 11.414,
+      "err15": 65
+    },
+    "poss_model": {
+      "n": 341,
+      "mae": 9.207,
+      "rmse": 11.458,
+      "bias": 1.192,
+      "sd": 11.413,
+      "err15": 65
+    },
+    "context": {
+      "n": 341,
+      "mae": 9.198,
+      "rmse": 11.353,
+      "bias": 1.829,
+      "sd": 11.221,
+      "err15": 64
+    }
+  },
+  "diagnostic": {
+    "pace_mae": 1.9299109237536656,
+    "pace_bias": 0.5301990469208211,
+    "eff_mae_per_team": 0.09372043296308717,
+    "corr_total_pace_error": 0.21931325704024757,
+    "corr_total_eff_error": 0.887710678053804
+  },
+  "splits": {
+    "back_to_back": {
+      "current": {
+        "n": 91,
+        "mae": 9.455,
+        "rmse": 11.678,
+        "bias": 0.062,
+        "sd": 11.743,
+        "err15": 19
+      },
+      "poss_model": {
+        "n": 91,
+        "mae": 9.49,
+        "rmse": 11.651,
+        "bias": 1.198,
+        "sd": 11.653,
+        "err15": 18
+      },
+      "context": {
+        "n": 91,
+        "mae": 9.353,
+        "rmse": 11.541,
+        "bias": 1.603,
+        "sd": 11.492,
+        "err15": 17
+      }
+    },
+    "rested": {
+      "current": {
+        "n": 250,
+        "mae": 9.018,
+        "rmse": 11.346,
+        "bias": 0.06,
+        "sd": 11.368,
+        "err15": 44
+      },
+      "poss_model": {
+        "n": 250,
+        "mae": 9.104,
+        "rmse": 11.388,
+        "bias": 1.19,
+        "sd": 11.348,
+        "err15": 47
+      },
+      "context": {
+        "n": 250,
+        "mae": 9.141,
+        "rmse": 11.284,
+        "bias": 1.911,
+        "sd": 11.143,
+        "err15": 47
+      }
+    },
+    "pace_gap_large": {
+      "current": {
+        "n": 56,
+        "mae": 9.759,
+        "rmse": 12.45,
+        "bias": -0.358,
+        "sd": 12.558,
+        "err15": 11
+      },
+      "poss_model": {
+        "n": 56,
+        "mae": 9.938,
+        "rmse": 12.436,
+        "bias": 0.671,
+        "sd": 12.531,
+        "err15": 12
+      },
+      "context": {
+        "n": 56,
+        "mae": 10.058,
+        "rmse": 12.259,
+        "bias": 1.531,
+        "sd": 12.273,
+        "err15": 11
+      }
+    },
+    "pace_gap_small": {
+      "current": {
+        "n": 285,
+        "mae": 9.012,
+        "rmse": 11.225,
+        "bias": 0.143,
+        "sd": 11.244,
+        "err15": 52
+      },
+      "poss_model": {
+        "n": 285,
+        "mae": 9.063,
+        "rmse": 11.256,
+        "bias": 1.294,
+        "sd": 11.201,
+        "err15": 53
+      },
+      "context": {
+        "n": 285,
+        "mae": 9.029,
+        "rmse": 11.167,
+        "bias": 1.887,
+        "sd": 11.025,
+        "err15": 53
+      }
+    }
+  },
+  "market_51": {
+    "archived": {
+      "n": 51,
+      "mae": 10.812,
+      "rmse": 13.009,
+      "bias": 0.349,
+      "sd": 13.133,
+      "err15": 13
+    },
+    "current": {
+      "n": 51,
+      "mae": 10.428,
+      "rmse": 12.721,
+      "bias": -1.17,
+      "sd": 12.793,
+      "err15": 11
+    },
+    "market": {
+      "n": 51,
+      "mae": 10.627,
+      "rmse": 13.096,
+      "bias": -0.333,
+      "sd": 13.222,
+      "err15": 15
+    },
+    "poss_model": {
+      "n": 51,
+      "mae": 10.443,
+      "rmse": 12.689,
+      "bias": -0.87,
+      "sd": 12.785,
+      "err15": 11
+    },
+    "context": {
+      "n": 51,
+      "mae": 10.376,
+      "rmse": 12.399,
+      "bias": -0.685,
+      "sd": 12.503,
+      "err15": 10
+    }
+  },
+  "orlando_toronto": [
+    {
+      "id": "401910191",
+      "date": "2026-12-26",
+      "season": 2027,
+      "away": "TOR",
+      "home": "ORL",
+      "actual": 96,
+      "league": 111.33,
+      "direct_all": 109.58800000000001,
+      "poss_model": 109.59602235825028,
+      "pace_pred": 48.2345,
+      "pace_actual": 49.0,
+      "eff_pred": 2.2721500659953,
+      "eff_actual": 1.9591836734693877,
+      "rest_a": 3,
+      "rest_h": 3,
+      "pace_gap": 0.20000000000000284,
+      "current": 109.63523302005014,
+      "current_sd": 12.5,
+      "ridge_10": 107.0779721930785,
+      "ridge_100": 107.04978346219023,
+      "ridge_500": 107.0990595248957,
+      "hgb_small": 107.82299739456927,
+      "context": 107.0990595248957
+    }
+  ]
+}
