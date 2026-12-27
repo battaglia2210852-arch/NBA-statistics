@@ -1,0 +1,24 @@
+{
+  "protocol": "H1-four-way-v1",
+  "trained_seasons": [
+    2025,
+    2026
+  ],
+  "training_games": 2205,
+  "alpha": 100,
+  "rates": {
+    "out": 0.0007070469007777516,
+    "doubtful": 0.031088082901554404,
+    "questionable": 0.5689969604863222,
+    "probable": 0.9402985074626866,
+    "available": 0.9631578947368421
+  },
+  "coefficients": {
+    "players": 1322,
+    "pairs": 17864
+  },
+  "json_sha256": "664c49fcc5cae627559182936f83c8b4f3b389e129f9daf2df5f2544254997b2",
+  "compressed_sha256": "b624af9fce9d73a02c27744cba285a9dc38a011cd96ba8709a73684233d68264",
+  "source_manifest_sha256": "70726eccb7577c5d71590127071d22cdec44320e920a1f208f73bd1b6b94ca39",
+  "source_research_commit": "885f2a807986653da946e047d0dcf32bd2f4ce81"
+}
