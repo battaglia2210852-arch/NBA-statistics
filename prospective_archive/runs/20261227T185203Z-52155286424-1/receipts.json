@@ -1,0 +1,410 @@
+[
+  {
+    "forecast": {
+      "baseline_p": 0.7882,
+      "candidate_p": 0.7882,
+      "game_id": "0022600446",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": true,
+      "supported": false,
+      "tipoff": "2026-12-27T20:30:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "OKC",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "HOU",
+      "key_players_out": [
+        {
+          "coach": "Mark Daigneault",
+          "feature": 0.0,
+          "matched_absence_games": 0,
+          "player_id": "1628983",
+          "team": "OKC"
+        }
+      ],
+      "market_key": "2026-12-27|OKC @ HOU",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "2460785fe59a6a3bf5512ebf880134d8e63a28f32d9880c677a5ba965ffa2834",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.7702,
+      "candidate_p": 0.7702,
+      "game_id": "0022600447",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-27T23:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "WAS",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "CLE",
+      "key_players_out": [],
+      "market_key": "2026-12-27|WSH @ CLE",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "66f3a2aa9aedbad32aac325626262684d0e9fb640ecef98162d1791ebeea059f",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.6822,
+      "candidate_p": 0.6822,
+      "game_id": "0022600449",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-27T23:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "BKN",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "NYK",
+      "key_players_out": [],
+      "market_key": "2026-12-27|BKN @ NY",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "212d0f518af777877dcdf18930c9872c7f5a49c5aa13dcb6faa7cf5fac0e5a12",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.7366,
+      "candidate_p": 0.7366,
+      "game_id": "0022600450",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-27T23:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "MIL",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "ORL",
+      "key_players_out": [],
+      "market_key": "2026-12-27|MIL @ ORL",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        false,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "5437c388bc922a375e55c4611e6d7b280cba3cf2938a1ce9c7cc1775b372549e",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.542,
+      "candidate_p": 0.542,
+      "game_id": "0022600451",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-27T23:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "UTA",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "SAC",
+      "key_players_out": [],
+      "market_key": "2026-12-27|UTAH @ SAC",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "eb6ba3c835c543334e4792dca9cf7be4497ea2f34250cc9e874e86ecfa3fc961",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.7531,
+      "candidate_p": 0.7531,
+      "game_id": "0022600453",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-28T00:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "ATL",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "SAS",
+      "key_players_out": [],
+      "market_key": "2026-12-27|ATL @ SA",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "5a0b3c80b93060167e761d3cf1ce6ea455a20724b489d569d54d200fcc12ceb2",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.6838,
+      "candidate_p": 0.6838,
+      "game_id": "0022600454",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-28T01:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "IND",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "DEN",
+      "key_players_out": [],
+      "market_key": "2026-12-27|IND @ DEN",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "e773c5236683ff3470240159272a3fbfd845daca9bc9a6f337c1ae100fd91013",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.5493,
+      "candidate_p": 0.5493,
+      "game_id": "0022600455",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-28T01:30:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "MIN",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "GSW",
+      "key_players_out": [],
+      "market_key": "2026-12-27|MIN @ GS",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "91eb0743608a2bf410e167337a371655eed3e39997f4e7afd76c1150b1dea6c8",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.4271,
+      "candidate_p": 0.4271,
+      "game_id": "0022600456",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-28T02:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "PHI",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "LAC",
+      "key_players_out": [],
+      "market_key": "2026-12-27|PHI @ LAC",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        false,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "26c8db9549e39fe5021dd23f9820ab0532c976d24a6df31abb92fd14b78d554c",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.648,
+      "candidate_p": 0.648,
+      "game_id": "0022600457",
+      "injury_report_at": "2026-12-27T03:15:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-28T02:00:00+00:00"
+    },
+    "frozen_at": "2026-12-27T18:52:04.190045+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "MEM",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 0,
+        "n": 0
+      },
+      "forecast_at": "2026-12-27T18:26:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f",
+      "h_feature": 0.0,
+      "home": "LAL",
+      "key_players_out": [],
+      "market_key": "2026-12-27|MEM @ LAL",
+      "production_commit": "f44f3e2dd88667cb264d01c6cb77088e26aa59c1",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "278534d8c6d600e98a727323311eb666e76cff2d115eeed20658f2b7619d859b",
+    "source_manifest_sha256": "00118c05434274c57835f8a2e771fa78afc2a154b8c8c93c6a4466a56688f73f"
+  }
+]
