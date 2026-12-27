@@ -416,10 +416,10 @@ def calcola(oggi=None):
                     A["T2"].add(sum(pred_q[2:]) - (q[2] + q[3]))
                     qp = q
             dett[(g["a"], g["h"])] = {"a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3),
-                                      "pa": pa, "pc": ph, "q": qp, "qp": [round(x, 1) for x in pred_q], "period_source": period_source,
+                                      "pa": pa, "pc": ph, "q": qp, "qp": [round(x, 1) for x in pred_q], "period_source": period_source, "period_model":g.get("period_model"), "h1_sd":g.get("h1_sd"),
                                       "fp": g.get("fou"), "fr": R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"],
                                       "lp": g.get("fta"), "lr": R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"], "g": []}
-            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp, "mk": QS_.get(f"{giorno}|{g['a']} @ {g['h']}"), "t1": t1_linea(f"{giorno}|{g['a']} @ {g['h']}"), "t1p": round(sum(pred_q[:2]), 1), "period_source": period_source, "h1_quotes": g.get("h1", [])})
+            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp, "mk": QS_.get(f"{giorno}|{g['a']} @ {g['h']}"), "t1": t1_linea(f"{giorno}|{g['a']} @ {g['h']}"), "t1p": round(sum(pred_q[:2]), 1), "period_source": period_source, "period_model":g.get("period_model"), "h1_quotes": g.get("h1", [])})
         for r in sn["players"]:
             gid = trov.get((next((g["a"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None), next((g["h"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)))
             if not gid:
@@ -505,7 +505,8 @@ def calcola(oggi=None):
         "recenti": recenti[-3:],
         "mercato": mercato(partite),
         "tempo1": tempo1(partite),
-        "h1_calibration": h1_calibration(partite),
+        "h1_calibration": h1_calibration([p for p in partite if p.get("period_model") == "h1_direct_v1"]),
+        "h1_direct": tempo1([p for p in partite if p.get("period_model") == "h1_direct_v1"]),
     }
 
 
@@ -518,3 +519,4 @@ if __name__ == "__main__":
     print("calibrazione tutti:", v.get("cal", {}).get("tutti"))
     print("linea vicina:", v.get("cal_linea"))
     print("giorni:", [(g["giorno"], g["partite"]) for g in v.get("giorni", [])])
+
