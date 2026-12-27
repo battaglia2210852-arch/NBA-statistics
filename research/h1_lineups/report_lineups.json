@@ -1,0 +1,268 @@
+{
+  "note": "Research only. 2027 already inspected in prior work. Actual training exposures potentially endogenous; oracle is hindsight diagnostic only, never a forecast. Report published >=60min pretip and <=24h old, both teams listed, no historical receipt timestamps. Historical team rotation estimates prior 10 completed game days, no same-day outcomes. NBA and ESPN H1 and full scores agree. Pair effects are interactions of observed lineup minutes, not causal impact. No market input.",
+  "quality": {
+    "nba_finals": 2925,
+    "both_team_report": 2600,
+    "verified_rotations": 2914,
+    "feed_not_verified": 11
+  },
+  "counts": {
+    "train": 1101,
+    "dev": 980,
+    "dev_all": 1104,
+    "replay": 291
+  },
+  "rates_training_2025": {
+    "out": 0.0009225092250922509,
+    "doubtful": 0.025,
+    "questionable": 0.552757793764988,
+    "probable": 0.9431818181818182,
+    "available": 0.9672131147540983
+  },
+  "rates_training_2025_26": {
+    "out": 0.0007070469007777516,
+    "doubtful": 0.031088082901554404,
+    "questionable": 0.5689969604863222,
+    "probable": 0.9402985074626866,
+    "available": 0.9631578947368421
+  },
+  "dev_support": {
+    "B_minutes_20": 980,
+    "C_lineup_mix_20": 875,
+    "D_lineup_pairs_20": 875,
+    "B_minutes_100": 980,
+    "C_lineup_mix_100": 875,
+    "D_lineup_pairs_100": 875
+  },
+  "replay_support": {
+    "B_minutes_20": 291,
+    "C_lineup_mix_20": 279,
+    "D_lineup_pairs_20": 279,
+    "B_minutes_100": 291,
+    "C_lineup_mix_100": 279,
+    "D_lineup_pairs_100": 279
+  },
+  "selected_dev_mae": "B_minutes_100",
+  "development": {
+    "A_current": {
+      "n": 980,
+      "mae": 10.095,
+      "rmse": 12.645,
+      "bias": -0.231,
+      "sd": 12.649,
+      "err15": 223,
+      "brier": 0.2059014353711255,
+      "logloss": 0.5996563396898861
+    },
+    "B_minutes_20": {
+      "n": 980,
+      "mae": 10.157,
+      "rmse": 12.794,
+      "bias": -0.384,
+      "sd": 12.795,
+      "err15": 238,
+      "brier": 0.20811677914555107,
+      "logloss": 0.6055613496659862
+    },
+    "B_minutes_100": {
+      "n": 980,
+      "mae": 10.077,
+      "rmse": 12.653,
+      "bias": -0.299,
+      "sd": 12.656,
+      "err15": 229,
+      "brier": 0.2059306055411319,
+      "logloss": 0.5998720329664741
+    },
+    "C_lineup_mix_20": {
+      "n": 980,
+      "mae": 10.17,
+      "rmse": 12.736,
+      "bias": -0.354,
+      "sd": 12.737,
+      "err15": 231,
+      "brier": 0.20740758373150903,
+      "logloss": 0.6033800876352631
+    },
+    "C_lineup_mix_100": {
+      "n": 980,
+      "mae": 10.084,
+      "rmse": 12.639,
+      "bias": -0.288,
+      "sd": 12.643,
+      "err15": 223,
+      "brier": 0.2057595673314402,
+      "logloss": 0.5993728753014933
+    },
+    "D_lineup_pairs_20": {
+      "n": 980,
+      "mae": 10.161,
+      "rmse": 12.726,
+      "bias": -0.347,
+      "sd": 12.728,
+      "err15": 233,
+      "brier": 0.20723657471119653,
+      "logloss": 0.6029464563908701
+    },
+    "D_lineup_pairs_100": {
+      "n": 980,
+      "mae": 10.081,
+      "rmse": 12.638,
+      "bias": -0.289,
+      "sd": 12.641,
+      "err15": 223,
+      "brier": 0.20571040941505042,
+      "logloss": 0.599258521361607
+    }
+  },
+  "replay": {
+    "A_current": {
+      "n": 291,
+      "mae": 8.998,
+      "rmse": 11.262,
+      "bias": -0.329,
+      "sd": 11.277,
+      "err15": 51,
+      "brier": 0.19911906374361626,
+      "logloss": 0.5848836417556057
+    },
+    "B_minutes_20": {
+      "n": 291,
+      "mae": 8.942,
+      "rmse": 11.26,
+      "bias": -0.604,
+      "sd": 11.263,
+      "err15": 52,
+      "brier": 0.1982787813205735,
+      "logloss": 0.5830202189421515,
+      "paired_mae_ci95": [
+        -0.22650610743625535,
+        0.13255860503304318
+      ]
+    },
+    "B_minutes_100": {
+      "n": 291,
+      "mae": 8.93,
+      "rmse": 11.218,
+      "bias": -0.473,
+      "sd": 11.227,
+      "err15": 50,
+      "brier": 0.1980286364120122,
+      "logloss": 0.5824122188729514,
+      "paired_mae_ci95": [
+        -0.1427605101854655,
+        0.014381502115266375
+      ]
+    },
+    "C_lineup_mix_20": {
+      "n": 291,
+      "mae": 8.909,
+      "rmse": 11.272,
+      "bias": -0.787,
+      "sd": 11.264,
+      "err15": 50,
+      "brier": 0.197755992685817,
+      "logloss": 0.5820416230124122,
+      "paired_mae_ci95": [
+        -0.2969058845866026,
+        0.13904847252870037
+      ]
+    },
+    "C_lineup_mix_100": {
+      "n": 291,
+      "mae": 8.896,
+      "rmse": 11.195,
+      "bias": -0.541,
+      "sd": 11.201,
+      "err15": 48,
+      "brier": 0.19730168605126497,
+      "logloss": 0.5808068192623143,
+      "paired_mae_ci95": [
+        -0.1876962841906454,
+        -0.009971614773103423
+      ]
+    },
+    "D_lineup_pairs_20": {
+      "n": 291,
+      "mae": 8.895,
+      "rmse": 11.267,
+      "bias": -0.778,
+      "sd": 11.259,
+      "err15": 50,
+      "brier": 0.19759026277579006,
+      "logloss": 0.5817674154336374,
+      "paired_mae_ci95": [
+        -0.3135133328981662,
+        0.12435096500487124
+      ]
+    },
+    "D_lineup_pairs_100": {
+      "n": 291,
+      "mae": 8.892,
+      "rmse": 11.193,
+      "bias": -0.541,
+      "sd": 11.199,
+      "err15": 50,
+      "brier": 0.19724328900089544,
+      "logloss": 0.5806874929745074,
+      "paired_mae_ci95": [
+        -0.19719922665587314,
+        -0.008867553587281524
+      ]
+    }
+  },
+  "oracle_only": {
+    "oracle_20": {
+      "n": 291,
+      "mae": 9.055,
+      "rmse": 11.274,
+      "bias": -0.509,
+      "sd": 11.282,
+      "err15": 52,
+      "brier": 0.1991914751100723,
+      "logloss": 0.5847261866309547
+    },
+    "oracle_100": {
+      "n": 291,
+      "mae": 8.909,
+      "rmse": 11.173,
+      "bias": -0.4,
+      "sd": 11.185,
+      "err15": 49,
+      "brier": 0.19744613936449726,
+      "logloss": 0.5809448677878494
+    }
+  },
+  "rotation_projection": {
+    "dev": {
+      "team_games": 1850,
+      "mean_minutes_reallocated_error": {
+        "prior": 26.511119639639617,
+        "minutes": 21.0807133279703,
+        "lineup_mix": 22.62219789463668
+      }
+    },
+    "replay": {
+      "team_games": 570,
+      "mean_minutes_reallocated_error": {
+        "prior": 25.289722807017558,
+        "minutes": 19.994928372752476,
+        "lineup_mix": 21.65673979117285
+      }
+    }
+  },
+  "orlando_toronto": [
+    {
+      "actual": 96,
+      "A_current": 109.63523302005014,
+      "B_minutes_20": 109.72828146117052,
+      "B_minutes_100": 109.55372819965302,
+      "C_lineup_mix_20": 109.04528448426423,
+      "C_lineup_mix_100": 109.38744989342655,
+      "D_lineup_pairs_20": 109.01343077662548,
+      "D_lineup_pairs_100": 109.38037531197027,
+      "oracle_20": 108.95025233289334,
+      "oracle_100": 109.47624082102256
+    }
+  ]
+}

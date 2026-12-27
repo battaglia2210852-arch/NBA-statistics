@@ -1,0 +1,805 @@
+{
+  "note": "Exploratory replay: the 2027 sample has been inspected previously; no genuinely new prospective data. Five synthetic half-point thresholds anchored to pregame league average, not market lines. Each game is equally weighted; bins include correlated thresholds. Quantile 80% interval coverage uses integer-score adjustment. Model point forecast is the predictive median.",
+  "engine": "XGBoost",
+  "counts": {
+    "train": 1105,
+    "dev_calibration": 611,
+    "dev_selection": 618,
+    "dev_paired": 618,
+    "replay_all": 465,
+    "replay_paired": 341
+  },
+  "split": "2026-01-16",
+  "selected_on_dev_brier": "D_boosting",
+  "development": {
+    "A_current": {
+      "n": 618,
+      "mae": 9.992,
+      "rmse": 12.593,
+      "bias": -0.51,
+      "sd": 12.593,
+      "err15": 143,
+      "probability": {
+        "n": 3090,
+        "brier": 0.203834667623533,
+        "logloss": 0.5949855925731292
+      },
+      "crps": 7.106855160581691,
+      "coverage80": 0.8300970873786407,
+      "width80": 32.691496589570704,
+      "sd_equiv": 12.754670746194337,
+      "high_confidence": {
+        "n": 978,
+        "games": 618,
+        "mean_probability": 0.7981604987766301,
+        "observed": 0.8159509202453987
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 768,
+          "games": 618,
+          "mean_probability": 0.547132212883457,
+          "observed": 0.5546875
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 914,
+          "games": 484,
+          "mean_probability": 0.6508023808945878,
+          "observed": 0.6586433260393874
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 430,
+          "games": 260,
+          "mean_probability": 0.7266632474781048,
+          "observed": 0.7162790697674418
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 532,
+          "games": 370,
+          "mean_probability": 0.7754019940594271,
+          "observed": 0.8007518796992481
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 446,
+          "games": 445,
+          "mean_probability": 0.8253074147173295,
+          "observed": 0.8340807174887892
+        }
+      ]
+    },
+    "B_empirical": {
+      "n": 618,
+      "mae": 10.047,
+      "rmse": 12.662,
+      "bias": -1.415,
+      "sd": 12.593,
+      "err15": 144,
+      "probability": {
+        "n": 3090,
+        "brier": 0.20439464817968622,
+        "logloss": 0.5963873168773228
+      },
+      "crps": 7.126001518842236,
+      "coverage80": 0.8106796116504854,
+      "width80": 31.43876145121003,
+      "sd_equiv": 12.26591293793064,
+      "high_confidence": {
+        "n": 1075,
+        "games": 618,
+        "mean_probability": 0.8089922379597473,
+        "observed": 0.8046511627906977
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 793,
+          "games": 618,
+          "mean_probability": 0.5506771776119952,
+          "observed": 0.5510718789407314
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 857,
+          "games": 476,
+          "mean_probability": 0.6534097378443893,
+          "observed": 0.6487747957992999
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 365,
+          "games": 233,
+          "mean_probability": 0.7248387180822002,
+          "observed": 0.7150684931506849
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 430,
+          "games": 409,
+          "mean_probability": 0.7756601023178883,
+          "observed": 0.7883720930232558
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 642,
+          "games": 597,
+          "mean_probability": 0.8308648401663056,
+          "observed": 0.8161993769470405
+        },
+        {
+          "band": [
+            0.9,
+            1
+          ],
+          "n": 3,
+          "games": 3,
+          "mean_probability": 0.9058614744227483,
+          "observed": 0.6666666666666666
+        }
+      ],
+      "paired_brier_diff_ci95": [
+        -0.00019886055605459904,
+        0.0012980930758230034
+      ]
+    },
+    "C_quantile": {
+      "n": 618,
+      "mae": 9.98,
+      "rmse": 12.567,
+      "bias": -0.648,
+      "sd": 12.56,
+      "err15": 142,
+      "probability": {
+        "n": 3090,
+        "brier": 0.20401810350166252,
+        "logloss": 0.5958007137179409
+      },
+      "crps": 7.133165991614788,
+      "coverage80": 0.7718446601941747,
+      "width80": 29.244561198352027,
+      "sd_equiv": 11.409840114842194,
+      "high_confidence": {
+        "n": 1232,
+        "games": 618,
+        "mean_probability": 0.8202348231699302,
+        "observed": 0.7930194805194806
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 703,
+          "games": 579,
+          "mean_probability": 0.5516743086949566,
+          "observed": 0.5476529160739687
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 744,
+          "games": 521,
+          "mean_probability": 0.6494031402222876,
+          "observed": 0.6532258064516129
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 411,
+          "games": 349,
+          "mean_probability": 0.726203759082705,
+          "observed": 0.6958637469586375
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 381,
+          "games": 330,
+          "mean_probability": 0.7728075291992315,
+          "observed": 0.7506561679790026
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 826,
+          "games": 570,
+          "mean_probability": 0.8393979270538079,
+          "observed": 0.8111380145278451
+        },
+        {
+          "band": [
+            0.9,
+            1
+          ],
+          "n": 25,
+          "games": 25,
+          "mean_probability": 0.9098778309600603,
+          "observed": 0.84
+        }
+      ],
+      "paired_brier_diff_ci95": [
+        -0.0036670189604837656,
+        0.004167713616143239
+      ]
+    },
+    "D_boosting": {
+      "n": 618,
+      "mae": 9.992,
+      "rmse": 12.594,
+      "bias": -0.295,
+      "sd": 12.601,
+      "err15": 144,
+      "probability": {
+        "n": 3090,
+        "brier": 0.20358327744774235,
+        "logloss": 0.5947315964905331
+      },
+      "crps": 7.101189885998895,
+      "coverage80": 0.8042071197411004,
+      "width80": 31.91704633447265,
+      "sd_equiv": 12.452517004593131,
+      "high_confidence": {
+        "n": 1008,
+        "games": 618,
+        "mean_probability": 0.8151750098251109,
+        "observed": 0.8075396825396826
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 791,
+          "games": 618,
+          "mean_probability": 0.549857367512459,
+          "observed": 0.5638432364096081
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 757,
+          "games": 445,
+          "mean_probability": 0.6510077287660889,
+          "observed": 0.6446499339498019
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 534,
+          "games": 320,
+          "mean_probability": 0.7247528492046745,
+          "observed": 0.7228464419475655
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 376,
+          "games": 333,
+          "mean_probability": 0.7720397685690209,
+          "observed": 0.7632978723404256
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 588,
+          "games": 575,
+          "mean_probability": 0.8352817530298485,
+          "observed": 0.8316326530612245
+        },
+        {
+          "band": [
+            0.9,
+            1
+          ],
+          "n": 44,
+          "games": 44,
+          "mean_probability": 0.9150860486411169,
+          "observed": 0.8636363636363636
+        }
+      ],
+      "paired_brier_diff_ci95": [
+        -0.004029054621561804,
+        0.003631178650878123
+      ]
+    }
+  },
+  "replay": {
+    "A_current": {
+      "n": 341,
+      "mae": 9.135,
+      "rmse": 11.435,
+      "bias": 0.061,
+      "sd": 11.452,
+      "err15": 63,
+      "probability": {
+        "n": 1705,
+        "brier": 0.1988068144614187,
+        "logloss": 0.5841980974143812
+      },
+      "crps": 6.463452060800249,
+      "coverage80": 0.841642228739003,
+      "width80": 32.21166706241282,
+      "sd_equiv": 12.567464032777817,
+      "high_confidence": {
+        "n": 552,
+        "games": 341,
+        "mean_probability": 0.8007688897447239,
+        "observed": 0.8188405797101449
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 438,
+          "games": 341,
+          "mean_probability": 0.5496274405355888,
+          "observed": 0.541095890410959
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 462,
+          "games": 245,
+          "mean_probability": 0.6515342661769838,
+          "observed": 0.6731601731601732
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 253,
+          "games": 130,
+          "mean_probability": 0.7248980130342809,
+          "observed": 0.758893280632411
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 288,
+          "games": 211,
+          "mean_probability": 0.7766241491115102,
+          "observed": 0.8090277777777778
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 264,
+          "games": 264,
+          "mean_probability": 0.8271086067991388,
+          "observed": 0.8295454545454546
+        }
+      ]
+    },
+    "B_empirical": {
+      "n": 341,
+      "mae": 9.126,
+      "rmse": 11.437,
+      "bias": -0.171,
+      "sd": 11.452,
+      "err15": 63,
+      "probability": {
+        "n": 1705,
+        "brier": 0.19860622880358925,
+        "logloss": 0.5836549052927403
+      },
+      "crps": 6.454364178219796,
+      "coverage80": 0.8299120234604106,
+      "width80": 30.99827268537676,
+      "sd_equiv": 12.094055122849973,
+      "high_confidence": {
+        "n": 603,
+        "games": 341,
+        "mean_probability": 0.8050696577105262,
+        "observed": 0.8092868988391376
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 419,
+          "games": 341,
+          "mean_probability": 0.5512698990272276,
+          "observed": 0.5274463007159904
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 466,
+          "games": 263,
+          "mean_probability": 0.6504775551703351,
+          "observed": 0.6716738197424893
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 217,
+          "games": 140,
+          "mean_probability": 0.7250626584814892,
+          "observed": 0.7649769585253456
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 271,
+          "games": 261,
+          "mean_probability": 0.7751368188330797,
+          "observed": 0.8044280442804428
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 332,
+          "games": 331,
+          "mean_probability": 0.829502788240008,
+          "observed": 0.8132530120481928
+        }
+      ],
+      "paired_brier_diff_ci95": [
+        -0.0005231155506330195,
+        0.00013613585470614398
+      ]
+    },
+    "C_quantile": {
+      "n": 341,
+      "mae": 9.282,
+      "rmse": 11.46,
+      "bias": 1.66,
+      "sd": 11.356,
+      "err15": 61,
+      "probability": {
+        "n": 1705,
+        "brier": 0.19916637929419917,
+        "logloss": 0.5841620582568984
+      },
+      "crps": 6.479684190351074,
+      "coverage80": 0.8211143695014663,
+      "width80": 29.629175650261626,
+      "sd_equiv": 11.559898423885775,
+      "high_confidence": {
+        "n": 665,
+        "games": 341,
+        "mean_probability": 0.8200225200973933,
+        "observed": 0.8195488721804511
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 379,
+          "games": 308,
+          "mean_probability": 0.5503928728912313,
+          "observed": 0.5303430079155673
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 388,
+          "games": 274,
+          "mean_probability": 0.6503487059687794,
+          "observed": 0.6443298969072165
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 273,
+          "games": 215,
+          "mean_probability": 0.7252705795237111,
+          "observed": 0.684981684981685
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 236,
+          "games": 200,
+          "mean_probability": 0.7754626964996972,
+          "observed": 0.8050847457627118
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 399,
+          "games": 310,
+          "mean_probability": 0.8398600762245809,
+          "observed": 0.8195488721804511
+        },
+        {
+          "band": [
+            0.9,
+            1
+          ],
+          "n": 30,
+          "games": 30,
+          "mean_probability": 0.9067203025743391,
+          "observed": 0.9333333333333333
+        }
+      ],
+      "paired_brier_diff_ci95": [
+        -0.0040886823676374385,
+        0.00531689458033673
+      ]
+    },
+    "D_boosting": {
+      "n": 341,
+      "mae": 9.358,
+      "rmse": 11.541,
+      "bias": 1.808,
+      "sd": 11.415,
+      "err15": 66,
+      "probability": {
+        "n": 1705,
+        "brier": 0.200753150136968,
+        "logloss": 0.5873892303236219
+      },
+      "crps": 6.537619211037612,
+      "coverage80": 0.841642228739003,
+      "width80": 32.45532300683591,
+      "sd_equiv": 12.662527020731117,
+      "high_confidence": {
+        "n": 591,
+        "games": 341,
+        "mean_probability": 0.8093343717927307,
+        "observed": 0.8121827411167513
+      },
+      "reliability": [
+        {
+          "band": [
+            0.5,
+            0.6
+          ],
+          "n": 419,
+          "games": 341,
+          "mean_probability": 0.5480331640676482,
+          "observed": 0.5346062052505967
+        },
+        {
+          "band": [
+            0.6,
+            0.7
+          ],
+          "n": 442,
+          "games": 263,
+          "mean_probability": 0.650765106927945,
+          "observed": 0.6606334841628959
+        },
+        {
+          "band": [
+            0.7,
+            0.75
+          ],
+          "n": 253,
+          "games": 161,
+          "mean_probability": 0.72485483821791,
+          "observed": 0.7193675889328063
+        },
+        {
+          "band": [
+            0.75,
+            0.8
+          ],
+          "n": 263,
+          "games": 228,
+          "mean_probability": 0.7722518344094473,
+          "observed": 0.779467680608365
+        },
+        {
+          "band": [
+            0.8,
+            0.9
+          ],
+          "n": 314,
+          "games": 306,
+          "mean_probability": 0.8358351198960604,
+          "observed": 0.8312101910828026
+        },
+        {
+          "band": [
+            0.9,
+            1
+          ],
+          "n": 14,
+          "games": 14,
+          "mean_probability": 0.9115824023183016,
+          "observed": 1.0
+        }
+      ],
+      "paired_brier_diff_ci95": [
+        -0.0031493548788700714,
+        0.00776328991921719
+      ]
+    }
+  },
+  "archived_market": {
+    "market": {
+      "n": 51,
+      "brier": 0.24768011139483845,
+      "logloss": 0.6885067909213949,
+      "mean_abs_market_gap_pp": 0.0,
+      "gap_ge_10pp": 0,
+      "large_gap_direction": {
+        "n": 0
+      },
+      "high_confidence": {
+        "n": 0
+      }
+    },
+    "A_current": {
+      "n": 51,
+      "brier": 0.24728701352307975,
+      "logloss": 0.6887512410934605,
+      "mean_abs_market_gap_pp": 7.7558010136662014,
+      "gap_ge_10pp": 15,
+      "large_gap_direction": {
+        "n": 15,
+        "mean_model": 0.6453707615376049,
+        "mean_market": 0.5021848272746401,
+        "observed": 0.6
+      },
+      "high_confidence": {
+        "n": 0
+      }
+    },
+    "B_empirical": {
+      "n": 51,
+      "brier": 0.24669139681900157,
+      "logloss": 0.6876048114231662,
+      "mean_abs_market_gap_pp": 8.01515540799214,
+      "gap_ge_10pp": 17,
+      "large_gap_direction": {
+        "n": 17,
+        "mean_model": 0.6412286524988494,
+        "mean_market": 0.5017746024972315,
+        "observed": 0.5882352941176471
+      },
+      "high_confidence": {
+        "n": 0
+      }
+    },
+    "C_quantile": {
+      "n": 51,
+      "brier": 0.2539962518086962,
+      "logloss": 0.7034956948045255,
+      "mean_abs_market_gap_pp": 10.402079813031438,
+      "gap_ge_10pp": 22,
+      "large_gap_direction": {
+        "n": 22,
+        "mean_model": 0.6711701834083811,
+        "mean_market": 0.501602659447882,
+        "observed": 0.5
+      },
+      "high_confidence": {
+        "n": 1,
+        "mean_model": 0.7515558892094627,
+        "mean_market": 0.5,
+        "observed": 0.0
+      }
+    },
+    "D_boosting": {
+      "n": 51,
+      "brier": 0.2458573067226689,
+      "logloss": 0.6857570351185043,
+      "mean_abs_market_gap_pp": 8.40375762004007,
+      "gap_ge_10pp": 20,
+      "large_gap_direction": {
+        "n": 20,
+        "mean_model": 0.6477820095939189,
+        "mean_market": 0.5005915000371319,
+        "observed": 0.5
+      },
+      "high_confidence": {
+        "n": 0
+      }
+    }
+  },
+  "orlando_toronto": [
+    {
+      "actual": 96,
+      "models": {
+        "A_current": {
+          "median": 109.63523302005014,
+          "over100_5": 0.7675550322386341,
+          "q10": 93.61583845074263,
+          "q90": 125.65462758935764
+        },
+        "B_empirical": {
+          "median": 109.4045831018665,
+          "over100_5": 0.7828531351092476,
+          "q10": 94.18717608508348,
+          "q90": 125.0190831413006
+        },
+        "C_quantile": {
+          "median": 110.30258062566524,
+          "over100_5": 0.801536564397775,
+          "q10": 92.9401302591157,
+          "q90": 123.25990731643451
+        },
+        "D_boosting": {
+          "median": 109.50599897470703,
+          "over100_5": 0.7581321898507947,
+          "q10": 93.18397254208985,
+          "q90": 125.63929554892579
+        }
+      }
+    }
+  ]
+}

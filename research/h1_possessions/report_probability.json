@@ -1,0 +1,43 @@
+{
+  "same_line": {
+    "market": {
+      "n": 51,
+      "brier": 0.24768011139483845,
+      "logloss": 0.688506790921395
+    },
+    "current": {
+      "n": 51,
+      "brier": 0.24728701352307975,
+      "logloss": 0.6887512410934605
+    },
+    "poss_model": {
+      "n": 51,
+      "brier": 0.24566098738980616,
+      "logloss": 0.6851161546440433
+    },
+    "context": {
+      "n": 51,
+      "brier": 0.24487970520802288,
+      "logloss": 0.6834920805608612
+    }
+  },
+  "bootstrap": {
+    "poss_model": {
+      "difference": 0.07223510730854431,
+      "ci95": [
+        -0.054547199973962866,
+        0.2043742291919151
+      ],
+      "days": 50
+    },
+    "context": {
+      "difference": 0.06323268622362495,
+      "ci95": [
+        -0.22060221763347196,
+        0.3860260785425293
+      ],
+      "days": 50
+    }
+  },
+  "note": "Legacy prices have no acquisition timestamps; comparison is retrospective, not independent evidence of betting edge."
+}

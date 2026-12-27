@@ -1,0 +1,146 @@
+[
+  {
+    "year": 2025,
+    "name": "schedule",
+    "url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2025/data.parquet",
+    "rows": 1400,
+    "sha256": "c45aad8cd05b807f8a788f072f5ed355799846f5a5f275ab982ed23c839eb5c6",
+    "ok": true
+  },
+  {
+    "year": 2025,
+    "name": "team_seasons",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2025/data.parquet",
+    "rows": 36,
+    "sha256": "31c2ca82c73bd4f22d15eca1d0d2c1ce9b9caea04d63ed5a0bc076076352566d",
+    "ok": true
+  },
+  {
+    "year": 2025,
+    "name": "game_events",
+    "url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2025/data.parquet",
+    "rows": 689476,
+    "sha256": "37393981ac9462653126277e5cf265d0a0b3ebf3a845fd1fe7c0e3315288659c",
+    "ok": true
+  },
+  {
+    "year": 2025,
+    "name": "game_rotations",
+    "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season=2025/data.parquet",
+    "rows": 93719,
+    "sha256": "dc323dd498792185a9e27393e32dad36086c39bb93bb1e86869dec39ddceb9a9",
+    "ok": true
+  },
+  {
+    "year": 2025,
+    "name": "injury_report",
+    "url": "https://basketball-data.billmill.org/nba/stats/injury_report/season=2025/data.parquet",
+    "rows": 57000,
+    "sha256": "8ed46aa22ca432ac63cbca2ae47ea86bfc515f98d69311c0330bbfe0f29b8428",
+    "ok": true
+  },
+  {
+    "year": 2025,
+    "name": "team_game_logs",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2025/data.parquet",
+    "rows": 2794,
+    "sha256": "0584c4c7584f901a63e5cbc5ba6511c59237e9c92cd721f115c92594454755c8",
+    "ok": true
+  },
+  {
+    "year": 2026,
+    "name": "schedule",
+    "url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2026/data.parquet",
+    "rows": 1400,
+    "sha256": "e1e69a838d2663ba1d4a303893aeff8d513beff7411ebd8199af8adf30130609",
+    "ok": true
+  },
+  {
+    "year": 2026,
+    "name": "team_seasons",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2026/data.parquet",
+    "rows": 37,
+    "sha256": "b51902fe7c68d5459c6531a8471afc8a7faee795677ff90cc530a32803bfaee7",
+    "ok": true
+  },
+  {
+    "year": 2026,
+    "name": "game_events",
+    "url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2026/data.parquet",
+    "rows": 707072,
+    "sha256": "a13278165201500e99bfcdc4bbb54ee7dbf9e0cfc8e1b166e7e15d60ef770490",
+    "ok": true
+  },
+  {
+    "year": 2026,
+    "name": "game_rotations",
+    "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season=2026/data.parquet",
+    "rows": 100646,
+    "sha256": "8c9038a633280c072d7dfbc004f5005210811c6a0883e32e00d6a16dd4796b44",
+    "ok": true
+  },
+  {
+    "year": 2026,
+    "name": "injury_report",
+    "url": "https://basketball-data.billmill.org/nba/stats/injury_report/season=2026/data.parquet",
+    "rows": 71834,
+    "sha256": "51be2de52c60a6a5fcc7754c31679825c8bc0a330e6d70ee02add7fa36329949",
+    "ok": true
+  },
+  {
+    "year": 2026,
+    "name": "team_game_logs",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2026/data.parquet",
+    "rows": 2794,
+    "sha256": "65648e6288df8b5822cb8ff5eb213b25fcd652f0aacfd32e98dc63ec6b7fea08",
+    "ok": true
+  },
+  {
+    "year": 2027,
+    "name": "schedule",
+    "url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+    "rows": 1298,
+    "sha256": "1c0f8fdb8f7a5bcdaf33b2e38ae7cd6d1dce55014a80bb281482d9309176c78e",
+    "ok": true
+  },
+  {
+    "year": 2027,
+    "name": "team_seasons",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+    "rows": 31,
+    "sha256": "5d9186a1d4b5885c9df17279ef521877317528abc38c228b8be1bcf970537b86",
+    "ok": true
+  },
+  {
+    "year": 2027,
+    "name": "game_events",
+    "url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2027/data.parquet",
+    "rows": 274906,
+    "sha256": "45fd81f8c42dd5027320d7d83b62639d89a59989bb3e42204ca16a6f3a4b31ed",
+    "ok": true
+  },
+  {
+    "year": 2027,
+    "name": "game_rotations",
+    "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season=2027/data.parquet",
+    "rows": 40971,
+    "sha256": "a0790ff79f673dd9cb61035c95b92c00cb337431da29417bb7216b6317199f07",
+    "ok": true
+  },
+  {
+    "year": 2027,
+    "name": "injury_report",
+    "url": "https://basketball-data.billmill.org/nba/stats/injury_report/season=2027/data.parquet",
+    "rows": 33382,
+    "sha256": "d819a50519fe554f2790d452cf95dc0e185e9a3f52fb002b46ab8f65076bf728",
+    "ok": true
+  },
+  {
+    "year": 2027,
+    "name": "team_game_logs",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+    "rows": 1066,
+    "sha256": "6c8f5767fffa58217fda3a4e5bcd0b35501a2fec77d0996b89b86c8f372a7255",
+    "ok": true
+  }
+]
