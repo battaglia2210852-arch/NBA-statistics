@@ -1,0 +1,13 @@
+annotation_id,nba_game,date,team,opponent,period,start_time,end_time,game_page,reviewer,video_authorized_reference,primary_set,secondary_set,ball_handler,screener_or_cutter,defense_response,execution_quality,scheme_completed,confidence,notes
+TACT-0220,0022600143,2026-10-28,LAL,LAC,3,08:36.00,08:13.00,https://www.nba.com/game/0022600143,,,,,,,,,,,
+TACT-0145,0022400849,2025-02-27,LAL,MIN,2,01:39,01:20,https://www.nba.com/game/0022400849,,,,,,,,,,,
+TACT-0402,0022500012,2025-12-25,LAL,HOU,1,06:15.00,05:59.00,https://www.nba.com/game/0022500012,,,,,,,,,,,
+TACT-0091,0022500791,2026-02-12,LAL,DAL,1,04:52.00,04:39.00,https://www.nba.com/game/0022500791,,,,,,,,,,,
+TACT-0012,0022401185,2025-04-11,LAL,HOU,4,12:00,11:48,https://www.nba.com/game/0022401185,,,,,,,,,,,
+TACT-0060,0022600380,2026-12-16,LAL,MIN,2,09:55.00,09:34.00,https://www.nba.com/game/0022600380,,,,,,,,,,,
+TACT-0080,0022401117,2025-04-03,LAL,GSW,4,08:47,08:37,https://www.nba.com/game/0022401117,,,,,,,,,,,
+TACT-0180,0022600315,2026-11-30,LAL,HOU,4,04:28.00,04:06.00,https://www.nba.com/game/0022600315,,,,,,,,,,,
+TACT-0195,0022600112,2026-10-25,LAL,UTA,4,08:15.00,07:59.00,https://www.nba.com/game/0022600112,,,,,,,,,,,
+TACT-0025,0022400996,2025-03-20,LAL,MIL,3,09:49,09:35,https://www.nba.com/game/0022400996,,,,,,,,,,,
+TACT-0387,0022401159,2025-04-09,LAL,DAL,1,09:42,09:24,https://www.nba.com/game/0022401159,,,,,,,,,,,
+TACT-0090,0022400796,2025-02-20,LAL,POR,1,02:14,01:51,https://www.nba.com/game/0022400796,,,,,,,,,,,

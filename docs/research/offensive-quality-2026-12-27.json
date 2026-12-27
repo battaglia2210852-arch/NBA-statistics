@@ -1,0 +1,1883 @@
+{
+  "scope": "Chronological shot-quality proxy conditioned on observed terminal shot family, distance and value, shooter skill separated via lagged residual. No defender distance, passing tracking or named plays. Expected opportunity yield per observed possession uses realized FGA/FTA counts and prior expected make rates; not true pre-action EPV. Historical contexts use only prior dates and exclude focal own FGA, exact substitution clock ties, and nonconfirmed absences. Reuse of historical holdout; no odds fitted; team-season coach proxy outside six pilots.",
+  "coverage": {
+    "2023": {
+      "team_games": 2034,
+      "attempts": 179689,
+      "contexts": 29083
+    },
+    "2024": {
+      "team_games": 2025,
+      "attempts": 179960,
+      "contexts": 29994
+    },
+    "2025": {
+      "team_games": 2027,
+      "attempts": 181079,
+      "contexts": 30853
+    },
+    "2026": {
+      "team_games": 1970,
+      "attempts": 175816,
+      "contexts": 29482
+    },
+    "2027": {
+      "team_games": 714,
+      "attempts": 62433,
+      "contexts": 10619
+    }
+  },
+  "shot_validation": {
+    "2023": {
+      "value_only": {
+        "n": 179689,
+        "logloss": 0.6750891890977023,
+        "brier": 0.24107280249173876,
+        "mean_prob": 0.47015429871687386,
+        "make_rate": 0.4754436832527311,
+        "expected_pts_per100_fga": 107.86182362702719,
+        "actual_pts_per100_fga": 109.04451580230288
+      },
+      "shot_mix": {
+        "n": 179689,
+        "logloss": 0.6537805493720739,
+        "brier": 0.23099003670496973,
+        "mean_prob": 0.4707097640239946,
+        "make_rate": 0.4754436832527311,
+        "expected_pts_per100_fga": 107.97502019677201,
+        "actual_pts_per100_fga": 109.04451580230288
+      },
+      "shooter_adjusted": {
+        "n": 179689,
+        "logloss": 0.6527077290767673,
+        "brier": 0.23047444695794753,
+        "mean_prob": 0.47560560713322564,
+        "make_rate": 0.4754436832527311,
+        "expected_pts_per100_fga": 109.11488822513327,
+        "actual_pts_per100_fga": 109.04451580230288
+      }
+    },
+    "2024": {
+      "value_only": {
+        "n": 179960,
+        "logloss": 0.6764067925121975,
+        "brier": 0.24171762784794568,
+        "mean_prob": 0.4739064646777013,
+        "make_rate": 0.4744387641698155,
+        "expected_pts_per100_fga": 109.0870595656929,
+        "actual_pts_per100_fga": 109.34929984440987
+      },
+      "shot_mix": {
+        "n": 179960,
+        "logloss": 0.6549378594736767,
+        "brier": 0.23149574355950991,
+        "mean_prob": 0.4747594599089287,
+        "make_rate": 0.4744387641698155,
+        "expected_pts_per100_fga": 109.27268973031433,
+        "actual_pts_per100_fga": 109.34929984440987
+      },
+      "shooter_adjusted": {
+        "n": 179960,
+        "logloss": 0.6536764157880824,
+        "brier": 0.23088734263003668,
+        "mean_prob": 0.4804089008753875,
+        "make_rate": 0.4744387641698155,
+        "expected_pts_per100_fga": 110.65949649325711,
+        "actual_pts_per100_fga": 109.34929984440987
+      }
+    },
+    "2025": {
+      "value_only": {
+        "n": 181079,
+        "logloss": 0.6741775264298894,
+        "brier": 0.2406259216110415,
+        "mean_prob": 0.4687090051718396,
+        "make_rate": 0.4675804483126149,
+        "expected_pts_per100_fga": 109.02994519213716,
+        "actual_pts_per100_fga": 108.71774198001978
+      },
+      "shot_mix": {
+        "n": 181079,
+        "logloss": 0.6537628213671353,
+        "brier": 0.2309220386910331,
+        "mean_prob": 0.4696023823506658,
+        "make_rate": 0.4675804483126149,
+        "expected_pts_per100_fga": 109.20356062566073,
+        "actual_pts_per100_fga": 108.71774198001978
+      },
+      "shooter_adjusted": {
+        "n": 181079,
+        "logloss": 0.6522259392924012,
+        "brier": 0.23018745596860957,
+        "mean_prob": 0.4723059791520236,
+        "make_rate": 0.4675804483126149,
+        "expected_pts_per100_fga": 109.92837285542913,
+        "actual_pts_per100_fga": 108.71774198001978
+      }
+    },
+    "2026": {
+      "value_only": {
+        "n": 175816,
+        "logloss": 0.6733651160131117,
+        "brier": 0.2402237240911714,
+        "mean_prob": 0.4697208834331869,
+        "make_rate": 0.47158392865268234,
+        "expected_pts_per100_fga": 108.99561149417976,
+        "actual_pts_per100_fga": 109.25968057514675
+      },
+      "shot_mix": {
+        "n": 175816,
+        "logloss": 0.6527019975556058,
+        "brier": 0.23038729304352287,
+        "mean_prob": 0.47084054416053744,
+        "make_rate": 0.47158392865268234,
+        "expected_pts_per100_fga": 109.22932453760872,
+        "actual_pts_per100_fga": 109.25968057514675
+      },
+      "shooter_adjusted": {
+        "n": 175816,
+        "logloss": 0.6510932992068383,
+        "brier": 0.22962228804798135,
+        "mean_prob": 0.4723323422107501,
+        "make_rate": 0.47158392865268234,
+        "expected_pts_per100_fga": 109.64581478032727,
+        "actual_pts_per100_fga": 109.25968057514675
+      }
+    },
+    "2027": {
+      "value_only": {
+        "n": 62433,
+        "logloss": 0.6733699934965601,
+        "brier": 0.24024085030622128,
+        "mean_prob": 0.4673965483947541,
+        "make_rate": 0.4594685502859065,
+        "expected_pts_per100_fga": 108.97298893019634,
+        "actual_pts_per100_fga": 107.12443739688946
+      },
+      "shot_mix": {
+        "n": 62433,
+        "logloss": 0.6548267660683857,
+        "brier": 0.23133370040537363,
+        "mean_prob": 0.4678429671889976,
+        "make_rate": 0.4594685502859065,
+        "expected_pts_per100_fga": 108.994897130466,
+        "actual_pts_per100_fga": 107.12443739688946
+      },
+      "shooter_adjusted": {
+        "n": 62433,
+        "logloss": 0.6538297472839523,
+        "brier": 0.23086362568724852,
+        "mean_prob": 0.470520272169688,
+        "make_rate": 0.4594685502859065,
+        "expected_pts_per100_fga": 109.66351252252595,
+        "actual_pts_per100_fga": 107.12443739688946
+      }
+    }
+  },
+  "pregame_audit": {
+    "key_out_contexts": 4127,
+    "supported": 3606
+  },
+  "profiles": {
+    "BOS": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jayson Tatum",
+          "oq_bench_quality": -1.6439293561119526,
+          "oq_absence_quality": -1.4720690960017668,
+          "oq_quality_support": 0.47604401749515685,
+          "oq_bench_residual": -0.9703370290062706,
+          "oq_absence_residual": -1.870184108453516
+        }
+      ]
+    },
+    "PHI": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Tyrese Maxey",
+          "oq_bench_quality": -0.3330441094236066,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.4946138222189138,
+          "oq_bench_residual": 4.029726714489514,
+          "oq_absence_residual": 0
+        },
+        {
+          "name": "LeBron James",
+          "oq_bench_quality": -0.5955820304477203,
+          "oq_absence_quality": -0.8042435114889358,
+          "oq_quality_support": 0.4646611677179363,
+          "oq_bench_residual": -5.589333120440311,
+          "oq_absence_residual": 1.740753203731516
+        }
+      ]
+    },
+    "GSW": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Stephen Curry",
+          "oq_bench_quality": -1.319758583631748,
+          "oq_absence_quality": -2.3668746833238146,
+          "oq_quality_support": 0.5199146514935988,
+          "oq_bench_residual": 0.1437888900805801,
+          "oq_absence_residual": -0.1337081049145502
+        },
+        {
+          "name": "Jimmy Butler III",
+          "oq_bench_quality": 0,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0,
+          "oq_bench_residual": 0,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "LAL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Luka Doncic",
+          "oq_bench_quality": -1.1630226441055154,
+          "oq_absence_quality": -1.4649155380465824,
+          "oq_quality_support": 0.34195346195488185,
+          "oq_bench_residual": -4.08894819194901,
+          "oq_absence_residual": 0.06235041437931298
+        }
+      ]
+    },
+    "DET": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Cade Cunningham",
+          "oq_bench_quality": -1.379808512312994,
+          "oq_absence_quality": -0.28551342113513,
+          "oq_quality_support": 0.4863369076444137,
+          "oq_bench_residual": 0.8910325436698776,
+          "oq_absence_residual": 2.8101668688156414
+        }
+      ]
+    },
+    "ORL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Franz Wagner",
+          "oq_bench_quality": -1.226598187038228,
+          "oq_absence_quality": 0.23232288897913608,
+          "oq_quality_support": 0.4778121292524561,
+          "oq_bench_residual": -4.024136904343944,
+          "oq_absence_residual": -0.6387701246754031
+        },
+        {
+          "name": "Paolo Banchero",
+          "oq_bench_quality": 0,
+          "oq_absence_quality": -1.2890215795667845,
+          "oq_quality_support": 0.28132597966947187,
+          "oq_bench_residual": 0,
+          "oq_absence_residual": 4.180684131381263
+        }
+      ]
+    },
+    "IND": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Tyrese Haliburton",
+          "oq_bench_quality": -0.36693805229077436,
+          "oq_absence_quality": 0.060720528020560965,
+          "oq_quality_support": 0.4370290411641376,
+          "oq_bench_residual": 2.354666811240866,
+          "oq_absence_residual": -5.688764603795858
+        },
+        {
+          "name": "Andrew Nembhard",
+          "oq_bench_quality": -0.2266103676284797,
+          "oq_absence_quality": 0.505560487981994,
+          "oq_quality_support": 0.414324232688054,
+          "oq_bench_residual": -4.456307080099463,
+          "oq_absence_residual": -2.3250267003413905
+        }
+      ]
+    },
+    "WAS": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Trae Young",
+          "oq_bench_quality": -3.119483427422709,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.561765701300585,
+          "oq_bench_residual": -1.854839966956638,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "ATL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jalen Johnson",
+          "oq_bench_quality": -0.37916025274846993,
+          "oq_absence_quality": -1.2413987889756966,
+          "oq_quality_support": 0.49080433787175337,
+          "oq_bench_residual": 3.0509726674932245,
+          "oq_absence_residual": 0.7096093325385388
+        },
+        {
+          "name": "Nickeil Alexander-Walker",
+          "oq_bench_quality": 0.16658212056684135,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.5563020417235442,
+          "oq_bench_residual": -2.4182170342373146,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "HOU": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Alperen Sengun",
+          "oq_bench_quality": -0.5493188550537156,
+          "oq_absence_quality": -0.5864155088771246,
+          "oq_quality_support": 0.45674620621660866,
+          "oq_bench_residual": -2.269586668465382,
+          "oq_absence_residual": -0.7606068836153419
+        }
+      ]
+    },
+    "BKN": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Julius Randle",
+          "oq_bench_quality": -0.22654485458723983,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.49773755656108604,
+          "oq_bench_residual": -0.036550379633987995,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "NOP": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jeremiah Fears",
+          "oq_bench_quality": -0.5798819330641346,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.5428401251689069,
+          "oq_bench_residual": 2.3851452746340676,
+          "oq_absence_residual": 0
+        },
+        {
+          "name": "Jalen Green",
+          "oq_bench_quality": -0.16992268991867132,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.20448168240309542,
+          "oq_bench_residual": -2.0571782898026654,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "MIA": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Davion Mitchell",
+          "oq_bench_quality": 0.2881551031589976,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.5250262637773544,
+          "oq_bench_residual": -0.6032169626300655,
+          "oq_absence_residual": 0
+        },
+        {
+          "name": "Giannis Antetokounmpo",
+          "oq_bench_quality": -1.0033497970895282,
+          "oq_absence_quality": 0.8193864817319243,
+          "oq_quality_support": 0.5217853347502657,
+          "oq_bench_residual": 3.1017694170566634,
+          "oq_absence_residual": 0.8787361247352199
+        }
+      ]
+    },
+    "CHI": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Josh Giddey",
+          "oq_bench_quality": -1.086615048708473,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.5539915264894776,
+          "oq_bench_residual": -6.38528852799632,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "TOR": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Scottie Barnes",
+          "oq_bench_quality": -0.302016675331458,
+          "oq_absence_quality": -0.14187628133023142,
+          "oq_quality_support": 0.5675617039740678,
+          "oq_bench_residual": 3.5829426029816624,
+          "oq_absence_residual": -3.7718000807447516
+        },
+        {
+          "name": "Immanuel Quickley",
+          "oq_bench_quality": -0.5500570310781645,
+          "oq_absence_quality": -0.052497043294284056,
+          "oq_quality_support": 0.5507060333761232,
+          "oq_bench_residual": 4.932832941342688,
+          "oq_absence_residual": -1.1448943050177456
+        }
+      ]
+    },
+    "CLE": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Donovan Mitchell",
+          "oq_bench_quality": -1.8419971262954016,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.5534147686446201,
+          "oq_bench_residual": -5.672857088582289,
+          "oq_absence_residual": 0
+        },
+        {
+          "name": "James Harden",
+          "oq_bench_quality": -0.89125206553316,
+          "oq_absence_quality": -1.137845277594266,
+          "oq_quality_support": 0.5608614841226198,
+          "oq_bench_residual": -0.7769497279577791,
+          "oq_absence_residual": 2.467814021001019
+        }
+      ]
+    },
+    "MEM": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Ty Jerome",
+          "oq_bench_quality": -1.0047594727873808,
+          "oq_absence_quality": 0.9390512239105618,
+          "oq_quality_support": 0.5665081324979803,
+          "oq_bench_residual": 2.5738329333828154,
+          "oq_absence_residual": 0.9920828097118357
+        },
+        {
+          "name": "Cam Spencer",
+          "oq_bench_quality": -2.874325424183892,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.6060421004133543,
+          "oq_bench_residual": -3.2194530830608787,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "NYK": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jalen Brunson",
+          "oq_bench_quality": -0.29210234876310687,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.4840041279669763,
+          "oq_bench_residual": -2.980226618041621,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "MIN": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "LaMelo Ball",
+          "oq_bench_quality": -3.4418829056975913,
+          "oq_absence_quality": -1.340719149777517,
+          "oq_quality_support": 0.4965168745591745,
+          "oq_bench_residual": -3.6097975266009326,
+          "oq_absence_residual": 1.8900608387964424
+        },
+        {
+          "name": "Anthony Edwards",
+          "oq_bench_quality": 0,
+          "oq_absence_quality": -0.07434479314114013,
+          "oq_quality_support": 0.34601889338731445,
+          "oq_bench_residual": 0,
+          "oq_absence_residual": -0.9067104280526461
+        }
+      ]
+    },
+    "OKC": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "oq_bench_quality": -0.24209407084496296,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.4438976377952756,
+          "oq_bench_residual": -1.5563276087527986,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "SAS": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Stephon Castle",
+          "oq_bench_quality": -1.2777945967084534,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.565297153294569,
+          "oq_bench_residual": -6.153298934788277,
+          "oq_absence_residual": 0
+        },
+        {
+          "name": "Victor Wembanyama",
+          "oq_bench_quality": -2.2103490053106847,
+          "oq_absence_quality": -0.7697365383051935,
+          "oq_quality_support": 0.5108816014778884,
+          "oq_bench_residual": -3.9227816061708447,
+          "oq_absence_residual": 3.9520050649704093
+        }
+      ]
+    },
+    "CHA": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Coby White",
+          "oq_bench_quality": -0.5724458892107149,
+          "oq_absence_quality": -0.18214978167433304,
+          "oq_quality_support": 0.4899248221614611,
+          "oq_bench_residual": 3.4265894878716754,
+          "oq_absence_residual": -1.431044003529501
+        },
+        {
+          "name": "Brandon Miller",
+          "oq_bench_quality": -1.2605876983974267,
+          "oq_absence_quality": -0.7464813443666543,
+          "oq_quality_support": 0.4647314936302159,
+          "oq_bench_residual": 0.6453548340703131,
+          "oq_absence_residual": 2.8159137226416164
+        }
+      ]
+    },
+    "UTA": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Keyonte George",
+          "oq_bench_quality": -1.1622969522359592,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.5392442469088538,
+          "oq_bench_residual": -2.398213730724147,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "DEN": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Nikola Jokic",
+          "oq_bench_quality": -3.023105750183056,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.47102888565383194,
+          "oq_bench_residual": 0.35787716324858165,
+          "oq_absence_residual": 0
+        },
+        {
+          "name": "Jamal Murray",
+          "oq_bench_quality": -2.2633686802462334,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.46799715603763287,
+          "oq_bench_residual": -3.3527442809889467,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "PHX": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Devin Booker",
+          "oq_bench_quality": -1.2740236246055523,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.40686707928087246,
+          "oq_bench_residual": -1.7572952629392065,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "DAL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Cooper Flagg",
+          "oq_bench_quality": -1.3607113554278665,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.47286686695403546,
+          "oq_bench_residual": 2.1339763194074455,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "SAC": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Darius Acuff Jr.",
+          "oq_bench_quality": -1.6380831411289452,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.4995635728833284,
+          "oq_bench_residual": 0.356700578025416,
+          "oq_absence_residual": 0
+        }
+      ]
+    },
+    "POR": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Deni Avdija",
+          "oq_bench_quality": -1.2906983458510426,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.43340890346870614,
+          "oq_bench_residual": -5.621326235945331,
+          "oq_absence_residual": 0
+        },
+        {
+          "name": "Ja Morant",
+          "oq_bench_quality": -0.9229153230452245,
+          "oq_absence_quality": -0.48873772401653254,
+          "oq_quality_support": 0.5163336366942592,
+          "oq_bench_residual": 0.5502322293272226,
+          "oq_absence_residual": 5.558155545768161
+        }
+      ]
+    },
+    "MIL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Tyler Herro",
+          "oq_bench_quality": -1.4411115056029231,
+          "oq_absence_quality": -0.7786147436367109,
+          "oq_quality_support": 0.5302095706365457,
+          "oq_bench_residual": -0.3249335980577273,
+          "oq_absence_residual": -1.3095923484439438
+        }
+      ]
+    },
+    "LAC": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Darius Garland",
+          "oq_bench_quality": -1.270256103844896,
+          "oq_absence_quality": 0,
+          "oq_quality_support": 0.48554694972702794,
+          "oq_bench_residual": -0.7467811364559863,
+          "oq_absence_residual": 0
+        }
+      ]
+    }
+  },
+  "baseline_max_abs_diff": 5.400124791776761e-13,
+  "results": {
+    "all": {
+      "n": 1335,
+      "models": {
+        "B_POINTS": {
+          "n": 1335,
+          "accuracy": 0.6823970037453183,
+          "logloss": 0.5987850832243938,
+          "brier": 0.20611091926158942,
+          "margin_mae": 11.18736558106462,
+          "total_mae": 15.220483787741106
+        },
+        "E_ADAPTATION": {
+          "n": 1335,
+          "accuracy": 0.6756554307116105,
+          "logloss": 0.5983979485010652,
+          "brier": 0.20622381278540697,
+          "margin_mae": 11.209521143939487,
+          "total_mae": 14.982188220565563
+        },
+        "I_OPPORTUNITY": {
+          "n": 1335,
+          "accuracy": 0.6816479400749064,
+          "logloss": 0.5993564067115089,
+          "brier": 0.20649839579931262,
+          "margin_mae": 11.209645125099668,
+          "total_mae": 14.981195179819183
+        },
+        "J_KEY_QUALITY": {
+          "n": 1335,
+          "accuracy": 0.6831460674157304,
+          "logloss": 0.600637055170199,
+          "brier": 0.20711335997703753,
+          "margin_mae": 11.192156183323984,
+          "total_mae": 15.049000652359872
+        },
+        "K_CONVERSION": {
+          "n": 1335,
+          "accuracy": 0.6816479400749064,
+          "logloss": 0.6010548376582595,
+          "brier": 0.20738341635589144,
+          "margin_mae": 11.207954457712518,
+          "total_mae": 15.016744381417364
+        }
+      },
+      "vs_B": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00038713472332863226,
+            "ci95_week": [
+              -0.0043239319240234286,
+              0.003463544919339301
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23829556717554085,
+            "ci95_week": [
+              -0.4943969201828564,
+              0.0024875905714084384
+            ]
+          }
+        },
+        "I_OPPORTUNITY": {
+          "logloss": {
+            "delta_logloss": 0.0005713234871150541,
+            "ci95_week": [
+              -0.0038372391116971915,
+              0.0047139605109552275
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23928860792192075,
+            "ci95_week": [
+              -0.5019220739884614,
+              0.00880852427434305
+            ]
+          }
+        },
+        "J_KEY_QUALITY": {
+          "logloss": {
+            "delta_logloss": 0.001851971945805213,
+            "ci95_week": [
+              -0.0022967268305719886,
+              0.005705584685786471
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.17148313538123236,
+            "ci95_week": [
+              -0.4519908572635745,
+              0.09014070502052246
+            ]
+          }
+        },
+        "K_CONVERSION": {
+          "logloss": {
+            "delta_logloss": 0.002269754433865586,
+            "ci95_week": [
+              -0.001516695657821688,
+              0.00596916686632735
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.20373940632374005,
+            "ci95_week": [
+              -0.49287941439738475,
+              0.053867015629457914
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00038713472332863226,
+            "ci95_week": [
+              -0.0043239319240234286,
+              0.003463544919339301
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23829556717554085,
+            "ci95_week": [
+              -0.4943969201828564,
+              0.0024875905714084384
+            ]
+          }
+        },
+        "I_OPPORTUNITY": {
+          "logloss": {
+            "delta_logloss": 0.0009584582104436867,
+            "ci95_week": [
+              -0.0011747225978308087,
+              0.0031594842425785572
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.0009930407463799326,
+            "ci95_week": [
+              -0.017814710283828767,
+              0.018995027730544824
+            ]
+          }
+        },
+        "J_KEY_QUALITY": {
+          "logloss": {
+            "delta_logloss": 0.0012806484586901582,
+            "ci95_week": [
+              -0.000219075217494309,
+              0.0027922336554325514
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.06780547254068837,
+            "ci95_week": [
+              -0.003928249695923807,
+              0.13871054693054743
+            ]
+          }
+        },
+        "K_CONVERSION": {
+          "logloss": {
+            "delta_logloss": 0.00041778248806037435,
+            "ci95_week": [
+              -0.0014733074713751927,
+              0.00232332367158965
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.032256270942507666,
+            "ci95_week": [
+              -0.09471704548440238,
+              0.026234697056512563
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "B_POINTS": {
+          "ece": 0.015845894787809647,
+          "bins": [
+            {
+              "n": 34,
+              "mean_p": 0.14944205424351636,
+              "win_rate": 0.08823529411764706
+            },
+            {
+              "n": 277,
+              "mean_p": 0.3031618645023939,
+              "win_rate": 0.2743682310469314
+            },
+            {
+              "n": 447,
+              "mean_p": 0.5050842225763292,
+              "win_rate": 0.49440715883668906
+            },
+            {
+              "n": 420,
+              "mean_p": 0.6951973950743748,
+              "win_rate": 0.6880952380952381
+            },
+            {
+              "n": 157,
+              "mean_p": 0.851325797404926,
+              "win_rate": 0.8726114649681529
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.008478334817006288,
+          "bins": [
+            {
+              "n": 50,
+              "mean_p": 0.15039713400330704,
+              "win_rate": 0.14
+            },
+            {
+              "n": 268,
+              "mean_p": 0.3045472895157578,
+              "win_rate": 0.2835820895522388
+            },
+            {
+              "n": 425,
+              "mean_p": 0.5020468148707746,
+              "win_rate": 0.49411764705882355
+            },
+            {
+              "n": 438,
+              "mean_p": 0.6912812387120502,
+              "win_rate": 0.6872146118721462
+            },
+            {
+              "n": 154,
+              "mean_p": 0.8573309598334921,
+              "win_rate": 0.8571428571428571
+            }
+          ]
+        },
+        "I_OPPORTUNITY": {
+          "ece": 0.013371997184724685,
+          "bins": [
+            {
+              "n": 50,
+              "mean_p": 0.1455521280586237,
+              "win_rate": 0.14
+            },
+            {
+              "n": 265,
+              "mean_p": 0.3066603863755984,
+              "win_rate": 0.2792452830188679
+            },
+            {
+              "n": 420,
+              "mean_p": 0.504789875339983,
+              "win_rate": 0.4928571428571429
+            },
+            {
+              "n": 438,
+              "mean_p": 0.6939360622377913,
+              "win_rate": 0.6872146118721462
+            },
+            {
+              "n": 162,
+              "mean_p": 0.8602053367049216,
+              "win_rate": 0.845679012345679
+            }
+          ]
+        },
+        "J_KEY_QUALITY": {
+          "ece": 0.014865964404688407,
+          "bins": [
+            {
+              "n": 51,
+              "mean_p": 0.1455009148906549,
+              "win_rate": 0.17647058823529413
+            },
+            {
+              "n": 264,
+              "mean_p": 0.3091394352795971,
+              "win_rate": 0.2840909090909091
+            },
+            {
+              "n": 422,
+              "mean_p": 0.505652722495566,
+              "win_rate": 0.4976303317535545
+            },
+            {
+              "n": 441,
+              "mean_p": 0.6923068322175273,
+              "win_rate": 0.6780045351473923
+            },
+            {
+              "n": 157,
+              "mean_p": 0.8596244351898752,
+              "win_rate": 0.8471337579617835
+            }
+          ]
+        },
+        "K_CONVERSION": {
+          "ece": 0.013360457956808847,
+          "bins": [
+            {
+              "n": 54,
+              "mean_p": 0.1477358635018843,
+              "win_rate": 0.12962962962962962
+            },
+            {
+              "n": 255,
+              "mean_p": 0.3084270196404479,
+              "win_rate": 0.29411764705882354
+            },
+            {
+              "n": 425,
+              "mean_p": 0.505777131334057,
+              "win_rate": 0.4894117647058824
+            },
+            {
+              "n": 441,
+              "mean_p": 0.6911651972958955,
+              "win_rate": 0.6825396825396826
+            },
+            {
+              "n": 160,
+              "mean_p": 0.8590653244403732,
+              "win_rate": 0.84375
+            }
+          ]
+        }
+      }
+    },
+    "key_out_original": {
+      "n": 504,
+      "models": {
+        "B_POINTS": {
+          "n": 504,
+          "accuracy": 0.6904761904761905,
+          "logloss": 0.5925055727966486,
+          "brier": 0.20379670880071435,
+          "margin_mae": 11.476296073506301,
+          "total_mae": 15.010765718136298
+        },
+        "E_ADAPTATION": {
+          "n": 504,
+          "accuracy": 0.6884920634920635,
+          "logloss": 0.5891756740375572,
+          "brier": 0.20252076803704067,
+          "margin_mae": 11.427466240859367,
+          "total_mae": 14.6667226993464
+        },
+        "I_OPPORTUNITY": {
+          "n": 504,
+          "accuracy": 0.6904761904761905,
+          "logloss": 0.5890126868821804,
+          "brier": 0.20236512530381118,
+          "margin_mae": 11.415663203015496,
+          "total_mae": 14.661125973768126
+        },
+        "J_KEY_QUALITY": {
+          "n": 504,
+          "accuracy": 0.6904761904761905,
+          "logloss": 0.5925086720102675,
+          "brier": 0.20381823233852808,
+          "margin_mae": 11.410622851448965,
+          "total_mae": 14.837897880081638
+        },
+        "K_CONVERSION": {
+          "n": 504,
+          "accuracy": 0.6884920634920635,
+          "logloss": 0.5921016215635704,
+          "brier": 0.20378537324909402,
+          "margin_mae": 11.419497954401294,
+          "total_mae": 14.843756767363857
+        }
+      },
+      "vs_B": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00332989875909135,
+            "ci95_week": [
+              -0.012711809723191716,
+              0.004660263393862542
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.34404301878989807,
+            "ci95_week": [
+              -0.7357491270340157,
+              0.04692578732912613
+            ]
+          }
+        },
+        "I_OPPORTUNITY": {
+          "logloss": {
+            "delta_logloss": -0.0034928859144680064,
+            "ci95_week": [
+              -0.014750696089600635,
+              0.00562638122169691
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.3496397443681702,
+            "ci95_week": [
+              -0.7342153400149044,
+              0.034783822453951965
+            ]
+          }
+        },
+        "J_KEY_QUALITY": {
+          "logloss": {
+            "delta_logloss": 0.000003099213618943756,
+            "ci95_week": [
+              -0.010469306604921295,
+              0.009581144154465869
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.17286783805465897,
+            "ci95_week": [
+              -0.622990124541813,
+              0.2984216165857401
+            ]
+          }
+        },
+        "K_CONVERSION": {
+          "logloss": {
+            "delta_logloss": -0.00040395123307822544,
+            "ci95_week": [
+              -0.009926908458222644,
+              0.00875341351685
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.16700895077244024,
+            "ci95_week": [
+              -0.6589856985426353,
+              0.30955093820188634
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00332989875909135,
+            "ci95_week": [
+              -0.012711809723191716,
+              0.004660263393862542
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.34404301878989807,
+            "ci95_week": [
+              -0.7357491270340157,
+              0.04692578732912613
+            ]
+          }
+        },
+        "I_OPPORTUNITY": {
+          "logloss": {
+            "delta_logloss": -0.00016298715537665665,
+            "ci95_week": [
+              -0.002910111368557992,
+              0.002779396847287241
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.005596725578272126,
+            "ci95_week": [
+              -0.027443116648442394,
+              0.01845164733855564
+            ]
+          }
+        },
+        "J_KEY_QUALITY": {
+          "logloss": {
+            "delta_logloss": 0.0034959851280869474,
+            "ci95_week": [
+              0.0000088799299572445,
+              0.007194797874601846
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.17677190631351125,
+            "ci95_week": [
+              0.016509588006980255,
+              0.3357221159912529
+            ]
+          }
+        },
+        "K_CONVERSION": {
+          "logloss": {
+            "delta_logloss": -0.00040705044669716645,
+            "ci95_week": [
+              -0.0052518817497698815,
+              0.004040210205320753
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.005858887282218721,
+            "ci95_week": [
+              -0.11269723920124773,
+              0.11041316453678915
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "B_POINTS": {
+          "ece": 0.023868272794881164,
+          "bins": [
+            {
+              "n": 20,
+              "mean_p": 0.1496143447059611,
+              "win_rate": 0.15
+            },
+            {
+              "n": 102,
+              "mean_p": 0.2943420075832103,
+              "win_rate": 0.24509803921568626
+            },
+            {
+              "n": 166,
+              "mean_p": 0.5047232311303256,
+              "win_rate": 0.5
+            },
+            {
+              "n": 154,
+              "mean_p": 0.6992184928399118,
+              "win_rate": 0.6753246753246753
+            },
+            {
+              "n": 62,
+              "mean_p": 0.8623337525117513,
+              "win_rate": 0.9032258064516129
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.016740267775329564,
+          "bins": [
+            {
+              "n": 29,
+              "mean_p": 0.1458542137651034,
+              "win_rate": 0.20689655172413793
+            },
+            {
+              "n": 103,
+              "mean_p": 0.29515511981269543,
+              "win_rate": 0.2524271844660194
+            },
+            {
+              "n": 156,
+              "mean_p": 0.4985483500870242,
+              "win_rate": 0.5064102564102564
+            },
+            {
+              "n": 158,
+              "mean_p": 0.6946419565907577,
+              "win_rate": 0.6962025316455697
+            },
+            {
+              "n": 58,
+              "mean_p": 0.8757389926234819,
+              "win_rate": 0.8620689655172413
+            }
+          ]
+        },
+        "I_OPPORTUNITY": {
+          "ece": 0.0112788055330634,
+          "bins": [
+            {
+              "n": 30,
+              "mean_p": 0.14420325858631722,
+              "win_rate": 0.16666666666666666
+            },
+            {
+              "n": 104,
+              "mean_p": 0.29706094448936204,
+              "win_rate": 0.2692307692307692
+            },
+            {
+              "n": 146,
+              "mean_p": 0.49901222450463245,
+              "win_rate": 0.5
+            },
+            {
+              "n": 165,
+              "mean_p": 0.6959145960225186,
+              "win_rate": 0.696969696969697
+            },
+            {
+              "n": 59,
+              "mean_p": 0.8779317057754528,
+              "win_rate": 0.847457627118644
+            }
+          ]
+        },
+        "J_KEY_QUALITY": {
+          "ece": 0.01615533588733958,
+          "bins": [
+            {
+              "n": 32,
+              "mean_p": 0.14354061193256695,
+              "win_rate": 0.21875
+            },
+            {
+              "n": 102,
+              "mean_p": 0.3018664933354348,
+              "win_rate": 0.27450980392156865
+            },
+            {
+              "n": 146,
+              "mean_p": 0.4993224072607922,
+              "win_rate": 0.5
+            },
+            {
+              "n": 166,
+              "mean_p": 0.6928629846413271,
+              "win_rate": 0.6867469879518072
+            },
+            {
+              "n": 58,
+              "mean_p": 0.8763969406631431,
+              "win_rate": 0.8448275862068966
+            }
+          ]
+        },
+        "K_CONVERSION": {
+          "ece": 0.00855699093006962,
+          "bins": [
+            {
+              "n": 32,
+              "mean_p": 0.1440733679649866,
+              "win_rate": 0.15625
+            },
+            {
+              "n": 102,
+              "mean_p": 0.3009161123873693,
+              "win_rate": 0.29411764705882354
+            },
+            {
+              "n": 147,
+              "mean_p": 0.5027080408581521,
+              "win_rate": 0.5034013605442177
+            },
+            {
+              "n": 160,
+              "mean_p": 0.6889178626476447,
+              "win_rate": 0.68125
+            },
+            {
+              "n": 63,
+              "mean_p": 0.8714420908356859,
+              "win_rate": 0.8412698412698413
+            }
+          ]
+        }
+      }
+    },
+    "key_out_expanded": {
+      "n": 819,
+      "models": {
+        "B_POINTS": {
+          "n": 819,
+          "accuracy": 0.6752136752136753,
+          "logloss": 0.6023230732534268,
+          "brier": 0.20797061376995674,
+          "margin_mae": 11.306430690647273,
+          "total_mae": 15.391456954930288
+        },
+        "E_ADAPTATION": {
+          "n": 819,
+          "accuracy": 0.6715506715506715,
+          "logloss": 0.6000608898847686,
+          "brier": 0.20731702585804382,
+          "margin_mae": 11.32628955172537,
+          "total_mae": 15.058409128474814
+        },
+        "I_OPPORTUNITY": {
+          "n": 819,
+          "accuracy": 0.673992673992674,
+          "logloss": 0.5996582133235004,
+          "brier": 0.207080614214398,
+          "margin_mae": 11.293179511160083,
+          "total_mae": 15.067382914863195
+        },
+        "J_KEY_QUALITY": {
+          "n": 819,
+          "accuracy": 0.6764346764346765,
+          "logloss": 0.6016529264985411,
+          "brier": 0.208012797424455,
+          "margin_mae": 11.263213074245444,
+          "total_mae": 15.18277693468935
+        },
+        "K_CONVERSION": {
+          "n": 819,
+          "accuracy": 0.6727716727716728,
+          "logloss": 0.6018572287190288,
+          "brier": 0.20825821601321884,
+          "margin_mae": 11.28469664846627,
+          "total_mae": 15.160489424588773
+        }
+      },
+      "vs_B": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.002262183368658307,
+            "ci95_week": [
+              -0.009444113599844636,
+              0.003671692254100801
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.333047826455473,
+            "ci95_week": [
+              -0.6675425658358177,
+              0.004014055739047049
+            ]
+          }
+        },
+        "I_OPPORTUNITY": {
+          "logloss": {
+            "delta_logloss": -0.0026648599299263745,
+            "ci95_week": [
+              -0.011475645175478109,
+              0.004385795983968716
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.3240740400670888,
+            "ci95_week": [
+              -0.6653084308516652,
+              0.015418529205069757
+            ]
+          }
+        },
+        "J_KEY_QUALITY": {
+          "logloss": {
+            "delta_logloss": -0.0006701467548857245,
+            "ci95_week": [
+              -0.008270828502240351,
+              0.006452591365226556
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.20868002024093565,
+            "ci95_week": [
+              -0.5634523185371556,
+              0.1644312844497893
+            ]
+          }
+        },
+        "K_CONVERSION": {
+          "logloss": {
+            "delta_logloss": -0.00046584453439797073,
+            "ci95_week": [
+              -0.0073691772739935685,
+              0.006457717050529976
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23096753034151468,
+            "ci95_week": [
+              -0.572032707344925,
+              0.12718276376527987
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.002262183368658307,
+            "ci95_week": [
+              -0.009444113599844636,
+              0.003671692254100801
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.333047826455473,
+            "ci95_week": [
+              -0.6675425658358177,
+              0.004014055739047049
+            ]
+          }
+        },
+        "I_OPPORTUNITY": {
+          "logloss": {
+            "delta_logloss": -0.00040267656126806857,
+            "ci95_week": [
+              -0.0032460413716690352,
+              0.0022846759412173097
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.0089737863883842,
+            "ci95_week": [
+              -0.011509907142293808,
+              0.0340050598559533
+            ]
+          }
+        },
+        "J_KEY_QUALITY": {
+          "logloss": {
+            "delta_logloss": 0.0019947131750406534,
+            "ci95_week": [
+              -0.0004774557933384217,
+              0.004645413305201181
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.11539401982615313,
+            "ci95_week": [
+              0.001621191469226863,
+              0.228951514387599
+            ]
+          }
+        },
+        "K_CONVERSION": {
+          "logloss": {
+            "delta_logloss": 0.0002043022204877527,
+            "ci95_week": [
+              -0.00271836746316414,
+              0.003076827118195111
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.022287510100579017,
+            "ci95_week": [
+              -0.1120679466823727,
+              0.06715020782039481
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "B_POINTS": {
+          "ece": 0.029765494406249583,
+          "bins": [
+            {
+              "n": 24,
+              "mean_p": 0.14469293691996024,
+              "win_rate": 0.125
+            },
+            {
+              "n": 170,
+              "mean_p": 0.297478220607957,
+              "win_rate": 0.25882352941176473
+            },
+            {
+              "n": 266,
+              "mean_p": 0.5035889084165065,
+              "win_rate": 0.4774436090225564
+            },
+            {
+              "n": 260,
+              "mean_p": 0.700439451540704,
+              "win_rate": 0.6692307692307692
+            },
+            {
+              "n": 99,
+              "mean_p": 0.8559080314150211,
+              "win_rate": 0.8787878787878788
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.021921602441106074,
+          "bins": [
+            {
+              "n": 40,
+              "mean_p": 0.14622056981954193,
+              "win_rate": 0.175
+            },
+            {
+              "n": 165,
+              "mean_p": 0.29911344929986305,
+              "win_rate": 0.2727272727272727
+            },
+            {
+              "n": 248,
+              "mean_p": 0.49877321416550635,
+              "win_rate": 0.4879032258064516
+            },
+            {
+              "n": 261,
+              "mean_p": 0.6939935072188383,
+              "win_rate": 0.6666666666666666
+            },
+            {
+              "n": 105,
+              "mean_p": 0.8630555577181691,
+              "win_rate": 0.8380952380952381
+            }
+          ]
+        },
+        "I_OPPORTUNITY": {
+          "ece": 0.02463114547673113,
+          "bins": [
+            {
+              "n": 39,
+              "mean_p": 0.13926381079298283,
+              "win_rate": 0.15384615384615385
+            },
+            {
+              "n": 164,
+              "mean_p": 0.30051799192548106,
+              "win_rate": 0.2682926829268293
+            },
+            {
+              "n": 243,
+              "mean_p": 0.5004569442798222,
+              "win_rate": 0.4773662551440329
+            },
+            {
+              "n": 269,
+              "mean_p": 0.697612989925367,
+              "win_rate": 0.6728624535315985
+            },
+            {
+              "n": 104,
+              "mean_p": 0.8658684071218239,
+              "win_rate": 0.8461538461538461
+            }
+          ]
+        },
+        "J_KEY_QUALITY": {
+          "ece": 0.027223078959301768,
+          "bins": [
+            {
+              "n": 40,
+              "mean_p": 0.13879500651989318,
+              "win_rate": 0.2
+            },
+            {
+              "n": 165,
+              "mean_p": 0.3047507510331306,
+              "win_rate": 0.2727272727272727
+            },
+            {
+              "n": 242,
+              "mean_p": 0.5013226853997312,
+              "win_rate": 0.48760330578512395
+            },
+            {
+              "n": 272,
+              "mean_p": 0.6938978460685575,
+              "win_rate": 0.6617647058823529
+            },
+            {
+              "n": 100,
+              "mean_p": 0.865033240106147,
+              "win_rate": 0.84
+            }
+          ]
+        },
+        "K_CONVERSION": {
+          "ece": 0.022009700861686046,
+          "bins": [
+            {
+              "n": 43,
+              "mean_p": 0.14174554359198463,
+              "win_rate": 0.13953488372093023
+            },
+            {
+              "n": 158,
+              "mean_p": 0.30384148453653576,
+              "win_rate": 0.2848101265822785
+            },
+            {
+              "n": 245,
+              "mean_p": 0.5021579377485412,
+              "win_rate": 0.4816326530612245
+            },
+            {
+              "n": 268,
+              "mean_p": 0.6915135652812925,
+              "win_rate": 0.664179104477612
+            },
+            {
+              "n": 105,
+              "mean_p": 0.8625676364829896,
+              "win_rate": 0.8380952380952381
+            }
+          ]
+        }
+      }
+    }
+  },
+  "market": {
+    "all": {
+      "n": 1329,
+      "book": {
+        "accuracy": 0.6824680210684725,
+        "logloss": 0.5764253047887472,
+        "brier": 0.19724073488161595
+      },
+      "models": {
+        "B_POINTS": {
+          "n": 1329,
+          "accuracy": 0.6839729119638827,
+          "logloss": 0.5971992100798368,
+          "brier": 0.20543438665296243,
+          "margin_mae": 11.167930679080069,
+          "total_mae": 15.216016971745054
+        },
+        "E_ADAPTATION": {
+          "n": 1329,
+          "accuracy": 0.6772009029345373,
+          "logloss": 0.5969220181033227,
+          "brier": 0.20557947639810936,
+          "margin_mae": 11.191310558360735,
+          "total_mae": 14.977758127109515
+        },
+        "I_OPPORTUNITY": {
+          "n": 1329,
+          "accuracy": 0.6832204665161776,
+          "logloss": 0.5977241882221064,
+          "brier": 0.2057927325669154,
+          "margin_mae": 11.18908133685165,
+          "total_mae": 14.976473622847092
+        },
+        "J_KEY_QUALITY": {
+          "n": 1329,
+          "accuracy": 0.6847253574115877,
+          "logloss": 0.5989651055532854,
+          "brier": 0.20639744574191252,
+          "margin_mae": 11.170935334295377,
+          "total_mae": 15.045309389622998
+        },
+        "K_CONVERSION": {
+          "n": 1329,
+          "accuracy": 0.6832204665161776,
+          "logloss": 0.5994987251696678,
+          "brier": 0.20671193805449523,
+          "margin_mae": 11.188115732181888,
+          "total_mae": 15.009750933364531
+        }
+      }
+    },
+    "key_out_expanded": {
+      "n": 815,
+      "book": {
+        "accuracy": 0.6871165644171779,
+        "logloss": 0.5791044237799041,
+        "brier": 0.19847101464970113
+      },
+      "models": {
+        "B_POINTS": {
+          "n": 815,
+          "accuracy": 0.6773006134969325,
+          "logloss": 0.6003623020002271,
+          "brier": 0.20714629380576466,
+          "margin_mae": 11.274943480130322,
+          "total_mae": 15.372785793817954
+        },
+        "E_ADAPTATION": {
+          "n": 815,
+          "accuracy": 0.6736196319018405,
+          "logloss": 0.5982790564603876,
+          "brier": 0.20654407064498156,
+          "margin_mae": 11.296750158384224,
+          "total_mae": 15.038221037647086
+        },
+        "I_OPPORTUNITY": {
+          "n": 815,
+          "accuracy": 0.6760736196319018,
+          "logloss": 0.5976719164734858,
+          "brier": 0.20622646023143332,
+          "margin_mae": 11.260892320296517,
+          "total_mae": 15.047376592127968
+        },
+        "J_KEY_QUALITY": {
+          "n": 815,
+          "accuracy": 0.6785276073619632,
+          "logloss": 0.5996110566094305,
+          "brier": 0.2071453314278623,
+          "margin_mae": 11.230054795836145,
+          "total_mae": 15.163993738393511
+        },
+        "K_CONVERSION": {
+          "n": 815,
+          "accuracy": 0.6748466257668712,
+          "logloss": 0.6000046503801074,
+          "brier": 0.20746350514602258,
+          "margin_mae": 11.253928606079494,
+          "total_mae": 15.137014279782436
+        }
+      }
+    }
+  },
+  "manifest": [
+    {
+      "season": 2023,
+      "dataset": "game_events",
+      "sha256": "aa38cb7b56143f6afe52f52c14118517a18c7fb74c7b904e4dc56170a7cb2af0",
+      "bytes": 11156735
+    },
+    {
+      "season": 2023,
+      "dataset": "game_rotations",
+      "sha256": "0eb303a6b90024e7224fc92f8ed1e82556bc2745795858b09d79117085befdd5",
+      "bytes": 528598
+    },
+    {
+      "season": 2023,
+      "dataset": "team_seasons",
+      "sha256": "9c981d780d83eb492bfc255812f4116faa0ed6cca7920f682a73af9442dfab34",
+      "bytes": 2153
+    },
+    {
+      "season": 2024,
+      "dataset": "game_events",
+      "sha256": "e77e05086abe3a42e5021983a23f90ace7d99b1924484fa229b370aae4a06aea",
+      "bytes": 11133241
+    },
+    {
+      "season": 2024,
+      "dataset": "game_rotations",
+      "sha256": "6813ca6c9a5a9a61f28f993ad29d7ab025f331684116676e22c176dfebd00a82",
+      "bytes": 533941
+    },
+    {
+      "season": 2024,
+      "dataset": "team_seasons",
+      "sha256": "dc25d83329a9a667ba08338b4cf583ad03d7bc7489c8fc840562ff61a80bcf7d",
+      "bytes": 2414
+    },
+    {
+      "season": 2025,
+      "dataset": "game_events",
+      "sha256": "37393981ac9462653126277e5cf265d0a0b3ebf3a845fd1fe7c0e3315288659c",
+      "bytes": 11339632
+    },
+    {
+      "season": 2025,
+      "dataset": "game_rotations",
+      "sha256": "dc323dd498792185a9e27393e32dad36086c39bb93bb1e86869dec39ddceb9a9",
+      "bytes": 554348
+    },
+    {
+      "season": 2025,
+      "dataset": "team_seasons",
+      "sha256": "31c2ca82c73bd4f22d15eca1d0d2c1ce9b9caea04d63ed5a0bc076076352566d",
+      "bytes": 2386
+    },
+    {
+      "season": 2026,
+      "dataset": "game_events",
+      "sha256": "a13278165201500e99bfcdc4bbb54ee7dbf9e0cfc8e1b166e7e15d60ef770490",
+      "bytes": 11508126
+    },
+    {
+      "season": 2026,
+      "dataset": "game_rotations",
+      "sha256": "8c9038a633280c072d7dfbc004f5005210811c6a0883e32e00d6a16dd4796b44",
+      "bytes": 591629
+    },
+    {
+      "season": 2026,
+      "dataset": "team_seasons",
+      "sha256": "b51902fe7c68d5459c6531a8471afc8a7faee795677ff90cc530a32803bfaee7",
+      "bytes": 2392
+    },
+    {
+      "season": 2027,
+      "dataset": "game_events",
+      "sha256": "586ce2e637ac6b4f4ee4df41b33b1168656c534f61e36ebde2e4800ef82047e6",
+      "bytes": 4654131
+    },
+    {
+      "season": 2027,
+      "dataset": "game_rotations",
+      "sha256": "53cafc62f2b5e7aca62890819463969d49102d0a65064ea5f68b119d2994cc22",
+      "bytes": 250864
+    },
+    {
+      "season": 2027,
+      "dataset": "team_seasons",
+      "sha256": "1f6d3d8fa7b1cc311d08d09433843b6478be346089b5d2df0b73d4eeb25abe75",
+      "bytes": 2415
+    }
+  ],
+  "verification": {
+    "run_id": 52095279956,
+    "job_id": 161083313029,
+    "artifact_id": 17970556405,
+    "tests_passed": 4
+  }
+}
