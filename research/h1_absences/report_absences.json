@@ -1,0 +1,259 @@
+{
+  "note": "Fixed 16:30 ET official report, minimum 60 minutes before scheduled tip. 2027 replay previously examined for other models; no new prospective validation. Two submitted reports required, so selected late-day sample. Boxscore features use earlier days only, actual participation logged solely for diagnostic. Exposure proxies, not individual causal valuations. Synthetic threshold Brier, not market advantage.",
+  "quality": {
+    "box_quality": {
+      "verified": 2928,
+      "rejected": 7
+    },
+    "manifest_requested": 159,
+    "downloaded": 158,
+    "parsed": 158,
+    "parse_errors": [],
+    "coverage": {
+      "time_eligible": 1102,
+      "both_submitted": 1079,
+      "matched_rows": 9964,
+      "unmatched_rows": 988,
+      "missing_baseline_or_history": 110,
+      "missing_or_unsubmitted": 23
+    }
+  },
+  "counts": {
+    "train": 360,
+    "validation": 307,
+    "replay": 302,
+    "all": 969
+  },
+  "selection": "A_current",
+  "availability_rates_training_only": {
+    "validation": {
+      "out": 0.0015822784810126582,
+      "doubtful": 0.017543859649122806,
+      "questionable": 0.5901162790697675,
+      "probable": 0.9441340782122905,
+      "available": 0.9696969696969697
+    },
+    "replay": {
+      "out": 0.0014749262536873156,
+      "doubtful": 0.0136986301369863,
+      "questionable": 0.5627705627705628,
+      "probable": 0.9512987012987013,
+      "available": 0.974025974025974
+    }
+  },
+  "followup": "E is an exploratory parsimonious follow-up after the initial four-model result was inspected; not an untouched replay.",
+  "validation": {
+    "A_current": {
+      "n": 307,
+      "mae": 9.165,
+      "rmse": 11.495,
+      "bias": -0.715,
+      "sd": 11.492,
+      "err15": 60,
+      "brier": 0.19849094686114716,
+      "logloss": 0.583112606192097
+    },
+    "B_absence": {
+      "n": 307,
+      "mae": 9.494,
+      "rmse": 11.831,
+      "bias": -1.135,
+      "sd": 11.796,
+      "err15": 63,
+      "brier": 0.20517727022342483,
+      "logloss": 0.5984862007260878
+    },
+    "C_context": {
+      "n": 307,
+      "mae": 9.416,
+      "rmse": 11.809,
+      "bias": -1.122,
+      "sd": 11.775,
+      "err15": 65,
+      "brier": 0.20281499134694467,
+      "logloss": 0.593227012643153
+    },
+    "D_context_absence": {
+      "n": 307,
+      "mae": 9.568,
+      "rmse": 11.986,
+      "bias": -0.919,
+      "sd": 11.971,
+      "err15": 64,
+      "brier": 0.20646846417459142,
+      "logloss": 0.6014286024928782
+    },
+    "E_expected_availability": {
+      "n": 307,
+      "mae": 9.183,
+      "rmse": 11.497,
+      "bias": -1.499,
+      "sd": 11.417,
+      "err15": 60,
+      "brier": 0.1986642954865014,
+      "logloss": 0.5836505285349974
+    }
+  },
+  "replay": {
+    "A_current": {
+      "n": 302,
+      "mae": 9.151,
+      "rmse": 11.5,
+      "bias": -0.294,
+      "sd": 11.515,
+      "err15": 56,
+      "brier": 0.19774526648487165,
+      "logloss": 0.5818260875529925
+    },
+    "B_absence": {
+      "n": 302,
+      "mae": 9.316,
+      "rmse": 11.723,
+      "bias": -0.884,
+      "sd": 11.709,
+      "err15": 56,
+      "brier": 0.2018172948964645,
+      "logloss": 0.5915242354160567,
+      "paired_mae_ci95": [
+        -0.001743135526613582,
+        0.3379081016997708
+      ]
+    },
+    "C_context": {
+      "n": 302,
+      "mae": 9.937,
+      "rmse": 12.339,
+      "bias": 3.927,
+      "sd": 11.717,
+      "err15": 67,
+      "brier": 0.21520313910092725,
+      "logloss": 0.6219300638663933,
+      "paired_mae_ci95": [
+        0.30319304543741826,
+        1.3462564052931203
+      ]
+    },
+    "D_context_absence": {
+      "n": 302,
+      "mae": 9.808,
+      "rmse": 12.145,
+      "bias": 3.152,
+      "sd": 11.748,
+      "err15": 60,
+      "brier": 0.21162375710797587,
+      "logloss": 0.6137269742103685,
+      "paired_mae_ci95": [
+        0.2671478633599795,
+        1.124376574868422
+      ],
+      "vs_context_ci95": [
+        -0.3343055632368941,
+        0.07226818459739325
+      ]
+    },
+    "E_expected_availability": {
+      "n": 302,
+      "mae": 9.169,
+      "rmse": 11.521,
+      "bias": -0.592,
+      "sd": 11.525,
+      "err15": 58,
+      "brier": 0.19820151628097019,
+      "logloss": 0.5828086774707578,
+      "paired_mae_ci95": [
+        -0.058852688966158716,
+        0.09189888059751798
+      ]
+    }
+  },
+  "official_status_play_rate": {
+    "2026": {
+      "questionable": {
+        "n": 1018,
+        "played": 522,
+        "rate": 0.5127701375245579,
+        "rotation_n": 691,
+        "rotation_play_rate": 0.5629522431259045
+      },
+      "out": {
+        "n": 4954,
+        "played": 6,
+        "rate": 0.0012111425111021397,
+        "rotation_n": 1354,
+        "rotation_play_rate": 0.0007385524372230429
+      },
+      "available": {
+        "n": 451,
+        "played": 375,
+        "rate": 0.8314855875831486,
+        "rotation_n": 306,
+        "rotation_play_rate": 0.9771241830065359
+      },
+      "probable": {
+        "n": 407,
+        "played": 382,
+        "rate": 0.9385749385749386,
+        "rotation_n": 306,
+        "rotation_play_rate": 0.954248366013072
+      },
+      "doubtful": {
+        "n": 268,
+        "played": 2,
+        "rate": 0.007462686567164179,
+        "rotation_n": 144,
+        "rotation_play_rate": 0.006944444444444444
+      }
+    },
+    "2027": {
+      "questionable": {
+        "n": 379,
+        "played": 195,
+        "rate": 0.5145118733509235,
+        "rotation_n": 264,
+        "rotation_play_rate": 0.571969696969697
+      },
+      "out": {
+        "n": 2086,
+        "played": 4,
+        "rate": 0.0019175455417066154,
+        "rotation_n": 492,
+        "rotation_play_rate": 0.0
+      },
+      "available": {
+        "n": 173,
+        "played": 141,
+        "rate": 0.815028901734104,
+        "rotation_n": 107,
+        "rotation_play_rate": 0.9719626168224299
+      },
+      "probable": {
+        "n": 94,
+        "played": 83,
+        "rate": 0.8829787234042553,
+        "rotation_n": 70,
+        "rotation_play_rate": 0.9571428571428572
+      },
+      "doubtful": {
+        "n": 46,
+        "played": 0,
+        "rate": 0.0,
+        "rotation_n": 30,
+        "rotation_play_rate": 0.0
+      }
+    }
+  },
+  "orlando_toronto": [
+    {
+      "date": "2026-12-26",
+      "actual": 96,
+      "matched": 12,
+      "unmatched": 1,
+      "lead_minutes": 150.0,
+      "A_current": 109.63523302005014,
+      "B_absence": 109.11890278272791,
+      "C_context": 116.1454763308389,
+      "D_context_absence": 115.42903561579566,
+      "E_expected_availability": 109.39003730320613
+    }
+  ]
+}
