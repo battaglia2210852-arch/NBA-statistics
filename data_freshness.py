@@ -67,6 +67,15 @@ def recent_finals(payload, start, end):
         games[str(e["id"])] = {"date":day.isoformat(),"teams":teams}
     return games
 
+def fetch_finals(start, end, fetch=get_json):
+    games = {}
+    day = start
+    while day <= end:
+        data = fetch(ROOT+"scoreboard?dates="+day.strftime("%Y%m%d"))
+        games.update(recent_finals(data, day, day))
+        day += timedelta(days=1)
+    return games
+
 def valid_game(rows, game):
     """Both team IDs, scores, unique players and plausible playing minutes."""
     expected = {str(t["team"]["id"]):int(t["score"]) for t in game["teams"].values()}
@@ -151,7 +160,7 @@ def reconcile(path, season, target_day, fetch=get_json, window=7):
               "from":start.isoformat(),"through":end.isoformat(),"repaired":[],
               "missing":[],"errors":[]}
     try:
-        games = recent_finals(fetch(ROOT+"scoreboard?limit=500&dates="+start.strftime("%Y%m%d")+"-"+end.strftime("%Y%m%d")),start,end)
+        games = fetch_finals(start,end,fetch)
         # During the regular season, an empty week is not a verified data source.
         if not games:
             raise ValueError("no final games in requested window")
