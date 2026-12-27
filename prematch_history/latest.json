@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-27T22:36:21.199044+00:00",
+  "captured_at": "2026-12-27T22:44:38.593559+00:00",
   "games": 12,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "WSH @ CLE",
-      "minutes_to_tip": 23.6,
+      "minutes_to_tip": 15.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -52,7 +52,7 @@
     },
     {
       "game": "CHA @ MIA",
-      "minutes_to_tip": 23.6,
+      "minutes_to_tip": 15.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -98,7 +98,7 @@
     },
     {
       "game": "BKN @ NY",
-      "minutes_to_tip": 23.6,
+      "minutes_to_tip": 15.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -140,7 +140,7 @@
     },
     {
       "game": "MIL @ ORL",
-      "minutes_to_tip": 23.6,
+      "minutes_to_tip": 15.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -184,7 +184,7 @@
     },
     {
       "game": "UTAH @ SAC",
-      "minutes_to_tip": 23.6,
+      "minutes_to_tip": 15.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -231,7 +231,7 @@
     },
     {
       "game": "POR @ DET",
-      "minutes_to_tip": 83.6,
+      "minutes_to_tip": 75.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -276,7 +276,7 @@
     },
     {
       "game": "ATL @ SA",
-      "minutes_to_tip": 83.6,
+      "minutes_to_tip": 75.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -324,7 +324,7 @@
     },
     {
       "game": "IND @ DEN",
-      "minutes_to_tip": 143.6,
+      "minutes_to_tip": 135.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -372,7 +372,7 @@
     },
     {
       "game": "MIN @ GS",
-      "minutes_to_tip": 173.6,
+      "minutes_to_tip": 165.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -419,7 +419,7 @@
     },
     {
       "game": "PHI @ LAC",
-      "minutes_to_tip": 203.6,
+      "minutes_to_tip": 195.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -465,7 +465,7 @@
     },
     {
       "game": "MEM @ LAL",
-      "minutes_to_tip": 203.6,
+      "minutes_to_tip": 195.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -515,7 +515,7 @@
     },
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 1553.6,
+      "minutes_to_tip": 1545.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -601,8 +601,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:36:21.199044+00:00",
-        "minutes_to_tip": 23.6,
+        "captured_at": "2026-12-27T22:44:38.593559+00:00",
+        "minutes_to_tip": 15.4,
         "complete": false
       }
     },
@@ -615,8 +615,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:36:21.199044+00:00",
-        "minutes_to_tip": 23.6,
+        "captured_at": "2026-12-27T22:44:38.593559+00:00",
+        "minutes_to_tip": 15.4,
         "complete": false
       }
     },
@@ -629,8 +629,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:36:21.199044+00:00",
-        "minutes_to_tip": 23.6,
+        "captured_at": "2026-12-27T22:44:38.593559+00:00",
+        "minutes_to_tip": 15.4,
         "complete": false
       }
     },
@@ -643,8 +643,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:36:21.199044+00:00",
-        "minutes_to_tip": 23.6,
+        "captured_at": "2026-12-27T22:44:38.593559+00:00",
+        "minutes_to_tip": 15.4,
         "complete": false
       }
     },
@@ -657,8 +657,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:36:21.199044+00:00",
-        "minutes_to_tip": 23.6,
+        "captured_at": "2026-12-27T22:44:38.593559+00:00",
+        "minutes_to_tip": 15.4,
         "complete": false
       }
     },
@@ -666,8 +666,8 @@
       "1440": null,
       "360": null,
       "60": {
-        "captured_at": "2026-12-27T22:36:21.199044+00:00",
-        "minutes_to_tip": 83.6,
+        "captured_at": "2026-12-27T22:44:38.593559+00:00",
+        "minutes_to_tip": 75.4,
         "complete": false
       },
       "15": null
@@ -676,8 +676,8 @@
       "1440": null,
       "360": null,
       "60": {
-        "captured_at": "2026-12-27T22:36:21.199044+00:00",
-        "minutes_to_tip": 83.6,
+        "captured_at": "2026-12-27T22:44:38.593559+00:00",
+        "minutes_to_tip": 75.4,
         "complete": false
       },
       "15": null
