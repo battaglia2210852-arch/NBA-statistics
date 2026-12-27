@@ -1574,7 +1574,7 @@ function periodoMercato(rows,mu,sd,nomeQ,isQuarter){
   const market=validPrice(x.o)&&validPrice(x.u)?(1/x.o)/(1/x.o+1/x.u):null,model=periodOver(x.l,mu,sd);
   const td=(j,c,...children)=>{const n=el("td",c,...children);n.setAttribute("data-label",headings[j]);return n};
   const row=el("tr","",td(0,"",x.b,x.source_updated_at?el("small","mut"," "+new Date(x.source_updated_at).toLocaleTimeString("it-IT",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit"})):null),td(1,"",periodoPunti(x.l)),td(2,"",segno(mu-x.l,1)+" pt"),td(3,"period-market-price",price(x.o)),td(4,"period-market-price",price(x.u)),
-   td(5,"period-market-prob",el("b","",pct(model)+" mod."),el("small","",market===null?"Mercato —":pct(market)+" merc.")));
+   td(5,"period-market-prob",el("b","",pct(model)+" mod."),el("small","",market===null?"Mercato —":pct(market)+" merc."),market!==null&&Math.abs(model-market)>=.10?el("small","att","Scarto "+segno(100*(model-market),1)+" pp · da verificare"):null));
   body.append(row);rendered.push([x,row])
  }
  const table=el("section","period-market-table",el("h4","","Linee e quote per bookmaker"),el("p","mut","Δ modello = stima del modello meno la linea del singolo bookmaker. Probabilità Over di mercato ricavata dalle due quote, normalizzata senza margine; modello calcolato sulla stessa linea. Per le linee intere le probabilità sono condizionate al mancato rimborso."),el("div","period-market-scroll",el("table","period-market-data",head,body)));
