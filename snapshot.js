@@ -10,7 +10,9 @@ sb.globalThis=sb;vm.createContext(sb);
 code+=`
 globalThis.__snap=()=>{const out={giorno:D.giorno,agg:D.agg,QS,games:[],players:[],cons:[]};
  for(const [a,h,t] of D.games){const r=squadre(a,h),Ia=D.info[a]&&D.info[a].st,Ih=D.info[h]&&D.info[h].st;
-  out.games.push({a,h,t,tot:+r.t.toFixed(2),m:+r.m.toFixed(2),ph:+fi(r.m/D.team.sm).toFixed(4),fou:Ia&&Ih?+(Ia.fou+Ih.fou).toFixed(2):null,fta:Ia&&Ih?+(Ia.fta+Ih.fta).toFixed(2):null})}
+  const qp=QSg(a,h).map(q=>q*r.t),mu=qp[0]+qp[1];
+  const h1=periodoQuote(a+" @ "+h,"h1").map(x=>({b:x.b,l:x.l,o:x.o,u:x.u,p:1-fi((x.l-mu)/12.5)}));
+  out.games.push({a,h,t,qp,period_model:"scaled_full_v1",h1_sd:12.5,h1,period_agg:D.agg,tot:+r.t.toFixed(2),m:+r.m.toFixed(2),ph:+fi(r.m/D.team.sm).toFixed(4),fou:Ia&&Ih?+(Ia.fou+Ih.fou).toFixed(2):null,fta:Ia&&Ih?+(Ia.fta+Ih.fta).toFixed(2):null})}
  for(const p of D.players){if(!p.ok||!gioco(p))continue;const st=stato(p);if(st==="out")continue;
   for(const s in ST){let r;try{r=stima(p,s)}catch(e){continue}const P=[];for(let n=1;n<=70;n++){const v=r.P(n);P.push(+v.toFixed(3));if(v<.02)break}
    out.players.push({id:p.id,n:p.n,sq:p.sq,s,mu:+r.mu.toFixed(2),mins:Math.round(r.mins),st,P})}}
