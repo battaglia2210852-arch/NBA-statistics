@@ -5,7 +5,7 @@ import tempfile
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
-from data_freshness import ET, ROOT, get_json, recent_finals, reconcile
+from data_freshness import ET, fetch_finals, reconcile
 
 def main():
     today=datetime.now(ET).date()
@@ -19,7 +19,7 @@ def main():
         q=reconcile(path,season,today.isoformat())
         print(json.dumps(q,indent=2))
         assert q["checked"] and not q["missing"], "Unresolved real-data reconciliation"
-        games=recent_finals(get_json(ROOT+"scoreboard?limit=500&dates="+start.strftime("%Y%m%d")+"-"+yesterday.strftime("%Y%m%d")),start,yesterday)
+        games=fetch_finals(start,yesterday)
         assert games,"No regular-season finals"
         gid=max(games,key=lambda x:games[x]["date"])
         with path.open(newline="",encoding="utf-8") as f:
