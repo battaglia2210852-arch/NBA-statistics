@@ -2643,7 +2643,11 @@ function draw(){disegnaNav();drawAccount();const y=scrollY;let v;
  const top=$("top"),b=top.querySelector(".bk");if(b)b.remove();
  if(cur){const k=btn("",indietro,"bk");k.append(sv("svg",{viewBox:"0 0 24 24",width:16,height:16,fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"},sv("path",{d:"M15 5l-7 7 7 7"})),"Indietro");k.setAttribute("aria-label","Indietro");top.prepend(k)}
  scrollTo(0,y)}
-$("agg").textContent="aggiornata il "+D.agg+" · infortuni "+D.inj;
+$("agg").textContent="Pagina: "+D.agg+" · Risultati: "+D.data+" · Infortuni ESPN: "+D.inj;
+if(D.freshness){
+ const f=D.freshness, txt=f.ready?"Controllo risultati ESPN: "+f.final_games+" finali verificati · "+f.repaired.length+" recuperati. Report infortuni: fonte ESPN, non formazioni confermate.":"DATI NON COMPLETI: "+(!f.checked?"verifica risultati non riuscita. ":f.missing.length+" finali mancanti. ")+(!f.injury?.live?"Infortuni non aggiornati. ":"")+"Stime provvisorie; avvisi automatici sospesi.";
+ const notice=el("div","w",txt);notice.setAttribute("role","status");notice.style.cssText="font-size:12px;padding:8px 12px;color:"+(f.ready?"var(--mut,#aab9c5)":"#f5c46b");$("top").parentNode.append(notice);
+}
 setInterval(()=>{if(!cur&&document.activeElement.tagName!=="INPUT"&&location.hostname.endsWith("github.io"))location.reload()},15*60e3);
 if(D.games.length&&Date.now()>Date.parse(D.games.at(-1)[2])+3*36e5){$("old").hidden=false;$("old").textContent="Queste partite sono già finite: la pagina si aggiornerà con la prossima giornata."}
 liquida();

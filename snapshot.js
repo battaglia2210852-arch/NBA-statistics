@@ -5,7 +5,7 @@ const sc=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(t
 if(!sc){console.error("script non trovato");process.exit(2)}
 let code=sc.replace(/\ndraw\(\);\s*$/,"\n");
 const noop=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>"":noop,apply:()=>noop,construct:()=>noop,set:()=>true});
-const sb={document:noop,window:noop,history:noop,location:{hostname:"",reload(){}},navigator:noop,localStorage:{getItem:()=>null,setItem(){}},scrollTo(){},scrollY:0,addEventListener(){},setInterval:()=>0,setTimeout:()=>0,console,Date,Math,JSON};
+const sb={document:noop,window:noop,history:noop,location:{hostname:"",reload(){}},navigator:noop,localStorage:{getItem:()=>null,setItem(){}},scrollTo(){},scrollY:0,addEventListener(){},setInterval:()=>0,setTimeout:()=>0,console,Date,Math,JSON,TextEncoder,TextDecoder,crypto:require("crypto").webcrypto,btoa,atob};
 sb.globalThis=sb;vm.createContext(sb);
 code+=`
 globalThis.__snap=()=>{const out={giorno:D.giorno,agg:D.agg,QS,games:[],players:[],cons:[]};
