@@ -906,6 +906,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .account-dialog-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .account-dialog-head svg{color:var(--c1);flex-shrink:0}.account-dialog-head h2{flex:1;margin:0;font-size:21px;font-weight:750}.account-dialog-head button{min-width:44px;min-height:44px;padding:0;font-size:23px}
 .account-form{padding:18px 20px 22px;display:grid;gap:9px}.account-form p{margin:0;overflow-wrap:anywhere}.account-form label{font-size:12px;font-weight:650;color:var(--fg);margin-top:5px}.account-form input{font-size:16px;min-height:46px}.account-form .duo{margin-top:6px;gap:8px}.account-form button{min-height:44px}.account-form .mut{line-height:1.55}.account-identity{font-size:17px;font-weight:700;color:var(--fg)}
+.why{font-size:10.5px;color:var(--mut);font-weight:450;line-height:1.35;margin-top:3px;white-space:normal}.why-box{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--soft)}.why-box h4{margin:0 0 6px;font-size:13px}.why-box p{margin:3px 0;font-size:12.5px;line-height:1.4}.why-box .meta{color:var(--mut);font-size:11px}
 .rk-t{margin:10px 0}.rk-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px;align-items:center}.rk-row>span:not(.rk-k){text-align:right;font-weight:650}.rk-hd{border-top:0;color:var(--mut);font-size:11px;font-weight:600}.rk-k{color:var(--mut)}
 .rk-x{display:flex;flex-direction:column;align-items:flex-end;gap:1px}.rk-h{display:grid;gap:4px;margin:8px 0}.rk-r{display:grid;grid-template-columns:62px 1fr 42px;gap:8px;align-items:center;font-size:11.5px}.rk-l{color:var(--mut)}.rk-v{text-align:right}.rk-b{display:flex;flex-direction:column;gap:2px}.rk-b i{display:block;height:6px;border-radius:4px;min-width:1px}.rk-e{background:#5d6b63}.rk-p{background:var(--acc)}
 .bet-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;text-align:left}.bet-fields>label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:11px;color:var(--mut);font-weight:600}.bet-fields input{width:100%;min-height:44px;padding:8px}.lato .bet-fair{font-size:12px;color:var(--mut);margin:0}.lato .bet-save{min-height:44px;white-space:normal;line-height:1.3}.bet-title{display:flex;flex-direction:column;gap:4px}.bet-title strong{font-size:16px;line-height:1.3}.bet-title small{color:var(--mut)}.bet-model{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:10px}.bet-model>div{display:grid;gap:3px}.bet-model b{font-size:19px;color:var(--fg)}.bet-model span{font-size:11px;color:var(--mut)}#bet-value{min-height:34px}.bet-dialog-footer{display:flex;gap:8px;align-items:center}.bet-dialog-footer button.p{flex:1}
@@ -1378,9 +1379,9 @@ function rosa(t,tag){const l=D.players.filter(p=>p.sq===t&&(p.rec||p.inf)).sort(
  const head=el("div","roster-title",crest(t),el("div","",el("h3","",nome(t)),el("p","mut","Previsioni individuali per la partita")));
  const table=el("div","roster-table",el("div","roster-labels",el("span","","Giocatore"),...labels.map(x=>el("span","",x)),el("span")));
  for(const p of l){const s=stato(p),motivo=p.motivo?MOTIVI[p.motivo]||p.motivo.toLowerCase():"";
-  const name=el("div","roster-name",p.n,s==="out"?el("span","tag out","Fuori"):s==="dub"?el("span","tag dub","In dubbio"):null,s!=="ok"&&motivo?el("div","mut",motivo):null,!p.ok&&s!=="out"?el("div","mut","Pochi dati"):null);
+  const name=el("div","roster-name",p.n,s==="out"?el("span","tag out","Fuori"):s==="dub"?el("span","tag dub","In dubbio"):null,s!=="ok"&&motivo?el("div","mut",motivo):null,s!=="ok"&&dubbio(p)?el("div","why",dubbio(p).sint):null,!p.ok&&s!=="out"?el("div","mut","Pochi dati"):null);
   const values=Object.keys(ST).map((k,i)=>el("span","roster-number",p.ok&&s!=="out"?it(stima(p,k).mu):"–",el("small","",labels[i])));
-  const row=btn("",()=>apri(p,"points",null,tag==="studio"?"studio":"gioca"),"roster-line");
+  const row=btn("",()=>apri(p,"points",null,tag==="studio"?"studio":"gioca"),"roster-line");if(s!=="ok")row.title=dubbio(p).righe.join(" ");
   row.append(el("span","roster-person",playerFoto(p),name),...values,el("span","roster-arrow","›"));table.append(row)}
  return el("div","card roster-card",head,el("p","mut","Stime, non risultati: tengono conto di minutaggio, assenze e avversario. Apri un giocatore per storico e dettagli."),table)}
 
@@ -1484,6 +1485,22 @@ function vReg(){const c=reg.filter(x=>x.esito!=="");
  return reg.length?[el("h2","","Registro"),el("p","mut",sum),el("div","grid",...cards),el("p","",cp),area]:[el("h2","","Registro"),el("p","mut","Ancora vuoto. Inserisci una quota su una giocata e premi Salva.")]}
 const PERS=/personal|bereave|family|funeral|death|passing|paternity|birth/i;
 const STA={Out:"Fuori","Day-To-Day":"In dubbio",Doubtful:"Improbabile",Questionable:"Incerto",Suspension:"Squalificato",Probable:"Probabile"};
+const PARTI={Sprain:"distorsione",Strain:"stiramento",Contusion:"contusione",Bruise:"contusione",Soreness:"indolenzimento",Tendinitis:"tendinite",Tendinopathy:"tendinopatia",Surgery:"intervento",Fracture:"frattura",Inflammation:"infiammazione",Impingement:"sofferenza articolare",Spasms:"contrattura",Hyperextension:"iperestensione",Dislocation:"lussazione",Tear:"lesione",Laceration:"ferita"};
+const FEM=new Set(["Ankle","Thigh","Hamstring","Shoulder","Hand","Hip","Back","Shin"]);
+function dubbio(p){const s=stato(p);if(s==="ok")return null;const n=p.nota||{},t=n.testo||"",pers=PERS.test(t+" "+(p.motivo||"")),m=p.motivo,r=[];
+ const lato=(t.match(/\b(left|right)\b/i)||[])[1],fem=FEM.has(m),lt=lato?(lato.toLowerCase()==="left"?(fem?"sinistra":"sinistro"):(fem?"destra":"destro")):"";
+ let cosa;if(pers)cosa="Motivo personale, comunicato ufficialmente dalla squadra";else if(m==="Rest")cosa="Riposo deciso dalla squadra (gestione dei carichi)";else if(m==="Illness")cosa="Malattia";
+ else if(m){const par=n.parte&&PARTI[n.parte]?PARTI[n.parte]:(n.parte?n.parte.toLowerCase():"problema"),org=MOTIVI[m]||m.toLowerCase();cosa=par.charAt(0).toUpperCase()+par.slice(1)+" "+(/^[aeiou]/i.test(org)?"all'":fem?"alla ":"al ")+org+(lt?" "+lt:"")}
+ else cosa="Motivo non specificato dalla fonte";
+ r.push(cosa+".");
+ const tl=t.toLowerCase(),d=/doubtful/.test(tl)?"improbabile (doubtful)":/questionable/.test(tl)?"incerto (questionable)":/probable/.test(tl)?"probabile (probable)":/day-to-day/.test(tl)?"in dubbio (day-to-day)":null,
+  ufficiale=d||(STA[n.stato]?STA[n.stato].toLowerCase()+" ("+n.stato+")":s==="out"?"fuori":"in dubbio");
+ r.push("Stato ufficiale: "+ufficiale+(n.data?", aggiornamento del "+ddmm(n.data):"")+" · fonte ESPN.");
+ if(n.ritorno)r.push(n.ritorno>D.giorno?"Rientro indicato: "+ddmm(n.ritorno)+".":"La data di rientro indicata ("+ddmm(n.ritorno)+") è arrivata: decide l'elenco ufficiale di oggi.");
+ const ov=over[p.id];if(ov!==undefined&&ov!==p.inf)r.push("Stato impostato da te: "+(ov==="out"?"non gioca":ov==="dub"?"in dubbio":"gioca")+".");
+ r.push(s==="out"?"Nel calcolo: tolto dalla partita, i compagni ne prendono il posto.":"Nel calcolo: conta come presente, ma può saltare la partita. Se vuoi, segnalo «Non gioca» dalla sua scheda e ricalcolo tutto.");
+ return{sint:cosa+" · "+ufficiale.replace(/ \(.*\)/,"")+(n.ritorno&&n.ritorno>D.giorno?" · rientro "+ddmm(n.ritorno):""),righe:r,orig:pers?"":t}}
+function dubbioPanel(p){const w=dubbio(p);if(!w)return null;return el("div","why-box",el("h4","","Perché "+(stato(p)==="out"?"è fuori":"è in dubbio")),...w.righe.map(x=>el("p","",x)),w.orig?el("p","meta","ESPN: «"+w.orig+"»"):null)}
 const cognome=n=>n.split(" ").slice(1).join(" ")||n;
 const thumb=(t,cl="th")=>{const d=el("div",cl,t);d.style.background="linear-gradient(135deg,"+(D.info[t]?.colore||"#445")+","+(D.info[t]?.colore2||"#223")+")";d.setAttribute("aria-hidden","true");return d};
 function impatto(p){const lista=()=>D.players.filter(x=>x.sq===p.sq&&x.id!==p.id&&x.ok&&x.rec&&stato(x)==="ok"&&x.min5>=15),o=over[p.id];
@@ -1677,7 +1694,7 @@ function vQua(a,h){const r=squadre(a,h),pa=(r.t-r.m)/2,ph=(r.t+r.m)/2,A=D.zone?.
 function vGiocatore(c){const p=D.players.find(x=>x.id===c.p),g=gioco(p),st=stato(p),s=c.s,out=[];
  out.push(el("div","ph player-profile-hero",playerFoto(p,"profile"),el("div","",el("h2","",p.n),el("div","mut profile-team",crest(p.sq),el("span","",nome(p.sq)+" · "+g.id+" · "+ora(g.t))),st==="out"?el("span","tag out","Fuori"):st==="dub"?el("span","tag dub","In dubbio"):null)));
  if(AX?.players.some(x=>String(x.id)===String(p.id)))out.push(btn("Scheda statistica completa",()=>axOpenPlayer(p.id),"ax-action"));
- out.push(el("div","card",seg([["ok","Gioca"],["dub","In dubbio"],["out","Non gioca"]],st,v=>{over[p.id]=v;save("over-"+D.giorno,over);draw()})));
+ out.push(el("div","card",seg([["ok","Gioca"],["dub","In dubbio"],["out","Non gioca"]],st,v=>{over[p.id]=v;save("over-"+D.giorno,over);draw()})));{const pp=dubbioPanel(p);if(pp)out.push(pp)}
  if(st==="out"){out.push(el("p","mut","Assente: le stime di squadra e compagni ne tengono conto."));return out}
  if(!p.ok){out.push(el("p","mut","Meno di 10 partite in questa stagione: nessuna stima."));return out}
  out.push(tabsU([["gioca","Giocata"],["studio","Studio"]],c.v,v=>{c.v=v;draw()}));
@@ -2055,7 +2072,7 @@ function axPlayerProfile(p,view=null,opp=null,control=null,context=null){
  trend.append(nav,graph);dr();
  const logs=el("div","card",el("h3","","Ultime partite"),el("div","ovx",el("table","zt ax-log",el("tr","",...["Data","Avv.","Min","PTS","REB","AST","3PM","STL","BLK","TOV"].map(x=>el("th","",x))),...p.recent.slice().reverse().map(r=>el("tr","",el("td","",axDate(r[0])),el("td","",el("span","ax-opp",crest(r[1]),r[1])),...r.slice(2,10).map(v=>el("td","",axNum(v,0))))))));
  if(view){
- const status=context?stato(context):"ok";if(context)hero.append(el("div","mx-profile-status",status==="out"?"Fuori":status==="dub"?"In dubbio":"Stato: non segnalato",context.motivo?el("small","mut",MOTIVI[context.motivo]||context.motivo):null));
+ const status=context?stato(context):"ok";if(context)hero.append(el("div","mx-profile-status",status==="out"?"Fuori":status==="dub"?"In dubbio":"Stato: non segnalato",context.motivo?el("small","mut",MOTIVI[context.motivo]||context.motivo):null,status!=="ok"&&dubbio(context)?el("small","mut",dubbio(context).sint):null));
  return el("div","ax-profile",hero,kpi,control,view==="shots"?axShotMaps(p):null,view==="shots"?axPlayerPeriods(p):null,view==="overview"?shooting:null,view==="overview"?trend:null,view==="games"?logs:null,el("p","mut","Medie e totali regular season · risultati effettivi. La squadra storica è l’ultima registrata nei box score."))}
  return el("div","ax-profile",hero,kpi,axShotMaps(p),axPlayerPeriods(p),shooting,trend,logs,el("p","mut","Medie e totali della regular season; squadra = ultima squadra registrata nei box score. Questi dati non sono previsioni."))}
 function axRosterScreen(){
@@ -2160,7 +2177,7 @@ function mxPlayerList(i){const[a,h]=mxGetGame(i),lookup=axById(),mode=MX.rosterM
  for(const p of list){const hist=lookup.get(String(p.id)),st=stato(p),vals=["points","rebounds","assists","threes"].map(k=>mode==="actual"?(hist?axMean(hist,k):null):p.ok&&st!=="out"?stima(p,k).mu:null);
  const row=btn("",()=>{MX.player=String(p.id);MX.playerView="overview";draw();scrollTo(0,0)},"mx-player-row");row.setAttribute("aria-label","Apri profilo "+p.n+" contro "+axName(t===a?h:a));
  row.append(el("span","mx-player-person",playerFoto(p),el("span","",el("b","",p.n),el("small","",st==="out"?"Fuori":st==="dub"?"In dubbio":hist?hist.gp+" gare · "+axNum(axMean(hist,"minutes"))+" min":!p.ok?"Dati limitati":""))),...vals.map(v=>el("b","mx-player-num",mxFmt(v))),el("span","mx-player-arrow","›"));
- if(st==="out"||st==="dub")row.setAttribute("data-status",st);card.append(row)}
+ if(st==="out"||st==="dub"){row.setAttribute("data-status",st);const w=dubbio(p);if(w){row.title=w.righe.join(" ");row.querySelector(".mx-player-person>span").append(el("small","why",w.sint))}}card.append(row)}
  if(!list.length)card.append(el("p","mut","Nessun giocatore corrisponde alla ricerca."));return card}))};
  input.oninput=()=>{MX.rosterQuery=input.value;render()};render();
  return el("div","mx-player-list",toolbar,el("div","mx-roster-controls",input,el("span","mut",mode==="actual"?"Regular season · medie per gara":"Previsioni del motore · non risultati")),grid)}
