@@ -1,0 +1,258 @@
+{
+  "protocol": "H1-B-minutes-100-v1",
+  "trained_seasons": [
+    2025,
+    2026
+  ],
+  "training_games": 2205,
+  "rates": {
+    "out": 0.0007070469007777516,
+    "doubtful": 0.031088082901554404,
+    "questionable": 0.5689969604863222,
+    "probable": 0.9402985074626866,
+    "available": 0.9631578947368421
+  },
+  "selection": "2026 development MAE, no deployment",
+  "history_through": "2026-12-26",
+  "source_site": "https://battaglia2210852-arch.github.io/NBA-statistics/",
+  "site_fetched_at": "2026-12-27T22:09:42.033861+00:00",
+  "site_sha256": "4d042421df7d40a17d7543acc3ef4365b003928aad4ca4056c0515610157b04c",
+  "site_generated_label": "27/12 alle 22:49",
+  "created_at": "2026-12-27T22:09:51.364256+00:00",
+  "source_manifest_sha256": "70726eccb7577c5d71590127071d22cdec44320e920a1f208f73bd1b6b94ca39",
+  "player_names_sha256": "2ea318b0e70cb82b286ce68a2e913c869eca2cc17d52976b999756f1994e1656",
+  "games": [
+    {
+      "game_id": "0022600447",
+      "game": "WSH @ CLE",
+      "tip": "2026-12-27T23:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.347985+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 114.41218333333333,
+      "baseline_sd": 12.5,
+      "candidate_mu": 115.94014326857508,
+      "adjustment": 1.52795993524175,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.85579975,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600448",
+      "game": "CHA @ MIA",
+      "tip": "2026-12-27T23:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.348894+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 113.24218333333333,
+      "baseline_sd": 12.5,
+      "candidate_mu": 113.24218333333333,
+      "adjustment": 0.0,
+      "supported": false,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.8558149,
+      "reported_teams": 1
+    },
+    {
+      "game_id": "0022600449",
+      "game": "BKN @ NY",
+      "tip": "2026-12-27T23:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.351115+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 111.84468333333334,
+      "baseline_sd": 12.5,
+      "candidate_mu": 111.92226316221955,
+      "adjustment": 0.07757982888621721,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.855851916666667,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600450",
+      "game": "MIL @ ORL",
+      "tip": "2026-12-27T23:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.352160+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 109.95968333333333,
+      "baseline_sd": 12.5,
+      "candidate_mu": 109.5852168028675,
+      "adjustment": -0.3744665304658215,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.855869333333334,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600451",
+      "game": "UTAH @ SAC",
+      "tip": "2026-12-27T23:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.354545+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 113.45343333333334,
+      "baseline_sd": 12.5,
+      "candidate_mu": 114.4071008637319,
+      "adjustment": 0.9536675303985656,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.855909083333334,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600452",
+      "game": "POR @ DET",
+      "tip": "2026-12-28T00:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.355657+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 111.81218333333334,
+      "baseline_sd": 12.5,
+      "candidate_mu": 111.71246449448587,
+      "adjustment": -0.09971883884747212,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.855927616666666,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600453",
+      "game": "ATL @ SA",
+      "tip": "2026-12-28T00:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.356518+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 111.87718333333333,
+      "baseline_sd": 12.5,
+      "candidate_mu": 112.66491754908495,
+      "adjustment": 0.7877342157516077,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.855941966666668,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600454",
+      "game": "IND @ DEN",
+      "tip": "2026-12-28T01:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.357556+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 113.45343333333334,
+      "baseline_sd": 12.5,
+      "candidate_mu": 113.20035341973129,
+      "adjustment": -0.2530799136020444,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.855959266666668,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600455",
+      "game": "MIN @ GS",
+      "tip": "2026-12-28T01:30:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.358434+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 110.88593333333333,
+      "baseline_sd": 12.5,
+      "candidate_mu": 110.85873908337491,
+      "adjustment": -0.027194249958406913,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.8559739,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600456",
+      "game": "PHI @ LAC",
+      "tip": "2026-12-28T02:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.359314+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 112.51093333333333,
+      "baseline_sd": 12.5,
+      "candidate_mu": 110.29775949547229,
+      "adjustment": -2.2131738378610417,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.855988566666667,
+      "reported_teams": 2
+    },
+    {
+      "game_id": "0022600457",
+      "game": "MEM @ LAL",
+      "tip": "2026-12-28T02:00:00+00:00",
+      "frozen_at": "2026-12-27T22:09:51.360215+00:00",
+      "site_version": "h1_direct_v1",
+      "baseline_mu": 112.93343333333333,
+      "baseline_sd": 12.5,
+      "candidate_mu": 112.74984469196134,
+      "adjustment": -0.18358864137197928,
+      "supported": true,
+      "unmatched_report_names": [],
+      "report": {
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_05_00PM.pdf",
+        "published_at": "2026-12-27T22:00:00+00:00",
+        "fetched_at": "2026-12-27T22:09:51.309683+00:00",
+        "sha256": "f8e2f408b25d0f1237bb4550d810216f272ae833e36a8fb224067cc1694a68a6"
+      },
+      "report_age_min": 9.856003583333335,
+      "reported_teams": 2
+    }
+  ],
+  "skips": []
+}
