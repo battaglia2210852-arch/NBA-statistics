@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-27T22:14:16.098661+00:00",
+  "captured_at": "2026-12-27T22:27:55.160238+00:00",
   "games": 11,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "WSH @ CLE",
-      "minutes_to_tip": 45.7,
+      "minutes_to_tip": 32.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -54,7 +54,7 @@
     },
     {
       "game": "CHA @ MIA",
-      "minutes_to_tip": 45.7,
+      "minutes_to_tip": 32.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -100,7 +100,7 @@
     },
     {
       "game": "BKN @ NY",
-      "minutes_to_tip": 45.7,
+      "minutes_to_tip": 32.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -142,7 +142,7 @@
     },
     {
       "game": "MIL @ ORL",
-      "minutes_to_tip": 45.7,
+      "minutes_to_tip": 32.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -186,7 +186,7 @@
     },
     {
       "game": "UTAH @ SAC",
-      "minutes_to_tip": 45.7,
+      "minutes_to_tip": 32.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -233,7 +233,7 @@
     },
     {
       "game": "POR @ DET",
-      "minutes_to_tip": 105.7,
+      "minutes_to_tip": 92.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -242,7 +242,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
@@ -271,16 +271,14 @@
             "Taurean Prince"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Tolu Smith"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "ATL @ SA",
-      "minutes_to_tip": 105.7,
+      "minutes_to_tip": 92.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -328,7 +326,7 @@
     },
     {
       "game": "IND @ DEN",
-      "minutes_to_tip": 165.7,
+      "minutes_to_tip": 152.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -376,7 +374,7 @@
     },
     {
       "game": "MIN @ GS",
-      "minutes_to_tip": 195.7,
+      "minutes_to_tip": 182.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -423,7 +421,7 @@
     },
     {
       "game": "PHI @ LAC",
-      "minutes_to_tip": 225.7,
+      "minutes_to_tip": 212.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -469,7 +467,7 @@
     },
     {
       "game": "MEM @ LAL",
-      "minutes_to_tip": 225.7,
+      "minutes_to_tip": 212.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -527,7 +525,11 @@
         "minutes_to_tip": 69.7,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-27T22:27:55.160238+00:00",
+        "minutes_to_tip": 32.1,
+        "complete": false
+      }
     },
     "401910197": {
       "1440": null,
@@ -537,7 +539,11 @@
         "minutes_to_tip": 69.7,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-27T22:27:55.160238+00:00",
+        "minutes_to_tip": 32.1,
+        "complete": false
+      }
     },
     "401910198": {
       "1440": null,
@@ -547,7 +553,11 @@
         "minutes_to_tip": 69.7,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-27T22:27:55.160238+00:00",
+        "minutes_to_tip": 32.1,
+        "complete": false
+      }
     },
     "401910199": {
       "1440": null,
@@ -557,7 +567,11 @@
         "minutes_to_tip": 69.7,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-27T22:27:55.160238+00:00",
+        "minutes_to_tip": 32.1,
+        "complete": false
+      }
     },
     "401910200": {
       "1440": null,
@@ -567,7 +581,11 @@
         "minutes_to_tip": 69.7,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-27T22:27:55.160238+00:00",
+        "minutes_to_tip": 32.1,
+        "complete": false
+      }
     },
     "401910201": {
       "1440": null,
