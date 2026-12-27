@@ -153,6 +153,26 @@ def summary_rows(payload, gid, game, season):
         raise ValueError("summary fails completeness checks")
     return rows
 
+def final_periods(gid, game, team_meta):
+    """Extract final scoreboard periods, checked against each team's final points."""
+    teams = {}
+    try:
+        for t in game["teams"].values():
+            raw = t["linescores"]
+            numbers = [float(q["value"]) for q in raw]
+            if len(numbers) < 4 or any(not x.is_integer() or x < 0 for x in numbers):
+                return None
+            if sum(numbers) != int(t["score"]):
+                return None
+            tid = str(t["team"]["id"])
+            name = team_meta.get(tid, {}).get("team_abbreviation") or t["team"]["abbreviation"]
+            teams[name] = [int(x) for x in numbers]
+        if len(teams) == 2:
+            return {"id":gid, "date":game["date"], "teams":teams}
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
 def reconcile(path, season, target_day, fetch=get_json, window=7):
     end = date.fromisoformat(target_day)-timedelta(days=1)
     start = end-timedelta(days=window-1)
@@ -196,6 +216,8 @@ def reconcile(path, season, target_day, fetch=get_json, window=7):
             report["missing"].append({"id":gid,"date":game["date"],"teams":[r["team"]["abbreviation"] for r in game["teams"].values()]})
             report["errors"].append(gid+": "+str(exc))
     report["final_games"] = len(games)
+    report["final_game_ids"] = sorted(games)
+    report["period_games"] = [p for gid,g in games.items() if (p := final_periods(gid,g,team_meta)) is not None]
     if replacements:
         temp = str(path)+".reconciled"
         with open(temp,"w",encoding="utf-8",newline="") as f:
@@ -210,3 +232,4 @@ def reconcile(path, season, target_day, fetch=get_json, window=7):
         if game["date"]==end.isoformat() for t in game["teams"].values()})
     report["played_yesterday_codes"] = sorted({team_meta.get(tid,{}).get("team_abbreviation","") for tid in report["played_yesterday"]}-{""})
     return report
+
