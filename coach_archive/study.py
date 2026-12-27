@@ -16,11 +16,11 @@ def audit_frame(d,tm):
     types=x.coach_type.astype(str).str.strip().str.lower()
     # Do not infer role from an ambiguous assistant code or sorting order.
     head=x[types.isin(['head coach','interim head coach'])].copy()
-    if 'season_type' in head:
-        reg=head.season_type.astype(str).str.lower().str.replace('_',' ')
-        head=head[reg=='regular season']
+    # This is a season staff snapshot, not per-game data. Retain all explicit head-coach candidates
+    # across source season_type values; do not silently discard rows with a non-game label.
+    season_types=sorted(set(d.season_type.astype(str))) if 'season_type' in d else []
     names=head.dropna(subset=['team','coach_name']).groupby('team').coach_name.agg(lambda x:sorted(set(x))).to_dict()
-    return {'columns':list(d.columns),'role_values':sorted(set(types)),'raw_rows':len(d),'head_rows':len(head),'teams':len(names),
+    return {'columns':list(d.columns),'role_values':sorted(set(types)),'season_type_values':season_types,'raw_rows':len(d),'head_rows':len(head),'teams':len(names),
             'single_head_teams':sum(len(v)==1 for v in names.values()),'multiple_heads':{k:v for k,v in names.items() if len(v)>1},
             'head_candidates':names,'game_id_present':'game_id' in d.columns,'game_level_usable':bool('game_id' in d.columns and head.game_id.notna().all() and len(head)>0)},head
 def main():
@@ -32,7 +32,7 @@ def main():
             t=OUT/f'team_{s}.parquet';get(ARC.format(group='stats',ds='team_seasons',season=s),t)
             tm0=pd.read_parquet(t);tm={str(r.team_id):team_key(r.nba_abbrev) for r in tm0[tm0.is_nba==True].itertuples(index=False)}
             d=pd.read_parquet(path);a,x=audit_frame(d,tm);summary[str(s)]={**a,'source':url,'sha256':h}
-            rows.append(x[['season','team','coach_name','coach_type']].drop_duplicates());path.unlink();t.unlink()
+            rows.append(x[[k for k in ['season','team','coach_name','coach_type','season_type'] if k in x]].drop_duplicates());path.unlink();t.unlink()
         except Exception as e:summary[str(s)]={'source':url,'error':str(e)[:300]}
         print('COACH_SEASON',s,json.dumps(summary[str(s)],ensure_ascii=True),flush=True)
     if rows:pd.concat(rows).to_csv(OUT/'coach_season_candidates.csv',index=False)

@@ -1,0 +1,2030 @@
+{
+  "scope": "Research-only repeat holdout. All 30 teams, all players with positive historical stints on rotation/FGA-matched team games, plus explicitly Out per archived pregame report. No same-day data in features. Own FGA excluded; substitution clock ties removed; observations repeat across focal players, not independent shots. Same-game matched terminal shot category/shooter/distance/value, not causal nor real set labels. G replaces pilot shot features in E; H adds matched and shot-category mix/assisted makes; provisional TDI from E unchanged. All models evaluated on same holdout; no odds in fit. Other than six pilot team tenures, coach proxy remains team-season.",
+  "coverage": {
+    "2023": {
+      "team_games_seen": 2044,
+      "team_games_accepted": 2034,
+      "unique_team_game_fga": 179689,
+      "out_but_played": 5,
+      "contexts": 29083,
+      "boundary_excluded": 10704,
+      "teammate_attempt_observations": 2379912,
+      "confirmed_absent": 7663,
+      "rotation_invalid": 6,
+      "fga_mismatch": 4
+    },
+    "2024": {
+      "team_games_seen": 2030,
+      "team_games_accepted": 2025,
+      "unique_team_game_fga": 179960,
+      "out_but_played": 2,
+      "contexts": 29994,
+      "boundary_excluded": 10562,
+      "teammate_attempt_observations": 2475540,
+      "confirmed_absent": 8289,
+      "fga_mismatch": 3,
+      "rotation_invalid": 2
+    },
+    "2025": {
+      "team_games_seen": 2030,
+      "team_games_accepted": 2027,
+      "unique_team_game_fga": 181079,
+      "out_but_played": 1,
+      "contexts": 30853,
+      "boundary_excluded": 10048,
+      "teammate_attempt_observations": 2568081,
+      "confirmed_absent": 9205,
+      "fga_mismatch": 3
+    },
+    "2026": {
+      "team_games_seen": 1980,
+      "team_games_accepted": 1970,
+      "unique_team_game_fga": 175816,
+      "out_but_played": 4,
+      "contexts": 29482,
+      "boundary_excluded": 10612,
+      "teammate_attempt_observations": 2446396,
+      "confirmed_absent": 8150,
+      "fga_mismatch": 10
+    },
+    "2027": {
+      "team_games_seen": 732,
+      "team_games_accepted": 714,
+      "unique_team_game_fga": 62433,
+      "out_but_played": 3,
+      "contexts": 10619,
+      "boundary_excluded": 3589,
+      "teammate_attempt_observations": 862044,
+      "confirmed_absent": 2788,
+      "fga_mismatch": 6,
+      "rotation_invalid": 12
+    }
+  },
+  "teams": [
+    "ATL",
+    "BKN",
+    "BOS",
+    "CHA",
+    "CHI",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GSW",
+    "HOU",
+    "IND",
+    "LAC",
+    "LAL",
+    "MEM",
+    "MIA",
+    "MIL",
+    "MIN",
+    "NOP",
+    "NYK",
+    "OKC",
+    "ORL",
+    "PHI",
+    "PHX",
+    "POR",
+    "SAC",
+    "SAS",
+    "TOR",
+    "UTA",
+    "WAS"
+  ],
+  "unique_player_ids": 964,
+  "pregame_audit": {
+    "key_out_contexts": 4127,
+    "onoff_supported": 3481,
+    "absence_supported": 3155,
+    "matched_supported": 3171
+  },
+  "by_team": {
+    "MIA": {
+      "key_out": 157,
+      "onoff_supported": 121,
+      "absence_supported": 120,
+      "matched_supported": 120
+    },
+    "PHI": {
+      "key_out": 222,
+      "onoff_supported": 197,
+      "absence_supported": 187,
+      "matched_supported": 188
+    },
+    "BKN": {
+      "key_out": 157,
+      "onoff_supported": 152,
+      "absence_supported": 129,
+      "matched_supported": 124
+    },
+    "CHA": {
+      "key_out": 188,
+      "onoff_supported": 170,
+      "absence_supported": 163,
+      "matched_supported": 170
+    },
+    "GSW": {
+      "key_out": 162,
+      "onoff_supported": 134,
+      "absence_supported": 118,
+      "matched_supported": 116
+    },
+    "MIL": {
+      "key_out": 150,
+      "onoff_supported": 150,
+      "absence_supported": 130,
+      "matched_supported": 142
+    },
+    "TOR": {
+      "key_out": 139,
+      "onoff_supported": 125,
+      "absence_supported": 114,
+      "matched_supported": 115
+    },
+    "WAS": {
+      "key_out": 139,
+      "onoff_supported": 135,
+      "absence_supported": 118,
+      "matched_supported": 130
+    },
+    "ATL": {
+      "key_out": 87,
+      "onoff_supported": 83,
+      "absence_supported": 74,
+      "matched_supported": 61
+    },
+    "LAL": {
+      "key_out": 97,
+      "onoff_supported": 77,
+      "absence_supported": 69,
+      "matched_supported": 76
+    },
+    "ORL": {
+      "key_out": 161,
+      "onoff_supported": 128,
+      "absence_supported": 139,
+      "matched_supported": 78
+    },
+    "PHX": {
+      "key_out": 113,
+      "onoff_supported": 105,
+      "absence_supported": 100,
+      "matched_supported": 105
+    },
+    "DET": {
+      "key_out": 136,
+      "onoff_supported": 136,
+      "absence_supported": 117,
+      "matched_supported": 63
+    },
+    "CLE": {
+      "key_out": 123,
+      "onoff_supported": 107,
+      "absence_supported": 94,
+      "matched_supported": 102
+    },
+    "MEM": {
+      "key_out": 264,
+      "onoff_supported": 226,
+      "absence_supported": 217,
+      "matched_supported": 218
+    },
+    "SAS": {
+      "key_out": 169,
+      "onoff_supported": 153,
+      "absence_supported": 132,
+      "matched_supported": 153
+    },
+    "DAL": {
+      "key_out": 188,
+      "onoff_supported": 104,
+      "absence_supported": 95,
+      "matched_supported": 99
+    },
+    "DEN": {
+      "key_out": 71,
+      "onoff_supported": 71,
+      "absence_supported": 58,
+      "matched_supported": 65
+    },
+    "HOU": {
+      "key_out": 91,
+      "onoff_supported": 89,
+      "absence_supported": 70,
+      "matched_supported": 88
+    },
+    "POR": {
+      "key_out": 137,
+      "onoff_supported": 126,
+      "absence_supported": 116,
+      "matched_supported": 123
+    },
+    "LAC": {
+      "key_out": 51,
+      "onoff_supported": 51,
+      "absence_supported": 42,
+      "matched_supported": 49
+    },
+    "UTA": {
+      "key_out": 146,
+      "onoff_supported": 140,
+      "absence_supported": 121,
+      "matched_supported": 139
+    },
+    "NOP": {
+      "key_out": 291,
+      "onoff_supported": 208,
+      "absence_supported": 213,
+      "matched_supported": 169
+    },
+    "BOS": {
+      "key_out": 140,
+      "onoff_supported": 78,
+      "absence_supported": 61,
+      "matched_supported": 72
+    },
+    "MIN": {
+      "key_out": 87,
+      "onoff_supported": 56,
+      "absence_supported": 64,
+      "matched_supported": 56
+    },
+    "OKC": {
+      "key_out": 50,
+      "onoff_supported": 49,
+      "absence_supported": 36,
+      "matched_supported": 49
+    },
+    "IND": {
+      "key_out": 157,
+      "onoff_supported": 62,
+      "absence_supported": 57,
+      "matched_supported": 56
+    },
+    "SAC": {
+      "key_out": 102,
+      "onoff_supported": 96,
+      "absence_supported": 85,
+      "matched_supported": 95
+    },
+    "NYK": {
+      "key_out": 74,
+      "onoff_supported": 74,
+      "absence_supported": 58,
+      "matched_supported": 74
+    },
+    "CHI": {
+      "key_out": 78,
+      "onoff_supported": 78,
+      "absence_supported": 58,
+      "matched_supported": 76
+    }
+  },
+  "latest_historical_profiles": {
+    "BOS": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jayson Tatum",
+          "pid": "1628369",
+          "coach": "Joe Mazzulla",
+          "history_games": 24,
+          "teamshot_onoff": -2.6208783527391093,
+          "teamshot_onoff_support": 0.47604401749515685,
+          "teamshot_absence": -3.381026091564522,
+          "teamshot_absence_support": 0.3233066979040288,
+          "teamshot_matched": -1.3544623147272148,
+          "teamshot_matched_support": 0.5033112582781457,
+          "teamshot_assisted": -3.0759321763096414,
+          "teamshot_mix": -0.9848015817539093
+        }
+      ]
+    },
+    "PHI": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Tyrese Maxey",
+          "pid": "1630178",
+          "coach": "unverified",
+          "history_games": 24,
+          "teamshot_onoff": 3.3056137477801224,
+          "teamshot_onoff_support": 0.49461382221891387,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 1.8361581920903964,
+          "teamshot_matched_support": 0.576271186440678,
+          "teamshot_assisted": -0.8688955765638368,
+          "teamshot_mix": -0.028003161875999234
+        },
+        {
+          "name": "LeBron James",
+          "pid": "2544",
+          "coach": "unverified",
+          "history_games": 23,
+          "teamshot_onoff": -6.177152407137854,
+          "teamshot_onoff_support": 0.46466116771793625,
+          "teamshot_absence": 0.5872077997308579,
+          "teamshot_absence_support": 0.45646071170761704,
+          "teamshot_matched": -8.348258706467663,
+          "teamshot_matched_support": 0.5522388059701493,
+          "teamshot_assisted": -3.5527521699283,
+          "teamshot_mix": -1.25397595557712
+        }
+      ]
+    },
+    "GSW": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Stephen Curry",
+          "pid": "201939",
+          "coach": "unverified",
+          "history_games": 20,
+          "teamshot_onoff": -1.1882372230741785,
+          "teamshot_onoff_support": 0.285321605277625,
+          "teamshot_absence": -2.702702702702704,
+          "teamshot_absence_support": 0.5199146514935988,
+          "teamshot_matched": -2.4764150943396235,
+          "teamshot_matched_support": 0.29245283018867924,
+          "teamshot_assisted": -2.7719105349960924,
+          "teamshot_mix": -2.4396477725374455
+        },
+        {
+          "name": "Jimmy Butler III",
+          "pid": "202710",
+          "coach": "unverified",
+          "history_games": 20,
+          "teamshot_onoff": 0,
+          "teamshot_onoff_support": 0,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 0,
+          "teamshot_matched_support": 0,
+          "teamshot_assisted": 0,
+          "teamshot_mix": 0
+        }
+      ]
+    },
+    "LAL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Luka Doncic",
+          "pid": "1629029",
+          "coach": "JJ Redick",
+          "history_games": 19,
+          "teamshot_onoff": -4.647130716539239,
+          "teamshot_onoff_support": 0.341301196600631,
+          "teamshot_absence": -1.032551782893453,
+          "teamshot_absence_support": 0.34195346195488185,
+          "teamshot_matched": -3.560311284046692,
+          "teamshot_matched_support": 0.4163424124513619,
+          "teamshot_assisted": -2.8607566154108524,
+          "teamshot_mix": 0.17337918881277856
+        }
+      ]
+    },
+    "DET": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Cade Cunningham",
+          "pid": "1630595",
+          "coach": "unverified",
+          "history_games": 18,
+          "teamshot_onoff": -0.967054779598653,
+          "teamshot_onoff_support": 0.2716225702597371,
+          "teamshot_absence": 2.2509003601440605,
+          "teamshot_absence_support": 0.4863369076444137,
+          "teamshot_matched": 2.8592592592592583,
+          "teamshot_matched_support": 0.3333333333333333,
+          "teamshot_assisted": -0.7460482680157821,
+          "teamshot_mix": -2.122195057006608
+        }
+      ]
+    },
+    "ORL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Franz Wagner",
+          "pid": "1630532",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": -5.3362321042778245,
+          "teamshot_onoff_support": 0.47781212925245603,
+          "teamshot_absence": -0.20454931336332008,
+          "teamshot_absence_support": 0.38394086957570084,
+          "teamshot_matched": -7.670401493930907,
+          "teamshot_matched_support": 0.5798319327731093,
+          "teamshot_assisted": -2.5714903539890246,
+          "teamshot_mix": -1.2889595399369986
+        },
+        {
+          "name": "Paolo Banchero",
+          "pid": "1631094",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": 0,
+          "teamshot_onoff_support": 0,
+          "teamshot_absence": 2.9126889371184426,
+          "teamshot_absence_support": 0.28132597966947187,
+          "teamshot_matched": 0,
+          "teamshot_matched_support": 0,
+          "teamshot_assisted": 0,
+          "teamshot_mix": 0
+        }
+      ]
+    },
+    "IND": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Tyrese Haliburton",
+          "pid": "1630169",
+          "coach": "Rick Carlisle",
+          "history_games": 18,
+          "teamshot_onoff": 1.990824709271311,
+          "teamshot_onoff_support": 0.1422170062946762,
+          "teamshot_absence": -5.8923048180516115,
+          "teamshot_absence_support": 0.43702904116413765,
+          "teamshot_matched": 0,
+          "teamshot_matched_support": 0,
+          "teamshot_assisted": -0.41182118852021776,
+          "teamshot_mix": 0.03414061666488846
+        },
+        {
+          "name": "Andrew Nembhard",
+          "pid": "1629614",
+          "coach": "Rick Carlisle",
+          "history_games": 17,
+          "teamshot_onoff": -5.076933012577294,
+          "teamshot_onoff_support": 0.41432423268805396,
+          "teamshot_absence": -2.20330953916445,
+          "teamshot_absence_support": 0.2836661417880602,
+          "teamshot_matched": 0.5022592978797357,
+          "teamshot_matched_support": 0.45255474452554745,
+          "teamshot_assisted": -1.8653362825666953,
+          "teamshot_mix": -0.4723886099315971
+        }
+      ]
+    },
+    "WAS": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Trae Young",
+          "pid": "1629027",
+          "coach": "unverified",
+          "history_games": 27,
+          "teamshot_onoff": -4.466727908588377,
+          "teamshot_onoff_support": 0.561765701300585,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -11.856249202093707,
+          "teamshot_matched_support": 0.5978552278820375,
+          "teamshot_assisted": -4.103208754371545,
+          "teamshot_mix": -1.7376589469612729
+        }
+      ]
+    },
+    "ATL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jalen Johnson",
+          "pid": "1630552",
+          "coach": "unverified",
+          "history_games": 23,
+          "teamshot_onoff": 3.0394276451415276,
+          "teamshot_onoff_support": 0.49080433787175337,
+          "teamshot_absence": -0.900934078810802,
+          "teamshot_absence_support": 0.46340687669490105,
+          "teamshot_matched": 1.0553633217993075,
+          "teamshot_matched_support": 0.4809688581314879,
+          "teamshot_assisted": -0.49277311184143313,
+          "teamshot_mix": -0.9551162040337646
+        },
+        {
+          "name": "Nickeil Alexander-Walker",
+          "pid": "1629638",
+          "coach": "unverified",
+          "history_games": 24,
+          "teamshot_onoff": -1.2128303358558694,
+          "teamshot_onoff_support": 0.5563020417235442,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -10.61333890281259,
+          "teamshot_matched_support": 0.5614035087719298,
+          "teamshot_assisted": -0.3338219043365387,
+          "teamshot_mix": -0.15894284138636738
+        }
+      ]
+    },
+    "HOU": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Alperen Sengun",
+          "pid": "1630578",
+          "coach": "unverified",
+          "history_games": 21,
+          "teamshot_onoff": -3.6691003726057025,
+          "teamshot_onoff_support": 0.45674620621660866,
+          "teamshot_absence": -1.5333128959738462,
+          "teamshot_absence_support": 0.306023911710607,
+          "teamshot_matched": -7.408026755852843,
+          "teamshot_matched_support": 0.4983277591973244,
+          "teamshot_assisted": -2.44647401308339,
+          "teamshot_mix": -1.1818795493202943
+        }
+      ]
+    },
+    "BKN": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Julius Randle",
+          "pid": "203944",
+          "coach": "unverified",
+          "history_games": 23,
+          "teamshot_onoff": -0.656108597285068,
+          "teamshot_onoff_support": 0.497737556561086,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -0.8494011101373059,
+          "teamshot_matched_support": 0.5398773006134969,
+          "teamshot_assisted": -0.5520361990950229,
+          "teamshot_mix": 0.2714932126696833
+        }
+      ]
+    },
+    "NOP": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jeremiah Fears",
+          "pid": "1642847",
+          "coach": "unverified",
+          "history_games": 24,
+          "teamshot_onoff": 0.7073347082948078,
+          "teamshot_onoff_support": 0.5428401251689069,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 1.261127596439169,
+          "teamshot_matched_support": 0.5548961424332344,
+          "teamshot_assisted": -1.8068593983358234,
+          "teamshot_mix": -0.9221724391342481
+        },
+        {
+          "name": "Jalen Green",
+          "pid": "1630224",
+          "coach": "unverified",
+          "history_games": 7,
+          "teamshot_onoff": -2.624160258871635,
+          "teamshot_onoff_support": 0.20448168240309544,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 0,
+          "teamshot_matched_support": 0,
+          "teamshot_assisted": -0.6993603691415028,
+          "teamshot_mix": -0.30291394684073547
+        }
+      ]
+    },
+    "MIA": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Davion Mitchell",
+          "pid": "1630558",
+          "coach": "unverified",
+          "history_games": 25,
+          "teamshot_onoff": 0.08695239282301133,
+          "teamshot_onoff_support": 0.5250262637773544,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 2.122905027932962,
+          "teamshot_matched_support": 0.5810055865921788,
+          "teamshot_assisted": -1.6891911943638234,
+          "teamshot_mix": -0.5245336324733058
+        },
+        {
+          "name": "Giannis Antetokounmpo",
+          "pid": "203507",
+          "coach": "unverified",
+          "history_games": 25,
+          "teamshot_onoff": 1.6926096810078572,
+          "teamshot_onoff_support": 0.5217853347502657,
+          "teamshot_absence": 1.3658774199069277,
+          "teamshot_absence_support": 0.30982049408558626,
+          "teamshot_matched": -4.18145956607495,
+          "teamshot_matched_support": 0.5562130177514792,
+          "teamshot_assisted": 0.09118324350402214,
+          "teamshot_mix": 0.314333508515686
+        }
+      ]
+    },
+    "CHI": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Josh Giddey",
+          "pid": "1630581",
+          "coach": "unverified",
+          "history_games": 23,
+          "teamshot_onoff": -7.599779127873112,
+          "teamshot_onoff_support": 0.5539915264894776,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -11.067961165048546,
+          "teamshot_matched_support": 0.5145631067961165,
+          "teamshot_assisted": -4.453074068773915,
+          "teamshot_mix": -2.275575561250819
+        }
+      ]
+    },
+    "TOR": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Scottie Barnes",
+          "pid": "1630567",
+          "coach": "unverified",
+          "history_games": 27,
+          "teamshot_onoff": 2.4337029952891407,
+          "teamshot_onoff_support": 0.4335219962723986,
+          "teamshot_absence": -4.816866178309812,
+          "teamshot_absence_support": 0.5675617039740677,
+          "teamshot_matched": -9.983333333333333,
+          "teamshot_matched_support": 0.5,
+          "teamshot_assisted": 0.40382348193189505,
+          "teamshot_mix": -0.19273949349626554
+        },
+        {
+          "name": "Immanuel Quickley",
+          "pid": "1630193",
+          "coach": "unverified",
+          "history_games": 28,
+          "teamshot_onoff": 3.9327297705110005,
+          "teamshot_onoff_support": 0.5507060333761232,
+          "teamshot_absence": -1.1212356635897975,
+          "teamshot_absence_support": 0.40769722028363375,
+          "teamshot_matched": 2.7545382794001574,
+          "teamshot_matched_support": 0.585635359116022,
+          "teamshot_assisted": 0.7713442785397383,
+          "teamshot_mix": -0.17819741909330486
+        }
+      ]
+    },
+    "CLE": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Donovan Mitchell",
+          "pid": "1628378",
+          "coach": "unverified",
+          "history_games": 28,
+          "teamshot_onoff": -7.961109347236377,
+          "teamshot_onoff_support": 0.55341476864462,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -6.0993843447669285,
+          "teamshot_matched_support": 0.604221635883905,
+          "teamshot_assisted": -3.014136991795196,
+          "teamshot_mix": -1.723816207966401
+        },
+        {
+          "name": "James Harden",
+          "pid": "201935",
+          "coach": "unverified",
+          "history_games": 28,
+          "teamshot_onoff": -1.8154212254224664,
+          "teamshot_onoff_support": 0.5608614841226198,
+          "teamshot_absence": 1.366696588868936,
+          "teamshot_absence_support": 0.3245062836624776,
+          "teamshot_matched": -4.726562500000001,
+          "teamshot_matched_support": 0.609375,
+          "teamshot_assisted": -4.505177485150165,
+          "teamshot_mix": -2.0032574038924595
+        }
+      ]
+    },
+    "MEM": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Ty Jerome",
+          "pid": "1629660",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": 2.9488812079315974,
+          "teamshot_onoff_support": 0.4624340549390577,
+          "teamshot_absence": 2.472396254122147,
+          "teamshot_absence_support": 0.5665081324979803,
+          "teamshot_matched": 5.787037037037036,
+          "teamshot_matched_support": 0.4791666666666667,
+          "teamshot_assisted": 0.48253592868837564,
+          "teamshot_mix": -0.6935601237038386
+        },
+        {
+          "name": "Cam Spencer",
+          "pid": "1642285",
+          "coach": "unverified",
+          "history_games": 27,
+          "teamshot_onoff": -4.408568733727699,
+          "teamshot_onoff_support": 0.6060421004133542,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -8.566707136112239,
+          "teamshot_matched_support": 0.5750708215297451,
+          "teamshot_assisted": -6.599813534200608,
+          "teamshot_mix": -0.919832745828425
+        }
+      ]
+    },
+    "NYK": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Jalen Brunson",
+          "pid": "1628973",
+          "coach": "Mike Brown",
+          "history_games": 23,
+          "teamshot_onoff": -3.137802170309915,
+          "teamshot_onoff_support": 0.4840041279669763,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -4.438943894389439,
+          "teamshot_matched_support": 0.504950495049505,
+          "teamshot_assisted": -2.158973637301811,
+          "teamshot_mix": -0.49175970228601823
+        }
+      ]
+    },
+    "MIN": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "LaMelo Ball",
+          "pid": "1630163",
+          "coach": "unverified",
+          "history_games": 25,
+          "teamshot_onoff": -7.069633523029213,
+          "teamshot_onoff_support": 0.49651687455917454,
+          "teamshot_absence": 0.6080986813303106,
+          "teamshot_absence_support": 0.48162473960964297,
+          "teamshot_matched": -2.932040365815202,
+          "teamshot_matched_support": 0.5033112582781457,
+          "teamshot_assisted": -5.674064483714821,
+          "teamshot_mix": -2.355095218311288
+        },
+        {
+          "name": "Anthony Edwards",
+          "pid": "1630162",
+          "coach": "unverified",
+          "history_games": 25,
+          "teamshot_onoff": 0,
+          "teamshot_onoff_support": 0,
+          "teamshot_absence": -1.0489428699955063,
+          "teamshot_absence_support": 0.34601889338731445,
+          "teamshot_matched": 0,
+          "teamshot_matched_support": 0,
+          "teamshot_assisted": 0,
+          "teamshot_mix": 0
+        }
+      ]
+    },
+    "OKC": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Shai Gilgeous-Alexander",
+          "pid": "1628983",
+          "coach": "Mark Daigneault",
+          "history_games": 20,
+          "teamshot_onoff": -2.2047244094488243,
+          "teamshot_onoff_support": 0.4438976377952756,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -2.041800643086817,
+          "teamshot_matched_support": 0.5176848874598071,
+          "teamshot_assisted": -2.9009655043119613,
+          "teamshot_mix": -0.13146794150731161
+        }
+      ]
+    },
+    "SAS": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Stephon Castle",
+          "pid": "1642264",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": -7.553460473945747,
+          "teamshot_onoff_support": 0.565297153294569,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -6.947154471544714,
+          "teamshot_matched_support": 0.6341463414634146,
+          "teamshot_assisted": -3.812756069222774,
+          "teamshot_mix": -1.3558208971096912
+        },
+        {
+          "name": "Victor Wembanyama",
+          "pid": "1641705",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": -6.396350652788063,
+          "teamshot_onoff_support": 0.5108816014778884,
+          "teamshot_absence": 2.9294160208686377,
+          "teamshot_absence_support": 0.4027875625963937,
+          "teamshot_matched": -9.943109987357774,
+          "teamshot_matched_support": 0.5575221238938053,
+          "teamshot_assisted": -2.9646894867902924,
+          "teamshot_mix": -0.295649700119016
+        }
+      ]
+    },
+    "CHA": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Coby White",
+          "pid": "1629632",
+          "coach": "unverified",
+          "history_games": 20,
+          "teamshot_onoff": 2.5250666985226733,
+          "teamshot_onoff_support": 0.3854975510691674,
+          "teamshot_absence": -1.5685911220156712,
+          "teamshot_absence_support": 0.48992482216146116,
+          "teamshot_matched": -10.099999999999998,
+          "teamshot_matched_support": 0.5,
+          "teamshot_assisted": -0.6418986182455302,
+          "teamshot_mix": -0.35073467924979085
+        },
+        {
+          "name": "Brandon Miller",
+          "pid": "1641706",
+          "coach": "unverified",
+          "history_games": 21,
+          "teamshot_onoff": -0.30551855386402377,
+          "teamshot_onoff_support": 0.4647314936302159,
+          "teamshot_absence": 2.138123685229017,
+          "teamshot_absence_support": 0.29742851200176923,
+          "teamshot_matched": -2.375366568914956,
+          "teamshot_matched_support": 0.5601173020527859,
+          "teamshot_assisted": 0.17986710498395383,
+          "teamshot_mix": -1.2411830122796241
+        }
+      ]
+    },
+    "UTA": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Keyonte George",
+          "pid": "1641718",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": -3.1663685687110834,
+          "teamshot_onoff_support": 0.5392442469088538,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -5.965017291832936,
+          "teamshot_matched_support": 0.5810055865921788,
+          "teamshot_assisted": -2.813885183434923,
+          "teamshot_mix": -2.2973482242733487
+        }
+      ]
+    },
+    "DEN": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Nikola Jokic",
+          "pid": "203999",
+          "coach": "David Adelman",
+          "history_games": 22,
+          "teamshot_onoff": -2.9488788955751035,
+          "teamshot_onoff_support": 0.47102888565383183,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -1.813333333333333,
+          "teamshot_matched_support": 0.4,
+          "teamshot_assisted": -3.8442496861536286,
+          "teamshot_mix": -1.2551890249053546
+        },
+        {
+          "name": "Jamal Murray",
+          "pid": "1627750",
+          "coach": "David Adelman",
+          "history_games": 22,
+          "teamshot_onoff": -6.505563914747271,
+          "teamshot_onoff_support": 0.4679971560376329,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -6.755725190839693,
+          "teamshot_matched_support": 0.42748091603053434,
+          "teamshot_assisted": -3.008482283106534,
+          "teamshot_mix": -1.4757188445576153
+        }
+      ]
+    },
+    "PHX": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Devin Booker",
+          "pid": "1626164",
+          "coach": "unverified",
+          "history_games": 17,
+          "teamshot_onoff": -1.6938468087893421,
+          "teamshot_onoff_support": 0.4068670792808724,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 3.459119496855346,
+          "teamshot_matched_support": 0.4339622641509434,
+          "teamshot_assisted": -0.6058224449029034,
+          "teamshot_mix": -0.44126797000360224
+        }
+      ]
+    },
+    "DAL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Cooper Flagg",
+          "pid": "1642843",
+          "coach": "unverified",
+          "history_games": 22,
+          "teamshot_onoff": 0.5132968558753351,
+          "teamshot_onoff_support": 0.4728668669540355,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 9.884685581549695,
+          "teamshot_matched_support": 0.47735191637630664,
+          "teamshot_assisted": -3.6089461691412295,
+          "teamshot_mix": -2.070313444894365
+        }
+      ]
+    },
+    "SAC": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Darius Acuff Jr.",
+          "pid": "1643411",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": -2.402752653350373,
+          "teamshot_onoff_support": 0.4995635728833285,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 7.923875432525953,
+          "teamshot_matched_support": 0.4809688581314879,
+          "teamshot_assisted": -2.1516067686261624,
+          "teamshot_mix": -0.42293371789519835
+        }
+      ]
+    },
+    "POR": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Deni Avdija",
+          "pid": "1630166",
+          "coach": "unverified",
+          "history_games": 17,
+          "teamshot_onoff": -6.4910184955749015,
+          "teamshot_onoff_support": 0.4334089034687062,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": -5.489839247801031,
+          "teamshot_matched_support": 0.5222929936305732,
+          "teamshot_assisted": -3.2855133406561157,
+          "teamshot_mix": -0.3402505279430744
+        },
+        {
+          "name": "Ja Morant",
+          "pid": "1629630",
+          "coach": "unverified",
+          "history_games": 19,
+          "teamshot_onoff": -0.2817330015362782,
+          "teamshot_onoff_support": 0.27922489066894407,
+          "teamshot_absence": 5.555072188879586,
+          "teamshot_absence_support": 0.5163336366942592,
+          "teamshot_matched": 0.6322957198443575,
+          "teamshot_matched_support": 0.4163424124513619,
+          "teamshot_assisted": -1.0376020300482482,
+          "teamshot_mix": -0.7146398087749523
+        }
+      ]
+    },
+    "MIL": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Tyler Herro",
+          "pid": "1629639",
+          "coach": "unverified",
+          "history_games": 26,
+          "teamshot_onoff": -0.6131716466628174,
+          "teamshot_onoff_support": 0.5302095706365457,
+          "teamshot_absence": -1.5359573310500487,
+          "teamshot_absence_support": 0.4014395419152864,
+          "teamshot_matched": 6.089135021097047,
+          "teamshot_matched_support": 0.5253164556962026,
+          "teamshot_assisted": -1.6149294796877913,
+          "teamshot_mix": -0.21503201994758384
+        }
+      ]
+    },
+    "LAC": {
+      "as_of": "2026-12-23",
+      "players": [
+        {
+          "name": "Darius Garland",
+          "pid": "1629636",
+          "coach": "unverified",
+          "history_games": 22,
+          "teamshot_onoff": -3.2450568262641792,
+          "teamshot_onoff_support": 0.48554694972702794,
+          "teamshot_absence": 0,
+          "teamshot_absence_support": 0,
+          "teamshot_matched": 3.8396080453842187,
+          "teamshot_matched_support": 0.4584837545126354,
+          "teamshot_assisted": -2.397543496495264,
+          "teamshot_mix": -1.5225612776957527
+        }
+      ]
+    }
+  },
+  "baseline_max_abs_diff": 5.400124791776761e-13,
+  "results": {
+    "all": {
+      "n": 1335,
+      "models": {
+        "B_POINTS": {
+          "n": 1335,
+          "accuracy": 0.6823970037453183,
+          "logloss": 0.5987850832243938,
+          "brier": 0.20611091926158942,
+          "margin_mae": 11.18736558106462,
+          "total_mae": 15.220483787741106
+        },
+        "E_ADAPTATION": {
+          "n": 1335,
+          "accuracy": 0.6756554307116105,
+          "logloss": 0.5983979485010652,
+          "brier": 0.20622381278540697,
+          "margin_mae": 11.209521143939487,
+          "total_mae": 14.982188220565563
+        },
+        "G_LEAGUE_SHOTS": {
+          "n": 1335,
+          "accuracy": 0.6771535580524345,
+          "logloss": 0.6010124469357075,
+          "brier": 0.20748087282178454,
+          "margin_mae": 11.227636756656214,
+          "total_mae": 14.979582316682725
+        },
+        "H_MATCHED_MIX": {
+          "n": 1335,
+          "accuracy": 0.6801498127340824,
+          "logloss": 0.6002036861759291,
+          "brier": 0.20713724428215216,
+          "margin_mae": 11.2269154165794,
+          "total_mae": 14.98292920835803
+        }
+      },
+      "vs_B": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00038713472332863226,
+            "ci95_week": [
+              -0.0043239319240234286,
+              0.003463544919339301
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23829556717554085,
+            "ci95_week": [
+              -0.4943969201828564,
+              0.0024875905714084384
+            ]
+          }
+        },
+        "G_LEAGUE_SHOTS": {
+          "logloss": {
+            "delta_logloss": 0.0022273637113137336,
+            "ci95_week": [
+              -0.0020209345541099674,
+              0.0061375352207911175
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.24090147105837978,
+            "ci95_week": [
+              -0.49766037501805055,
+              0.0036198755686886533
+            ]
+          }
+        },
+        "H_MATCHED_MIX": {
+          "logloss": {
+            "delta_logloss": 0.001418602951535227,
+            "ci95_week": [
+              -0.003865535425183525,
+              0.006607877560613589
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23755457938307215,
+            "ci95_week": [
+              -0.5061523147275155,
+              0.0203308165861708
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00038713472332863226,
+            "ci95_week": [
+              -0.0043239319240234286,
+              0.003463544919339301
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.23829556717554085,
+            "ci95_week": [
+              -0.4943969201828564,
+              0.0024875905714084384
+            ]
+          }
+        },
+        "G_LEAGUE_SHOTS": {
+          "logloss": {
+            "delta_logloss": 0.002614498434642366,
+            "ci95_week": [
+              0.000217103553926718,
+              0.004784790585254685
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.0026059038828389752,
+            "ci95_week": [
+              -0.051350785609318036,
+              0.04706126464568516
+            ]
+          }
+        },
+        "H_MATCHED_MIX": {
+          "logloss": {
+            "delta_logloss": -0.0008087607597785072,
+            "ci95_week": [
+              -0.0031190472965007855,
+              0.001696491782296248
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.0033468916753076373,
+            "ci95_week": [
+              -0.04355304538895322,
+              0.057738623453943975
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "B_POINTS": {
+          "ece": 0.015845894787809647,
+          "bins": [
+            {
+              "n": 34,
+              "mean_p": 0.14944205424351636,
+              "win_rate": 0.08823529411764706
+            },
+            {
+              "n": 277,
+              "mean_p": 0.3031618645023939,
+              "win_rate": 0.2743682310469314
+            },
+            {
+              "n": 447,
+              "mean_p": 0.5050842225763292,
+              "win_rate": 0.49440715883668906
+            },
+            {
+              "n": 420,
+              "mean_p": 0.6951973950743748,
+              "win_rate": 0.6880952380952381
+            },
+            {
+              "n": 157,
+              "mean_p": 0.851325797404926,
+              "win_rate": 0.8726114649681529
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.008478334817006288,
+          "bins": [
+            {
+              "n": 50,
+              "mean_p": 0.15039713400330704,
+              "win_rate": 0.14
+            },
+            {
+              "n": 268,
+              "mean_p": 0.3045472895157578,
+              "win_rate": 0.2835820895522388
+            },
+            {
+              "n": 425,
+              "mean_p": 0.5020468148707746,
+              "win_rate": 0.49411764705882355
+            },
+            {
+              "n": 438,
+              "mean_p": 0.6912812387120502,
+              "win_rate": 0.6872146118721462
+            },
+            {
+              "n": 154,
+              "mean_p": 0.8573309598334921,
+              "win_rate": 0.8571428571428571
+            }
+          ]
+        },
+        "G_LEAGUE_SHOTS": {
+          "ece": 0.011577252190690567,
+          "bins": [
+            {
+              "n": 52,
+              "mean_p": 0.1489085005246889,
+              "win_rate": 0.11538461538461539
+            },
+            {
+              "n": 277,
+              "mean_p": 0.30797472325312486,
+              "win_rate": 0.2996389891696751
+            },
+            {
+              "n": 425,
+              "mean_p": 0.5060940397876323,
+              "win_rate": 0.5129411764705882
+            },
+            {
+              "n": 429,
+              "mean_p": 0.6922565576809996,
+              "win_rate": 0.6736596736596736
+            },
+            {
+              "n": 152,
+              "mean_p": 0.8586532563866276,
+              "win_rate": 0.8552631578947368
+            }
+          ]
+        },
+        "H_MATCHED_MIX": {
+          "ece": 0.010897385271189884,
+          "bins": [
+            {
+              "n": 53,
+              "mean_p": 0.14823354481910545,
+              "win_rate": 0.1320754716981132
+            },
+            {
+              "n": 277,
+              "mean_p": 0.3063639033856261,
+              "win_rate": 0.2924187725631769
+            },
+            {
+              "n": 429,
+              "mean_p": 0.5047539358730257,
+              "win_rate": 0.5128205128205128
+            },
+            {
+              "n": 426,
+              "mean_p": 0.6938578072862025,
+              "win_rate": 0.6830985915492958
+            },
+            {
+              "n": 150,
+              "mean_p": 0.8585656187294218,
+              "win_rate": 0.8466666666666667
+            }
+          ]
+        }
+      }
+    },
+    "key_out_original": {
+      "n": 504,
+      "models": {
+        "B_POINTS": {
+          "n": 504,
+          "accuracy": 0.6904761904761905,
+          "logloss": 0.5925055727966486,
+          "brier": 0.20379670880071435,
+          "margin_mae": 11.476296073506301,
+          "total_mae": 15.010765718136298
+        },
+        "E_ADAPTATION": {
+          "n": 504,
+          "accuracy": 0.6884920634920635,
+          "logloss": 0.5891756740375572,
+          "brier": 0.20252076803704067,
+          "margin_mae": 11.427466240859367,
+          "total_mae": 14.6667226993464
+        },
+        "G_LEAGUE_SHOTS": {
+          "n": 504,
+          "accuracy": 0.6924603174603174,
+          "logloss": 0.5923713756181439,
+          "brier": 0.20413957146513728,
+          "margin_mae": 11.439551087381327,
+          "total_mae": 14.64964325178095
+        },
+        "H_MATCHED_MIX": {
+          "n": 504,
+          "accuracy": 0.6924603174603174,
+          "logloss": 0.5895569947100187,
+          "brier": 0.20291096094562866,
+          "margin_mae": 11.416444238341052,
+          "total_mae": 14.64085359943401
+        }
+      },
+      "vs_B": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00332989875909135,
+            "ci95_week": [
+              -0.012711809723191716,
+              0.004660263393862542
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.34404301878989807,
+            "ci95_week": [
+              -0.7357491270340157,
+              0.04692578732912613
+            ]
+          }
+        },
+        "G_LEAGUE_SHOTS": {
+          "logloss": {
+            "delta_logloss": -0.0001341971785047312,
+            "ci95_week": [
+              -0.009113313706907142,
+              0.008821869546279395
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.3611224663553472,
+            "ci95_week": [
+              -0.7735453031449943,
+              0.005576246389637456
+            ]
+          }
+        },
+        "H_MATCHED_MIX": {
+          "logloss": {
+            "delta_logloss": -0.0029485780866298876,
+            "ci95_week": [
+              -0.013635066391596616,
+              0.0076039752885695205
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.36991211870228513,
+            "ci95_week": [
+              -0.811272272936662,
+              0.06332134533297577
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.00332989875909135,
+            "ci95_week": [
+              -0.012711809723191716,
+              0.004660263393862542
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.34404301878989807,
+            "ci95_week": [
+              -0.7357491270340157,
+              0.04692578732912613
+            ]
+          }
+        },
+        "G_LEAGUE_SHOTS": {
+          "logloss": {
+            "delta_logloss": 0.0031957015805866205,
+            "ci95_week": [
+              -0.002535098449341068,
+              0.008607530656494318
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.01707944756544914,
+            "ci95_week": [
+              -0.12971206675414745,
+              0.08728831732541609
+            ]
+          }
+        },
+        "H_MATCHED_MIX": {
+          "logloss": {
+            "delta_logloss": -0.002814380908125157,
+            "ci95_week": [
+              -0.008434540421169938,
+              0.002931947302546554
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.008789652346937911,
+            "ci95_week": [
+              -0.12607735422123958,
+              0.11825529163357018
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "B_POINTS": {
+          "ece": 0.023868272794881164,
+          "bins": [
+            {
+              "n": 20,
+              "mean_p": 0.1496143447059611,
+              "win_rate": 0.15
+            },
+            {
+              "n": 102,
+              "mean_p": 0.2943420075832103,
+              "win_rate": 0.24509803921568626
+            },
+            {
+              "n": 166,
+              "mean_p": 0.5047232311303256,
+              "win_rate": 0.5
+            },
+            {
+              "n": 154,
+              "mean_p": 0.6992184928399118,
+              "win_rate": 0.6753246753246753
+            },
+            {
+              "n": 62,
+              "mean_p": 0.8623337525117513,
+              "win_rate": 0.9032258064516129
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.016740267775329564,
+          "bins": [
+            {
+              "n": 29,
+              "mean_p": 0.1458542137651034,
+              "win_rate": 0.20689655172413793
+            },
+            {
+              "n": 103,
+              "mean_p": 0.29515511981269543,
+              "win_rate": 0.2524271844660194
+            },
+            {
+              "n": 156,
+              "mean_p": 0.4985483500870242,
+              "win_rate": 0.5064102564102564
+            },
+            {
+              "n": 158,
+              "mean_p": 0.6946419565907577,
+              "win_rate": 0.6962025316455697
+            },
+            {
+              "n": 58,
+              "mean_p": 0.8757389926234819,
+              "win_rate": 0.8620689655172413
+            }
+          ]
+        },
+        "G_LEAGUE_SHOTS": {
+          "ece": 0.0235184662066114,
+          "bins": [
+            {
+              "n": 31,
+              "mean_p": 0.14385563937871235,
+              "win_rate": 0.16129032258064516
+            },
+            {
+              "n": 108,
+              "mean_p": 0.3015123823424851,
+              "win_rate": 0.2962962962962963
+            },
+            {
+              "n": 155,
+              "mean_p": 0.5053332235398649,
+              "win_rate": 0.535483870967742
+            },
+            {
+              "n": 149,
+              "mean_p": 0.6955534649753944,
+              "win_rate": 0.6644295302013423
+            },
+            {
+              "n": 61,
+              "mean_p": 0.8760438993971987,
+              "win_rate": 0.8524590163934426
+            }
+          ]
+        },
+        "H_MATCHED_MIX": {
+          "ece": 0.029160505137469508,
+          "bins": [
+            {
+              "n": 31,
+              "mean_p": 0.1404368122514428,
+              "win_rate": 0.1935483870967742
+            },
+            {
+              "n": 111,
+              "mean_p": 0.2999184568821827,
+              "win_rate": 0.2702702702702703
+            },
+            {
+              "n": 157,
+              "mean_p": 0.501284609576202,
+              "win_rate": 0.5414012738853503
+            },
+            {
+              "n": 144,
+              "mean_p": 0.6960559288680692,
+              "win_rate": 0.6875
+            },
+            {
+              "n": 61,
+              "mean_p": 0.8726084754363743,
+              "win_rate": 0.8360655737704918
+            }
+          ]
+        }
+      }
+    },
+    "key_out_expanded": {
+      "n": 819,
+      "models": {
+        "B_POINTS": {
+          "n": 819,
+          "accuracy": 0.6752136752136753,
+          "logloss": 0.6023230732534268,
+          "brier": 0.20797061376995674,
+          "margin_mae": 11.306430690647273,
+          "total_mae": 15.391456954930288
+        },
+        "E_ADAPTATION": {
+          "n": 819,
+          "accuracy": 0.6715506715506715,
+          "logloss": 0.6000608898847686,
+          "brier": 0.20731702585804382,
+          "margin_mae": 11.32628955172537,
+          "total_mae": 15.058409128474814
+        },
+        "G_LEAGUE_SHOTS": {
+          "n": 819,
+          "accuracy": 0.6752136752136753,
+          "logloss": 0.6042868451909852,
+          "brier": 0.20934746873486568,
+          "margin_mae": 11.35560543203182,
+          "total_mae": 15.053753508503716
+        },
+        "H_MATCHED_MIX": {
+          "n": 819,
+          "accuracy": 0.6776556776556777,
+          "logloss": 0.6031105421647197,
+          "brier": 0.20883556924670954,
+          "margin_mae": 11.35381181275003,
+          "total_mae": 15.066043859940114
+        }
+      },
+      "vs_B": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.002262183368658307,
+            "ci95_week": [
+              -0.009444113599844636,
+              0.003671692254100801
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.333047826455473,
+            "ci95_week": [
+              -0.6675425658358177,
+              0.004014055739047049
+            ]
+          }
+        },
+        "G_LEAGUE_SHOTS": {
+          "logloss": {
+            "delta_logloss": 0.0019637719375583023,
+            "ci95_week": [
+              -0.004806963559272744,
+              0.008290996820321835
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.3377034464265679,
+            "ci95_week": [
+              -0.6626531419398792,
+              -0.02302637190996989
+            ]
+          }
+        },
+        "H_MATCHED_MIX": {
+          "logloss": {
+            "delta_logloss": 0.0007874689112928332,
+            "ci95_week": [
+              -0.007654235488377212,
+              0.009503464909775388
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.32541309499017385,
+            "ci95_week": [
+              -0.6669888739663358,
+              0.0166978362639935
+            ]
+          }
+        }
+      },
+      "incremental": {
+        "E_ADAPTATION": {
+          "logloss": {
+            "delta_logloss": -0.002262183368658307,
+            "ci95_week": [
+              -0.009444113599844636,
+              0.003671692254100801
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.333047826455473,
+            "ci95_week": [
+              -0.6675425658358177,
+              0.004014055739047049
+            ]
+          }
+        },
+        "G_LEAGUE_SHOTS": {
+          "logloss": {
+            "delta_logloss": 0.00422595530621661,
+            "ci95_week": [
+              0.00036493781938707313,
+              0.007872987247979489
+            ]
+          },
+          "total": {
+            "delta_total_mae": -0.004655619971094935,
+            "ci95_week": [
+              -0.08295689441631102,
+              0.07127339246002365
+            ]
+          }
+        },
+        "H_MATCHED_MIX": {
+          "logloss": {
+            "delta_logloss": -0.0011763030262654703,
+            "ci95_week": [
+              -0.005049950833338932,
+              0.0028778074258083925
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.012290351436394096,
+            "ci95_week": [
+              -0.061678797119461434,
+              0.10085113882886222
+            ]
+          }
+        }
+      },
+      "calibration": {
+        "B_POINTS": {
+          "ece": 0.029765494406249583,
+          "bins": [
+            {
+              "n": 24,
+              "mean_p": 0.14469293691996024,
+              "win_rate": 0.125
+            },
+            {
+              "n": 170,
+              "mean_p": 0.297478220607957,
+              "win_rate": 0.25882352941176473
+            },
+            {
+              "n": 266,
+              "mean_p": 0.5035889084165065,
+              "win_rate": 0.4774436090225564
+            },
+            {
+              "n": 260,
+              "mean_p": 0.700439451540704,
+              "win_rate": 0.6692307692307692
+            },
+            {
+              "n": 99,
+              "mean_p": 0.8559080314150211,
+              "win_rate": 0.8787878787878788
+            }
+          ]
+        },
+        "E_ADAPTATION": {
+          "ece": 0.021921602441106074,
+          "bins": [
+            {
+              "n": 40,
+              "mean_p": 0.14622056981954193,
+              "win_rate": 0.175
+            },
+            {
+              "n": 165,
+              "mean_p": 0.29911344929986305,
+              "win_rate": 0.2727272727272727
+            },
+            {
+              "n": 248,
+              "mean_p": 0.49877321416550635,
+              "win_rate": 0.4879032258064516
+            },
+            {
+              "n": 261,
+              "mean_p": 0.6939935072188383,
+              "win_rate": 0.6666666666666666
+            },
+            {
+              "n": 105,
+              "mean_p": 0.8630555577181691,
+              "win_rate": 0.8380952380952381
+            }
+          ]
+        },
+        "G_LEAGUE_SHOTS": {
+          "ece": 0.02825697174491775,
+          "bins": [
+            {
+              "n": 42,
+              "mean_p": 0.14438385710674873,
+              "win_rate": 0.14285714285714285
+            },
+            {
+              "n": 174,
+              "mean_p": 0.30394456793727326,
+              "win_rate": 0.2988505747126437
+            },
+            {
+              "n": 248,
+              "mean_p": 0.5052146977347503,
+              "win_rate": 0.5241935483870968
+            },
+            {
+              "n": 252,
+              "mean_p": 0.6957996082117915,
+              "win_rate": 0.6388888888888888
+            },
+            {
+              "n": 103,
+              "mean_p": 0.8654730758093712,
+              "win_rate": 0.8349514563106796
+            }
+          ]
+        },
+        "H_MATCHED_MIX": {
+          "ece": 0.03231340966777917,
+          "bins": [
+            {
+              "n": 42,
+              "mean_p": 0.14192575119853326,
+              "win_rate": 0.16666666666666666
+            },
+            {
+              "n": 178,
+              "mean_p": 0.3011895564613504,
+              "win_rate": 0.2808988764044944
+            },
+            {
+              "n": 249,
+              "mean_p": 0.5025773123645972,
+              "win_rate": 0.5301204819277109
+            },
+            {
+              "n": 248,
+              "mean_p": 0.6967924720572412,
+              "win_rate": 0.6532258064516129
+            },
+            {
+              "n": 102,
+              "mean_p": 0.8642258894776279,
+              "win_rate": 0.8235294117647058
+            }
+          ]
+        }
+      }
+    }
+  },
+  "market": {
+    "all": {
+      "n": 1329,
+      "book": {
+        "accuracy": 0.6824680210684725,
+        "logloss": 0.5764253047887472,
+        "brier": 0.19724073488161595
+      },
+      "models": {
+        "B_POINTS": {
+          "n": 1329,
+          "accuracy": 0.6839729119638827,
+          "logloss": 0.5971992100798368,
+          "brier": 0.20543438665296243,
+          "margin_mae": 11.167930679080069,
+          "total_mae": 15.216016971745054
+        },
+        "E_ADAPTATION": {
+          "n": 1329,
+          "accuracy": 0.6772009029345373,
+          "logloss": 0.5969220181033227,
+          "brier": 0.20557947639810936,
+          "margin_mae": 11.191310558360735,
+          "total_mae": 14.977758127109515
+        },
+        "G_LEAGUE_SHOTS": {
+          "n": 1329,
+          "accuracy": 0.6787057938299473,
+          "logloss": 0.5996600997637267,
+          "brier": 0.20688575339809537,
+          "margin_mae": 11.210792912534373,
+          "total_mae": 14.971382888557441
+        },
+        "H_MATCHED_MIX": {
+          "n": 1329,
+          "accuracy": 0.6817155756207675,
+          "logloss": 0.5988340325226649,
+          "brier": 0.20652915148934128,
+          "margin_mae": 11.209315948133822,
+          "total_mae": 14.975571832718865
+        }
+      }
+    },
+    "key_out_expanded": {
+      "n": 815,
+      "book": {
+        "accuracy": 0.6871165644171779,
+        "logloss": 0.5791044237799041,
+        "brier": 0.19847101464970113
+      },
+      "models": {
+        "B_POINTS": {
+          "n": 815,
+          "accuracy": 0.6773006134969325,
+          "logloss": 0.6003623020002271,
+          "brier": 0.20714629380576466,
+          "margin_mae": 11.274943480130322,
+          "total_mae": 15.372785793817954
+        },
+        "E_ADAPTATION": {
+          "n": 815,
+          "accuracy": 0.6736196319018405,
+          "logloss": 0.5982790564603876,
+          "brier": 0.20654407064498156,
+          "margin_mae": 11.296750158384224,
+          "total_mae": 15.038221037647086
+        },
+        "G_LEAGUE_SHOTS": {
+          "n": 815,
+          "accuracy": 0.6773006134969325,
+          "logloss": 0.6027190376706949,
+          "brier": 0.20865951024583046,
+          "margin_mae": 11.328459308365396,
+          "total_mae": 15.027316903429153
+        },
+        "H_MATCHED_MIX": {
+          "n": 815,
+          "accuracy": 0.6797546012269938,
+          "logloss": 0.6015181624971037,
+          "brier": 0.2081277457040622,
+          "margin_mae": 11.32550421844831,
+          "total_mae": 15.040405489268489
+        }
+      }
+    }
+  },
+  "manifest": [
+    {
+      "season": 2023,
+      "dataset": "game_events",
+      "sha256": "aa38cb7b56143f6afe52f52c14118517a18c7fb74c7b904e4dc56170a7cb2af0",
+      "bytes": 11156735
+    },
+    {
+      "season": 2023,
+      "dataset": "game_rotations",
+      "sha256": "0eb303a6b90024e7224fc92f8ed1e82556bc2745795858b09d79117085befdd5",
+      "bytes": 528598
+    },
+    {
+      "season": 2023,
+      "dataset": "team_seasons",
+      "sha256": "9c981d780d83eb492bfc255812f4116faa0ed6cca7920f682a73af9442dfab34",
+      "bytes": 2153
+    },
+    {
+      "season": 2024,
+      "dataset": "game_events",
+      "sha256": "e77e05086abe3a42e5021983a23f90ace7d99b1924484fa229b370aae4a06aea",
+      "bytes": 11133241
+    },
+    {
+      "season": 2024,
+      "dataset": "game_rotations",
+      "sha256": "6813ca6c9a5a9a61f28f993ad29d7ab025f331684116676e22c176dfebd00a82",
+      "bytes": 533941
+    },
+    {
+      "season": 2024,
+      "dataset": "team_seasons",
+      "sha256": "dc25d83329a9a667ba08338b4cf583ad03d7bc7489c8fc840562ff61a80bcf7d",
+      "bytes": 2414
+    },
+    {
+      "season": 2025,
+      "dataset": "game_events",
+      "sha256": "37393981ac9462653126277e5cf265d0a0b3ebf3a845fd1fe7c0e3315288659c",
+      "bytes": 11339632
+    },
+    {
+      "season": 2025,
+      "dataset": "game_rotations",
+      "sha256": "dc323dd498792185a9e27393e32dad36086c39bb93bb1e86869dec39ddceb9a9",
+      "bytes": 554348
+    },
+    {
+      "season": 2025,
+      "dataset": "team_seasons",
+      "sha256": "31c2ca82c73bd4f22d15eca1d0d2c1ce9b9caea04d63ed5a0bc076076352566d",
+      "bytes": 2386
+    },
+    {
+      "season": 2026,
+      "dataset": "game_events",
+      "sha256": "a13278165201500e99bfcdc4bbb54ee7dbf9e0cfc8e1b166e7e15d60ef770490",
+      "bytes": 11508126
+    },
+    {
+      "season": 2026,
+      "dataset": "game_rotations",
+      "sha256": "8c9038a633280c072d7dfbc004f5005210811c6a0883e32e00d6a16dd4796b44",
+      "bytes": 591629
+    },
+    {
+      "season": 2026,
+      "dataset": "team_seasons",
+      "sha256": "b51902fe7c68d5459c6531a8471afc8a7faee795677ff90cc530a32803bfaee7",
+      "bytes": 2392
+    },
+    {
+      "season": 2027,
+      "dataset": "game_events",
+      "sha256": "586ce2e637ac6b4f4ee4df41b33b1168656c534f61e36ebde2e4800ef82047e6",
+      "bytes": 4654131
+    },
+    {
+      "season": 2027,
+      "dataset": "game_rotations",
+      "sha256": "53cafc62f2b5e7aca62890819463969d49102d0a65064ea5f68b119d2994cc22",
+      "bytes": 250864
+    },
+    {
+      "season": 2027,
+      "dataset": "team_seasons",
+      "sha256": "1f6d3d8fa7b1cc311d08d09433843b6478be346089b5d2df0b73d4eeb25abe75",
+      "bytes": 2415
+    }
+  ],
+  "verification": {
+    "run_id": 52092842094,
+    "job_id": 161075441367,
+    "artifact_id": 17969032824,
+    "technical_tests_passed": 4
+  }
+}
