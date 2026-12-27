@@ -21,13 +21,21 @@ def salva(snap):
 
 
 def unisci(vecchia, nuova, ora):
-    """Aggiunge all'istantanea congelata le giocate (oltre/consigliate) comparse dopo il primo fischio, se la loro partita non è ancora iniziata."""
+    """Aggiorna le stime gara non ancora iniziate e integra le nuove giocate."""
     t_sq = {}
     for g in nuova["games"]:
         t_sq[g["a"]] = t_sq[g["h"]] = datetime.fromisoformat(g["t"])
     righe = {(r["id"], r["s"]): r for r in nuova["players"]}
     gia = {(r["id"], r["s"]) for r in vecchia["players"]}
+    # Freeze game projections individually; later tips continue to receive updates.
     n = 0
+    by_game = {(g["a"], g["h"]): g for g in nuova["games"]}
+    for i, g in enumerate(vecchia["games"]):
+        fresh = by_game.get((g["a"], g["h"]))
+        if (fresh and datetime.fromisoformat(g["t"]) > ora
+                and datetime.fromisoformat(fresh["t"]) > ora and fresh != g):
+            vecchia["games"][i] = fresh
+            n += 1
     for chiave in ("oltre", "cons"):
         presenti = {(c["id"], c["s"]) for c in vecchia.get(chiave, [])}
         for c in nuova.get(chiave, []):
@@ -250,13 +258,62 @@ def fasce(eventi, passi=(50, 55, 60, 65, 70, 75, 80, 85)):
     return out
 
 
+def period_prediction(game, snapshot):
+    """Use published match-level points; old snapshots are explicitly approximate."""
+    q = game.get("qp")
+    if isinstance(q, list) and len(q) == 4 and all(isinstance(x, (int, float)) and math.isfinite(x) for x in q):
+        return q, "match"
+    return [x * game["tot"] for x in snapshot["QS"]], "legacy_global"
+
+
+def h1_calibration(partite):
+    """One equally weighted market line per match, with pushes excluded."""
+    events = []
+    for p in partite:
+        if p.get("period_source") != "match" or not p.get("q"):
+            continue
+        lines = {}
+        for r in p.get("h1_quotes", []):
+            l, o, u, prob = (r.get(k) for k in ("l", "o", "u", "p"))
+            if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in (l, o, u, prob)):
+                continue
+            if o <= 1 or u <= 1 or not 0 <= prob <= 1:
+                continue
+            lines.setdefault(l, {})[r.get("b")] = (prob, (1/o)/(1/o+1/u))
+        if not lines:
+            continue
+        keys = sorted(lines)
+        central = p.get("t1")
+        if central is None:
+            central = keys[(len(keys)-1)//2]
+        line = min(keys, key=lambda l: (abs(l-central), l))
+        actual = sum(p["q"][:2])
+        if actual == line:
+            continue
+        values = list(lines[line].values())
+        model = sum(x[0] for x in values)/len(values)
+        market = sum(x[1] for x in values)/len(values)
+        events.append((model, market, int(actual > line)))
+    if not events:
+        return {"n": 0}
+    n = len(events)
+    favored = [(m, y) if m >= .5 else (1-m, 1-y) for m, _, y in events]
+    return {"n": n,
+            "brier_model": round(sum((m-y)**2 for m, _, y in events)/n, 4),
+            "brier_market": round(sum((b-y)**2 for _, b, y in events)/n, 4),
+            "fasce": fasce(favored)}
+
+
 def tempo1(partite):
     """1° tempo: errore medio nostro contro la linea mediana dei bookmaker (solo partite con linea salvata e punteggio per tempo)."""
     P = [p for p in partite if p.get("t1") is not None and p.get("q")]
     if not P:
         return {"n": 0}
     r = [p["q"][0] + p["q"][1] for p in P]
-    return {"n": len(P), "noi": round(sum(abs(p["t1p"] - x) for p, x in zip(P, r)) / len(P), 2), "mer": round(sum(abs(p["t1"] - x) for p, x in zip(P, r)) / len(P), 2),
+    exact = [p for p in P if p.get("period_source") == "match"]
+    exact_mae = (round(sum(abs(p["t1p"] - sum(p["q"][:2])) for p in exact) / len(exact), 2)
+                 if exact else None)
+    return {"n": len(P), "n_exact": len(exact), "n_legacy": len(P) - len(exact), "mae_exact": exact_mae, "noi": round(sum(abs(p["t1p"] - x) for p, x in zip(P, r)) / len(P), 2), "mer": round(sum(abs(p["t1"] - x) for p, x in zip(P, r)) / len(P), 2),
             "bias_noi": round(sum(p["t1p"] - x for p, x in zip(P, r)) / len(P), 2), "bias_mer": round(sum(p["t1"] - x for p, x in zip(P, r)) / len(P), 2)}
 
 
@@ -342,28 +399,27 @@ def calcola(oggi=None):
                 if _E and _E.get("q"):
                     R["q"] = _E["q"]
             qp = None
+            pred_q, period_source = period_prediction(g, sn)
             if R.get("q") and len(R["q"].get(g["a"], [])) >= 4 and len(R["q"].get(g["h"], [])) >= 4:
                 q = [R["q"][g["a"]][i] + R["q"][g["h"]][i] for i in range(4)]
-                QS = sn["QS"]
                 for i in range(4):
-                    A[f"Q{i+1}"].add(QS[i] * g["tot"] - q[i])
-                A["T1"].add((QS[0] + QS[1]) * g["tot"] - (q[0] + q[1]))
-                A["T2"].add((QS[2] + QS[3]) * g["tot"] - (q[2] + q[3]))
+                    A[f"Q{i+1}"].add(pred_q[i] - q[i])
+                A["T1"].add(sum(pred_q[:2]) - (q[0] + q[1]))
+                A["T2"].add(sum(pred_q[2:]) - (q[2] + q[3]))
                 qp = q
             elif gid in per and g["a"] in per[gid] and g["h"] in per[gid]:
                 q = [per[gid][g["a"]][i] + per[gid][g["h"]][i] for i in range(4)]
                 if abs(sum(q) + per[gid][g["a"]][4] + per[gid][g["h"]][4] - tot) <= 1:
-                    QS = sn["QS"]
                     for i in range(4):
-                        A[f"Q{i+1}"].add(QS[i] * g["tot"] - q[i])
-                    A["T1"].add((QS[0] + QS[1]) * g["tot"] - (q[0] + q[1]))
-                    A["T2"].add((QS[2] + QS[3]) * g["tot"] - (q[2] + q[3]))
+                        A[f"Q{i+1}"].add(pred_q[i] - q[i])
+                    A["T1"].add(sum(pred_q[:2]) - (q[0] + q[1]))
+                    A["T2"].add(sum(pred_q[2:]) - (q[2] + q[3]))
                     qp = q
             dett[(g["a"], g["h"])] = {"a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3),
-                                      "pa": pa, "pc": ph, "q": qp, "qp": [round(x * g["tot"], 1) for x in sn["QS"]],
+                                      "pa": pa, "pc": ph, "q": qp, "qp": [round(x, 1) for x in pred_q], "period_source": period_source,
                                       "fp": g.get("fou"), "fr": R["sq"][g["a"]]["fou"] + R["sq"][g["h"]]["fou"],
                                       "lp": g.get("fta"), "lr": R["sq"][g["a"]]["fta"] + R["sq"][g["h"]]["fta"], "g": []}
-            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp, "mk": QS_.get(f"{giorno}|{g['a']} @ {g['h']}"), "t1": t1_linea(f"{giorno}|{g['a']} @ {g['h']}"), "t1p": round((sn["QS"][0] + sn["QS"][1]) * g["tot"], 1)})
+            partite.append({"giorno": giorno, "a": g["a"], "h": g["h"], "tp": round(g["tot"], 1), "tr": tot, "mp": round(g["m"], 1), "mr": mar, "ph": round(g["ph"], 3), "pa": pa, "pc": ph, "q": qp, "mk": QS_.get(f"{giorno}|{g['a']} @ {g['h']}"), "t1": t1_linea(f"{giorno}|{g['a']} @ {g['h']}"), "t1p": round(sum(pred_q[:2]), 1), "period_source": period_source, "h1_quotes": g.get("h1", [])})
         for r in sn["players"]:
             gid = trov.get((next((g["a"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None), next((g["h"] for g in sn["games"] if r["sq"] in (g["a"], g["h"])), None)))
             if not gid:
@@ -449,6 +505,7 @@ def calcola(oggi=None):
         "recenti": recenti[-3:],
         "mercato": mercato(partite),
         "tempo1": tempo1(partite),
+        "h1_calibration": h1_calibration(partite),
     }
 
 
