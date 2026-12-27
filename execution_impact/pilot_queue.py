@@ -6,8 +6,13 @@ def main():
     q=pd.read_csv(next(Path("prior_queue").rglob("annotation_queue.csv")),dtype={"nba_game":str})
     k=pd.read_parquet(next(Path("prior_queue").rglob("evaluation_key.parquet")))
     x=q.merge(k[["annotation_id","condition"]],on="annotation_id",validate="one_to_one")
+    # For the practice batch only, select >= 6 game-clock seconds to avoid
+    # zero-duration administrative possessions. Keep the 519-possession research queue unchanged.
+    def seconds(v):
+        m,s=str(v).split(":");return 60*int(m)+float(s)
+    duration=x.start_time.map(seconds)-x.end_time.map(seconds)
     sample=[]
-    for _,g in x[x.team=="LAL"].groupby("condition"):
+    for _,g in x[(x.team=="LAL")&duration.between(6,35)].groupby("condition"):
         # distinct games where possible; no scoring or shot type used in selection
         sample.append(g.sample(frac=1,random_state=426).drop_duplicates("nba_game").head(4))
     a=pd.concat(sample).sample(frac=1,random_state=427).drop(columns="condition")
