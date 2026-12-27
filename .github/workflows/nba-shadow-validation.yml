@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: '277ee75b4715e0ba488ef2d4c554c68470ec32ba'
+          ref: '2026980401cdc43b5b184a9474634177189c5011'
           path: research
           persist-credentials: false
       - uses: actions/checkout@v4
