@@ -1,0 +1,80 @@
+[
+  {
+    "away": "POR",
+    "baseline_p": 0.5618,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "forecast_file": "previsioni/2026-12-27.json.gz",
+    "forecast_sha256": "af46a566ab42058b8798d43057c8db976d4ff7d43a7bc9c80d83da693ad16686",
+    "game_id": "0022600452",
+    "home": "DET",
+    "market_key": "2026-12-27|POR @ DET",
+    "observed_at": "2026-12-27T22:44:25.089256+00:00",
+    "receipt_sha256": "900cd24cdfa5d6e4660c194b6009ae932c5907dd0976a9e20c790d01debe0cda",
+    "tipoff": "2026-12-28T00:00:00+00:00"
+  },
+  {
+    "away": "ATL",
+    "baseline_p": 0.6954,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "forecast_file": "previsioni/2026-12-27.json.gz",
+    "forecast_sha256": "af46a566ab42058b8798d43057c8db976d4ff7d43a7bc9c80d83da693ad16686",
+    "game_id": "0022600453",
+    "home": "SAS",
+    "market_key": "2026-12-27|ATL @ SA",
+    "observed_at": "2026-12-27T22:44:25.089256+00:00",
+    "receipt_sha256": "beec2cad926687b9993fdbb4fdbe7bd968916375768fdd55afb379679875c087",
+    "tipoff": "2026-12-28T00:00:00+00:00"
+  },
+  {
+    "away": "IND",
+    "baseline_p": 0.7651,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "forecast_file": "previsioni/2026-12-27.json.gz",
+    "forecast_sha256": "af46a566ab42058b8798d43057c8db976d4ff7d43a7bc9c80d83da693ad16686",
+    "game_id": "0022600454",
+    "home": "DEN",
+    "market_key": "2026-12-27|IND @ DEN",
+    "observed_at": "2026-12-27T22:44:25.089256+00:00",
+    "receipt_sha256": "76128d3ee28a9d33a1b832db8b276f6016219d744ab678af5bb365fbace9b83f",
+    "tipoff": "2026-12-28T01:00:00+00:00"
+  },
+  {
+    "away": "MIN",
+    "baseline_p": 0.5493,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "forecast_file": "previsioni/2026-12-27.json.gz",
+    "forecast_sha256": "af46a566ab42058b8798d43057c8db976d4ff7d43a7bc9c80d83da693ad16686",
+    "game_id": "0022600455",
+    "home": "GSW",
+    "market_key": "2026-12-27|MIN @ GS",
+    "observed_at": "2026-12-27T22:44:25.089256+00:00",
+    "receipt_sha256": "048f2f82e3497a7ab8f0131cc2e6c830a2346320b3eca69a43920cbf37640afa",
+    "tipoff": "2026-12-28T01:30:00+00:00"
+  },
+  {
+    "away": "PHI",
+    "baseline_p": 0.3849,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "forecast_file": "previsioni/2026-12-27.json.gz",
+    "forecast_sha256": "af46a566ab42058b8798d43057c8db976d4ff7d43a7bc9c80d83da693ad16686",
+    "game_id": "0022600456",
+    "home": "LAC",
+    "market_key": "2026-12-27|PHI @ LAC",
+    "observed_at": "2026-12-27T22:44:25.089256+00:00",
+    "receipt_sha256": "1604653d4ddb2b44d713f47cc955da43f65c4a82cacd6297d58ec90483e33378",
+    "tipoff": "2026-12-28T02:00:00+00:00"
+  },
+  {
+    "away": "MEM",
+    "baseline_p": 0.648,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "forecast_file": "previsioni/2026-12-27.json.gz",
+    "forecast_sha256": "af46a566ab42058b8798d43057c8db976d4ff7d43a7bc9c80d83da693ad16686",
+    "game_id": "0022600457",
+    "home": "LAL",
+    "market_key": "2026-12-27|MEM @ LAL",
+    "observed_at": "2026-12-27T22:44:25.089256+00:00",
+    "receipt_sha256": "3e71dff9eb19c9d6313aebbbe99cfd97184b5fe2bdf3af65ece51b8244ed5912",
+    "tipoff": "2026-12-28T02:00:00+00:00"
+  }
+]
