@@ -1325,13 +1325,13 @@ function registraDialog(voce,pr,mercato,quotaIniziale=""){
  agg();if(!d.open)d.showModal();q.focus()
 }
 /* lato di una scommessa: pr() probabilità o null se non confrontabile */
-function lato(k,titolo,pr,sotto,voce){const v=el("p"),grande=el("div","big"),testa=el("b"),fair=el("p","bet-fair"),sx=typeof sotto==="function"?el("p","mut"):null,q=campo("Quota",quote[k],x=>{quote[k]=x;ricorda();agg()}),stake=campoPuntata(()=>agg());
+function lato(k,titolo,pr,sotto,voce,experimental=false){const v=el("p"),grande=el("div","big"),testa=el("b"),fair=el("p","bet-fair"),sx=typeof sotto==="function"?el("p","mut"):null,q=campo("Quota",quote[k],x=>{quote[k]=x;ricorda();agg()}),stake=campoPuntata(()=>agg());
  v.setAttribute("aria-live","polite");const risk=makeRiskPanel(voce,pr,q,stake);
  const saveBet=btn("Salva nel Portafoglio",()=>{const p=pr(),quota=quotaReale(q.value),importo=importoPuntata(stake.value);if(!Number.isFinite(p)||p<=0||p>1||!Number.isFinite(quota)||!Number.isFinite(importo)||saveBet.disabled)return;registra({...voce(),quota,stake:importo,p:+p.toFixed(3)});saveBet.textContent="Salvata";saveBet.disabled=true},"p bet-save");
  const agg=()=>{const p=pr(),qv=quotaReale(q.value);testa.textContent=titolo();q.setAttribute("aria-label","Quota reale "+titolo());stake.setAttribute("aria-label","Puntata in euro "+titolo());
-  grande.textContent=p===null?"–":pct(p);fair.textContent=p>0?"Quota equa "+it(1/p,2):"Quota equa –";if(sx){const m=p===null?null:sotto();sx.hidden=!m;if(m){sx.textContent=m[0];sx.className=m[1]}}if(p===null){v.className="mut";v.textContent="Serve la linea principale"}else if(Number.isFinite(qv))verdetto(p,qv,v);else{v.className="mut";v.textContent="Inserisci la tua quota";}
-  saveBet.disabled=!(p>0&&p<=1&&Number.isFinite(qv)&&Number.isFinite(importoPuntata(stake.value)));saveBet.textContent="Salva nel Portafoglio";risk.update()};
- agg();return{node:el("div","lato",testa,grande,fair,sx||(sotto?el("p","mut",sotto):null),campiGiocata(q,stake),v,risk.node,saveBet),agg}}
+  grande.textContent=p===null?"–":pct(p);fair.textContent=experimental?"Probabilità indipendente non validata":p>0?"Quota equa "+it(1/p,2):"Quota equa –";if(sx){const m=p===null?null:sotto();sx.hidden=!m;if(m){sx.textContent=m[0];sx.className=m[1]}}if(experimental){v.className="mut";v.textContent="Stima grezza sperimentale; eventuale registrazione è manuale e non validata."}else if(p===null){v.className="mut";v.textContent="Serve la linea principale"}else if(Number.isFinite(qv))verdetto(p,qv,v);else{v.className="mut";v.textContent="Inserisci la tua quota";}
+  saveBet.disabled=!(p>0&&p<=1&&Number.isFinite(qv)&&Number.isFinite(importoPuntata(stake.value)));saveBet.textContent=experimental?"Registra manualmente":"Salva nel Portafoglio";if(!experimental)risk.update()};
+ agg();return{node:el("div","lato",testa,grande,fair,sx||(sotto?el("p","mut",sotto):null),campiGiocata(q,stake),v,experimental?null:risk.node,saveBet),agg}}
 const NS="http://www.w3.org/2000/svg";
 function sv(t,a,...k){const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e}
 /* ---------- squadre ---------- */
@@ -1415,18 +1415,20 @@ function vociMercato(includeExperimental=false){const V=[];
  for(const p of attivi()){if(p.min5<18||!p.points||p.points.m10<8)continue;const e=mercPunti(p);if(!e)continue;
   const R=righeMerc(p,e).sort((a,b)=>b.evO-a.evO)[0];if(R)V.push({tipo:"gioc",t:p.n,sub:gioco(p).id+" · Over "+it(R.l)+" punti a "+it(R.o,2)+" ("+R.b+")",gid:gioco(p).id,p:R.po,ev:R.evO,q:R.o,giocatore:p.n,stat:"Over "+it(R.l)+" punti",go:()=>apri(p,"points",R.n)})}
  D.games.forEach(([a,h],i)=>{const id=a+" @ "+h,r=squadre(a,h),pc=fi(r.m/D.team.sm),L=lineeGara(id),go=()=>{subM="merc";avanti({m:i})},q=(D.quote||{})[id]||{lib:[]},
-  tm=(txt,p,x,f,stat)=>{if(x)V.push({tipo:/tempo/.test(txt)?"tempo":"gara",gid:id,t:id,sub:txt+" a "+it(x[f],2)+" ("+x.b+")",p,ev:p*x[f]-1,q:x[f],giocatore:id,stat:stat||txt,go:/tempo/.test(txt)?()=>{qSel=txt.includes("1° tempo")?4:5;subM="qua";avanti({m:i})}:go})};
+  tm=(txt,p,x,f,stat,meta={})=>{if(x)V.push({...meta,tipo:/tempo/.test(txt)?"tempo":"gara",gid:id,t:id,sub:txt+" a "+it(x[f],2)+" ("+x.b+")",p,ev:Number.isFinite(p)?p*x[f]-1:0,q:x[f],giocatore:id,stat:stat||txt,go:/tempo/.test(txt)?()=>{qSel=txt.includes("1° tempo")?4:5;subM="qua";avanti({m:i})}:go})};
   for(const l of [...new Set(L.map(x=>x.l))]){const po=1-fi((l-r.t)/D.team.st);tm("Over "+it(l),po,migliore(L.filter(x=>x.l===l),"qo"),"qo");tm("Under "+it(l),1-po,migliore(L.filter(x=>x.l===l),"qu"),"qu")}
   tm("Vince "+h,pc,migliore(q.lib.filter(x=>x.qh),"qh"),"qh","1 (vince "+h+")");tm("Vince "+a,1-pc,migliore(q.lib.filter(x=>x.qa),"qa"),"qa","2 (vince "+a+")");
-  if(!includeExperimental)return;const T=(D.tempi||{})[id]||{},pe=periodEstimate(a,h,r),qs=pe.qp;[["h1","1° tempo",qs[0]+qs[1],pe.sd1],["h2","2° tempo",qs[2]+qs[3],pe.sd2]].forEach(([k,n,mu,sd])=>{const A=T[k]||[];for(const l of [...new Set(A.map(x=>x.l))]){const po=periodOver(l,mu,sd);tm("Over "+it(l)+" "+n,po,migliore(A.filter(x=>x.l===l),"o"),"o");tm("Under "+it(l)+" "+n,1-po,migliore(A.filter(x=>x.l===l),"u"),"u")}})});
+  if(!includeExperimental)return;const T=(D.tempi||{})[id]||{},pe=periodEstimate(a,h,r),qs=pe.qp;[["h1","1° tempo",qs[0]+qs[1],pe.sd1],["h2","2° tempo",qs[2]+qs[3],pe.sd2]].forEach(([k,n,mu,sd])=>{const A=periodoQuote(id,k);for(const l of [...new Set(A.map(x=>x.l))]){const z=periodReference(A,l,mu,sd,k),same=A.filter(x=>x.l===l);
+  for(const [side,f] of [["Over","o"],["Under","u"]]){const over=f==="o",flip=p=>p===null?null:over?p:1-p,meta={line:l,rawP:flip(z.raw),marketP:flip(z.market),refP:flip(z.p),marketN:z.n,weight:z.weight,quoteStamp:same.map(x=>Date.parse(x.fetched_at||"")).filter(Number.isFinite).sort((a,b)=>b-a)[0]??null};
+   tm(side+" "+it(l)+" "+n,meta.refP,migliore(same,f),f,undefined,meta)}}})});
  return V}
 function cardMercElenco(){const tutte=vociMercato(true);
  if(!tutte.length)return el("div","card",el("h3","","Consigliate sul mercato"),el("p","mut","Le quote reali dei bookmaker arrivano qualche ora prima delle partite. Appena disponibili, qui trovi le giocate dove la quota paga più del rischio secondo la nostra stima."));
- const riga=x=>{const b=el("button","gb",el("span","",el("b","",x.t),el("div","mut",x.sub+(x.tipo==="tempo"?" · sperimentale":""))),el("span",x.ev>.1?"att":x.ev>0?"ok":"no",pct(x.p)+" · "+segno(100*x.ev,0)+"%"));b.onclick=x.go;return b};
+ const riga=x=>{if(x.tipo==="tempo")return rigaEvento(x);const b=el("button","gb",el("span","",el("b","",x.t),el("div","mut",x.sub+(x.tipo==="tempo"?" · sperimentale":""))),el("span",x.ev>.1?"att":x.ev>0?"ok":"no",pct(x.p)+" · "+segno(100*x.ev,0)+"%"));b.onclick=x.go;return b};
  const pos=tutte.filter(x=>x.tipo!=="tempo"&&x.ev>0&&x.p>=.4&&x.p<=.85).sort((a,b)=>b.ev-a.ev);
  const c=el("div","card",el("h3","","Consigliate sul mercato"),el("p","mut","Quote reali trovate sui siti (non Sisal), con la nostra probabilità e il valore. Giallo: valore oltre il 10%, di solito segnala una stima da ricontrollare."));
  if(pos.length)c.append(...pos.slice(0,12).map(riga));else c.append(el("p","","Al momento nessuna quota batte la nostra stima: niente da consigliare qui."));
- const d=el("details","",el("summary","","Tutte le quote, anche a valore negativo: "+tutte.length));d.append(...tutte.sort((a,b)=>b.ev-a.ev).map(riga));c.append(d);return c}
+ const d=el("details","",el("summary","","Tutte le quote, anche a valore negativo: "+tutte.length));d.append(...tutte.sort((a,b)=>(a.tipo==="tempo")-(b.tipo==="tempo")||(a.tipo==="tempo"?a.gid.localeCompare(b.gid)||a.line-b.line:b.ev-a.ev)).map(riga));c.append(d);return c}
 
 function bloccoBanda(id,r,i){const bd=bandaGara(id,r),b=el("div","",el("button","gb",el("span","",el("b","",id),el("div","mut","Stima "+it(r.t,0)+" punti · al 70%: Over "+it(bd.lo)+" oppure Under "+it(bd.lu))),el("span","mut","›")));
  if(i!==undefined)b.firstChild.onclick=()=>{subM="merc";avanti({m:i})};
@@ -1442,6 +1444,12 @@ function vQuote(){const out=[],n=Object.keys(D.quote||{}).length;
 let evTipo="tutti",evBanda="tutte";
 const giaReg=x=>reg.some(r=>r.data===D.giorno&&r.giocatore===x.giocatore&&r.stat===x.stat);
 function rigaEvento(x){const b=el("div","ev"),ok=giaReg(x),match=String(x.gid||"").split(" @ "),person=x.tipo==="gioc"?D.players.find(p=>p.n===x.giocatore&&gioco(p)?.id===x.gid):null;
+ if(x.tipo==="tempo"){
+  const ref=x.refP===null?"—":pct(x.refP),gap=x.marketP===null?null:100*(x.rawP-x.marketP);
+  const title=x.weight>0?"Stima combinata":"Riferimento mercato",age=x.quoteStamp===null?" · archivio senza orario":Date.now()-x.quoteStamp>3600000?" · quota da aggiornare":"",ring=el("div","ring",el("span","",ref));ring.style.setProperty("--p",x.refP===null?0:Math.round(100*x.refP));ring.setAttribute("aria-label",title);
+  const l=el("button","evl",ring,el("div","evt",el("b","",x.t),el("div","mut",x.sub),el("small","mut",title+" "+ref+" · Modello grezzo "+pct(x.rawP)+" · "+x.marketN+" bookmaker sulla stessa linea"+age)),el("div","evv",el("em",gap!==null&&Math.abs(gap)>=8?"att":"mut",gap===null?"—":segno(gap,1)+" pp"),el("small","","scarto grezzo")));
+  l.onclick=x.go;const r=btn("Dettagli",x.go,"");b.append(l,r);return b
+ }
  const ring=el("div","ring",el("span","",Math.round(100*x.p)+"%"));ring.style.setProperty("--p",Math.round(100*x.p));
  const l=el("button","evl",ring,el("div","evt",el("div","event-title-id",person?playerFoto(person,"compact"):match.length===2?el("span","team-pair",...match.map(t=>crest(t))):null,el("b","",x.t)),el("div","mut",x.sub)),el("div","evv",el("em",x.ev>.1?"att":"",segno(100*x.ev,1)+"%"),el("small","","quota "+it(x.q,2))));l.onclick=x.go;
  const r=btn(ok?"Registrata":"Registra",()=>{registraDialog({giocatore:x.giocatore,stat:x.stat,avv:"",min:"",gid:x.gid},x.p,x.q)},ok?"":"p");r.disabled=ok;r.classList.add("evb");b.append(l,r);return b}
@@ -1456,9 +1464,9 @@ function vEventi(){const l=consigliate(),T=vociMercato(true),n=Object.keys(D.quo
  else{const c=el("div","card",el("div","sez0",el("h3","","Valore positivo"),el("span","mut",pos.length+(pos.length===1?" partita":" partite"))));
   if(pos.length)c.append(...pos.slice(0,40).map(rigaEvento));else c.append(el("p","mut","Nessun evento favorevole con questi filtri. Le quote si aggiornano ogni 3 ore."));out.push(c);
   if(anom.length)out.push(el("details","card",el("summary","","Valore oltre il 15%: da ricontrollare ("+anom.length+")"),el("p","mut","Tra il 10 e il 15% può essere un vero vantaggio nostro. Oltre il 15% quasi sempre la stima non vede qualcosa che il mercato sa (assenze, quintetti, linea diversa). Non sono consigliate."),...anom.slice(0,30).map(rigaEvento)))}
- if(n){const H=T.filter(x=>x.tipo==="tempo"&&/1° tempo/.test(x.sub)&&x.p>=.4&&x.p<=.9),c1=el("div","card",el("h3","","1° tempo: Over/Under"),el("p","mut","Tutte le linee del 1° tempo trovate sui siti, con la nostra probabilità e il valore sulla quota migliore. STIMA SPERIMENTALE NON CALIBRATA: esclusa dalle raccomandazioni automatiche."));
+ if(n){const H=T.filter(x=>x.tipo==="tempo"&&/1° tempo/.test(x.sub)),c1=el("div","card",el("h3","","1° tempo: Over/Under"),el("p","mut","Riferimento senza margine sulla stessa linea e stima indipendente separata. Il numero a destra è lo scarto in punti percentuali, non il rendimento. Nessun vantaggio validato: escluso dalle raccomandazioni automatiche."));
   if(!H.length)c1.append(el("p","mut","Le quote del 1° tempo arrivano nelle ultime 7 ore prima della palla a due."));
-  else{const per={};H.sort((a,b)=>b.ev-a.ev).forEach(x=>(per[x.gid]=per[x.gid]||[]).push(x));for(const g in per)c1.append(el("div","mut",g),...per[g].slice(0,4).map(rigaEvento))}
+  else{const per={};H.sort((a,b)=>b.marketN-a.marketN||a.line-b.line).forEach(x=>(per[x.gid]=per[x.gid]||[]).push(x));for(const g in per){const d=el("details","",el("summary","",g+" · "+per[g].length+" esiti"));d.open=true;d.append(...per[g].map(rigaEvento));c1.append(d)}}
   out.push(c1)}
  const bd=el("div","card",el("h3","","Totale partita: linee al 68–74%"),el("p","mut","Tutte le linee del totale dove la nostra probabilità è nella fascia 68–74%, con la quota più alta trovata."));
  if(n){D.games.forEach(([a,h],i)=>bd.append(bloccoBanda(a+" @ "+h,squadre(a,h),i)));out.push(bd)}
@@ -1555,6 +1563,18 @@ function periodoQuote(id,k){const v=D.tempi?.[id]?.[k];if(!Array.isArray(v))retu
  const key=JSON.stringify([x.b,x.l,x.o,x.u]);if(seen.has(key))return false;seen.add(key);return true})}
 function periodoMediana(v){if(!v.length)return null;const xs=v.slice().sort((a,b)=>a-b),i=Math.floor(xs.length/2);return xs.length%2?xs[i]:(xs[i-1]+xs[i])/2}
 const periodoPunti=x=>it(x,Number.isInteger(x*10)?1:2);
+// Paired market prices from the same bookmaker AND line; median per book.
+function periodConsensus(rows,line){
+ const books=new Map();for(const x of rows){if(Math.abs(x.l-line)>1e-8||!x.b||!Number.isFinite(x.o)||!Number.isFinite(x.u)||x.o<=1||x.u<=1)continue;
+  const key=x.b.trim().toLowerCase(),p=(1/x.o)/(1/x.o+1/x.u);
+  if(!books.has(key))books.set(key,[]);books.get(key).push(p)}
+ const ps=[...books.values()].map(periodoMediana);return{p:periodoMediana(ps),n:ps.length}
+}
+function periodReference(rows,line,mu,sd,k){
+ const raw=periodOver(line,mu,sd),market=periodConsensus(rows,line),policy=D.verifica?.h1_calibration?.policy;
+ const w=k==="h1"&&policy?.validated===true&&Number.isFinite(policy.weight)?Math.max(0,Math.min(1,policy.weight)):0;
+ return {raw,market:market.p,n:market.n,weight:market.p===null?null:w,p:market.p===null?null:w*raw+(1-w)*market.p}
+}
 function periodoMercato(rows,mu,sd,nomeQ,isQuarter){
  const summary=el("section","period-market",el("h4","","Modello e mercato · "+nomeQ));
  if(!rows.length){summary.append(el("p","mut",isQuarter?"Nessuna quota raccolta per questo quarto. Il feed attuale raccoglie soltanto 1° e 2° tempo; la stima del modello e l'inserimento manuale restano disponibili.":"Nessuna linea bookmaker raccolta per questa partita e questo tempo. La stima del modello e l'inserimento manuale restano disponibili."));return{summary,table:null,update:()=>{}}}
@@ -1572,15 +1592,15 @@ function periodoMercato(rows,mu,sd,nomeQ,isQuarter){
  const validPrice=q=>Number.isFinite(q)&&q>1,price=q=>validPrice(q)?it(q,2):"—";
  const body=el("tbody",""),rendered=[];
  for(const x of rows.slice().sort((a,b)=>a.b.localeCompare(b.b)||a.l-b.l)){
-  const market=validPrice(x.o)&&validPrice(x.u)?(1/x.o)/(1/x.o+1/x.u):null,model=periodOver(x.l,mu,sd);
+  const market=validPrice(x.o)&&validPrice(x.u)?(1/x.o)/(1/x.o+1/x.u):null,model=periodOver(x.l,mu,sd),ref=periodReference(rows,x.l,mu,sd,nomeQ==="1° tempo"?"h1":"h2");
   const td=(j,c,...children)=>{const n=el("td",c,...children);n.setAttribute("data-label",headings[j]);return n};
   const row=el("tr","",td(0,"",x.b,x.source_updated_at?el("small","mut"," "+new Date(x.source_updated_at).toLocaleTimeString("it-IT",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit"})):null),td(1,"",periodoPunti(x.l)),td(2,"",segno(mu-x.l,1)+" pt"),td(3,"period-market-price",price(x.o)),td(4,"period-market-price",price(x.u)),
-   td(5,"period-market-prob",el("b","",pct(model)+" mod."),el("small","",market===null?"Mercato —":pct(market)+" merc."),market!==null&&Math.abs(model-market)>=.10?el("small","att","Scarto "+segno(100*(model-market),1)+" pp · da verificare"):null));
+   td(5,"period-market-prob",el("b","",ref.p===null?"Rif. —":pct(ref.p)+(ref.weight>0?" comb.":" rif.")),el("small","","Grezza "+pct(model)),el("small","",market===null?"Mercato —":pct(market)+" singolo book"),market!==null&&Math.abs(model-market)>=.10?el("small","att","Scarto "+segno(100*(model-market),1)+" pp · da verificare"):null));
   body.append(row);rendered.push([x,row])
  }
  const table=el("section","period-market-table",el("h4","","Linee e quote per bookmaker"),el("p","mut","Δ modello = stima del modello meno la linea del singolo bookmaker. Probabilità Over di mercato ricavata dalle due quote, normalizzata senza margine; modello calcolato sulla stessa linea. Per le linee intere le probabilità sono condizionate al mancato rimborso."),el("div","period-market-scroll",el("table","period-market-data",head,body)));
  const update=(linea,isManual)=>{const same=rows.filter(x=>Math.abs(x.l-linea)<1e-8),count=new Set(same.map(x=>x.b)).size;
-  selected.replaceChildren(el("b","",(isManual?"Linea inserita: ":"Linea selezionata: ")+periodoPunti(linea))," · "+segno(linea-med,1)+" pt rispetto alla mediana · "+(count?count+" bookmaker sulla stessa linea":"nessun bookmaker raccolto sulla stessa linea"));
+  const ref=periodReference(rows,linea,mu,sd,nomeQ==="1° tempo"?"h1":"h2");selected.replaceChildren(el("b","",(isManual?"Linea inserita: ":"Linea selezionata: ")+periodoPunti(linea))," · "+segno(linea-med,1)+" pt rispetto alla mediana · "+(count?count+" bookmaker sulla stessa linea":"nessun bookmaker raccolto sulla stessa linea"),el("p","mut","Over grezza "+pct(ref.raw)+" · "+(ref.p===null?"riferimento non disponibile":(ref.weight>0?"stima combinata ":"riferimento mercato ")+pct(ref.p))));
   for(const [x,row]of rendered)row.setAttribute("data-same-line",Math.abs(x.l-linea)<1e-8)
  };
  return{summary,table,update}
@@ -1589,7 +1609,7 @@ function periodoMercato(rows,mu,sd,nomeQ,isQuarter){
 function quarti(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={}),pe=periodEstimate(a,h,r),SDT=8.5,SDM=8.6;
  const mu=pe.qp.slice();mu.push(mu[0]+mu[1],mu[2]+mu[3]);const SD=()=>qSel<4?SDT:qSel===4?pe.sd1:pe.sd2,pCasa=fi(-(.28*r.m+.4)/SDM);
  const TQ=periodoQuote(id,["q1","q2","q3","q4","h1","h2"][qSel]),lineaQ=()=>num(g["lq"+qSel])>0?num(g["lq"+qSel]):(modaLinea(TQ.map(x=>({...x})),null)??Math.round(mu[qSel]-.5)+.5),pO=()=>periodOver(lineaQ(),mu[qSel],SD());
- const nomeQ=qSel<4?"Q"+(qSel+1):qSel===4?"1° tempo":"2° tempo",ov=lato("qo"+id+qSel,()=>"Over "+it(lineaQ())+" "+nomeQ,pO,TQ.length?()=>infoQ(pO(),migliore(TQ.filter(x=>x.l===lineaQ()),"o"),"o"):null,()=>({giocatore:id,stat:"Over "+it(lineaQ())+" "+nomeQ,avv:"",min:""})),un=lato("qu"+id+qSel,()=>"Under "+it(lineaQ())+" "+nomeQ,()=>1-pO(),TQ.length?()=>infoQ(1-pO(),migliore(TQ.filter(x=>x.l===lineaQ()),"u"),"u"):null,()=>({giocatore:id,stat:"Under "+it(lineaQ())+" "+nomeQ,avv:"",min:""}));
+ const nomeQ=qSel<4?"Q"+(qSel+1):qSel===4?"1° tempo":"2° tempo",ov=lato("qo"+id+qSel,()=>"Over "+it(lineaQ())+" "+nomeQ,pO,TQ.length?()=>{const z=periodReference(TQ,lineaQ(),mu[qSel],SD(),qSel===4?"h1":"h2");return[z.p===null?"Riferimento non disponibile":"Riferimento Over "+pct(z.p),"mut"]}:null,()=>({giocatore:id,stat:"Over "+it(lineaQ())+" "+nomeQ,avv:"",min:""}),true),un=lato("qu"+id+qSel,()=>"Under "+it(lineaQ())+" "+nomeQ,()=>1-pO(),TQ.length?()=>{const z=periodReference(TQ,lineaQ(),mu[qSel],SD(),qSel===4?"h1":"h2");return[z.p===null?"Riferimento non disponibile":"Riferimento Under "+pct(1-z.p),"mut"]}:null,()=>({giocatore:id,stat:"Under "+it(lineaQ())+" "+nomeQ,avv:"",min:""}),true);
  const mercato=periodoMercato(TQ,mu[qSel],SD(),nomeQ,qSel<4);
  const aggiornaMercato=()=>mercato.update(lineaQ(),num(g["lq"+qSel])>0);
  const inp=campo("es. "+it(lineaQ()),g["lq"+qSel],v=>{g["lq"+qSel]=v;ricorda();ov.agg();un.agg();aggiornaMercato()},"Linea totale "+nomeQ);
@@ -1952,7 +1972,7 @@ function vVerGen(){const V=D.verifica;
  const np=V.giorni.reduce((t,g)=>t+g.partite,0),ng=V.gioc.points.n,out=[el("h2","","Statistiche generali"),el("p","mut","Tutti i giorni insieme: ogni giorno salviamo le previsioni prima della palla a due, non solo quelle che giochi tu, e le confrontiamo con ciò che è successo.")];
  const t1=V.tempo1;if(t1&&t1.n)out.push(el("div","card",el("h3","","1° tempo: noi contro bookmaker"),el("p","mut","Su "+t1.n+" partite: errore medio sui punti del 1° tempo, nostro "+it(t1.noi,1)+" contro "+it(t1.mer,1)+" della linea dei bookmaker (scarto medio: noi "+segno(t1.bias_noi,1)+", loro "+segno(t1.bias_mer,1)+"). Se il loro errore è più basso, la loro stima è migliore della nostra."),el("p","mut","Snapshot esatti: "+(t1.n_exact??0)+" · legacy approssimati: "+(t1.n_legacy??t1.n)+". MAE esatto: "+(t1.mae_exact==null?"–":it(t1.mae_exact,2))+" pt.")));
  const hd=V.h1_direct;if(hd?.n)out.push(el("div","card",el("h3","","Nuovo modello 1° tempo"),el("p","mut","N = "+hd.n+" · MAE nostro "+it(hd.noi,2)+" · mercato "+it(hd.mer,2)+" pt.")));
- const hc=V.h1_calibration;if(hc?.n)out.push(el("div","card",el("h3","","Calibrazione 1° tempo"),el("p","mut","Confronto sulla medesima linea, senza margine bookmaker e senza rimborsi. N = "+hc.n+" · Brier modello "+it(hc.brier_model,4)+" · mercato "+it(hc.brier_market,4)+". Più basso è meglio.")));
+ const hc=V.h1_calibration;if(hc?.policy)out.push(el("div","card",el("h3","","Politica probabilità 1° tempo"),el("p","mut","Peso modello indipendente: "+pct(hc.policy.weight)+" · "+hc.policy.reason+" · "+hc.n+" incontri verificabili.")));if(hc?.n)out.push(el("div","card",el("h3","","Calibrazione 1° tempo"),el("p","mut","Confronto sulla medesima linea, senza margine bookmaker e senza rimborsi. N = "+hc.n+" · Brier modello "+it(hc.brier_model,4)+" · mercato "+it(hc.brier_market,4)+". Più basso è meglio.")));
  out.push(el("div","facts hero",...[[V.giorni.length,"giorni"],[np,"partite"],[ng,"giocatori"],[V.vincente.ok+"/"+V.vincente.n,"vincenti"]].map(([v,t])=>el("div","",el("b","",String(v)),el("span","mut",t)))));
  const T=V.tot,cop=V.partite.length?V.partite.filter(p=>Math.abs(p.tp-p.tr)<=1.28*D.team.st).length/V.partite.length:null;
  const cal=V.cal.tutti||[],c70=cal.filter(x=>x.lo>=65&&x.hi<=80),n70=c70.reduce((t,x)=>t+x.n,0),o70=n70?c70.reduce((t,x)=>t+x.obs*x.n,0)/n70:null,p70=n70?c70.reduce((t,x)=>t+x.pred*x.n,0)/n70:null;
