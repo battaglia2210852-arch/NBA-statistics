@@ -1,0 +1,21 @@
+name: Pregame data integrity tests
+on:
+  pull_request:
+    paths: ["data_freshness.py", "aggiorna.py", "modello.html", "tests/test_data_freshness.py", "tests/live_freshness_probe.py", ".github/workflows/prematch-data-tests.yml"]
+  push:
+    branches: ["fix/prematch-data-freshness"]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_data_freshness.py -v
+      - run: python3 -m py_compile data_freshness.py aggiorna.py
+  live-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=. python3 tests/live_freshness_probe.py
