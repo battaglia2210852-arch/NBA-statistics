@@ -1,6 +1,7 @@
 """Archivia le previsioni del giorno e le confronta con i risultati reali."""
 import csv, glob, gzip, json, math, os, re, subprocess, sys
 from datetime import datetime, timedelta, timezone
+from statistics import median
 
 DIR = "previsioni"
 STAT = {"points": "points", "rebounds": "rebounds", "assists": "assists", "threes": "three_point_field_goals_made"}
@@ -266,6 +267,37 @@ def period_prediction(game, snapshot):
     return [x * game["tot"] for x in snapshot["QS"]], "legacy_global"
 
 
+def h1_policy(events):
+    """Select a blend on older dates only; require improvement on a later holdout.
+    Each event is (day, independent probability, same-line market probability, result).
+    The market remains a reference, never proof of a winning strategy.
+    """
+    base = {"weight": 0.0, "validated": False, "reason": "Campione indipendente insufficiente", "train": 0, "holdout": 0}
+    if len(events) < 200:
+        return base
+    e = sorted(events)
+    boundary = e[int(len(e)*.75)][0]
+    train = [r for r in e if r[0] < boundary]
+    test = [r for r in e if r[0] >= boundary]
+    base.update(train=len(train), holdout=len(test))
+    if len(train) < 150 or len(test) < 50:
+        return base
+    def scores(rows, w):
+        probs = [(max(1e-6, min(1-1e-6, w*m+(1-w)*b)), y) for _,m,b,y in rows]
+        return (sum((p-y)**2 for p,y in probs)/len(rows),
+                -sum(y*math.log(p)+(1-y)*math.log(1-p) for p,y in probs)/len(rows))
+    w = min((0,.1,.25,.5,.75,1.), key=lambda w: scores(train,w))
+    a, b = scores(test,w), scores(test,0)
+    base.update(candidate=w, brier_candidate=round(a[0],5), brier_market=round(b[0],5),
+                logloss_candidate=round(a[1],5), logloss_market=round(b[1],5))
+    # A small buffer guards against rounding-level changes. No auto betting promotion.
+    if w > 0 and a[0] + .001 < b[0] and a[1] + .001 < b[1]:
+        base.update(weight=w, validated=True, reason="Combinazione candidata: supera il mercato nel test temporale")
+    else:
+        base["reason"] = "Nessun miglioramento confermato nel test temporale"
+    return base
+
+
 def h1_calibration(partite):
     """One equally weighted market line per match, with pushes excluded."""
     events = []
@@ -279,7 +311,9 @@ def h1_calibration(partite):
                 continue
             if o <= 1 or u <= 1 or not 0 <= prob <= 1:
                 continue
-            lines.setdefault(l, {})[r.get("b")] = (prob, (1/o)/(1/o+1/u))
+            book = str(r.get("b") or "").strip().lower()
+            if book:
+                lines.setdefault(l, {}).setdefault(book, []).append((prob, (1/o)/(1/o+1/u)))
         if not lines:
             continue
         keys = sorted(lines)
@@ -291,16 +325,17 @@ def h1_calibration(partite):
         if actual == line:
             continue
         values = list(lines[line].values())
-        model = sum(x[0] for x in values)/len(values)
-        market = sum(x[1] for x in values)/len(values)
-        events.append((model, market, int(actual > line)))
+        model = median(median(x[0] for x in book) for book in values)
+        market = median(median(x[1] for x in book) for book in values)
+        events.append((str(p.get("giorno") or ""), model, market, int(actual > line)))
+    policy = h1_policy(events)
     if not events:
-        return {"n": 0}
+        return {"n": 0, "policy": policy}
     n = len(events)
-    favored = [(m, y) if m >= .5 else (1-m, 1-y) for m, _, y in events]
-    return {"n": n,
-            "brier_model": round(sum((m-y)**2 for m, _, y in events)/n, 4),
-            "brier_market": round(sum((b-y)**2 for _, b, y in events)/n, 4),
+    favored = [(m, y) if m >= .5 else (1-m, 1-y) for _, m, _, y in events]
+    return {"n": n, "policy": policy,
+            "brier_model": round(sum((m-y)**2 for _, m, _, y in events)/n, 4),
+            "brier_market": round(sum((b-y)**2 for _, _, b, y in events)/n, 4),
             "fasce": fasce(favored)}
 
 
