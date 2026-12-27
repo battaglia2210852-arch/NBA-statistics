@@ -1,0 +1,81 @@
+name: NBA prospective shadow validation
+on:
+  schedule:
+    - cron: '15 0,2,4,14,16,18,20,22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nba-shadow-validation.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: nba-prospective-archive
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '277ee75b4715e0ba488ef2d4c554c68470ec32ba'
+          path: research
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: nba-shadow-history
+          path: archive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy scikit-learn pyarrow
+      - name: Validate source and temporal guards
+        working-directory: research
+        run: python -m unittest prospective_tracking.test_live prospective_tracking.test_ledger -v
+      - name: Select latest successful existing tracking collection
+        id: tracking
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id="$(gh api "repos/${{ github.repository }}/actions/workflows/nba-tracking-daily.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')"
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nba-tracking-daily-*
+          merge-multiple: true
+          path: tracking-input
+          run-id: ${{ steps.tracking.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Freeze shadow forecasts and collect final outcomes
+        working-directory: research
+        run: |
+          python -m prospective_tracking.live \
+            --production "${{ github.workspace }}/production" \
+            --archive "${{ github.workspace }}/archive/prospective_archive" \
+            --run-id "${{ github.run_id }}-${{ github.run_attempt }}" \
+            --cache "${{ runner.temp }}/shadow-cache" \
+            --tracking "${{ github.workspace }}/tracking-input"
+      - name: Persist receipts to isolated historical branch
+        working-directory: archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- prospective_archive/
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive prospective research run ${{ github.run_id }}-${{ github.run_attempt }}"
+          git push origin HEAD:refs/heads/nba-shadow-history
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nba-shadow-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: archive/prospective_archive/runs/*-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: warn
+          retention-days: 90
