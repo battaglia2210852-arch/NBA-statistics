@@ -1,0 +1,712 @@
+{
+  "captured_at": "2026-12-27T21:48:13.996020+00:00",
+  "games": 11,
+  "complete": 0,
+  "errors": [],
+  "summary": [
+    {
+      "game": "WSH @ CLE",
+      "minutes_to_tip": 71.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "WSH",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Justin Champagnie",
+            "Anthony Gill",
+            "Tristan Vukcevic",
+            "Jamir Watkins"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Will Riley"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "CLE",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Nae'Qwan Tomlin"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "CHA @ MIA",
+      "minutes_to_tip": 71.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "CHA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Michael Ajayi",
+            "Kylan Boswell",
+            "PJ Hall",
+            "Kon Knueppel"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "MIA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Vladislav Goldin"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "unknown"
+        }
+      ]
+    },
+    {
+      "game": "BKN @ NY",
+      "minutes_to_tip": 71.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "BKN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Drake Powell",
+            "Ben Saraf"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "NY",
+          "roster_ok": true,
+          "missing_from_site": [],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "MIL @ ORL",
+      "minutes_to_tip": 71.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "MIL",
+          "roster_ok": true,
+          "missing_from_site": [],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "ORL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Paolo Banchero",
+            "Jonathan Isaac",
+            "Izaiyah Nelson",
+            "Noah Penda"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Kevin Porter Jr."
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "UTAH @ SAC",
+      "minutes_to_tip": 71.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "UTAH",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Jonas Aidoo",
+            "Kobe Bufkin",
+            "Harrison Ingram"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "SAC",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Jonathan Mogbo",
+            "Sean Pedulla",
+            "Ben Simmons"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "POR @ DET",
+      "minutes_to_tip": 131.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "POR",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Vit Krejci",
+            "Shaedon Sharpe"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "DET",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Ugonna Onyenso",
+            "Taurean Prince"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Tolu Smith"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "ATL @ SA",
+      "minutes_to_tip": 131.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "ATL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Rafael Castro",
+            "Mouhamed Gueye",
+            "Asa Newell",
+            "Henri Veesaar"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "SA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Jayden Quaintance"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Stephon Castle"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "IND @ DEN",
+      "minutes_to_tip": 191.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 8,
+        "valid": 0,
+        "rejected": {
+          "missing_timestamp": 8
+        }
+      },
+      "teams": [
+        {
+          "team": "IND",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Ben Sheppard"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Johnny Furphy",
+            "T.J. McConnell"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "DEN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Cam Whitmore"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Rui Hachimura"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "MIN @ GS",
+      "minutes_to_tip": 221.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "MIN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Anthony Edwards"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Jonathan Kuminga"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "GS",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Jimmy Butler III",
+            "Moses Moody",
+            "Kristaps Porzingis"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Stephen Curry"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "PHI @ LAC",
+      "minutes_to_tip": 251.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "PHI",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Ariel Hukporti"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Joel Embiid"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "LAC",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Bradley Beal",
+            "Jordan Miller"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Baba Miller"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "MEM @ LAL",
+      "minutes_to_tip": 251.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": true,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "MEM",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Karim Lopez",
+            "Richie Saunders"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Kris Murray",
+            "Scotty Pippen Jr."
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "LAL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Arthur Kaluma",
+            "Chris Manon",
+            "AK Okereke"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Cameron Carr",
+            "Luka Doncic"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    }
+  ],
+  "checkpoints": {
+    "401910196": {
+      "1440": null,
+      "360": null,
+      "60": {
+        "captured_at": "2026-12-27T21:48:13.996020+00:00",
+        "minutes_to_tip": 71.8,
+        "complete": false
+      },
+      "15": null
+    },
+    "401910197": {
+      "1440": null,
+      "360": null,
+      "60": {
+        "captured_at": "2026-12-27T21:48:13.996020+00:00",
+        "minutes_to_tip": 71.8,
+        "complete": false
+      },
+      "15": null
+    },
+    "401910198": {
+      "1440": null,
+      "360": null,
+      "60": {
+        "captured_at": "2026-12-27T21:48:13.996020+00:00",
+        "minutes_to_tip": 71.8,
+        "complete": false
+      },
+      "15": null
+    },
+    "401910199": {
+      "1440": null,
+      "360": null,
+      "60": {
+        "captured_at": "2026-12-27T21:48:13.996020+00:00",
+        "minutes_to_tip": 71.8,
+        "complete": false
+      },
+      "15": null
+    },
+    "401910200": {
+      "1440": null,
+      "360": null,
+      "60": {
+        "captured_at": "2026-12-27T21:48:13.996020+00:00",
+        "minutes_to_tip": 71.8,
+        "complete": false
+      },
+      "15": null
+    },
+    "401910201": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910202": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910203": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910204": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910205": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910206": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    }
+  },
+  "sources": {
+    "errors": [],
+    "scoreboards": [
+      {
+        "day": "2026-12-27",
+        "fetched_at": "2026-12-27T21:47:45.079197+00:00"
+      },
+      {
+        "day": "2026-12-28",
+        "fetched_at": "2026-12-27T21:47:48.397644+00:00"
+      }
+    ],
+    "espn": {
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+      "fetched_at": "2026-12-27T21:48:03.818206+00:00",
+      "source_timestamp": "2026-12-27T21:47:56Z"
+    },
+    "official": {
+      "source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-27_04_45PM.pdf",
+      "published_at": "2026-12-27T21:45:00+00:00",
+      "fetched_at": "2026-12-27T21:48:13.961850+00:00",
+      "sha256": "51772ce0edc4f8b18cc59352e94ed191b07c7519e7d5d23094525140dd3f8b5b"
+    }
+  },
+  "examples": [
+    {
+      "game": "PHI @ LAC",
+      "model": {
+        "version": "h1_direct_v1",
+        "through": "2026-12-26",
+        "mu": 112.51093333333333,
+        "sd": 12.5,
+        "site_generated_label": "27/12 alle 22:40",
+        "historical_data_through": "2026-12-26"
+      },
+      "players": [
+        {
+          "id": "3059318",
+          "name": "Joel Embiid",
+          "in_site": true,
+          "site_status": "Out",
+          "official_status": "Doubtful",
+          "espn_status": "Out",
+          "espn_updated_at": "2026-12-27T01:16Z",
+          "effective_status": "conflict",
+          "status_source": "NBA injury report + ESPN",
+          "source_disagreement": true,
+          "historical_minutes": 32
+        },
+        {
+          "id": "4871141",
+          "name": "Ariel Hukporti",
+          "in_site": false,
+          "site_status": null,
+          "official_status": "Out",
+          "espn_status": "Out",
+          "espn_updated_at": "2026-10-06T19:17Z",
+          "effective_status": "Out",
+          "status_source": "NBA injury report + ESPN",
+          "source_disagreement": false
+        },
+        {
+          "id": "6580",
+          "name": "Bradley Beal",
+          "in_site": false,
+          "site_status": null,
+          "official_status": "Out",
+          "espn_status": "Out",
+          "espn_updated_at": "2026-10-15T01:03Z",
+          "effective_status": "Out",
+          "status_source": "NBA injury report + ESPN",
+          "source_disagreement": false
+        },
+        {
+          "id": "5075626",
+          "name": "Baba Miller",
+          "in_site": true,
+          "site_status": "Day-To-Day",
+          "official_status": "Questionable",
+          "espn_status": "Day-To-Day",
+          "espn_updated_at": "2026-12-27T21:26Z",
+          "effective_status": "conflict",
+          "status_source": "NBA injury report + ESPN",
+          "source_disagreement": true,
+          "historical_minutes": 23.125
+        },
+        {
+          "id": "4396818",
+          "name": "Jordan Miller",
+          "in_site": false,
+          "site_status": null,
+          "official_status": "Out",
+          "espn_status": "Out",
+          "espn_updated_at": "2026-08-26T20:04Z",
+          "effective_status": "Out",
+          "status_source": "NBA injury report + ESPN",
+          "source_disagreement": false
+        }
+      ]
+    }
+  ]
+}

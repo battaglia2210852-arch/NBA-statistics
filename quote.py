@@ -1,9 +1,9 @@
 """Quote reali dei bookmaker (The Odds API, piano gratuito da 500 crediti al mese).
 Si salvano le quote vere, sito per sito, non stime. Le richieste sono dosate con un budget giornaliero
 (crediti rimasti / giorni rimasti del mese). Priorità: totale e vincente di tutte le partite (2 crediti in tutto),
-poi i due tempi (2 crediti a partita), poi i punti dei giocatori (1 credito a partita).
+poi H1 (1 credito a partita), poi un richiamo H1 vicino al via e gli altri mercati se resta budget.
 Dopo la palla a due le quote restano congelate all'ultimo valore prima del via."""
-import calendar, json, os, re, unicodedata, urllib.request
+import calendar, json, math, os, re, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit, parse_qs
 from research.odds_archive import archive_response
@@ -150,49 +150,86 @@ def aggiorna(partite, info, giorno):
                     c["storico"][f"{giorno}|{k}"] = q
                 print("quote scaricate; crediti rimasti:", c["rimasti"])
             except Exception as e:
-                print("quote non scaricate:", e)
-        # A second H1-only pull in the final hour, at most once per match.
-        # Never overspend daily allowance or overwrite valid quotes with an empty response.
-        for k, q in sorted(c["storico"].items(), key=lambda item: inizi.get(item[0].split("|")[-1], ora)):
-            gk = k.split("|")[-1]
-            if not k.startswith(giorno+"|") or gk not in inizi or not q.get("id") or k not in c["tempi"]:
-                continue
-            now = datetime.now(timezone.utc)
-            if not (timedelta(minutes=5) < inizi[gk]-now <= timedelta(hours=1)):
-                continue
-            meta = c["tempi_meta"].setdefault(k, {})
-            if meta.get("late") or disponibile(c, ora) < 1 or (c["rimasti"] is not None and c["rimasti"] < 10):
-                continue
-            # If first retrieval was already in the last hour do not pay twice.
-            if meta.get("initial") and inizi[gk]-datetime.fromisoformat(meta["initial"]) <= timedelta(hours=1):
-                continue
-            try:
-                fresh, c["rimasti"] = mercato_evento(q["id"], chiave, "totals_h1", "tempi")
-                meta["late"] = now.isoformat()
-                if fresh.get("h1") and datetime.now(timezone.utc) < inizi[gk]:
-                    c["tempi"][k]["h1"] = fresh["h1"]
-            except Exception as e:
-                print("aggiornamento H1 non riuscito:", type(e).__name__)
+                print("quote non scaricate:", type(e).__name__)
+        # H1 is the research priority. An initial H1-only call costs one
+        # credit, rather than coupling it to H2. Do not spend on API calls
+        # for already begun games or overwrite a valid cache with empty data.
+        def budget(costo):
+            rim = c["rimasti"]
+            return (rim is None or (math.isfinite(rim) and rim >= max(10,costo))) and disponibile(c, ora) >= costo
 
-        # 2) tempi e 3) punti dei giocatori: una volta per partita, nelle 7 ore prima del via, finché il budget lo permette
-        for nome_c, mercati, tipo, costo in (("tempi", "totals_h1,totals_h2", "tempi", 2), ("alt", "alternate_totals", "alt", 1), ("props", "player_points", "punti", 1)):
-            for k, q in list(c["storico"].items()):
-                gk = k.split("|")[-1]
-                if not k.startswith(giorno + "|") or k in c[nome_c] or not q.get("id") or gk not in inizi:
-                    continue
-                now = datetime.now(timezone.utc)
-                if not (now < inizi[gk] < now + timedelta(hours=7)) or disponibile(c, ora) < costo or (c["rimasti"] or 999) < 10:
-                    continue
+        def eligible(k,q):
+            gk=k.split("|")[-1]
+            return k.startswith(giorno+"|") and gk in inizi and q.get("id")
+
+        def timestamped(rows):
+            return any(x.get("fetched_at") and x.get("source_updated_at") for x in rows)
+
+        candidates=sorted(((k,q) for k,q in c["storico"].items() if eligible(k,q)),
+                          key=lambda item: inizi[item[0].split("|")[-1]])
+        for k,q in candidates:
+            gk=k.split("|")[-1];now=datetime.now(timezone.utc)
+            if not (timedelta(minutes=5)<inizi[gk]-now<=timedelta(hours=7)) or not budget(1):
+                continue
+            existing=c["tempi"].get(k,{}).get("h1",[])
+            if timestamped(existing):continue
+            meta=c["tempi_meta"].setdefault(k,{})
+            attempt=meta.get("h1_attempt")
+            if attempt and now-datetime.fromisoformat(attempt)<timedelta(minutes=90):continue
+            meta["h1_attempt"]=now.isoformat()
+            try:
+                fresh,c["rimasti"]=mercato_evento(q["id"],chiave,"totals_h1","tempi")
+                if timestamped(fresh.get("h1",[])) and datetime.now(timezone.utc)<inizi[gk]:
+                    c["tempi"].setdefault(k,{})["h1"]=fresh["h1"]
+                    meta["initial"]=now.isoformat()
+                    print("H1 initial",gk,"crediti rimasti:",c["rimasti"])
+            except Exception as e:
+                print("H1 initial non riuscito:",type(e).__name__)
+
+        # Refresh after initial H1 coverage, only once in the last hour.
+        for k,q in candidates:
+            gk=k.split("|")[-1];now=datetime.now(timezone.utc)
+            if not (timedelta(minutes=5)<inizi[gk]-now<=timedelta(hours=1)) or not budget(1):
+                continue
+            if not timestamped(c["tempi"].get(k,{}).get("h1",[])):continue
+            meta=c["tempi_meta"].setdefault(k,{})
+            if meta.get("late"):continue
+            if meta.get("initial") and inizi[gk]-datetime.fromisoformat(meta["initial"])<=timedelta(hours=1):continue
+            meta["late"]=now.isoformat()
+            try:
+                fresh,c["rimasti"]=mercato_evento(q["id"],chiave,"totals_h1","tempi")
+                if timestamped(fresh.get("h1",[])) and datetime.now(timezone.utc)<inizi[gk]:
+                    c["tempi"][k]["h1"]=fresh["h1"]
+            except Exception as e:
+                print("aggiornamento H1 non riuscito:",type(e).__name__)
+
+        # H2, alternate full-game totals and props are optional, after H1.
+        for nome_c,mercati,tipo in (("tempi","totals_h2","tempi"),("alt","alternate_totals","alt"),("props","player_points","punti")):
+            for k,q in candidates:
+                gk=k.split("|")[-1];now=datetime.now(timezone.utc)
+                if not (timedelta(minutes=5)<inizi[gk]-now<=timedelta(hours=7)) or not budget(1):continue
+                if nome_c=="tempi" and c["tempi"].get(k,{}).get("h2"):continue
+                if nome_c!="tempi" and k in c[nome_c]:continue
+                # Do not consume optional credits while an eligible game lacks H1 provenance.
+                if any(timedelta(minutes=5)<inizi[kk.split("|")[-1]]-now<=timedelta(hours=7) and not timestamped(c["tempi"].get(kk,{}).get("h1",[])) for kk,_ in candidates):continue
+                # Preserve the remaining budget for the final-hour H1 refreshes.
+                reserve=sum(1 for kk,_ in candidates if not c["tempi_meta"].get(kk,{}).get("late") and
+                            datetime.now(timezone.utc)<inizi[kk.split("|")[-1]]<=ora+timedelta(hours=7) and
+                            timestamped(c["tempi"].get(kk,{}).get("h1",[])) and not
+                            (c["tempi_meta"].get(kk,{}).get("initial") and inizi[kk.split("|")[-1]]-datetime.fromisoformat(c["tempi_meta"][kk]["initial"])<=timedelta(hours=1)))
+                if disponibile(c,ora)<1+reserve:continue
+                meta=c["tempi_meta"].setdefault(k,{})
+                attempt=meta.get(nome_c+"_optional_attempt")
+                if attempt and now-datetime.fromisoformat(attempt)<timedelta(minutes=90):continue
+                meta[nome_c+"_optional_attempt"]=now.isoformat()
                 try:
-                    fresh, c["rimasti"] = mercato_evento(q["id"], chiave, mercati, tipo)
-                    if datetime.now(timezone.utc) >= inizi[gk]:
-                        continue
-                    c[nome_c][k] = fresh
-                    if nome_c == "tempi":
-                        c["tempi_meta"][k] = {"initial": now.isoformat()}
-                    print(nome_c, gk, len(c[nome_c][k]), "voci; crediti rimasti:", c["rimasti"])
+                    fresh,c["rimasti"]=mercato_evento(q["id"],chiave,mercati,tipo)
+                    if datetime.now(timezone.utc)>=inizi[gk] or not fresh:continue
+                    if nome_c=="tempi":
+                        if fresh.get("h2"):c["tempi"].setdefault(k,{})["h2"]=fresh["h2"]
+                    else:c[nome_c][k]=fresh
                 except Exception as e:
-                    print(nome_c, "non scaricati", gk, e)
+                    print(nome_c,"non scaricati",gk,type(e).__name__)
     json.dump(c, open(FILE, "w", encoding="utf-8"), ensure_ascii=False)
     return {k.split("|")[1]: v for k, v in c["storico"].items() if k.startswith(giorno + "|")}
 

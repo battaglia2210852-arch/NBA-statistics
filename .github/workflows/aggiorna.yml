@@ -27,6 +27,14 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python3 aggiorna.py
+      - name: Audit prepartita (NBA ufficiale, rose ESPN, quote H1)
+        if: success()
+        continue-on-error: true
+        run: |
+          command -v pdftotext >/dev/null || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 -m unittest discover -s research -p 'test_prematch_information.py'
+          python3 -m unittest discover -s research -p 'test_h1_budget.py'
+          python3 -m research.prematch_information --html docs/index.html --out prematch_history
       - name: Analizza storico quote
         if: success()
         continue-on-error: true
@@ -38,6 +46,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add docs infortuni.json zone.json notificati.json avvisi.json risultati.json quote.json previsioni
           if [ -d odds_history ]; then git add odds_history; fi
+          if [ -d prematch_history ]; then git add prematch_history; fi
           if [ -f odds_history_report.json ]; then git add odds_history_report.json; fi
           git diff --cached --quiet || git commit -m "Aggiornamento"
           git push
