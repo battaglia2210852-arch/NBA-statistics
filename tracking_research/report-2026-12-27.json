@@ -1,0 +1,639 @@
+{
+  "scope": "Retrospective replay only; NBA shot difficulty tracking reports 2026-27, archived now; 2-day lag is a conservative proxy, not verified historical publication timestamps. Prior frozen E/I predictions; fixed residual correction with minimum 80 prior games, all games with both sides prior team support. Original reported key names only, not expanded list. Strict shot identity and clock matching; partial one-to-one matches allowed only at >=80% coverage of BOTH sources for each team and >=80% of each prior player context. Coverage bias remains possible. Not causal; xPTS per FGA excludes FT/turnovers, shot clock >=18 proxy is not transition. No production changes.",
+  "snapshot_manifest": [
+    {
+      "dataset": "shots",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_game_report_shots/game_report_shots_2027.parquet",
+      "file": "game_report_shots_2027.parquet",
+      "retrieved_at": "2026-12-27T15:46:16.007269+00:00",
+      "source_last_modified": "Sun, 27 Dec 2026 14:21:12 GMT",
+      "source_etag": "\"0x8DF6424A916492A\"",
+      "sha256": "5413770eb74a9b8e070f6b92f2b24e5b9b94f665a89097f21b5b306d42956c9e",
+      "bytes": 3020537,
+      "rows": 82646,
+      "distinct_games": 505,
+      "schema": {
+        "game_id": "str",
+        "season": "int64",
+        "period": "int64",
+        "game_clock": "str",
+        "shot_clock": "float64",
+        "shot_type": "str",
+        "home_score": "int64",
+        "away_score": "int64",
+        "shot_made": "bool",
+        "featured": "bool",
+        "shooter_player_id": "int64",
+        "shooter_first_name": "str",
+        "shooter_last_name": "str",
+        "shooter_name_i": "str",
+        "shooter_team_id": "int64",
+        "shooter_team_city": "str",
+        "shooter_team_name": "str",
+        "shooter_team_abbreviation": "str",
+        "defender_player_id": "int64",
+        "defender_first_name": "str",
+        "defender_last_name": "str",
+        "defender_name_i": "str",
+        "defender_team_id": "int64",
+        "defender_team_city": "str",
+        "defender_team_name": "str",
+        "defender_team_abbreviation": "str",
+        "contest_distance": "float64",
+        "contest_height": "float64",
+        "shot_vertical": "float64",
+        "shooter_speed": "float64",
+        "shot_distance": "float64",
+        "release_time": "float64",
+        "shot_result": "str",
+        "exp_fg_pct": "float64",
+        "ngss_event_id": "int64",
+        "x": "float64",
+        "y": "float64"
+      }
+    }
+  ],
+  "auxiliary_manifest": [
+    {
+      "season": 2027,
+      "dataset": "game_events",
+      "sha256": "6bafd4819f4a3e2c1aaf1747822563a59662128a7aa641f46c3fa7be23d0b77e",
+      "bytes": 4654109
+    },
+    {
+      "season": 2027,
+      "dataset": "game_rotations",
+      "sha256": "28b4658c873293802cb832d17d0b6c7248f3b875743a4c61da1a725f86027de4",
+      "bytes": 250864
+    },
+    {
+      "season": 2027,
+      "dataset": "team_seasons",
+      "sha256": "4211fdd37dd32d2ea89c2503c98652c6d5fdab91d509545e43807c45d01c2631",
+      "bytes": 2415
+    },
+    {
+      "season": 2027,
+      "dataset": "player_seasons",
+      "sha256": "8777f8a7e57cf75fa3a550980ef2125e7b6bf7345ff0b27131bd5f8fb8825ec8",
+      "bytes": 8394
+    }
+  ],
+  "clean_audit": {
+    "raw_regular_rows": 74292,
+    "exact_duplicate_rows": 10,
+    "conflicting_id_games": 1,
+    "invalid_metric_games": 0,
+    "clean_rows": 74118,
+    "clean_games": 452
+  },
+  "match_audit": {
+    "strict_count_mismatch": 681,
+    "candidate_partial_matches": 55853,
+    "candidate_partial_pbp_fga": 59752,
+    "candidate_partial_track_fga": 56253,
+    "partial_team_matches": 673,
+    "exact_team_matches": 14,
+    "accepted_games": 340,
+    "matched_shots": 55975,
+    "team_games": 680,
+    "accepted_pbp_fga": 59435,
+    "accepted_tracking_fga": 56364,
+    "accepted_pbp_made": 27318,
+    "matched_made": 26577,
+    "accepted_pbp_3pa": 25452,
+    "matched_3pa": 24509,
+    "context_partial": 9665,
+    "context_pbp_fga": 805440,
+    "context_matched_fga": 759690,
+    "contexts": 9925,
+    "explicit_absent": 2653,
+    "context_exact": 260,
+    "context_denominator_drift": 193,
+    "prior_or_rotation_missing": 12,
+    "partial_coverage_low": 10,
+    "tracking_or_pbp_missing": 4,
+    "strict_identity_mismatch": 2
+  },
+  "candidate_games": 366,
+  "matched_date_range": [
+    "2026-10-20 00:00:00",
+    "2026-12-23 00:00:00"
+  ],
+  "teams": 30,
+  "shot_validation": {
+    "n": 55975,
+    "games": 340,
+    "xfg_pct": 48.372366234926304,
+    "fg_pct": 47.480125055828495,
+    "logloss": 0.6141870562335313,
+    "brier": 0.21452088979008488
+  },
+  "pilot_descriptives": {
+    "LAL": {
+      "player": "Luka Doncic",
+      "contexts": 17,
+      "on": {
+        "attempts": 533,
+        "games_with_attempts": 15,
+        "xpts_per100_fga": 125.08611632270168,
+        "actual_pts_per100_fga": 121.57598499061913,
+        "xfg_pct": 53.139774859287044,
+        "early_clock_share": 0.2101313320825516
+      },
+      "bench": {
+        "attempts": 284,
+        "games_with_attempts": 15,
+        "xpts_per100_fga": 116.21232394366196,
+        "actual_pts_per100_fga": 105.28169014084507,
+        "xfg_pct": 50.5169014084507,
+        "early_clock_share": 0.15140845070422534
+      },
+      "confirmed_absent": {
+        "attempts": 164,
+        "games_with_attempts": 2,
+        "xpts_per100_fga": 114.8170731707317,
+        "actual_pts_per100_fga": 115.2439024390244,
+        "xfg_pct": 50.28658536585366,
+        "early_clock_share": 0.17073170731707318
+      }
+    },
+    "DEN": {
+      "player": "Nikola Jokic",
+      "contexts": 22,
+      "on": {
+        "attempts": 992,
+        "games_with_attempts": 22,
+        "xpts_per100_fga": 118.24959677419358,
+        "actual_pts_per100_fga": 116.93548387096774,
+        "xfg_pct": 50.83104838709678,
+        "early_clock_share": 0.19254032258064516
+      },
+      "bench": {
+        "attempts": 439,
+        "games_with_attempts": 22,
+        "xpts_per100_fga": 106.7621867881549,
+        "actual_pts_per100_fga": 108.20045558086561,
+        "xfg_pct": 46.40956719817769,
+        "early_clock_share": 0.11845102505694761
+      },
+      "confirmed_absent": null
+    },
+    "NYK": {
+      "player": "Jalen Brunson",
+      "contexts": 23,
+      "on": {
+        "attempts": 879,
+        "games_with_attempts": 22,
+        "xpts_per100_fga": 115.95187713310584,
+        "actual_pts_per100_fga": 114.67576791808874,
+        "xfg_pct": 48.152901023890784,
+        "early_clock_share": 0.1547212741751991
+      },
+      "bench": {
+        "attempts": 509,
+        "games_with_attempts": 22,
+        "xpts_per100_fga": 116.13968565815324,
+        "actual_pts_per100_fga": 107.07269155206286,
+        "xfg_pct": 48.96267190569745,
+        "early_clock_share": 0.1512770137524558
+      },
+      "confirmed_absent": {
+        "attempts": 84,
+        "games_with_attempts": 1,
+        "xpts_per100_fga": 115.4452380952381,
+        "actual_pts_per100_fga": 101.19047619047619,
+        "xfg_pct": 45.79761904761904,
+        "early_clock_share": 0.23809523809523808
+      }
+    },
+    "BOS": {
+      "player": "Jayson Tatum",
+      "contexts": 22,
+      "on": {
+        "attempts": 832,
+        "games_with_attempts": 20,
+        "xpts_per100_fga": 115.55504807692309,
+        "actual_pts_per100_fga": 116.58653846153847,
+        "xfg_pct": 47.84639423076923,
+        "early_clock_share": 0.1502403846153846
+      },
+      "bench": {
+        "attempts": 438,
+        "games_with_attempts": 20,
+        "xpts_per100_fga": 112.72876712328768,
+        "actual_pts_per100_fga": 109.58904109589041,
+        "xfg_pct": 46.7703196347032,
+        "early_clock_share": 0.1095890410958904
+      },
+      "confirmed_absent": {
+        "attempts": 183,
+        "games_with_attempts": 2,
+        "xpts_per100_fga": 113.15737704918033,
+        "actual_pts_per100_fga": 110.38251366120218,
+        "xfg_pct": 46.12513661202187,
+        "early_clock_share": 0.14754098360655737
+      }
+    },
+    "OKC": {
+      "player": "Shai Gilgeous-Alexander",
+      "contexts": 19,
+      "on": {
+        "attempts": 732,
+        "games_with_attempts": 18,
+        "xpts_per100_fga": 117.54098360655736,
+        "actual_pts_per100_fga": 114.75409836065573,
+        "xfg_pct": 50.27882513661202,
+        "early_clock_share": 0.1448087431693989
+      },
+      "bench": {
+        "attempts": 411,
+        "games_with_attempts": 18,
+        "xpts_per100_fga": 112.51192214111921,
+        "actual_pts_per100_fga": 109.00243309002433,
+        "xfg_pct": 49.74014598540146,
+        "early_clock_share": 0.17274939172749393
+      },
+      "confirmed_absent": {
+        "attempts": 84,
+        "games_with_attempts": 1,
+        "xpts_per100_fga": 104.98928571428574,
+        "actual_pts_per100_fga": 111.9047619047619,
+        "xfg_pct": 45.078571428571436,
+        "early_clock_share": 0.15476190476190477
+      }
+    },
+    "IND": {
+      "player": "Tyrese Haliburton",
+      "contexts": 16,
+      "on": {
+        "attempts": 128,
+        "games_with_attempts": 4,
+        "xpts_per100_fga": 111.55625,
+        "actual_pts_per100_fga": 112.5,
+        "xfg_pct": 48.3796875,
+        "early_clock_share": 0.1796875
+      },
+      "bench": {
+        "attempts": 164,
+        "games_with_attempts": 4,
+        "xpts_per100_fga": 114.44817073170732,
+        "actual_pts_per100_fga": 128.65853658536585,
+        "xfg_pct": 50.35182926829269,
+        "early_clock_share": 0.1951219512195122
+      },
+      "confirmed_absent": {
+        "attempts": 999,
+        "games_with_attempts": 12,
+        "xpts_per100_fga": 114.45115115115115,
+        "actual_pts_per100_fga": 114.01401401401401,
+        "xfg_pct": 49.98448448448448,
+        "early_clock_share": 0.2012012012012012
+      }
+    }
+  },
+  "pilot_within_game": {
+    "LAL": {
+      "player": "Luka Doncic",
+      "games": 15,
+      "overlap_weight": 268,
+      "bench_minus_on_xpts_per100_fga": -8.469224294310049
+    },
+    "DEN": {
+      "player": "Nikola Jokic",
+      "games": 22,
+      "overlap_weight": 439,
+      "bench_minus_on_xpts_per100_fga": -11.472544518318436
+    },
+    "NYK": {
+      "player": "Jalen Brunson",
+      "games": 22,
+      "overlap_weight": 509,
+      "bench_minus_on_xpts_per100_fga": -0.3143121291781569
+    },
+    "BOS": {
+      "player": "Jayson Tatum",
+      "games": 20,
+      "overlap_weight": 430,
+      "bench_minus_on_xpts_per100_fga": -3.588232733403605
+    },
+    "OKC": {
+      "player": "Shai Gilgeous-Alexander",
+      "games": 18,
+      "overlap_weight": 404,
+      "bench_minus_on_xpts_per100_fga": -4.695262528298628
+    },
+    "IND": {
+      "player": "Tyrese Haliburton",
+      "games": 4,
+      "overlap_weight": 100,
+      "bench_minus_on_xpts_per100_fga": 4.306467240113362
+    }
+  },
+  "pregame_audit": {
+    "original_key_out": 154,
+    "bench_supported": 153,
+    "absent_supported": 95
+  },
+  "results": {
+    "all": {
+      "n": 220,
+      "models": {
+        "E_ADAPTATION": {
+          "n": 220,
+          "accuracy": 0.6136363636363636,
+          "logloss": 0.6711413377267406,
+          "brier": 0.23764501805318583,
+          "margin_mae": 10.795474925268055,
+          "total_mae": 13.69501840396821
+        },
+        "I_OPPORTUNITY": {
+          "n": 220,
+          "accuracy": 0.6227272727272727,
+          "logloss": 0.6733073798307275,
+          "brier": 0.238448204516627,
+          "margin_mae": 10.828506717074754,
+          "total_mae": 13.66603313712074
+        },
+        "T_TEAM_TRACKING": {
+          "n": 220,
+          "accuracy": 0.5954545454545455,
+          "logloss": 0.6845947331593343,
+          "brier": 0.24177827419753262,
+          "margin_mae": 11.22832864115195,
+          "total_mae": 13.967525646202914
+        },
+        "U_KEY_TRACKING": {
+          "n": 220,
+          "accuracy": 0.5772727272727273,
+          "logloss": 0.6995549245638136,
+          "brier": 0.24761504043925012,
+          "margin_mae": 11.493415124450637,
+          "total_mae": 14.720196824650879
+        }
+      },
+      "paired_vs_I": {
+        "T_TEAM_TRACKING": {
+          "logloss": {
+            "delta_logloss": 0.011287353328606906,
+            "ci95_week": [
+              -0.012428487373734115,
+              0.04070833089954605
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.3014925090821721,
+            "ci95_week": [
+              -0.077216073428073,
+              0.6283050172721186
+            ]
+          }
+        },
+        "U_KEY_TRACKING": {
+          "logloss": {
+            "delta_logloss": 0.026247544733086124,
+            "ci95_week": [
+              -0.002956858428289885,
+              0.04443127454026828
+            ]
+          },
+          "total": {
+            "delta_total_mae": 1.0541636875301386,
+            "ci95_week": [
+              0.15834426524812167,
+              1.8272609295390685
+            ]
+          }
+        }
+      }
+    },
+    "original_key_out": {
+      "n": 88,
+      "models": {
+        "E_ADAPTATION": {
+          "n": 88,
+          "accuracy": 0.6022727272727273,
+          "logloss": 0.677905343429617,
+          "brier": 0.24051991328146013,
+          "margin_mae": 11.788866927786735,
+          "total_mae": 12.927403716059814
+        },
+        "I_OPPORTUNITY": {
+          "n": 88,
+          "accuracy": 0.6136363636363636,
+          "logloss": 0.6770020093396849,
+          "brier": 0.24004699236095853,
+          "margin_mae": 11.780832026371497,
+          "total_mae": 12.928677002562862
+        },
+        "T_TEAM_TRACKING": {
+          "n": 88,
+          "accuracy": 0.5681818181818182,
+          "logloss": 0.7073195475406348,
+          "brier": 0.25068234768219644,
+          "margin_mae": 11.983958608457657,
+          "total_mae": 13.452265778969423
+        },
+        "U_KEY_TRACKING": {
+          "n": 88,
+          "accuracy": 0.5227272727272727,
+          "logloss": 0.7468782259754476,
+          "brier": 0.2665114148818202,
+          "margin_mae": 12.689667406249526,
+          "total_mae": 15.188764758009945
+        }
+      },
+      "paired_vs_I": {
+        "T_TEAM_TRACKING": {
+          "logloss": {
+            "delta_logloss": 0.030317538200949904,
+            "ci95_week": [
+              -0.002079635925441369,
+              0.06327019912014778
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.5235887764065659,
+            "ci95_week": [
+              0.08595436936246979,
+              0.9070094328099497
+            ]
+          }
+        },
+        "U_KEY_TRACKING": {
+          "logloss": {
+            "delta_logloss": 0.06987621663576273,
+            "ci95_week": [
+              0.00450873017647847,
+              0.11667849708358434
+            ]
+          },
+          "total": {
+            "delta_total_mae": 2.2600877554470853,
+            "ci95_week": [
+              0.5281090284672635,
+              3.9055851219277353
+            ]
+          }
+        }
+      }
+    },
+    "supported_key_out": {
+      "n": 88,
+      "models": {
+        "E_ADAPTATION": {
+          "n": 88,
+          "accuracy": 0.6022727272727273,
+          "logloss": 0.677905343429617,
+          "brier": 0.24051991328146013,
+          "margin_mae": 11.788866927786735,
+          "total_mae": 12.927403716059814
+        },
+        "I_OPPORTUNITY": {
+          "n": 88,
+          "accuracy": 0.6136363636363636,
+          "logloss": 0.6770020093396849,
+          "brier": 0.24004699236095853,
+          "margin_mae": 11.780832026371497,
+          "total_mae": 12.928677002562862
+        },
+        "T_TEAM_TRACKING": {
+          "n": 88,
+          "accuracy": 0.5681818181818182,
+          "logloss": 0.7073195475406348,
+          "brier": 0.25068234768219644,
+          "margin_mae": 11.983958608457657,
+          "total_mae": 13.452265778969423
+        },
+        "U_KEY_TRACKING": {
+          "n": 88,
+          "accuracy": 0.5227272727272727,
+          "logloss": 0.7468782259754476,
+          "brier": 0.2665114148818202,
+          "margin_mae": 12.689667406249526,
+          "total_mae": 15.188764758009945
+        }
+      },
+      "paired_vs_I": {
+        "T_TEAM_TRACKING": {
+          "logloss": {
+            "delta_logloss": 0.030317538200949904,
+            "ci95_week": [
+              -0.002079635925441369,
+              0.06327019912014778
+            ]
+          },
+          "total": {
+            "delta_total_mae": 0.5235887764065659,
+            "ci95_week": [
+              0.08595436936246979,
+              0.9070094328099497
+            ]
+          }
+        },
+        "U_KEY_TRACKING": {
+          "logloss": {
+            "delta_logloss": 0.06987621663576273,
+            "ci95_week": [
+              0.00450873017647847,
+              0.11667849708358434
+            ]
+          },
+          "total": {
+            "delta_total_mae": 2.2600877554470853,
+            "ci95_week": [
+              0.5281090284672635,
+              3.9055851219277353
+            ]
+          }
+        }
+      }
+    }
+  },
+  "market": {
+    "all": {
+      "n": 220,
+      "book": {
+        "accuracy": 0.6090909090909091,
+        "logloss": 0.6495157495976569,
+        "brier": 0.22873996915577935
+      },
+      "models": {
+        "E_ADAPTATION": {
+          "n": 220,
+          "accuracy": 0.6136363636363636,
+          "logloss": 0.6711413377267406,
+          "brier": 0.23764501805318583,
+          "margin_mae": 10.795474925268055,
+          "total_mae": 13.69501840396821
+        },
+        "I_OPPORTUNITY": {
+          "n": 220,
+          "accuracy": 0.6227272727272727,
+          "logloss": 0.6733073798307275,
+          "brier": 0.238448204516627,
+          "margin_mae": 10.828506717074754,
+          "total_mae": 13.66603313712074
+        },
+        "T_TEAM_TRACKING": {
+          "n": 220,
+          "accuracy": 0.5954545454545455,
+          "logloss": 0.6845947331593343,
+          "brier": 0.24177827419753262,
+          "margin_mae": 11.22832864115195,
+          "total_mae": 13.967525646202914
+        },
+        "U_KEY_TRACKING": {
+          "n": 220,
+          "accuracy": 0.5772727272727273,
+          "logloss": 0.6995549245638136,
+          "brier": 0.24761504043925012,
+          "margin_mae": 11.493415124450637,
+          "total_mae": 14.720196824650879
+        }
+      }
+    },
+    "key_out_expanded": {
+      "n": 118,
+      "book": {
+        "accuracy": 0.5847457627118644,
+        "logloss": 0.6628136752560665,
+        "brier": 0.2344136714707315
+      },
+      "models": {
+        "E_ADAPTATION": {
+          "n": 118,
+          "accuracy": 0.5932203389830508,
+          "logloss": 0.6859446760388477,
+          "brier": 0.24430183180497106,
+          "margin_mae": 11.567236786096196,
+          "total_mae": 13.132580916549335
+        },
+        "I_OPPORTUNITY": {
+          "n": 118,
+          "accuracy": 0.5932203389830508,
+          "logloss": 0.6883019330987422,
+          "brier": 0.2452711346732898,
+          "margin_mae": 11.571235435124423,
+          "total_mae": 13.130690994890287
+        },
+        "T_TEAM_TRACKING": {
+          "n": 118,
+          "accuracy": 0.559322033898305,
+          "logloss": 0.7125751112333858,
+          "brier": 0.25408820225591344,
+          "margin_mae": 12.066127430042307,
+          "total_mae": 13.493714817909304
+        },
+        "U_KEY_TRACKING": {
+          "n": 118,
+          "accuracy": 0.5254237288135594,
+          "logloss": 0.7417528400628758,
+          "brier": 0.2656159480854038,
+          "margin_mae": 12.582690357803004,
+          "total_mae": 14.775621937509312
+        }
+      }
+    }
+  }
+}
