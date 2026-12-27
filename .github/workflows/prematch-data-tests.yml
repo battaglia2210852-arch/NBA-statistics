@@ -19,3 +19,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: PYTHONPATH=. python3 tests/live_freshness_probe.py
+  full-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - run: Rscript -e 'install.packages("jsonlite")'
+      - run: python3 aggiorna.py
+      - name: Verify generated input quality and incident
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          line=next(l for l in Path('docs/index.html').read_text().splitlines() if l.startswith('const D='))
+          d=json.loads(line[8:-1])
+          q=d['freshness']
+          print('Data cutoff:',d['data'],'report:',json.dumps(q))
+          assert q['checked'] and not q['missing'], 'Unresolved final games'
+          if d['giorno']=='2026-12-27' and 'LAC' in d['info']:
+              assert d['data'] >= '2026-12-26' and d['info']['LAC']['b2b'], 'Incident reproduced'
+              print('LAC corrected:',d['info']['LAC'])
+              print('PHI corrected:',d['info'].get('PHI'))
+          PY
+      - name: Snapshot smoke test
+        run: node snapshot.js docs/index.html > /tmp/snapshot.json
