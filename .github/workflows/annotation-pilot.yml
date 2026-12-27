@@ -1,0 +1,31 @@
+name: First Lakers annotation batch
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['execution_impact/pilot_queue.py','.github/workflows/annotation-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas pyarrow
+      - uses: actions/download-artifact@v4
+        with:
+          name: tactical-annotation-queue
+          path: prior_queue
+          run-id: 51936486207
+          github-token: ${{ github.token }}
+      - run: python -m execution_impact.pilot_queue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lakers-annotation-pilot
+          path: execution_impact/pilot/
+          retention-days: 30
