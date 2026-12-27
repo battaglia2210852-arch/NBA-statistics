@@ -100,7 +100,42 @@ def saved_outcomes(root):
     for p in latest_paths(root,'outcomes.json'):
         for r in read_json(p):ans[str(r['game_id'])]=r
     return ans
-def collect_outcomes(receipts,old,sched,logs,quote,observed):
+def closing_market(quote,production,r,tip):
+    """Match exact event and start time, use last paired pre-tip price per book,
+    then median no-vig market. Never infer a closing quote from stale data."""
+    key=r['live']['market_key'];book=quote.get('storico',{}).get(key,{})
+    event=book.get('id');pairs=defaultdict(dict)
+    if event:
+        for day in {tip.date(),(tip-timedelta(days=1)).date()}:
+            for f in (production/'odds_history'/day.isoformat()).glob('*.jsonl'):
+                try:
+                    for line in f.read_text().splitlines():
+                        z=json.loads(line)
+                        if z.get('event_id')!=event or z.get('market')!='h2h':continue
+                        at=ledger.utc(z['observed_at']);start=ledger.utc(z['commence_time'])
+                        if start!=tip or not tip-timedelta(minutes=15)<=at<=tip:continue
+                        price=float(z['price'])
+                        if not math.isfinite(price) or price<=1:continue
+                        if z.get('source_updated_at') and ledger.utc(z['source_updated_at'])>at:continue
+                        selection=z['selection'];side='h' if selection==z['home'] else ('a' if selection==z['away'] else None)
+                        if side:pairs[(str(z['bookmaker']),at)][side]=price
+                except (OSError,ValueError,TypeError,KeyError):continue
+    perbook={}
+    for (name,at),v in pairs.items():
+        if set(v)!= {'h','a'}:continue
+        if name not in perbook or at>perbook[name][0]:
+            perbook[name]=(at,(1/v['h'])/(1/v['h']+1/v['a']))
+    if perbook:
+        return dict(market_p=float(np.median([v[1] for v in perbook.values()])),market_at=max(v[0] for v in perbook.values()).isoformat(),
+                    market_book_count=len(perbook),market_source='timestamped odds history')
+    try:
+        at=ledger.utc(book['t']);qh=float(book['qh']);qa=float(book['qa'])
+        if tip-timedelta(minutes=15)<=at<=tip and qh>1 and qa>1 and math.isfinite(qh+qa):
+            return dict(market_p=(1/qh)/(1/qh+1/qa),market_at=at.isoformat(),book=book.get('b'),market_book_count=1,market_source='timestamped quote summary')
+    except (KeyError,ValueError,TypeError):pass
+    return {}
+
+def collect_outcomes(receipts,old,sched,logs,quote,observed,production):
     l=logs.copy();l['game_id']=tr.gid_col(l.game_id);l['tid']=tr.id_col(l.team_id)
     by={g:q for g,q in l.groupby('game_id')}
     sch=sched.set_index('game_id');new=[]
@@ -113,12 +148,7 @@ def collect_outcomes(receipts,old,sched,logs,quote,observed):
         hp=float(h.pts.iloc[0]);ap=float(a.pts.iloc[0])
         if not np.isfinite([hp,ap]).all() or hp==ap or min(hp,ap)<=0:continue
         res=dict(game_id=g,observed_at=observed.isoformat(),home_win=int(hp>ap),home_pts=hp,away_pts=ap,receipt_sha256=r['receipt_sha256'])
-        book=quote.get('storico',{}).get(r['live']['market_key'],{})
-        try:
-            at=ledger.utc(book['t']);qh=float(book['qh']);qa=float(book['qa'])
-            if tip-timedelta(minutes=15)<=at<=tip and qh>1 and qa>1 and math.isfinite(qh+qa):
-                res.update(market_p=(1/qh)/(1/qh+1/qa),market_at=at.isoformat(),book=book.get('b'))
-        except (KeyError,ValueError,TypeError):pass
+        res.update(closing_market(quote,production,r,tip))
         new.append(res)
     return new
 def fit_shadow(receipts,outcomes,now):
@@ -158,7 +188,7 @@ def run(production,root,out,cache,tracking_dir):
     roles=lh.key_roles(sched,sources['player_game_logs'],pd.Timestamp(observed))
     quote=read_json(production/'quote.json') if (production/'quote.json').exists() else {}
     receipts=latest_receipts(root);outcomes=saved_outcomes(root)
-    newout=collect_outcomes(receipts,outcomes,sched,sources['team_game_logs'],quote,observed)
+    newout=collect_outcomes(receipts,outcomes,sched,sources['team_game_logs'],quote,observed,production)
     for o in newout:outcomes[o['game_id']]=o
     model,fit=fit_shadow(receipts,outcomes,observed)
     rows,skips=read_forecasts(production,observed);audit=Counter(skips);fresh=[];obs=[];seen=set()
@@ -189,11 +219,14 @@ def run(production,root,out,cache,tracking_dir):
                 f,n=feature(hist,team,pid,coach,observed);value+=f;total_supported+=int(n>0)
                 key_info.append({'team':team,'player_id':pid,'coach':coach,'matched_absence_games':int(n),'feature':f})
             values.append(value)
-        fs=bool(total_supported>0)
+        # A team absent from the source report may not have submitted yet.
+        # Keep the observation, but no adjustment or training signal until complete.
+        raw_values=list(values);fs=bool(total_supported>0 and all(coverage))
+        if not fs:values=[0.,0.]
         candidate,supported=candidate_probability(row['baseline_p'],model,*values,fs)
         meta={'production_commit':prod_sha,'forecast_file':row['forecast_file'],'forecast_sha256':row['forecast_sha256'],'forecast_at':row['forecast_at'],
               'home':row['home'],'away':row['away'],'market_key':row['market_key'],'report_team_coverage':coverage,'key_players_out':key_info,
-              'h_feature':values[0],'a_feature':values[1],'feature_supported':fs,'fit':fit}
+              'h_feature':values[0],'a_feature':values[1],'raw_features':raw_values,'feature_supported':fs,'fit':fit}
         fr={'game_id':gid,'tipoff':row['tipoff'].isoformat(),'injury_report_at':report_at.isoformat(),
             'baseline_p':row['baseline_p'],'candidate_p':candidate,'key_out':bool(key_out),'supported':supported}
         try:r=ledger.receipt(fr,manifests,observed)

@@ -1,4 +1,6 @@
 import unittest
+import tempfile,json
+from pathlib import Path
 from datetime import datetime,timezone
 import pandas as pd
 import numpy as np
@@ -28,3 +30,16 @@ class TestLive(unittest.TestCase):
     def test_future_history_rejected(self):
         hist=pd.DataFrame(dict(team=['LAL']*3,pid=['1']*3,coach=['c']*3,mode=['tier']*3,reference=['on']*3,n=[40]*3,sum_delta=[-6.]*3,date=['2026-12-23','2026-12-24','2026-12-27']))
         self.assertEqual(l.feature(hist,'LAL','1','c',datetime(2026,12,27,17,tzinfo=timezone.utc)),(0.,0))
+
+    def test_closing_median(self):
+        tip=datetime(2026,12,28,1,tzinfo=timezone.utc);at=tip-pd.Timedelta(minutes=10)
+        q={'storico':{'x':{'id':'g','t':'2026-12-27T18:00:00Z','qh':1.5,'qa':2.8}}}
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);p=root/'odds_history'/'2026-12-28';p.mkdir(parents=True)
+            rows=[]
+            for book,prices in [('a',(2.,2.)),('b',(1.5,3.))]:
+                for sel,price in zip(['home','away'],prices):
+                    rows.append(dict(event_id='g',market='h2h',observed_at=at.isoformat(),commence_time=tip.isoformat(),home='home',away='away',selection=sel,bookmaker=book,price=price))
+            (p/'odds.jsonl').write_text('\n'.join(json.dumps(z) for z in rows))
+            v=l.closing_market(q,root,{'live':{'market_key':'x'}},tip)
+            self.assertEqual(v['market_book_count'],2);self.assertAlmostEqual(v['market_p'],(0.5+2/3)/2)
