@@ -25,7 +25,7 @@ def carica():
         c = json.load(open(FILE, encoding="utf-8"))
     except Exception:
         c = {}
-    for k, v in (("t", None), ("rimasti", None), ("storico", {}), ("props", {}), ("tempi", {}), ("alt", {}), ("inizio", {})):
+    for k, v in (("t", None), ("rimasti", None), ("storico", {}), ("props", {}), ("tempi", {}), ("tempi_meta", {}), ("alt", {}), ("inizio", {})):
         c.setdefault(k, v)
     return c
 
@@ -92,6 +92,7 @@ def mercato_evento(eid, chiave, mercati, tipo):
     """tipo 'tempi': {'h1':[{b,l,o,u}],'h2':[...]}; tipo 'punti': {nome normalizzato:{n,lib:[...]}}"""
     ev, rim = chiama(f"{BASE}events/{eid}/odds?regions=us&markets={mercati}&oddsFormat=decimal&apiKey={chiave}")
     out = {}
+    fetched = datetime.now(timezone.utc).isoformat()
     for b in ev.get("bookmakers", []):
         for m in b.get("markets", []):
             per = {}
@@ -106,7 +107,7 @@ def mercato_evento(eid, chiave, mercati, tipo):
                     continue
                 riga = {"b": b["title"], "l": x["Over"]["point"], "o": x["Over"]["price"], "u": x["Under"]["price"]}
                 if tipo == "tempi" and m["key"] in ("totals_h1", "totals_h2"):
-                    out.setdefault(m["key"][-2:], []).append(riga)
+                    out.setdefault(m["key"][-2:], []).append(dict(riga, fetched_at=fetched, source_updated_at=m.get("last_update") or b.get("last_update")))
                 elif tipo == "punti" and m["key"] == "player_points":
                     out.setdefault(nn(nome), {"n": nome, "lib": []})["lib"].append(riga)
     if tipo == "punti":
@@ -150,8 +151,30 @@ def aggiorna(partite, info, giorno):
                 print("quote scaricate; crediti rimasti:", c["rimasti"])
             except Exception as e:
                 print("quote non scaricate:", e)
+        # A second H1-only pull in the final hour, at most once per match.
+        # Never overspend daily allowance or overwrite valid quotes with an empty response.
+        for k, q in sorted(c["storico"].items(), key=lambda item: inizi.get(item[0].split("|")[-1], ora)):
+            gk = k.split("|")[-1]
+            if not k.startswith(giorno+"|") or gk not in inizi or not q.get("id") or k not in c["tempi"]:
+                continue
+            if not (timedelta(minutes=5) < inizi[gk]-ora <= timedelta(hours=1)):
+                continue
+            meta = c["tempi_meta"].setdefault(k, {})
+            if meta.get("late") or disponibile(c, ora) < 1 or (c["rimasti"] is not None and c["rimasti"] < 10):
+                continue
+            # If first retrieval was already in the last hour do not pay twice.
+            if meta.get("initial") and inizi[gk]-datetime.fromisoformat(meta["initial"]) <= timedelta(hours=1):
+                continue
+            try:
+                fresh, c["rimasti"] = mercato_evento(q["id"], chiave, "totals_h1", "tempi")
+                meta["late"] = ora.isoformat()
+                if fresh.get("h1"):
+                    c["tempi"][k]["h1"] = fresh["h1"]
+            except Exception as e:
+                print("aggiornamento H1 non riuscito:", type(e).__name__)
+
         # 2) tempi e 3) punti dei giocatori: una volta per partita, nelle 7 ore prima del via, finché il budget lo permette
-        for nome_c, mercati, tipo, costo in (("alt", "alternate_totals", "alt", 1), ("tempi", "totals_h1,totals_h2", "tempi", 2), ("props", "player_points", "punti", 1)):
+        for nome_c, mercati, tipo, costo in (("tempi", "totals_h1,totals_h2", "tempi", 2), ("alt", "alternate_totals", "alt", 1), ("props", "player_points", "punti", 1)):
             for k, q in list(c["storico"].items()):
                 gk = k.split("|")[-1]
                 if not k.startswith(giorno + "|") or k in c[nome_c] or not q.get("id") or gk not in inizi:
@@ -160,6 +183,8 @@ def aggiorna(partite, info, giorno):
                     continue
                 try:
                     c[nome_c][k], c["rimasti"] = mercato_evento(q["id"], chiave, mercati, tipo)
+                    if nome_c == "tempi":
+                        c["tempi_meta"][k] = {"initial": ora.isoformat()}
                     print(nome_c, gk, len(c[nome_c][k]), "voci; crediti rimasti:", c["rimasti"])
                 except Exception as e:
                     print(nome_c, "non scaricati", gk, e)
@@ -184,4 +209,5 @@ def props(giorno, nomi):
     for gk, v in _oggi(carica(), "props", giorno).items():
         r[gk] = {n: e for n, e in v.items() if n in nomi}
     return r
+
 
