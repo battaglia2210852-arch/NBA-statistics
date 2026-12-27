@@ -22,6 +22,13 @@ class TrackingTests(unittest.TestCase):
         self.assertEqual(s.align(a,b)[1],'ok')
         b.loc[0,'time']+=2;self.assertEqual(s.align(a,b)[1],'clock_mismatch')
         self.assertEqual(s.align(a,b.iloc[:2])[1],'count_mismatch')
+    def test_partial(self):
+        a,_=s.clean(self.shots());b=a[s.MATCH].copy()
+        b['time']=[10,20,30];b['action_id']=[1,2,3];b['shot_distance']=[4,25,10]
+        self.assertEqual(s.align_partial(a,b)[2],3)
+        self.assertIsNone(s.align_partial(a,b.iloc[:2])[0])
+        b.loc[0,'time']+=5
+        self.assertIsNone(s.align_partial(a,b)[0])
     def test_context(self):
         a,_=s.clean(self.shots());a['time']=a.track_time
         v=s.context(a,'10',np.array([[0,20]]),False)
