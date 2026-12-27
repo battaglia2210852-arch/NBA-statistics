@@ -11,6 +11,7 @@ h1{white-space:nowrap;font:800 19px/1 Inter,system-ui;margin:0;letter-spacing:-.
 #agg{font-size:10.5px;color:var(--mut);line-height:1.2;margin-left:auto;text-align:right}
 h2{font:800 24px/1.15 Inter,system-ui;margin:18px 0 4px;letter-spacing:-.4px}h3{font:700 12px/1 Inter,system-ui;margin:0 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
 p{margin:6px 0}.mut{color:var(--mut);font-size:12.5px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}.att{color:var(--warn);font-weight:600}
+.esito-pill{display:inline-block;border-radius:6px;padding:2px 9px;font:800 11.5px Inter,system-ui;letter-spacing:.6px}.esito-pill.ok{background:var(--ok);color:#04130a}.esito-pill.no{background:var(--no);color:#2a0507}
 button,input{font:inherit;color:var(--fg)}
 button{cursor:pointer;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 13px}
 button:active{transform:scale(.98)}button.p{background:linear-gradient(180deg,#8ea0ff,#6f86ff);border-color:var(--acc);color:#0a0f2a;font-weight:700;width:100%;padding:10px}
@@ -1860,7 +1861,7 @@ function vVerMie(V){const R=V.recenti,primo=R[0].giorno,tutte=reg.filter(x=>x.da
  if(fatte.length)c.append(el("p","","Vinte "+vinte+" su "+dec.length+" · saldo simulato a 1 €: "+segno(saldo,2)+" €"+(conM?" · stima dentro il margine: "+dentro+" su "+conM:"")));
  for(const{x,v,gg}of fatte){const col=v.dentro===null?"mut":v.dentro?"ok":"no";
   const top=el("div","vsr",el("span","",(String(x.giocatore).includes(" @ ")?x.giocatore+" · ":x.giocatore+" · ")+x.stat),el("b",col,v.reale));
-  const d=el("div","mut",(v.ok===null?"Annullata (non ha giocato)":(v.ok?"✓ Vinta":"✗ Persa")+" · quota "+(x.quota?it(+x.quota,2):"–"))+" · il modello dava "+pct(x.p||0));d.style.cssText="font-size:11.5px;padding:0 0 2px";
+  const d=el("div","mut",v.ok===null?el("span","","Annullata (non ha giocato)"):el("span","esito-pill "+(v.ok?"ok":"no"),v.ok?"✓ VINTA":"✗ PERSA"),(v.ok===null?"":" · quota "+(x.quota?it(+x.quota,2):"–"))+" · il modello dava "+pct(x.p||0));d.style.cssText="font-size:11.5px;padding:0 0 2px";
   const m=el("div",col,v.marg||"");m.style.cssText="font-size:11.5px;padding:0 0 7px";c.append(top,d,m)}
  const da=fatte.filter(r=>r.v.ok!==null&&r.x.esito==="");
  if(da.length){const b=btn("Segna "+da.length+" esiti nel Registro",()=>{for(const r of da)r.x.esito=r.v.ok?"1":"0";save("reg",reg);draw()});c.append(el("p"),b)}
