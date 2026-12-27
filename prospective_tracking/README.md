@@ -9,7 +9,7 @@ not itself a forecast or proof of pregame availability for another historical da
 * Require >=3 earlier matched absence games and >=30 overlap shot attempts per
   player/team/coach. Ineligible cases are unchanged relative to I_OPPORTUNITY.
 * Snapshot manifest: actual UTC completion time and SHA-256 per data set,
-  plus chronological game receipts. No future-dated injury or tracking input.
+  plus chronological game receipts. No future-dated injury or tracking input; injury report must be no more than 24 hours old.
 * Each game has one frozen receipt at least 30 minutes before tipoff; store the
   receipt and source manifests in a trusted timestamped archive. The receipt
   checksum detects accidental alteration but alone is not proof of storage time.
@@ -33,6 +33,6 @@ pre-tip time check.
 `python -m prospective_tracking.ledger score --receipts receipts.json --outcomes outcomes.json --out score.json`
 
 Outcomes: game_id, observed_at, home_win (0/1), optional market_p (no-vig) and
-market_at (timezone-aware, at or before tipoff). Results currently unavailable:
+market_at (timezone-aware, within the final 15 minutes before tipoff; stale prices excluded). Results currently unavailable:
 no independent future predictions have been connected or frozen. The workflow
 that captures daily shots is separate from the forecast pipeline.

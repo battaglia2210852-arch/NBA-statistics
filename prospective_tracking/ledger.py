@@ -24,7 +24,7 @@ def prob(p):
 def receipt(row,manifest,now):
     now=utc(now);tip=utc(row['tipoff']);report=utc(row['injury_report_at'])
     if now<FREEZE or tip<now+timedelta(minutes=30):raise ValueError('not prospective / too close to tipoff')
-    if report>now:raise ValueError('future injury report')
+    if report>now or report<now-timedelta(hours=24):raise ValueError('future or stale injury report')
     if not manifest:raise ValueError('snapshot manifest missing')
     for m in manifest:
         # Use the actual observed completion time (not release metadata).
@@ -76,7 +76,7 @@ def score(receipts,outcomes):
         market=None
         if res.get('market_p') is not None:
             price_at=utc(res['market_at'])
-            if price_at<=tip:market=prob(res['market_p'])
+            if tip-timedelta(minutes=15)<=price_at<=tip:market=prob(res['market_p'])
         rows.append(dict(tipoff=pd.Timestamp(tip),baseline_p=prob(z['baseline_p']),candidate_p=prob(z['candidate_p']),win=int(res['home_win']),key_out=z['key_out'],supported=z['supported'],market_p=market))
     q=pd.DataFrame(rows)
     if q.empty:return {'status':'no completed prospective receipts','n':0}
