@@ -1,0 +1,36 @@
+name: Official NBA injury source audit
+on:
+  push:
+    branches: [research/nba-official-injury-feed]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          python3 - <<'PY'
+          import urllib.request,re,html,datetime,subprocess
+          from zoneinfo import ZoneInfo
+          def grab(url):
+              return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=15).read()
+          page=html.unescape(grab('https://www.nba.com/players/injury-report').decode())
+          links=set(re.findall(r'https://ak-static\.cms\.nba\.com/referee/injury/Injury-Report_\d{4}-\d{2}-\d{2}_\d{2}_\d{2}[AP]M\.pdf',page))
+          def ts(url):
+              return datetime.datetime.strptime(url.split('Injury-Report_')[1][:-4],'%Y-%m-%d_%I_%M%p').replace(tzinfo=ZoneInfo('America/New_York'))
+          now=datetime.datetime.now(ZoneInfo('America/New_York'))
+          print('Discovered official PDF links:',len(links))
+          latest=max((x for x in links if ts(x)<=now),key=ts)
+          print('Latest report:',latest,ts(latest).isoformat())
+          open('/tmp/report.pdf','wb').write(grab(latest))
+          txt=subprocess.check_output(['pdftotext','-layout','/tmp/report.pdf','-'],text=True)
+          print('Header and first lines:', '\n'.join(txt.splitlines()[:25]))
+          lines=txt.splitlines()
+          for i,line in enumerate(lines):
+              if 'PHI@LAC' in line:
+                  print('Incident report:', '\n'.join(lines[max(0,i-2):i+12]))
+          assert len(txt)>100
+          PY
