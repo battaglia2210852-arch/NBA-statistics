@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-27T22:27:55.160238+00:00",
-  "games": 11,
+  "captured_at": "2026-12-27T22:36:21.199044+00:00",
+  "games": 12,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "WSH @ CLE",
-      "minutes_to_tip": 32.1,
+      "minutes_to_tip": 23.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -15,7 +15,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
@@ -35,9 +35,7 @@
             "Jamir Watkins"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Will Riley"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -54,7 +52,7 @@
     },
     {
       "game": "CHA @ MIA",
-      "minutes_to_tip": 32.1,
+      "minutes_to_tip": 23.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -100,7 +98,7 @@
     },
     {
       "game": "BKN @ NY",
-      "minutes_to_tip": 32.1,
+      "minutes_to_tip": 23.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -142,7 +140,7 @@
     },
     {
       "game": "MIL @ ORL",
-      "minutes_to_tip": 32.1,
+      "minutes_to_tip": 23.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -186,7 +184,7 @@
     },
     {
       "game": "UTAH @ SAC",
-      "minutes_to_tip": 32.1,
+      "minutes_to_tip": 23.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -233,7 +231,7 @@
     },
     {
       "game": "POR @ DET",
-      "minutes_to_tip": 92.1,
+      "minutes_to_tip": 83.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -278,7 +276,7 @@
     },
     {
       "game": "ATL @ SA",
-      "minutes_to_tip": 92.1,
+      "minutes_to_tip": 83.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -326,7 +324,7 @@
     },
     {
       "game": "IND @ DEN",
-      "minutes_to_tip": 152.1,
+      "minutes_to_tip": 143.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -374,7 +372,7 @@
     },
     {
       "game": "MIN @ GS",
-      "minutes_to_tip": 182.1,
+      "minutes_to_tip": 173.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -421,7 +419,7 @@
     },
     {
       "game": "PHI @ LAC",
-      "minutes_to_tip": 212.1,
+      "minutes_to_tip": 203.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -467,7 +465,7 @@
     },
     {
       "game": "MEM @ LAL",
-      "minutes_to_tip": 212.1,
+      "minutes_to_tip": 203.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -514,6 +512,83 @@
           "official_submission": "submitted"
         }
       ]
+    },
+    {
+      "game": "NO @ TOR",
+      "minutes_to_tip": 1553.6,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "NO",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Saddiq Bey",
+            "Malik Dia",
+            "Jeremiah Fears",
+            "Jalen Green",
+            "AJ Johnson",
+            "Herbert Jones",
+            "DeAndre Jordan",
+            "Terance Mann",
+            "Bennedict Mathurin",
+            "Karlo Matkovic",
+            "Bryce McGowens",
+            "Yves Missi",
+            "Jaron Pierre Jr.",
+            "Michael Porter Jr.",
+            "Derik Queen",
+            "Julian Reese",
+            "Trendon Watford",
+            "Zion Williamson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "TOR",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Kyle Anderson",
+            "Scottie Barnes",
+            "RJ Barrett",
+            "Jamison Battle",
+            "Nate Bittle",
+            "Jaden Bradley",
+            "Allen Graves",
+            "Trayce Jackson-Davis",
+            "Tyreke Key",
+            "Kawhi Leonard",
+            "Alijah Martin",
+            "Kevin McCullar Jr.",
+            "Collin Murray-Boyles",
+            "Jakob Poeltl",
+            "Immanuel Quickley",
+            "Jamal Shead",
+            "Malachi Smith",
+            "Ja'Kobe Walter"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Jamison Battle"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
@@ -526,8 +601,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:27:55.160238+00:00",
-        "minutes_to_tip": 32.1,
+        "captured_at": "2026-12-27T22:36:21.199044+00:00",
+        "minutes_to_tip": 23.6,
         "complete": false
       }
     },
@@ -540,8 +615,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:27:55.160238+00:00",
-        "minutes_to_tip": 32.1,
+        "captured_at": "2026-12-27T22:36:21.199044+00:00",
+        "minutes_to_tip": 23.6,
         "complete": false
       }
     },
@@ -554,8 +629,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:27:55.160238+00:00",
-        "minutes_to_tip": 32.1,
+        "captured_at": "2026-12-27T22:36:21.199044+00:00",
+        "minutes_to_tip": 23.6,
         "complete": false
       }
     },
@@ -568,8 +643,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:27:55.160238+00:00",
-        "minutes_to_tip": 32.1,
+        "captured_at": "2026-12-27T22:36:21.199044+00:00",
+        "minutes_to_tip": 23.6,
         "complete": false
       }
     },
@@ -582,21 +657,29 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-27T22:27:55.160238+00:00",
-        "minutes_to_tip": 32.1,
+        "captured_at": "2026-12-27T22:36:21.199044+00:00",
+        "minutes_to_tip": 23.6,
         "complete": false
       }
     },
     "401910201": {
       "1440": null,
       "360": null,
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-27T22:36:21.199044+00:00",
+        "minutes_to_tip": 83.6,
+        "complete": false
+      },
       "15": null
     },
     "401910202": {
       "1440": null,
       "360": null,
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-27T22:36:21.199044+00:00",
+        "minutes_to_tip": 83.6,
+        "complete": false
+      },
       "15": null
     },
     "401910203": {
@@ -618,6 +701,12 @@
       "15": null
     },
     "401910206": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910207": {
       "1440": null,
       "360": null,
       "60": null,
