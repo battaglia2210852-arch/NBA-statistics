@@ -1,0 +1,61 @@
+{
+  "audit": {
+    "adjusted": 0,
+    "feature_supported": 0,
+    "frozen": 10,
+    "key_out": 1,
+    "partial_report": 8,
+    "report_missing": 2
+  },
+  "history_audit": {
+    "lineups": {
+      "complete_lineup_shots": 67335,
+      "contexts": 12359,
+      "matched_shots": 69588
+    },
+    "match": {
+      "accepted_games": 423,
+      "accepted_pbp_3pa": 31723,
+      "accepted_pbp_fga": 73918,
+      "accepted_pbp_made": 34076,
+      "accepted_tracking_fga": 70064,
+      "candidate_partial_matches": 69221,
+      "candidate_partial_pbp_fga": 74058,
+      "candidate_partial_track_fga": 69711,
+      "context_denominator_drift": 251,
+      "context_exact": 304,
+      "context_matched_fga": 945738,
+      "context_partial": 12055,
+      "context_pbp_fga": 1002969,
+      "contexts": 12359,
+      "exact_team_matches": 16,
+      "explicit_absent": 3295,
+      "matched_3pa": 30546,
+      "matched_made": 33154,
+      "matched_shots": 69588,
+      "partial_coverage_low": 13,
+      "partial_team_matches": 834,
+      "strict_count_mismatch": 843,
+      "strict_identity_mismatch": 4,
+      "team_games": 846
+    },
+    "quality": {
+      "fga_or_roster_mismatch": 4,
+      "games_qualified": 436,
+      "rotation_invalid": 7
+    }
+  },
+  "new_outcomes": 0,
+  "observed_at": "2026-12-27T16:19:07.430064+00:00",
+  "production_commit": "afa0a6d41ad7dac44a9eb434c7a2e9d970759906",
+  "protocol": "production-matched-absence-v1",
+  "score": {
+    "n": 0,
+    "status": "no completed prospective receipts"
+  },
+  "total_receipts": 10,
+  "train": {
+    "feature_supported": 0,
+    "n": 0
+  }
+}
