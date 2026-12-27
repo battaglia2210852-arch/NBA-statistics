@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-27T23:13:57.170282+00:00",
+  "captured_at": "2026-12-27T23:40:42.972973+00:00",
   "games": 8,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "POR @ DET",
-      "minutes_to_tip": 46.0,
+      "minutes_to_tip": 19.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -51,7 +51,7 @@
     },
     {
       "game": "ATL @ SA",
-      "minutes_to_tip": 46.0,
+      "minutes_to_tip": 19.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -97,7 +97,7 @@
     },
     {
       "game": "IND @ DEN",
-      "minutes_to_tip": 106.0,
+      "minutes_to_tip": 79.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -145,7 +145,7 @@
     },
     {
       "game": "MIN @ GS",
-      "minutes_to_tip": 136.0,
+      "minutes_to_tip": 109.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +192,7 @@
     },
     {
       "game": "PHI @ LAC",
-      "minutes_to_tip": 166.0,
+      "minutes_to_tip": 139.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -238,7 +238,7 @@
     },
     {
       "game": "MEM @ LAL",
-      "minutes_to_tip": 166.0,
+      "minutes_to_tip": 139.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -288,7 +288,7 @@
     },
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 1516.0,
+      "minutes_to_tip": 1489.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -365,7 +365,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 1546.0,
+      "minutes_to_tip": 1519.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -430,7 +430,11 @@
         "minutes_to_tip": 75.4,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-27T23:40:42.972973+00:00",
+        "minutes_to_tip": 19.3,
+        "complete": false
+      }
     },
     "401910202": {
       "1440": null,
@@ -440,12 +444,20 @@
         "minutes_to_tip": 75.4,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-27T23:40:42.972973+00:00",
+        "minutes_to_tip": 19.3,
+        "complete": false
+      }
     },
     "401910203": {
       "1440": null,
       "360": null,
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-27T23:40:42.972973+00:00",
+        "minutes_to_tip": 79.3,
+        "complete": false
+      },
       "15": null
     },
     "401910204": {
@@ -467,7 +479,11 @@
       "15": null
     },
     "401910207": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-27T23:40:42.972973+00:00",
+        "minutes_to_tip": 1489.3,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
