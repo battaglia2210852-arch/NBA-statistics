@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-27T21:50:17.273976+00:00",
+  "captured_at": "2026-12-27T22:14:16.098661+00:00",
   "games": 11,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "WSH @ CLE",
-      "minutes_to_tip": 69.7,
+      "minutes_to_tip": 45.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -54,7 +54,7 @@
     },
     {
       "game": "CHA @ MIA",
-      "minutes_to_tip": 69.7,
+      "minutes_to_tip": 45.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -100,7 +100,7 @@
     },
     {
       "game": "BKN @ NY",
-      "minutes_to_tip": 69.7,
+      "minutes_to_tip": 45.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -142,7 +142,7 @@
     },
     {
       "game": "MIL @ ORL",
-      "minutes_to_tip": 69.7,
+      "minutes_to_tip": 45.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -186,7 +186,7 @@
     },
     {
       "game": "UTAH @ SAC",
-      "minutes_to_tip": 69.7,
+      "minutes_to_tip": 45.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -233,7 +233,7 @@
     },
     {
       "game": "POR @ DET",
-      "minutes_to_tip": 129.7,
+      "minutes_to_tip": 105.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -280,7 +280,7 @@
     },
     {
       "game": "ATL @ SA",
-      "minutes_to_tip": 129.7,
+      "minutes_to_tip": 105.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -328,7 +328,7 @@
     },
     {
       "game": "IND @ DEN",
-      "minutes_to_tip": 189.7,
+      "minutes_to_tip": 165.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -376,7 +376,7 @@
     },
     {
       "game": "MIN @ GS",
-      "minutes_to_tip": 219.7,
+      "minutes_to_tip": 195.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -423,7 +423,7 @@
     },
     {
       "game": "PHI @ LAC",
-      "minutes_to_tip": 249.7,
+      "minutes_to_tip": 225.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -469,7 +469,7 @@
     },
     {
       "game": "MEM @ LAL",
-      "minutes_to_tip": 249.7,
+      "minutes_to_tip": 225.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
