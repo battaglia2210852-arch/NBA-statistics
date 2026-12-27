@@ -1,237 +1,12 @@
 {
-  "captured_at": "2026-12-27T22:44:38.593559+00:00",
-  "games": 12,
+  "captured_at": "2026-12-27T23:13:57.170282+00:00",
+  "games": 8,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "WSH @ CLE",
-      "minutes_to_tip": 15.4,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "missing_timestamp": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "WSH",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Justin Champagnie",
-            "Anthony Gill",
-            "Tristan Vukcevic",
-            "Jamir Watkins"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "CLE",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Nae'Qwan Tomlin"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "CHA @ MIA",
-      "minutes_to_tip": 15.4,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": false,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "missing_timestamp": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "CHA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Michael Ajayi",
-            "Kylan Boswell",
-            "PJ Hall",
-            "Kon Knueppel"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "MIA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Vladislav Goldin"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "unknown"
-        }
-      ]
-    },
-    {
-      "game": "BKN @ NY",
-      "minutes_to_tip": 15.4,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "missing_timestamp": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "BKN",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Drake Powell",
-            "Ben Saraf"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "NY",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "MIL @ ORL",
-      "minutes_to_tip": 15.4,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "missing_timestamp": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "MIL",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "ORL",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Paolo Banchero",
-            "Jonathan Isaac",
-            "Izaiyah Nelson",
-            "Noah Penda"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "UTAH @ SAC",
-      "minutes_to_tip": 15.4,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": false,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "missing_timestamp": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "UTAH",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jonas Aidoo",
-            "Kobe Bufkin",
-            "Harrison Ingram"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "SAC",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jonathan Mogbo",
-            "Sean Pedulla",
-            "Ben Simmons"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "POR @ DET",
-      "minutes_to_tip": 75.4,
+      "minutes_to_tip": 46.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -276,7 +51,7 @@
     },
     {
       "game": "ATL @ SA",
-      "minutes_to_tip": 75.4,
+      "minutes_to_tip": 46.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -285,7 +60,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
@@ -315,16 +90,14 @@
             "Jayden Quaintance"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Stephon Castle"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "IND @ DEN",
-      "minutes_to_tip": 135.4,
+      "minutes_to_tip": 106.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -372,7 +145,7 @@
     },
     {
       "game": "MIN @ GS",
-      "minutes_to_tip": 165.4,
+      "minutes_to_tip": 136.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -419,7 +192,7 @@
     },
     {
       "game": "PHI @ LAC",
-      "minutes_to_tip": 195.4,
+      "minutes_to_tip": 166.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -465,7 +238,7 @@
     },
     {
       "game": "MEM @ LAL",
-      "minutes_to_tip": 195.4,
+      "minutes_to_tip": 166.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -515,7 +288,7 @@
     },
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 1545.4,
+      "minutes_to_tip": 1516.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -589,79 +362,66 @@
           "official_submission": "submitted"
         }
       ]
+    },
+    {
+      "game": "CLE @ BOS",
+      "minutes_to_tip": 1546.0,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "CLE",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Nae'Qwan Tomlin"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "BOS",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Devin Carter",
+            "Chris Cenac Jr.",
+            "Mike Conley",
+            "Luka Garza",
+            "Paul George",
+            "Hugo Gonzalez",
+            "Ron Harper Jr.",
+            "Sam Hauser",
+            "Dillon Mitchell",
+            "Payton Pritchard",
+            "Neemias Queta",
+            "Mitchell Robinson",
+            "Baylor Scheierman",
+            "Jayson Tatum",
+            "Jordan Walsh",
+            "Derrick White",
+            "Amari Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
-    "401910196": {
-      "1440": null,
-      "360": null,
-      "60": {
-        "captured_at": "2026-12-27T21:50:17.273976+00:00",
-        "minutes_to_tip": 69.7,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-27T22:44:38.593559+00:00",
-        "minutes_to_tip": 15.4,
-        "complete": false
-      }
-    },
-    "401910197": {
-      "1440": null,
-      "360": null,
-      "60": {
-        "captured_at": "2026-12-27T21:50:17.273976+00:00",
-        "minutes_to_tip": 69.7,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-27T22:44:38.593559+00:00",
-        "minutes_to_tip": 15.4,
-        "complete": false
-      }
-    },
-    "401910198": {
-      "1440": null,
-      "360": null,
-      "60": {
-        "captured_at": "2026-12-27T21:50:17.273976+00:00",
-        "minutes_to_tip": 69.7,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-27T22:44:38.593559+00:00",
-        "minutes_to_tip": 15.4,
-        "complete": false
-      }
-    },
-    "401910199": {
-      "1440": null,
-      "360": null,
-      "60": {
-        "captured_at": "2026-12-27T21:50:17.273976+00:00",
-        "minutes_to_tip": 69.7,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-27T22:44:38.593559+00:00",
-        "minutes_to_tip": 15.4,
-        "complete": false
-      }
-    },
-    "401910200": {
-      "1440": null,
-      "360": null,
-      "60": {
-        "captured_at": "2026-12-27T21:50:17.273976+00:00",
-        "minutes_to_tip": 69.7,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-27T22:44:38.593559+00:00",
-        "minutes_to_tip": 15.4,
-        "complete": false
-      }
-    },
     "401910201": {
       "1440": null,
       "360": null,
@@ -707,6 +467,12 @@
       "15": null
     },
     "401910207": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910208": {
       "1440": null,
       "360": null,
       "60": null,
