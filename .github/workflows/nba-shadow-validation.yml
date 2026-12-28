@@ -63,6 +63,22 @@ jobs:
             --run-id "${{ github.run_id }}-${{ github.run_attempt }}" \
             --cache "${{ runner.temp }}/shadow-cache" \
             --tracking "${{ github.workspace }}/tracking-input"
+      - name: Checkout verified timestamp audit
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: '4532f64ecd98ca47a54457995bd59146b3606644'
+          path: market-research
+          persist-credentials: false
+      - name: Evaluate synchronized forecasts without additional API calls
+        continue-on-error: true
+        working-directory: market-research
+        run: |
+          python -m unittest same_time_market.test_audit -q
+          shopt -s nullglob
+          runs=("${{ github.workspace }}"/archive/prospective_archive/runs/*-${{ github.run_id }}-${{ github.run_attempt }})
+          [[ ${#runs[@]} -eq 1 ]]
+          python -m same_time_market.audit --production "${{ github.workspace }}/production" --archive "${{ github.workspace }}/archive/prospective_archive" --out "${runs[0]}/market_sync"
       - name: Persist receipts to isolated historical branch
         working-directory: archive
         run: |

@@ -27,6 +27,12 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python3 aggiorna.py
+      - name: Sincronizza previsioni e quote gia archiviate (solo lettura)
+        if: success()
+        continue-on-error: true
+        run: |
+          python3 -m unittest research.test_moneyline_sync
+          python3 -m research.moneyline_sync
       - name: Audit prepartita (NBA ufficiale, rose ESPN, quote H1)
         if: success()
         continue-on-error: true
