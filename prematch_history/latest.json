@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-28T18:23:36.297676+00:00",
+  "captured_at": "2026-12-28T19:23:00.222504+00:00",
   "games": 4,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 366.4,
+      "minutes_to_tip": 307.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -56,21 +56,23 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 396.4,
+      "minutes_to_tip": 337.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -95,20 +97,20 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 456.4,
+      "minutes_to_tip": 397.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -138,7 +140,7 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 546.4,
+      "minutes_to_tip": 487.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -211,7 +213,11 @@
         "minutes_to_tip": 1475.9,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-28T19:23:00.222504+00:00",
+        "minutes_to_tip": 397.0,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
