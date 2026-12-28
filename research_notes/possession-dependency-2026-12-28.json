@@ -1,0 +1,783 @@
+{
+  "date": "2026-12-28",
+  "research_commit": "f7047f163f3c382bbc12b4a0f0432b546215bdb4",
+  "run_id": 52383957443,
+  "artifact_id": 18085534214,
+  "scope": "Exploratory existing historical baseline cohort; no new prospective evidence. Whole possession scoring incl FT points/turnovers, source lineup assignments. Multi-FGA token is not verified offensive rebound; separate box OREB only if final score matches. Regulation/OT pace only if verified source periods or official team minutes. Opponent-adjusted by prior 15 games (>=5), same season team/coach <=120 day arms, confirmed Out vs actual appearance, >=3 each, two-day lag. Monthly ridge of team-game possession-share adjustment, not causal player effects, with team/coach and opponent; caps fixed. Baseline I_OPPORTUNITY historical, not published model. Report selection and auxiliary source revisions possible; not a new independent test and no odds API.",
+  "coverage": {
+    "2023": {
+      "pace_games": 1022,
+      "oreb_team_games": 2044,
+      "poss_tov": 28805,
+      "poss_ft": 25811,
+      "poss_multi": 18322,
+      "poss_no_shot": 28215,
+      "poss_n_fga": 180543,
+      "poss_last": 2216,
+      "possessions": 205171,
+      "games": 1022
+    },
+    "2024": {
+      "pace_games": 1015,
+      "oreb_team_games": 2030,
+      "poss_tov": 27527,
+      "poss_ft": 23428,
+      "poss_multi": 18372,
+      "poss_no_shot": 26924,
+      "poss_n_fga": 180427,
+      "poss_last": 2205,
+      "possessions": 202092,
+      "games": 1015
+    },
+    "2025": {
+      "pace_games": 1015,
+      "oreb_team_games": 2030,
+      "poss_tov": 28924,
+      "poss_ft": 23376,
+      "poss_multi": 19031,
+      "poss_no_shot": 27831,
+      "poss_n_fga": 181363,
+      "poss_last": 2077,
+      "possessions": 203271,
+      "games": 1015
+    },
+    "2026": {
+      "pace_games": 990,
+      "oreb_team_games": 1980,
+      "poss_tov": 28595,
+      "poss_ft": 24550,
+      "poss_multi": 19272,
+      "poss_no_shot": 28119,
+      "poss_n_fga": 176695,
+      "poss_last": 1692,
+      "possessions": 199229,
+      "games": 990
+    },
+    "2027": {
+      "pace_games": 366,
+      "oreb_team_games": 732,
+      "poss_tov": 11011,
+      "poss_ft": 9377,
+      "poss_multi": 7299,
+      "poss_no_shot": 10675,
+      "poss_n_fga": 64004,
+      "poss_last": 629,
+      "possessions": 72525,
+      "games": 366
+    }
+  },
+  "feature_coverage": {
+    "key_out_team_games": 2585,
+    "support": 1445,
+    "lineup_support": 1407,
+    "pace_support": 1445,
+    "oreb_support": 1445
+  },
+  "test": {
+    "2026": {
+      "n": 973,
+      "base": {
+        "n": 973,
+        "accuracy": 0.6947584789311408,
+        "logloss": 0.584396835638524,
+        "brier": 0.19997174723919167,
+        "margin_mae": 11.191546047973759,
+        "total_mae": 15.272821916265956
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 973,
+            "accuracy": 0.6998972250770812,
+            "logloss": 0.5843684140295294,
+            "brier": 0.199869952255994,
+            "margin_mae": 11.214601476070674,
+            "total_mae": 15.308530192525234
+          },
+          "adjustment_eligible": 211,
+          "paired_logloss": {
+            "delta_logloss": -0.00002842160899459543,
+            "ci95_week": [
+              -0.0022464125877550744,
+              0.002057037881714343
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.03570827625927737,
+            "ci95_week": [
+              -0.020968375146948735,
+              0.10094626829950222
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 973,
+            "accuracy": 0.696813977389517,
+            "logloss": 0.5853299683798866,
+            "brier": 0.20027460043615647,
+            "margin_mae": 11.21981339708079,
+            "total_mae": 15.277772331193484
+          },
+          "adjustment_eligible": 199,
+          "paired_logloss": {
+            "delta_logloss": 0.0009331327413626166,
+            "ci95_week": [
+              -0.0004665692469884935,
+              0.0022428740869498555
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.0049504149275270476,
+            "ci95_week": [
+              -0.04862608763606885,
+              0.06625527707482803
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 973,
+            "accuracy": 0.696813977389517,
+            "logloss": 0.5851052227365232,
+            "brier": 0.20021068962283137,
+            "margin_mae": 11.231698693899176,
+            "total_mae": 15.356184445755366
+          },
+          "adjustment_eligible": 211,
+          "paired_logloss": {
+            "delta_logloss": 0.0007083870979992283,
+            "ci95_week": [
+              -0.0017576561519866128,
+              0.003381697545528885
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.08336252948940878,
+            "ci95_week": [
+              0.0049890145903672325,
+              0.17783531002349293
+            ]
+          }
+        }
+      }
+    },
+    "2027": {
+      "n": 362,
+      "base": {
+        "n": 362,
+        "accuracy": 0.6464088397790055,
+        "logloss": 0.6395654195679022,
+        "brier": 0.22404101748162672,
+        "margin_mae": 11.258292644556873,
+        "total_mae": 14.197347625778542
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 362,
+            "accuracy": 0.6464088397790055,
+            "logloss": 0.6401345701180344,
+            "brier": 0.22433572541178343,
+            "margin_mae": 11.272700783712898,
+            "total_mae": 14.193651869801549
+          },
+          "adjustment_eligible": 29,
+          "paired_logloss": {
+            "delta_logloss": 0.0005691505501322372,
+            "ci95_week": [
+              -0.0003081771559849897,
+              0.0021090055366861154
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": -0.003695755976993326,
+            "ci95_week": [
+              -0.018931581459866485,
+              0.0049307422939032204
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 362,
+            "accuracy": 0.643646408839779,
+            "logloss": 0.6400329858424867,
+            "brier": 0.22428222023061722,
+            "margin_mae": 11.274935599234487,
+            "total_mae": 14.20790507920968
+          },
+          "adjustment_eligible": 33,
+          "paired_logloss": {
+            "delta_logloss": 0.00046756627458435383,
+            "ci95_week": [
+              0.00009501589560749237,
+              0.0009774707889899513
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.010557453431138116,
+            "ci95_week": [
+              -0.005618092442358401,
+              0.03037266893239562
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 362,
+            "accuracy": 0.643646408839779,
+            "logloss": 0.6396257391082953,
+            "brier": 0.2241132115577422,
+            "margin_mae": 11.251720033654813,
+            "total_mae": 14.190438198095938
+          },
+          "adjustment_eligible": 34,
+          "paired_logloss": {
+            "delta_logloss": 0.00006031954039311482,
+            "ci95_week": [
+              -0.0012548325731323666,
+              0.0016765264748040873
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": -0.00690942768260606,
+            "ci95_week": [
+              -0.08228344004914205,
+              0.03911761654469562
+            ]
+          }
+        }
+      }
+    },
+    "all": {
+      "n": 1335,
+      "base": {
+        "n": 1335,
+        "accuracy": 0.6816479400749064,
+        "logloss": 0.5993564067115089,
+        "brier": 0.20649839579931262,
+        "margin_mae": 11.209645125099666,
+        "total_mae": 14.981195179819183
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 1335,
+            "accuracy": 0.6853932584269663,
+            "logloss": 0.5994900233958506,
+            "brier": 0.20650411696190843,
+            "margin_mae": 11.230355745259052,
+            "total_mae": 15.006218617374692
+          },
+          "adjustment_eligible": 240,
+          "paired_logloss": {
+            "delta_logloss": 0.00013361668434166916,
+            "ci95_week": [
+              -0.0015779648434838534,
+              0.001750231335278496
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.025023437555509585,
+            "ci95_week": [
+              -0.01734487953207111,
+              0.08019117627955547
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 1335,
+            "accuracy": 0.6823970037453183,
+            "logloss": 0.6001632959615055,
+            "brier": 0.20678453179615255,
+            "margin_mae": 11.23476039122284,
+            "total_mae": 14.987666005187393
+          },
+          "adjustment_eligible": 232,
+          "paired_logloss": {
+            "delta_logloss": 0.0008068892499965262,
+            "ci95_week": [
+              -0.00023124483010927526,
+              0.0018158286238371386
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.006470825368206603,
+            "ci95_week": [
+              -0.03245464801015813,
+              0.05101763998191423
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 1335,
+            "accuracy": 0.6823970037453183,
+            "logloss": 0.5998890631309663,
+            "brier": 0.20669212253701696,
+            "margin_mae": 11.237127701383475,
+            "total_mae": 15.040079470734607
+          },
+          "adjustment_eligible": 245,
+          "paired_logloss": {
+            "delta_logloss": 0.0005326564194573459,
+            "ci95_week": [
+              -0.00148693181858318,
+              0.0024950243470580067
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.058884290915424235,
+            "ci95_week": [
+              0.0006866274743132768,
+              0.12887958793312146
+            ]
+          }
+        }
+      }
+    },
+    "key_out": {
+      "n": 504,
+      "base": {
+        "n": 504,
+        "accuracy": 0.6904761904761905,
+        "logloss": 0.5890126868821806,
+        "brier": 0.20236512530381118,
+        "margin_mae": 11.415663203015496,
+        "total_mae": 14.661125973768128
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 504,
+            "accuracy": 0.7003968253968254,
+            "logloss": 0.5893666120282047,
+            "brier": 0.2023802795737822,
+            "margin_mae": 11.470521690937673,
+            "total_mae": 14.727408293483611
+          },
+          "adjustment_eligible": 240,
+          "paired_logloss": {
+            "delta_logloss": 0.00035392514602406453,
+            "ci95_week": [
+              -0.004363903402080761,
+              0.005005648390260965
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.06628231971548669,
+            "ci95_week": [
+              -0.051454955748472524,
+              0.21279936477383757
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 504,
+            "accuracy": 0.6924603174603174,
+            "logloss": 0.591149982812231,
+            "brier": 0.20312304505734555,
+            "margin_mae": 11.482188759115573,
+            "total_mae": 14.67826595763034
+          },
+          "adjustment_eligible": 232,
+          "paired_logloss": {
+            "delta_logloss": 0.002137295930050322,
+            "ci95_week": [
+              -0.000582316256618403,
+              0.0047454095026071424
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.01713998386221392,
+            "ci95_week": [
+              -0.09223045282495045,
+              0.12246381219309406
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 504,
+            "accuracy": 0.6924603174603174,
+            "logloss": 0.5904235922789575,
+            "brier": 0.20287827053165886,
+            "margin_mae": 11.488459312814868,
+            "total_mae": 14.817099244347673
+          },
+          "adjustment_eligible": 245,
+          "paired_logloss": {
+            "delta_logloss": 0.0014109053967768987,
+            "ci95_week": [
+              -0.004394462240942883,
+              0.006866582920894957
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.15597327057954632,
+            "ci95_week": [
+              -0.0028224151828919975,
+              0.3309232948272903
+            ]
+          }
+        }
+      }
+    },
+    "prior_220": {
+      "n": 220,
+      "base": {
+        "n": 220,
+        "accuracy": 0.6227272727272727,
+        "logloss": 0.6733073798307275,
+        "brier": 0.23844820451662702,
+        "margin_mae": 10.828506717074754,
+        "total_mae": 13.66603313712074
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 220,
+            "accuracy": 0.6227272727272727,
+            "logloss": 0.6742438911904904,
+            "brier": 0.23893313301988486,
+            "margin_mae": 10.852214655140578,
+            "total_mae": 13.659951938649506
+          },
+          "adjustment_eligible": 29,
+          "paired_logloss": {
+            "delta_logloss": 0.0009365113597630449,
+            "ci95_week": [
+              -0.0005267964462726851,
+              0.0034599916895022053
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": -0.006081198471234473,
+            "ci95_week": [
+              -0.03107221691374871,
+              0.008760801317516243
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 220,
+            "accuracy": 0.6181818181818182,
+            "logloss": 0.6740767388825436,
+            "brier": 0.23884509267632958,
+            "margin_mae": 10.855891942498829,
+            "total_mae": 13.683404946857431
+          },
+          "adjustment_eligible": 33,
+          "paired_logloss": {
+            "delta_logloss": 0.0007693590518160732,
+            "ci95_week": [
+              0.00021117384113269604,
+              0.00154213542726308
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.0173718097366909,
+            "ci95_week": [
+              -0.010261696304643655,
+              0.05050817691707305
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 220,
+            "accuracy": 0.6181818181818182,
+            "logloss": 0.673406632892647,
+            "brier": 0.2385669965873261,
+            "margin_mae": 10.817691784590457,
+            "total_mae": 13.654663987933906
+          },
+          "adjustment_eligible": 34,
+          "paired_logloss": {
+            "delta_logloss": 0.00009925306191957973,
+            "ci95_week": [
+              -0.002291413479090862,
+              0.0027643349968169786
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": -0.01136914918683361,
+            "ci95_week": [
+              -0.1363844224927305,
+              0.062452801284070596
+            ]
+          }
+        }
+      }
+    },
+    "P_POSSESSION_CONTEXT_eligible": {
+      "n": 240,
+      "base": {
+        "n": 240,
+        "accuracy": 0.7041666666666667,
+        "logloss": 0.5630758325675916,
+        "brier": 0.19208406734676065,
+        "margin_mae": 11.223944782186653,
+        "total_mae": 14.808854724952239
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 240,
+            "accuracy": 0.725,
+            "logloss": 0.5638190753742423,
+            "brier": 0.19211589131369983,
+            "margin_mae": 11.339147606823223,
+            "total_mae": 14.94804759635476
+          },
+          "adjustment_eligible": 240,
+          "paired_logloss": {
+            "delta_logloss": 0.0007432428066505355,
+            "ci95_week": [
+              -0.008194947363123007,
+              0.01023942103814266
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.13919287140252207,
+            "ci95_week": [
+              -0.09311295633971681,
+              0.446096248205147
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 240,
+            "accuracy": 0.7083333333333334,
+            "logloss": 0.5675499790552583,
+            "brier": 0.19366823565585556,
+            "margin_mae": 11.362880795785767,
+            "total_mae": 14.843917736877376
+          },
+          "adjustment_eligible": 227,
+          "paired_logloss": {
+            "delta_logloss": 0.004474146487666627,
+            "ci95_week": [
+              -0.0008928240534890933,
+              0.009835761832186353
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.03506301192513692,
+            "ci95_week": [
+              -0.19233984051027173,
+              0.27617662982459984
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 240,
+            "accuracy": 0.7083333333333334,
+            "logloss": 0.5660265890115348,
+            "brier": 0.1931562934539625,
+            "margin_mae": 11.378998277224794,
+            "total_mae": 15.134217346039527
+          },
+          "adjustment_eligible": 240,
+          "paired_logloss": {
+            "delta_logloss": 0.002950756443943153,
+            "ci95_week": [
+              -0.006720701854055854,
+              0.014137702592067498
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.32536262108728936,
+            "ci95_week": [
+              -0.01298038522830208,
+              0.6946101151838102
+            ]
+          }
+        }
+      }
+    },
+    "Q_POSSESSION_LINEUP_eligible": {
+      "n": 232,
+      "base": {
+        "n": 232,
+        "accuracy": 0.6982758620689655,
+        "logloss": 0.5757384777880109,
+        "brier": 0.1967622038209074,
+        "margin_mae": 11.211272283837177,
+        "total_mae": 14.75315296845651
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 232,
+            "accuracy": 0.7198275862068966,
+            "logloss": 0.5774105442662313,
+            "brier": 0.1972186082005812,
+            "margin_mae": 11.350091269528775,
+            "total_mae": 14.899448142899882
+          },
+          "adjustment_eligible": 227,
+          "paired_logloss": {
+            "delta_logloss": 0.001672066478220419,
+            "ci95_week": [
+              -0.00758249040998332,
+              0.011932640165336572
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.14629517444336954,
+            "ci95_week": [
+              -0.09182251684132206,
+              0.4666382123630748
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 232,
+            "accuracy": 0.7025862068965517,
+            "logloss": 0.580381568946396,
+            "brier": 0.198408719147551,
+            "margin_mae": 11.355793319502855,
+            "total_mae": 14.790388105812356
+          },
+          "adjustment_eligible": 232,
+          "paired_logloss": {
+            "delta_logloss": 0.004643091158385182,
+            "ci95_week": [
+              -0.001049989655144414,
+              0.010124921685015246
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.03723513735584403,
+            "ci95_week": [
+              -0.19869164430299108,
+              0.2839386805089563
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 232,
+            "accuracy": 0.7025862068965517,
+            "logloss": 0.5802224936603393,
+            "brier": 0.19851321794003546,
+            "margin_mae": 11.399432502745652,
+            "total_mae": 15.046359200236514
+          },
+          "adjustment_eligible": 232,
+          "paired_logloss": {
+            "delta_logloss": 0.0044840158723283485,
+            "ci95_week": [
+              -0.00602448236739537,
+              0.016433815633589432
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.2932062317800024,
+            "ci95_week": [
+              -0.04019030882615432,
+              0.6698565392925339
+            ]
+          }
+        }
+      }
+    },
+    "R_POSSESSION_COMPONENTS_eligible": {
+      "n": 245,
+      "base": {
+        "n": 245,
+        "accuracy": 0.7061224489795919,
+        "logloss": 0.564649808837523,
+        "brier": 0.1925631747351274,
+        "margin_mae": 11.129221289789218,
+        "total_mae": 14.69978421632663
+      },
+      "candidates": {
+        "P_POSSESSION_CONTEXT": {
+          "metrics": {
+            "n": 245,
+            "accuracy": 0.726530612244898,
+            "logloss": 0.5653778834236296,
+            "brier": 0.19259434923335356,
+            "margin_mae": 11.242073036371982,
+            "total_mae": 14.836136416884203
+          },
+          "adjustment_eligible": 240,
+          "paired_logloss": {
+            "delta_logloss": 0.0007280745861066463,
+            "ci95_week": [
+              -0.007996896779537091,
+              0.010404169040240104
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.13635220055757263,
+            "ci95_week": [
+              -0.08922032999662861,
+              0.44415608014866975
+            ]
+          }
+        },
+        "Q_POSSESSION_LINEUP": {
+          "metrics": {
+            "n": 245,
+            "accuracy": 0.710204081632653,
+            "logloss": 0.5690465318936263,
+            "brier": 0.19412232394239812,
+            "margin_mae": 11.266073862337944,
+            "total_mae": 14.73504361170033
+          },
+          "adjustment_eligible": 232,
+          "paired_logloss": {
+            "delta_logloss": 0.004396723056103519,
+            "ci95_week": [
+              -0.0010061881636868682,
+              0.00967117265273653
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.035259395373697204,
+            "ci95_week": [
+              -0.18420008569629806,
+              0.27749824781792376
+            ]
+          }
+        },
+        "R_POSSESSION_COMPONENTS": {
+          "metrics": {
+            "n": 245,
+            "accuracy": 0.710204081632653,
+            "logloss": 0.5675522427966069,
+            "brier": 0.19361878777527122,
+            "margin_mae": 11.278973287090784,
+            "total_mae": 15.020643515804554
+          },
+          "adjustment_eligible": 245,
+          "paired_logloss": {
+            "delta_logloss": 0.002902433959083906,
+            "ci95_week": [
+              -0.007243439458561237,
+              0.014437073099531808
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.3208592994779239,
+            "ci95_week": [
+              0.01074876485690834,
+              0.6706021652916114
+            ]
+          }
+        }
+      }
+    }
+  },
+  "decision": "Hold all candidates in research. P improves discrete accuracy by 5 games / 1335 (and 5 / 504 key-out games), but pooled logloss, Brier and totals do not improve; weekly paired intervals include zero. In 2027 season P accuracy unchanged, logloss worse; P correction-eligible n=240 is a selected supported subgroup, not representative. Q/R do not establish improvement. Preserve prospective independent gate; prefer component diagnosis and calibration with current market benchmark rather than increasing complexity on reused holdout."
+}
