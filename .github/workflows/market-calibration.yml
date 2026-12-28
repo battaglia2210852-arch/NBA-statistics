@@ -1,0 +1,44 @@
+name: NBA possession-market calibration replay
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['market_calibration/**','.github/workflows/market-calibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas numpy scipy scikit-learn pyarrow
+      - run: python -m unittest market_calibration.test_study -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: possession-dependency
+          path: prior_possession
+          run-id: 52383957443
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: nba-final-validation
+          path: prior_market
+          run-id: 51784428775
+          github-token: ${{ github.token }}
+      - run: python -m market_calibration.study
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: market-calibration
+          path: market_calibration/results/
+          if-no-files-found: warn
+          retention-days: 90
