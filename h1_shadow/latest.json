@@ -1,6 +1,6 @@
 {
   "protocol": "H1-four-way-v1",
-  "updated_at": "2026-12-28T05:59:59.732112+00:00",
+  "updated_at": "2026-12-28T09:02:39.058641+00:00",
   "target_completed_games": 300,
   "completed": 0,
   "pending": 11,
@@ -74,48 +74,48 @@
   "sources": {
     "schedule": {
       "url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
-      "fetched_at": "2026-12-28T05:59:54.514558+00:00",
-      "sha256": "aecab46ad9b29570fed92734f098f8eb696364c815d1ea4b4b3dada39398939d"
+      "fetched_at": "2026-12-28T09:02:35.891755+00:00",
+      "sha256": "c9a20f87abd102a01ac5014cb47e815f070a79c2d18fadf0d085b2819e56d6ac"
     },
     "team_seasons": {
       "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
-      "fetched_at": "2026-12-28T05:59:54.525472+00:00",
-      "sha256": "53de8e90d608dde5b01a6803e732da8aeabd394146f75c042feb5cec8348dbe6"
+      "fetched_at": "2026-12-28T09:02:35.890967+00:00",
+      "sha256": "6a05aa6c4cde9172855a1b22ec916dbbebe5d6833d706bc687d9fd749d09798e"
     },
     "player_seasons": {
       "url": "https://basketball-data.billmill.org/nba/stats/player_seasons/season=2027/data.parquet",
-      "fetched_at": "2026-12-28T05:59:54.525615+00:00",
-      "sha256": "71d093de85b24b043ea833442bef81dda25a08bfc196a206fa1400f685f4adfd"
+      "fetched_at": "2026-12-28T09:02:35.909378+00:00",
+      "sha256": "209644402404b2b9b6ef891b0e413013e877dc81872f830661395c30e886c864"
     },
     "game_events": {
       "url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2027/data.parquet",
-      "fetched_at": "2026-12-28T05:59:54.562969+00:00",
-      "sha256": "9a10a2b0a2b814c02979428157e41815405bd25cc8f7da075396757f9baca8fd"
+      "fetched_at": "2026-12-28T09:02:35.946171+00:00",
+      "sha256": "4295b4e0c87137fc4f08a4e95a3dcec3610183f1d7b7f4ae82071dfb8ddd0204"
     },
     "game_rotations": {
       "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season=2027/data.parquet",
-      "fetched_at": "2026-12-28T05:59:54.582507+00:00",
-      "sha256": "f211d659488f9616359b23d0ba794c0d380f4600c2749dc16bbaf333c94ead4b"
+      "fetched_at": "2026-12-28T09:02:35.981185+00:00",
+      "sha256": "f1f9807d257aca7ccfa06cb461b2862aa72b21e3aa2a0c69574f3d69d73efd65"
     },
     "team_game_logs": {
       "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
-      "fetched_at": "2026-12-28T05:59:54.586819+00:00",
-      "sha256": "008ff776730a4cc6fdb07f29881610a79e8aee93251025be98fdeb0fb8de43ca"
+      "fetched_at": "2026-12-28T09:02:35.957316+00:00",
+      "sha256": "b327260dfc4a30c31c2f0331b0bf80cb44c46907a3dc57a5b781c6fd53a9f26c"
     },
     "espn": {
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2027.csv",
-      "fetched_at": "2026-12-28T05:59:54.817006+00:00",
+      "fetched_at": "2026-12-28T09:02:36.163051+00:00",
       "sha256": "749900a02e94ad1ce6b29542de40b04855e8c36364bae2a60490b8bbe14f0083"
     },
     "report_index": {
       "url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-      "fetched_at": "2026-12-28T05:59:59.694209+00:00",
-      "sha256": "6dbb91012a4953dc3203a9a7414ae456d2170ace7f8820bde0f3551dac797987"
+      "fetched_at": "2026-12-28T09:02:39.035904+00:00",
+      "sha256": "39e37d6ba4fae2a7288dbdf640212d16fc4d9ecaf13674aa3e37235c039d3a40"
     },
     "site": {
       "url": "https://battaglia2210852-arch.github.io/NBA-statistics/",
-      "fetched_at": "2026-12-28T05:59:59.468406+00:00",
-      "sha256": "96d3ed666e171a9e2750f177d3142995b6add2587bea3a2d585334a7f4be8f87"
+      "fetched_at": "2026-12-28T09:02:38.777178+00:00",
+      "sha256": "4de3412cdb24863884cd8b336bda50531b553639e3b3011f63a901ef418b042f"
     }
   },
   "gate": "Research only; >=300 completed and >=100 all-supported, >=8 weeks, paired uncertainty, no automatic promotion. Market at freeze, not closing.",
