@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-28T21:29:49.273116+00:00",
-  "games": 4,
+  "captured_at": "2026-12-28T22:06:03.690801+00:00",
+  "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 180.2,
+      "minutes_to_tip": 143.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -56,7 +56,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 210.2,
+      "minutes_to_tip": 173.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -97,7 +97,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 270.2,
+      "minutes_to_tip": 233.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -142,21 +142,23 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 360.2,
+      "minutes_to_tip": 323.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -180,6 +182,241 @@
             "Rui Hachimura"
           ],
           "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "CHI @ ATL",
+      "minutes_to_tip": 1553.9,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "CHI",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Tobe Awaka",
+            "Matas Buzelis",
+            "Nic Claxton",
+            "Zach Collins",
+            "Noa Essengue",
+            "Josh Giddey",
+            "Jordan Hawkins",
+            "Buddy Hield",
+            "Tre Jones",
+            "Leonard Miller",
+            "Isaac Okoro",
+            "Drew Peterson",
+            "Norman Powell",
+            "Jaylin Sellers",
+            "Jalen Smith",
+            "Dailyn Swain",
+            "Patrick Williams",
+            "Caleb Wilson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Nic Claxton"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "ATL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Nickeil Alexander-Walker",
+            "Rafael Castro",
+            "Dyson Daniels",
+            "RayJ Dennis",
+            "Luguentz Dort",
+            "Zuby Ejiofor",
+            "Dorian Finney-Smith",
+            "Kingston Flemings",
+            "Mouhamed Gueye",
+            "Jalen Johnson",
+            "Corey Kispert",
+            "Jock Landale",
+            "CJ McCollum",
+            "Asa Newell",
+            "Onyeka Okongwu",
+            "Henri Veesaar",
+            "Aaron Wiggins",
+            "Jalen Wilson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Corey Kispert",
+            "CJ McCollum"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "ORL @ CHA",
+      "minutes_to_tip": 1553.9,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "ORL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Paolo Banchero",
+            "Desmond Bane",
+            "Goga Bitadze",
+            "Anthony Black",
+            "Jamal Cain",
+            "Jevon Carter",
+            "Wendell Carter Jr.",
+            "Colin Castleton",
+            "Tristan da Silva",
+            "Jonathan Isaac",
+            "Alex Morales",
+            "Izaiyah Nelson",
+            "Noah Penda",
+            "Kevin Porter Jr.",
+            "Jase Richardson",
+            "Jalen Suggs",
+            "Nikola Vucevic",
+            "Franz Wagner"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Jase Richardson"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "CHA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Michael Ajayi",
+            "Grayson Allen",
+            "Christian Anderson",
+            "Kylan Boswell",
+            "Moussa Diabate",
+            "PJ Hall",
+            "Sion James",
+            "Ryan Kalkbrenner",
+            "Kon Knueppel",
+            "Liam McNeeley",
+            "Brandon Miller",
+            "Royce O'Neale",
+            "Naz Reid",
+            "Tidjane Salaun",
+            "Dennis Schroder",
+            "Hannes Steinbach",
+            "Coby White",
+            "Grant Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
+    },
+    {
+      "game": "LAC @ IND",
+      "minutes_to_tip": 1553.9,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "LAC",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Bradley Beal",
+            "Cam Christie",
+            "Gradey Dick",
+            "Darius Garland",
+            "Aaron Gordon",
+            "Brandon Ingram",
+            "Isaiah Jackson",
+            "Brook Lopez",
+            "Nick Martinelli",
+            "Baba Miller",
+            "Jordan Miller",
+            "Yanic Konan Niederhauser",
+            "Zeke Nnaji",
+            "Jalen Pickett",
+            "Kobe Sanders",
+            "Max Strus",
+            "Keaton Wagler"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Darius Garland",
+            "Isaiah Jackson",
+            "Baba Miller"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "IND",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Kobe Brown",
+            "Johnny Furphy",
+            "Tyrese Haliburton",
+            "Jay Huff",
+            "Quenton Jackson",
+            "T.J. McConnell",
+            "Larry Nance Jr.",
+            "Andrew Nembhard",
+            "Aaron Nesmith",
+            "Kelly Oubre Jr.",
+            "Ben Sheppard",
+            "Pascal Siakam",
+            "Jalen Slawson",
+            "Braden Smith",
+            "Obi Toppin",
+            "Jarace Walker",
+            "Blake Wesley",
+            "Ivica Zubac"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
         }
       ]
     }
@@ -238,6 +475,24 @@
         "minutes_to_tip": 360.2,
         "complete": false
       },
+      "60": null,
+      "15": null
+    },
+    "401910211": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910212": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910213": {
+      "1440": null,
+      "360": null,
       "60": null,
       "15": null
     }
