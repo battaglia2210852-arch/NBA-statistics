@@ -1,0 +1,54 @@
+[
+  {
+    "away": "NOP",
+    "baseline_p": 0.5713,
+    "forecast_at": "2026-12-28T14:36:00+00:00",
+    "forecast_file": "previsioni/2026-12-28.json.gz",
+    "forecast_sha256": "ee433abf7fe326c19931a0988aced7ba55d24f638a7d5c24d6900ffb8817f6b5",
+    "game_id": "0022600458",
+    "home": "TOR",
+    "market_key": "2026-12-28|NO @ TOR",
+    "observed_at": "2026-12-28T15:01:23.306541+00:00",
+    "receipt_sha256": "8131d79249fde746295f96d0edbfc0b7c94e62371188de264004762081200382",
+    "tipoff": "2026-12-29T00:30:00+00:00"
+  },
+  {
+    "away": "CLE",
+    "baseline_p": 0.8164,
+    "forecast_at": "2026-12-28T14:36:00+00:00",
+    "forecast_file": "previsioni/2026-12-28.json.gz",
+    "forecast_sha256": "ee433abf7fe326c19931a0988aced7ba55d24f638a7d5c24d6900ffb8817f6b5",
+    "game_id": "0022600459",
+    "home": "BOS",
+    "market_key": "2026-12-28|CLE @ BOS",
+    "observed_at": "2026-12-28T15:01:23.306541+00:00",
+    "receipt_sha256": "df646390cc67b58552eb0817393fff6fb9bbf08f7769cd8e6435f93dc34b3e56",
+    "tipoff": "2026-12-29T01:00:00+00:00"
+  },
+  {
+    "away": "GSW",
+    "baseline_p": 0.6995,
+    "forecast_at": "2026-12-28T14:36:00+00:00",
+    "forecast_file": "previsioni/2026-12-28.json.gz",
+    "forecast_sha256": "ee433abf7fe326c19931a0988aced7ba55d24f638a7d5c24d6900ffb8817f6b5",
+    "game_id": "0022600460",
+    "home": "PHX",
+    "market_key": "2026-12-28|GS @ PHX",
+    "observed_at": "2026-12-28T15:01:23.306541+00:00",
+    "receipt_sha256": "effcf229b4fc48b2ecb7984881c5c6dadbd33eabb290679ed761c554272fbd4c",
+    "tipoff": "2026-12-29T02:00:00+00:00"
+  },
+  {
+    "away": "MIN",
+    "baseline_p": 0.6192,
+    "forecast_at": "2026-12-28T14:36:00+00:00",
+    "forecast_file": "previsioni/2026-12-28.json.gz",
+    "forecast_sha256": "ee433abf7fe326c19931a0988aced7ba55d24f638a7d5c24d6900ffb8817f6b5",
+    "game_id": "0022600461",
+    "home": "DEN",
+    "market_key": "2026-12-28|MIN @ DEN",
+    "observed_at": "2026-12-28T15:01:23.306541+00:00",
+    "skip": "official report missing",
+    "tipoff": "2026-12-29T03:30:00+00:00"
+  }
+]

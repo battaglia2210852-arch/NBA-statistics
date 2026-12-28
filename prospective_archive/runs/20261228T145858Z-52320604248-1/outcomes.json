@@ -1,0 +1,18 @@
+[
+  {
+    "away_pts": 119.0,
+    "game_id": "0022600456",
+    "home_pts": 117.0,
+    "home_win": 0,
+    "observed_at": "2026-12-28T15:01:23.306541+00:00",
+    "receipt_sha256": "989882c1c451c1f1c30d4b2d3676cda33d00e6a1237ad84c2a2093e3ae005795"
+  },
+  {
+    "away_pts": 98.0,
+    "game_id": "0022600457",
+    "home_pts": 110.0,
+    "home_win": 1,
+    "observed_at": "2026-12-28T15:01:23.306541+00:00",
+    "receipt_sha256": "8712ee78a2db25f64252be46a46242bf776a3759e82c3ed002c752c40daaf63a"
+  }
+]
