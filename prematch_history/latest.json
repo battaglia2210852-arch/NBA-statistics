@@ -1,25 +1,25 @@
 {
-  "captured_at": "2026-12-28T16:34:32.254369+00:00",
+  "captured_at": "2026-12-28T17:31:38.420195+00:00",
   "games": 4,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 475.5,
+      "minutes_to_tip": 418.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -45,7 +45,8 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Jamison Battle"
+            "Jamison Battle",
+            "Nate Bittle"
           ],
           "official_submission": "submitted"
         }
@@ -53,7 +54,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 505.5,
+      "minutes_to_tip": 448.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -92,7 +93,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 565.5,
+      "minutes_to_tip": 508.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -135,7 +136,7 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 655.5,
+      "minutes_to_tip": 598.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
