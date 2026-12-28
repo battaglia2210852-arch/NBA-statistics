@@ -51,7 +51,7 @@ def read_archive(root, asof, errors):
                     errors[f"invalid_{name}"]+=1
     return games, receipts, outcomes
 def read_odds(directory, game_identities, asof, errors):
-    matches=defaultdict(list); files=0
+    matches=defaultdict(list); files=0; diagnostics=Counter(); near=defaultdict(set)
     days={d.date().isoformat() for _,_,tip in game_identities for d in (tip,tip-timedelta(days=1))}
     for day in sorted(days):
         for p in sorted((directory/day).glob("*.jsonl")):
@@ -60,14 +60,20 @@ def read_odds(directory, game_identities, asof, errors):
                 try:
                     z=json.loads(line)
                     if z.get("market")!="h2h": continue
+                    diagnostics["moneyline_rows"]+=1
                     ident=identity(z,"odds")
-                    if ident not in game_identities: continue
+                    if ident not in game_identities:
+                        for target in game_identities:
+                            if ident[:2]==target[:2] and abs(mins(ident[2],target[2]))<=720:
+                                near[target].add(round(mins(ident[2],target[2]),3))
+                        continue
+                    diagnostics["exact_identity_rows"]+=1
                     at=utc(z["observed_at"])
                     if at<=asof and at<ident[2]:
-                        matches[ident].append((at,z))
+                        matches[ident].append((at,z));diagnostics["exact_pregame_rows"]+=1
                 except (KeyError,ValueError,TypeError):
                     errors["invalid_odds_row"]+=1
-    return matches, files
+    return matches, files, dict(diagnostics), near
 def choose_forecast(rows, cutoff, tolerance):
     eligible=[r for r in rows if r[0]<=cutoff]
     if not eligible: return None,"no_earlier_forecast"
@@ -141,7 +147,7 @@ def run(production, archive, asof):
         ids[gid]=next(iter(identities))
     counts=Counter(ids.values())
     ids={g:i for g,i in ids.items() if counts[i]==1}
-    odds,files=read_odds(production/"odds_history",set(ids.values()),asof,errors)
+    odds,files,odds_diag,near=read_odds(production/"odds_history",set(ids.values()),asof,errors)
     results=[]; report={}
     for horizon,tolerance in WINDOWS.items():
         rows=[]
@@ -152,8 +158,9 @@ def run(production, archive, asof):
             # Later-discovered games are counted separately, not silently scored.
             f,fs=choose_forecast(games[gid],cutoff,tolerance)
             market,ms=choose_market(odds.get(ident,[]),cutoff,tolerance,f[0] if f else None)
+            earlier=[at for at,_ in odds.get(ident,[]) if at<=cutoff]
             z=dict(game_id=gid,home=h,away=a,tipoff=tip.isoformat(),cutoff=cutoff.isoformat(),horizon=horizon,
-                   forecast_status=fs,market_status=ms,matched=fs==ms=="ok",win=outcome_for(gid,ident,outcomes,receipts))
+                   nearest_earlier_odds_age=mins(cutoff,max(earlier)) if earlier else None,forecast_status=fs,market_status=ms,matched=fs==ms=="ok",win=outcome_for(gid,ident,outcomes,receipts))
             if f:
                 z.update(baseline_p=f[3]["baseline_p"],forecast_at=f[1].isoformat(),observed_at=f[0].isoformat(),forecast_age=mins(cutoff,f[1]),observation_age=mins(cutoff,f[0]),forecast_sha256=f[3].get("forecast_sha256"))
             if market: z.update(market)
@@ -162,10 +169,11 @@ def run(production, archive, asof):
         matched=[z for z in rows if z["matched"]]
         rejections=Counter()
         for z in rows: rejections.update(z.get("rejected",{}))
-        report[str(horizon)]=dict(book_rejections=dict(rejections),opportunities=len(rows),forecast_status=dict(Counter(z["forecast_status"] for z in rows)),market_status=dict(Counter(z["market_status"] for z in rows)),matched=len(matched),completed=sum(z["win"] is not None for z in rows),scored=metrics(rows),gap_ge_10pp=sum(z["gap"]>=.1 for z in matched),mean_gap=mean(z["gap"] for z in matched) if matched else None)
+        ages=[z["nearest_earlier_odds_age"] for z in rows if z["nearest_earlier_odds_age"] is not None]
+        report[str(horizon)]=dict(games_with_earlier_exact_odds=len(ages),median_age_minutes=median(ages) if ages else None,book_rejections=dict(rejections),opportunities=len(rows),forecast_status=dict(Counter(z["forecast_status"] for z in rows)),market_status=dict(Counter(z["market_status"] for z in rows)),matched=len(matched),completed=sum(z["win"] is not None for z in rows),scored=metrics(rows),gap_ge_10pp=sum(z["gap"]>=.1 for z in matched),mean_gap=mean(z["gap"] for z in matched) if matched else None)
         results.extend(rows)
     common=set.intersection(*[{z["game_id"] for z in results if z["horizon"]==h and z["matched"] and z["win"] is not None} for h in WINDOWS])
-    return dict(protocol="same-time-moneyline-v1",as_of=asof.isoformat(),observed_games=len(ids),odds_files_scanned=files,errors=dict(errors),windows=report,common_completed_games=len(common),common_cohort={str(h):metrics([z for z in results if z["horizon"]==h and z["game_id"] in common]) for h in WINDOWS}),results
+    return dict(protocol="same-time-moneyline-v1",as_of=asof.isoformat(),observed_games=len(ids),odds_files_scanned=files,odds_diagnostics=odds_diag,games_with_exact_pregame_odds=len(odds),near_tip_mismatches={g:sorted(near[i]) for g,i in ids.items() if i in near},errors=dict(errors),windows=report,common_completed_games=len(common),common_cohort={str(h):metrics([z for z in results if z["horizon"]==h and z["game_id"] in common]) for h in WINDOWS}),results
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--production",type=Path,required=True); p.add_argument("--archive",type=Path,required=True); p.add_argument("--out",type=Path,required=True); p.add_argument("--as-of")
