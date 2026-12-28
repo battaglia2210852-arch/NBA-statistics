@@ -1,26 +1,28 @@
 {
-  "captured_at": "2026-12-28T17:37:35.878100+00:00",
+  "captured_at": "2026-12-28T18:23:36.297676+00:00",
   "games": 4,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 412.4,
+      "minutes_to_tip": 366.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -54,20 +56,20 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 442.4,
+      "minutes_to_tip": 396.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -79,7 +81,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         },
         {
           "team": "BOS",
@@ -93,7 +95,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 502.4,
+      "minutes_to_tip": 456.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -136,7 +138,7 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 592.4,
+      "minutes_to_tip": 546.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -181,7 +183,11 @@
         "minutes_to_tip": 1456.9,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-28T18:23:36.297676+00:00",
+        "minutes_to_tip": 366.4,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -191,7 +197,11 @@
         "minutes_to_tip": 1486.9,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-28T18:23:36.297676+00:00",
+        "minutes_to_tip": 396.4,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
