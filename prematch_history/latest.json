@@ -1,147 +1,12 @@
 {
-  "captured_at": "2026-12-28T01:24:06.702237+00:00",
-  "games": 6,
+  "captured_at": "2026-12-28T02:20:36.697574+00:00",
+  "games": 4,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "MIN @ GS",
-      "minutes_to_tip": 5.9,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "MIN",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Anthony Edwards"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "GS",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jimmy Butler III",
-            "Moses Moody",
-            "Kristaps Porzingis"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "PHI @ LAC",
-      "minutes_to_tip": 35.9,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "PHI",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Ariel Hukporti"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Joel Embiid"
-          ],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "LAC",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Bradley Beal",
-            "Jordan Miller"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "MEM @ LAL",
-      "minutes_to_tip": 35.9,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "MEM",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Karim Lopez",
-            "Richie Saunders"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Kris Murray"
-          ],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "LAL",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Arthur Kaluma",
-            "Chris Manon",
-            "AK Okereke"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Austin Reaves"
-          ],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "NO @ TOR",
-      "minutes_to_tip": 1385.9,
+      "minutes_to_tip": 1329.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -218,7 +83,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 1415.9,
+      "minutes_to_tip": 1359.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -275,7 +140,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 1475.9,
+      "minutes_to_tip": 1419.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -331,39 +196,50 @@
           "official_submission": "submitted"
         }
       ]
+    },
+    {
+      "game": "MIN @ DEN",
+      "minutes_to_tip": 1509.4,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "MIN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Anthony Edwards"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "DEN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Cam Whitmore"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
-    "401910204": {
-      "1440": null,
-      "360": null,
-      "60": {
-        "captured_at": "2026-12-28T00:13:08.442954+00:00",
-        "minutes_to_tip": 76.9,
-        "complete": false
-      },
-      "15": null
-    },
-    "401910205": {
-      "1440": null,
-      "360": null,
-      "60": null,
-      "15": {
-        "captured_at": "2026-12-28T01:24:06.702237+00:00",
-        "minutes_to_tip": 35.9,
-        "complete": false
-      }
-    },
-    "401910206": {
-      "1440": null,
-      "360": null,
-      "60": null,
-      "15": {
-        "captured_at": "2026-12-28T01:24:06.702237+00:00",
-        "minutes_to_tip": 35.9,
-        "complete": false
-      }
-    },
     "401910207": {
       "1440": {
         "captured_at": "2026-12-28T00:13:08.442954+00:00",
@@ -390,6 +266,12 @@
         "minutes_to_tip": 1475.9,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910210": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
