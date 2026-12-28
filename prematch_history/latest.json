@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-28T19:23:00.222504+00:00",
+  "captured_at": "2026-12-28T20:07:19.775623+00:00",
   "games": 4,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 307.0,
+      "minutes_to_tip": 262.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -56,7 +56,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 337.0,
+      "minutes_to_tip": 292.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -97,11 +97,11 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 397.0,
+      "minutes_to_tip": 352.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
         "timestamped_h1": true,
@@ -110,8 +110,10 @@
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 1,
+        "rejected": {
+          "stale_source": 7
+        }
       },
       "teams": [
         {
@@ -124,7 +126,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         },
         {
           "team": "PHX",
@@ -140,7 +142,7 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 487.0,
+      "minutes_to_tip": 442.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -149,7 +151,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -164,16 +166,24 @@
             "Anthony Edwards"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Jaylen Clark",
+            "Bones Hyland",
+            "Jonathan Kuminga"
+          ],
+          "official_submission": "submitted"
         },
         {
           "team": "DEN",
           "roster_ok": true,
           "missing_from_site": [],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "not_on_roster": [
+            "DeMar DeRozan"
+          ],
+          "source_disagreements": [
+            "Rui Hachimura"
+          ],
+          "official_submission": "submitted"
         }
       ]
     }
