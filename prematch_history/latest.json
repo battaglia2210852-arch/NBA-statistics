@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-28T15:32:17.385221+00:00",
+  "captured_at": "2026-12-28T16:34:32.254369+00:00",
   "games": 4,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 537.7,
+      "minutes_to_tip": 475.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -53,7 +53,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 567.7,
+      "minutes_to_tip": 505.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -92,7 +92,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 627.7,
+      "minutes_to_tip": 565.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -135,7 +135,7 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 717.7,
+      "minutes_to_tip": 655.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
