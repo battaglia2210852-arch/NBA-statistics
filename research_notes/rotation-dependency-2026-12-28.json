@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-28",
+  "research_commit": "4635ee48e9321d1a3a3a733e579d525885c221f1",
+  "run_id": 52381174153,
+  "artifact_id": 18086017097,
+  "scope": "Research-only, reused exploratory 220-game holdout. Shot-quality per FGA, not possession efficiency or identified tactical sets. Five-player actual minute mixtures, prior confirmed full-game absence vs actual appearance, same team/coach, <=60 calendar days, <=12 games per arm, >=3 each. Weekly ridge xPTS per FGA with team/coach, opponent, offensive and defensive player covariates, game-day lag >=2. Additive effects not causal; rotation samples can have contemporaneous roster changes. No future box score in features. Two fixed caps, no tuning, independent prospective test required.",
+  "snapshot_sha256": "5413770eb74a9b8e070f6b92f2b24e5b9b94f665a89097f21b5b306d42956c9e",
+  "aux_manifest": [
+    {
+      "season": 2027,
+      "dataset": "game_events",
+      "sha256": "fff3985f8e1a2d7330d6c9b5882cbe58e2eb0e711a1f637d85e8f00d7fe67e14",
+      "bytes": 4769527
+    },
+    {
+      "season": 2027,
+      "dataset": "game_rotations",
+      "sha256": "3aaea9fd93fc99ad94733882ed6959d26b7c31ff3a62c68dd985d6ac91f643ac",
+      "bytes": 255596
+    },
+    {
+      "season": 2027,
+      "dataset": "team_seasons",
+      "sha256": "3a7be7bb9a7015c2658b43882edaa8ac24f83be4f63afb2afc9c4bdf4778aca1",
+      "bytes": 2415
+    },
+    {
+      "season": 2027,
+      "dataset": "player_seasons",
+      "sha256": "bd326390f9de6e8b5661488eb0a3e1684f48d7dc2b8bd0ea4a81134e84ba451b",
+      "bytes": 8395
+    }
+  ],
+  "rotation_audit": {
+    "accepted_games": 340,
+    "matched_lineup_shots": 54155
+  },
+  "feature_audit": {
+    "requested_key_out_team_games": 141,
+    "supported_team_games": 56
+  },
+  "supported_holdout_team_games": 40,
+  "test": {
+    "all": {
+      "n": 220,
+      "base": {
+        "n": 220,
+        "accuracy": 0.6227272727272727,
+        "logloss": 0.6733073798307275,
+        "brier": 0.238448204516627,
+        "margin_mae": 10.828506717074754,
+        "total_mae": 13.66603313712074
+      },
+      "candidates": {
+        "W_ROTATION_SAFE": {
+          "metrics": {
+            "n": 220,
+            "accuracy": 0.6227272727272727,
+            "logloss": 0.6733343726053662,
+            "brier": 0.23846150170062758,
+            "margin_mae": 10.829548906545572,
+            "total_mae": 13.668882378599672
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.000026992774638856016,
+            "ci95_week": [
+              -0.00004061706389275008,
+              0.00012569574296991077
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.002849241478933157,
+            "ci95_week": [
+              -0.0005845188303776787,
+              0.0074958011532264834
+            ]
+          }
+        },
+        "X_ROTATION_WIDE": {
+          "metrics": {
+            "n": 220,
+            "accuracy": 0.6227272727272727,
+            "logloss": 0.6733343726053662,
+            "brier": 0.23846150170062758,
+            "margin_mae": 10.829548906545572,
+            "total_mae": 13.668882378599672
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.000026992774638856016,
+            "ci95_week": [
+              -0.00004061706389275008,
+              0.00012569574296991077
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.002849241478933157,
+            "ci95_week": [
+              -0.0005845188303776787,
+              0.0074958011532264834
+            ]
+          }
+        }
+      }
+    },
+    "key_out": {
+      "n": 88,
+      "base": {
+        "n": 88,
+        "accuracy": 0.6136363636363636,
+        "logloss": 0.6770020093396849,
+        "brier": 0.24004699236095853,
+        "margin_mae": 11.780832026371497,
+        "total_mae": 12.928677002562862
+      },
+      "candidates": {
+        "W_ROTATION_SAFE": {
+          "metrics": {
+            "n": 88,
+            "accuracy": 0.6136363636363636,
+            "logloss": 0.677069491276282,
+            "brier": 0.24008023532095993,
+            "margin_mae": 11.783437500048546,
+            "total_mae": 12.93580010626019
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.00006748193659714004,
+            "ci95_week": [
+              -0.00010613039383196967,
+              0.0003106802001712088
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.007123103697332892,
+            "ci95_week": [
+              -0.001530421964393949,
+              0.018137849410921475
+            ]
+          }
+        },
+        "X_ROTATION_WIDE": {
+          "metrics": {
+            "n": 88,
+            "accuracy": 0.6136363636363636,
+            "logloss": 0.677069491276282,
+            "brier": 0.24008023532095993,
+            "margin_mae": 11.783437500048546,
+            "total_mae": 12.93580010626019
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.00006748193659714004,
+            "ci95_week": [
+              -0.00010613039383196967,
+              0.0003106802001712088
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.007123103697332892,
+            "ci95_week": [
+              -0.001530421964393949,
+              0.018137849410921475
+            ]
+          }
+        }
+      }
+    },
+    "supported": {
+      "n": 39,
+      "base": {
+        "n": 39,
+        "accuracy": 0.5641025641025641,
+        "logloss": 0.7044488947709144,
+        "brier": 0.2546745650100463,
+        "margin_mae": 10.461868076403126,
+        "total_mae": 12.755571959923618
+      },
+      "candidates": {
+        "W_ROTATION_SAFE": {
+          "metrics": {
+            "n": 39,
+            "accuracy": 0.5641025641025641,
+            "logloss": 0.7046011617047746,
+            "brier": 0.25474957476594684,
+            "margin_mae": 10.467747093930818,
+            "total_mae": 12.771644604163754
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.0001522669338602134,
+            "ci95_week": [
+              -0.0002710143265821852,
+              0.0005968681545867499
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.01607264424013576,
+            "ci95_week": [
+              -0.003143896563886454,
+              0.03974140671308491
+            ]
+          }
+        },
+        "X_ROTATION_WIDE": {
+          "metrics": {
+            "n": 39,
+            "accuracy": 0.5641025641025641,
+            "logloss": 0.7046011617047746,
+            "brier": 0.25474957476594684,
+            "margin_mae": 10.467747093930818,
+            "total_mae": 12.771644604163754
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.0001522669338602134,
+            "ci95_week": [
+              -0.0002710143265821852,
+              0.0005968681545867499
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.01607264424013576,
+            "ci95_week": [
+              -0.003143896563886454,
+              0.03974140671308491
+            ]
+          }
+        }
+      }
+    },
+    "adjustment_eligible": {
+      "n": 29,
+      "base": {
+        "n": 29,
+        "accuracy": 0.5172413793103449,
+        "logloss": 0.7201478889637911,
+        "brier": 0.26239674379235955,
+        "margin_mae": 10.933430442487877,
+        "total_mae": 11.813856735376985
+      },
+      "candidates": {
+        "W_ROTATION_SAFE": {
+          "metrics": {
+            "n": 29,
+            "accuracy": 0.5172413793103449,
+            "logloss": 0.7203526617369133,
+            "brier": 0.2624976189813294,
+            "margin_mae": 10.94133670743891,
+            "total_mae": 11.83547167073441
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.000204772773122356,
+            "ci95_week": [
+              -0.00040829203514452405,
+              0.0007385221838841494
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.02161493535742395,
+            "ci95_week": [
+              -0.005133122480427706,
+              0.046270904391945054
+            ]
+          }
+        },
+        "X_ROTATION_WIDE": {
+          "metrics": {
+            "n": 29,
+            "accuracy": 0.5172413793103449,
+            "logloss": 0.7203526617369133,
+            "brier": 0.2624976189813294,
+            "margin_mae": 10.94133670743891,
+            "total_mae": 11.83547167073441
+          },
+          "paired_logloss": {
+            "delta_logloss": 0.000204772773122356,
+            "ci95_week": [
+              -0.00040829203514452405,
+              0.0007385221838841494
+            ]
+          },
+          "paired_total": {
+            "delta_total_mae": 0.02161493535742395,
+            "ci95_week": [
+              -0.005133122480427706,
+              0.046270904391945054
+            ]
+          }
+        }
+      }
+    }
+  },
+  "decision": "Hold research only. Identical accuracy; point estimates modestly worse for probability and total prediction; paired weekly intervals cross zero. W and X equivalent on observed set; 29 adjustment-eligible games. The shot-quality model excludes turnovers, free throws, and possession volume; not causal. Next test: validated full possession and lineup-volume model with separate offense/defense/pace and wider multi-season coverage."
+}
