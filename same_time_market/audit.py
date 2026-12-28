@@ -50,6 +50,43 @@ def read_archive(root, asof, errors):
                 except (KeyError, ValueError, TypeError):
                     errors[f"invalid_{name}"]+=1
     return games, receipts, outcomes
+def read_synchronized(production, games, asof, errors):
+    """Use only actually captured live production records, never diagnostic replays.
+    Bridge ESPN IDs to official NBA IDs via exact oriented fixture and tip.
+    If no official shadow observation yet, retain ESPN ID for coverage only.
+    """
+    identities=defaultdict(set)
+    for gid,rows in games.items():
+        for r in rows: identities[r[2]].add(gid)
+    pending=defaultdict(list)
+    for path in sorted((production/"prematch_history"/"moneyline_sync").glob("*.json")):
+        try:
+            j=json.loads(path.read_text())
+            if j.get("protocol")!="same-refresh-moneyline-v1" or j.get("mode")!="live_capture": continue
+            at=utc(j["captured_at"])
+            if at>asof: continue
+            parsed=[]
+            for z in j["games"]:
+                generated=utc(z["forecast_at"]); ident=identity(z,"forecast")
+                probability(z["baseline_p"])
+                if utc(z["observed_at"])!=at or not generated<=at<ident[2]: raise ValueError("invalid synchronized timing")
+                h=z.get("forecast_sha256")
+                if not isinstance(h,str) or len(h)!=64: raise ValueError("missing forecast hash")
+                espn=str(z["espn_game_id"])
+                if not espn.isdigit(): raise ValueError("invalid ESPN ID")
+                parsed.append((ident,espn,(at,generated,ident,{**z,"forecast_source":"same-refresh capture"})))
+            for ident,espn,row in parsed: pending[ident].append((espn,row))
+        except (OSError,ValueError,TypeError,KeyError):
+            errors["invalid_synchronized_file"]+=1
+    n=0
+    for ident,entries in pending.items():
+        espn={x[0] for x in entries}
+        if len(espn)!=1 or len(identities[ident])>1:
+            errors["ambiguous_synchronized_fixture"]+=1;continue
+        gid=next(iter(identities[ident])) if identities[ident] else "espn:"+next(iter(espn))
+        games[gid].extend(r for _,r in entries);n+=len(entries)
+    return n
+
 def read_odds(directory, game_identities, asof, errors, tip_tolerance=0):
     matches=defaultdict(list); files=0; diagnostics=Counter(); near=defaultdict(set)
     days={d.date().isoformat() for _,_,tip in game_identities for d in (tip,tip-timedelta(days=1))}
@@ -148,6 +185,7 @@ def metrics(rows):
     return ans
 def run(production, archive, asof, tip_tolerance=0):
     errors=Counter(); games,receipts,outcomes=read_archive(archive,asof,errors)
+    synchronized_count=read_synchronized(production,games,asof,errors)
     ids={}
     for gid,rows in games.items():
         identities={r[2] for r in rows}
@@ -181,7 +219,7 @@ def run(production, archive, asof, tip_tolerance=0):
         report[str(horizon)]=dict(games_with_earlier_exact_odds=len(ages),median_age_minutes=median(ages) if ages else None,book_rejections=dict(rejections),opportunities=len(rows),forecast_status=dict(Counter(z["forecast_status"] for z in rows)),market_status=dict(Counter(z["market_status"] for z in rows)),matched=len(matched),completed=sum(z["win"] is not None for z in rows),scored=metrics(rows),gap_ge_10pp=sum(z["gap"]>=.1 for z in matched),mean_gap=mean(z["gap"] for z in matched) if matched else None)
         results.extend(rows)
     common=set.intersection(*[{z["game_id"] for z in results if z["horizon"]==h and z["matched"] and z["win"] is not None} for h in WINDOWS])
-    return dict(protocol="same-time-moneyline-v1",tip_tolerance_minutes=tip_tolerance,as_of=asof.isoformat(),observed_games=len(ids),odds_files_scanned=files,odds_diagnostics=odds_diag,games_with_exact_pregame_odds=len(odds),near_tip_mismatches={g:sorted(near[i]) for g,i in ids.items() if i in near},errors=dict(errors),windows=report,common_completed_games=len(common),common_cohort={str(h):metrics([z for z in results if z["horizon"]==h and z["game_id"] in common]) for h in WINDOWS}),results
+    return dict(protocol="same-time-moneyline-v1",tip_tolerance_minutes=tip_tolerance,synchronized_forecast_records=synchronized_count,as_of=asof.isoformat(),observed_games=len(ids),odds_files_scanned=files,odds_diagnostics=odds_diag,games_with_exact_pregame_odds=len(odds),near_tip_mismatches={g:sorted(near[i]) for g,i in ids.items() if i in near},errors=dict(errors),windows=report,common_completed_games=len(common),common_cohort={str(h):metrics([z for z in results if z["horizon"]==h and z["game_id"] in common]) for h in WINDOWS}),results
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--production",type=Path,required=True); p.add_argument("--archive",type=Path,required=True); p.add_argument("--out",type=Path,required=True); p.add_argument("--as-of")

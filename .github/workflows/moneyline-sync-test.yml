@@ -1,0 +1,21 @@
+name: NBA synchronized capture integration
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['research/moneyline_sync*.py','research/test_moneyline_sync.py','same_time_market/**','.github/workflows/moneyline-sync-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: '03a0d5d69e8d174b63d2257fb2f7f67836bd3ea4'
+          path: production
+          persist-credentials: false
+      - run: python -m unittest research.test_moneyline_sync same_time_market.test_audit -v
+      - run: python -m research.moneyline_sync_replay --production production --prematch 20261228T212949Z.json.gz

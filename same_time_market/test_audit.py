@@ -45,6 +45,19 @@ class Temporal(unittest.TestCase):
             strict,*_=read_odds(root,{I},T+timedelta(hours=1),Counter())
             alt,*_=read_odds(root,{I},T+timedelta(hours=1),Counter(),15)
             self.assertFalse(strict);self.assertEqual(len(alt[I]),2)
+    def test_live_sync_bridge_and_replay_exclusion(self):
+        with TemporaryDirectory() as d:
+            root=Path(d); folder=root/"prematch_history"/"moneyline_sync"; folder.mkdir(parents=True)
+            z={"home":"BOS","away":"LAL","tipoff":T.isoformat(),"espn_game_id":"123","baseline_p":.62,"forecast_at":C.isoformat(),"observed_at":C.isoformat(),"forecast_sha256":"a"*64}
+            record=dict(protocol="same-refresh-moneyline-v1",mode="live_capture",captured_at=C.isoformat(),games=[z])
+            (folder/"live.json").write_text(json.dumps(record))
+            (folder/"replay.json").write_text(json.dumps(dict(record,mode="diagnostic_replay")))
+            (folder/"bad.json").write_text(json.dumps(dict(record,games=[z,dict(z,observed_at=T.isoformat())])))
+            games=defaultdict(list,{"nba1":[forecast(C-timedelta(minutes=1),C-timedelta(minutes=1))]})
+            errors=Counter()
+            self.assertEqual(read_synchronized(root,games,T,errors),1)
+            self.assertEqual(len(games["nba1"]),2);self.assertEqual(errors["invalid_synchronized_file"],1)
+            self.assertEqual(games["nba1"][-1][3]["forecast_source"],"same-refresh capture")
     def test_no_single_book(self):
         self.assertEqual(choose_market(legs("a",C),C,30)[1],"insufficient_fresh_paired_books")
     def test_score_only_same_pairs(self):
