@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-28",
+  "run_id": 52392115143,
+  "test_count": 28,
+  "replay": {
+    "mode": "diagnostic_replay",
+    "captured_at": "2026-12-28T21:29:49.273116+00:00",
+    "summary": {
+      "games": 4,
+      "fresh_pairs": 4,
+      "market_status": {
+        "fresh": 4
+      },
+      "excluded": {}
+    },
+    "fixtures": [
+      {
+        "game": "2026-12-28|NO @ TOR",
+        "p": 0.5713,
+        "status": "fresh",
+        "offset": 10,
+        "age": 40.41365435,
+        "fresh_books": 25,
+        "gap_pp": -3.6640446650124114
+      },
+      {
+        "game": "2026-12-28|CLE @ BOS",
+        "p": 0.8164,
+        "status": "fresh",
+        "offset": 10,
+        "age": 40.41365435,
+        "fresh_books": 25,
+        "gap_pp": 4.716923076923074
+      },
+      {
+        "game": "2026-12-28|GS @ PHX",
+        "p": 0.6995,
+        "status": "fresh",
+        "offset": 10,
+        "age": 40.41365435,
+        "fresh_books": 25,
+        "gap_pp": -5.431679389312983
+      },
+      {
+        "game": "2026-12-28|MIN @ DEN",
+        "p": 0.6917,
+        "status": "fresh",
+        "offset": 10,
+        "age": 40.41365435,
+        "fresh_books": 25,
+        "gap_pp": 2.953783783783781
+      }
+    ]
+  },
+  "research_commit": "4532f64ecd98ca47a54457995bd59146b3606644",
+  "production_deployment": "eaa480ec21b5ffe51787e31df1533de5e46d62f4",
+  "status": "deployed to main, active existing workflows; first normal scheduled live receipt not observed as of deployment; no new API requests introduced or manual update dispatched",
+  "scope": "pregame full-game moneyline, fixed windows and no modification to model or existing credit budget"
+}
