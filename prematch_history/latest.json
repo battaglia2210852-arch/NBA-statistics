@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-28T22:06:03.690801+00:00",
+  "captured_at": "2026-12-28T22:49:34.671657+00:00",
   "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 143.9,
+      "minutes_to_tip": 100.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -56,7 +56,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 173.9,
+      "minutes_to_tip": 130.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -97,7 +97,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 233.9,
+      "minutes_to_tip": 190.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -142,7 +142,7 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 323.9,
+      "minutes_to_tip": 280.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -187,7 +187,7 @@
     },
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 1553.9,
+      "minutes_to_tip": 1510.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -267,11 +267,11 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 1553.9,
+      "minutes_to_tip": 1510.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
@@ -337,18 +337,21 @@
             "Grant Williams"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Moussa Diabate",
+            "Naz Reid"
+          ],
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 1553.9,
+      "minutes_to_tip": 1510.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
@@ -415,8 +418,11 @@
             "Ivica Zubac"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Pascal Siakam",
+            "Jarace Walker"
+          ],
+          "official_submission": "submitted"
         }
       ]
     }
