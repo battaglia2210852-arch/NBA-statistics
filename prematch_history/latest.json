@@ -1,18 +1,18 @@
 {
-  "captured_at": "2026-12-28T04:51:26.006231+00:00",
+  "captured_at": "2026-12-28T05:50:50.648943+00:00",
   "games": 4,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 1178.6,
+      "minutes_to_tip": 1119.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -27,24 +27,10 @@
           "team": "NO",
           "roster_ok": true,
           "missing_from_site": [
-            "Saddiq Bey",
             "Malik Dia",
-            "Jeremiah Fears",
-            "Jalen Green",
             "AJ Johnson",
-            "Herbert Jones",
-            "DeAndre Jordan",
-            "Terance Mann",
-            "Bennedict Mathurin",
-            "Karlo Matkovic",
-            "Bryce McGowens",
-            "Yves Missi",
             "Jaron Pierre Jr.",
-            "Michael Porter Jr.",
-            "Derik Queen",
-            "Julian Reese",
-            "Trendon Watford",
-            "Zion Williamson"
+            "Julian Reese"
           ],
           "not_on_roster": [],
           "source_disagreements": [],
@@ -54,24 +40,8 @@
           "team": "TOR",
           "roster_ok": true,
           "missing_from_site": [
-            "Kyle Anderson",
-            "Scottie Barnes",
-            "RJ Barrett",
-            "Jamison Battle",
-            "Nate Bittle",
-            "Jaden Bradley",
-            "Allen Graves",
-            "Trayce Jackson-Davis",
-            "Tyreke Key",
             "Kawhi Leonard",
-            "Alijah Martin",
-            "Kevin McCullar Jr.",
-            "Collin Murray-Boyles",
-            "Jakob Poeltl",
-            "Immanuel Quickley",
-            "Jamal Shead",
-            "Malachi Smith",
-            "Ja'Kobe Walter"
+            "Kevin McCullar Jr."
           ],
           "not_on_roster": [],
           "source_disagreements": [
@@ -83,13 +53,13 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 1208.6,
+      "minutes_to_tip": 1149.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
@@ -113,25 +83,7 @@
         {
           "team": "BOS",
           "roster_ok": true,
-          "missing_from_site": [
-            "Devin Carter",
-            "Chris Cenac Jr.",
-            "Mike Conley",
-            "Luka Garza",
-            "Paul George",
-            "Hugo Gonzalez",
-            "Ron Harper Jr.",
-            "Sam Hauser",
-            "Dillon Mitchell",
-            "Payton Pritchard",
-            "Neemias Queta",
-            "Mitchell Robinson",
-            "Baylor Scheierman",
-            "Jayson Tatum",
-            "Jordan Walsh",
-            "Derrick White",
-            "Amari Williams"
-          ],
+          "missing_from_site": [],
           "not_on_roster": [],
           "source_disagreements": [],
           "official_submission": "submitted"
@@ -140,13 +92,13 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 1268.6,
+      "minutes_to_tip": 1209.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
@@ -173,22 +125,6 @@
           "team": "PHX",
           "roster_ok": true,
           "missing_from_site": [
-            "Devin Booker",
-            "Jamaree Bouyea",
-            "Miles Bridges",
-            "Dillon Brooks",
-            "Ryan Dunn",
-            "Rasheer Fleming",
-            "Collin Gillespie",
-            "Jordan Goodwin",
-            "Oso Ighodaro",
-            "Luke Kennard",
-            "Khaman Maluach",
-            "Dejounte Murray",
-            "Koa Peat",
-            "Duop Reath",
-            "Pat Spencer",
-            "Drew Timme",
             "Mark Williams"
           ],
           "not_on_roster": [],
@@ -199,13 +135,13 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 1358.6,
+      "minutes_to_tip": 1299.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
@@ -229,9 +165,7 @@
         {
           "team": "DEN",
           "roster_ok": true,
-          "missing_from_site": [
-            "Cam Whitmore"
-          ],
+          "missing_from_site": [],
           "not_on_roster": [],
           "source_disagreements": [],
           "official_submission": "not_submitted"
