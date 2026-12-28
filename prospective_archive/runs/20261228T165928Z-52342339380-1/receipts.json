@@ -1,0 +1,130 @@
+[
+  {
+    "forecast": {
+      "baseline_p": 0.5713,
+      "candidate_p": 0.5713,
+      "game_id": "0022600458",
+      "injury_report_at": "2026-12-28T01:30:00+00:00",
+      "key_out": true,
+      "supported": false,
+      "tipoff": "2026-12-29T00:30:00+00:00"
+    },
+    "frozen_at": "2026-12-28T16:59:29.179668+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "NOP",
+      "feature_supported": true,
+      "fit": {
+        "feature_supported": 5,
+        "n": 12
+      },
+      "forecast_at": "2026-12-28T16:33:00+00:00",
+      "forecast_file": "previsioni/2026-12-28.json.gz",
+      "forecast_sha256": "034671d5a7570f435bc0ae1ac019e3113fd52ca38b931165b3266324f83dd0f0",
+      "h_feature": -0.2244143549383542,
+      "home": "TOR",
+      "key_players_out": [
+        {
+          "coach": "unverified",
+          "feature": -0.2244143549383542,
+          "matched_absence_games": 4,
+          "player_id": "1630567",
+          "team": "TOR"
+        }
+      ],
+      "market_key": "2026-12-28|NO @ TOR",
+      "production_commit": "fc3941d6047ed34f8b02d667ace6fae5b20f0c09",
+      "raw_features": [
+        -0.2244143549383542,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "178c97cb96802c371c25a768182865d176bade04ba9c716a42a38b71e28dc37b",
+    "source_manifest_sha256": "cb053b62e03a44abc201a114bf76ca08eec74e06d9408657c01bd04ac5683e4a"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.8164,
+      "candidate_p": 0.8164,
+      "game_id": "0022600459",
+      "injury_report_at": "2026-12-28T01:30:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-29T01:00:00+00:00"
+    },
+    "frozen_at": "2026-12-28T16:59:29.179668+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "CLE",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 5,
+        "n": 12
+      },
+      "forecast_at": "2026-12-28T16:33:00+00:00",
+      "forecast_file": "previsioni/2026-12-28.json.gz",
+      "forecast_sha256": "034671d5a7570f435bc0ae1ac019e3113fd52ca38b931165b3266324f83dd0f0",
+      "h_feature": 0.0,
+      "home": "BOS",
+      "key_players_out": [],
+      "market_key": "2026-12-28|CLE @ BOS",
+      "production_commit": "fc3941d6047ed34f8b02d667ace6fae5b20f0c09",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "bcf6fe67272c988de8818975346a7ae4fe312e82f706512e92de77fba98055c4",
+    "source_manifest_sha256": "cb053b62e03a44abc201a114bf76ca08eec74e06d9408657c01bd04ac5683e4a"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.6995,
+      "candidate_p": 0.6995,
+      "game_id": "0022600460",
+      "injury_report_at": "2026-12-28T01:30:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-29T02:00:00+00:00"
+    },
+    "frozen_at": "2026-12-28T16:59:29.179668+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "GSW",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 5,
+        "n": 12
+      },
+      "forecast_at": "2026-12-28T16:33:00+00:00",
+      "forecast_file": "previsioni/2026-12-28.json.gz",
+      "forecast_sha256": "034671d5a7570f435bc0ae1ac019e3113fd52ca38b931165b3266324f83dd0f0",
+      "h_feature": 0.0,
+      "home": "PHX",
+      "key_players_out": [],
+      "market_key": "2026-12-28|GS @ PHX",
+      "production_commit": "fc3941d6047ed34f8b02d667ace6fae5b20f0c09",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        false
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "65a0cbb075d9737c677e165967394476f188f8e41bcda5575f3d0d63516a46ad",
+    "source_manifest_sha256": "cb053b62e03a44abc201a114bf76ca08eec74e06d9408657c01bd04ac5683e4a"
+  }
+]
