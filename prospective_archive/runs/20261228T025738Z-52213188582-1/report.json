@@ -1,0 +1,77 @@
+{
+  "audit": {},
+  "history_audit": {
+    "lineups": {
+      "complete_lineup_shots": 67335,
+      "contexts": 12359,
+      "matched_shots": 69588
+    },
+    "match": {
+      "accepted_games": 423,
+      "accepted_pbp_3pa": 31723,
+      "accepted_pbp_fga": 73918,
+      "accepted_pbp_made": 34076,
+      "accepted_tracking_fga": 70064,
+      "candidate_partial_matches": 69221,
+      "candidate_partial_pbp_fga": 74058,
+      "candidate_partial_track_fga": 69711,
+      "context_denominator_drift": 251,
+      "context_exact": 304,
+      "context_matched_fga": 945738,
+      "context_partial": 12055,
+      "context_pbp_fga": 1002969,
+      "contexts": 12359,
+      "exact_team_matches": 16,
+      "explicit_absent": 3295,
+      "matched_3pa": 30546,
+      "matched_made": 33154,
+      "matched_shots": 69588,
+      "partial_coverage_low": 13,
+      "partial_team_matches": 834,
+      "strict_count_mismatch": 843,
+      "strict_identity_mismatch": 4,
+      "team_games": 846
+    },
+    "quality": {
+      "fga_or_roster_mismatch": 4,
+      "games_qualified": 436,
+      "rotation_invalid": 7
+    }
+  },
+  "new_outcomes": 5,
+  "observed_at": "2026-12-28T02:57:38.493418+00:00",
+  "production_commit": "c4ec930cc9782a47b76c94c5501b53f0d22b22d5",
+  "protocol": "production-matched-absence-v1",
+  "score": {
+    "all": {
+      "baseline_accuracy": 0.5,
+      "baseline_logloss": 0.7484270393354914,
+      "candidate_accuracy": 0.5,
+      "candidate_logloss": 0.7484270393354914,
+      "ci95_week": null,
+      "delta_logloss": 0.0,
+      "n": 6,
+      "weeks": 1
+    },
+    "key_out": {
+      "baseline_accuracy": 0.5,
+      "baseline_logloss": 0.9289115603930016,
+      "candidate_accuracy": 0.5,
+      "candidate_logloss": 0.9289115603930016,
+      "ci95_week": null,
+      "delta_logloss": 0.0,
+      "n": 2,
+      "weeks": 1
+    },
+    "status": "hold research only",
+    "supported": {
+      "n": 0
+    },
+    "unresolved": 6
+  },
+  "total_receipts": 12,
+  "train": {
+    "feature_supported": 1,
+    "n": 6
+  }
+}
