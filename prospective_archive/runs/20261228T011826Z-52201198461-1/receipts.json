@@ -1,0 +1,119 @@
+[
+  {
+    "forecast": {
+      "baseline_p": 0.3849,
+      "candidate_p": 0.3849,
+      "game_id": "0022600456",
+      "injury_report_at": "2026-12-28T00:45:00+00:00",
+      "key_out": true,
+      "supported": false,
+      "tipoff": "2026-12-28T02:00:00+00:00"
+    },
+    "frozen_at": "2026-12-28T01:18:26.749968+00:00",
+    "live": {
+      "a_feature": -0.6828160600385247,
+      "away": "PHI",
+      "feature_supported": true,
+      "fit": {
+        "feature_supported": 0,
+        "n": 1
+      },
+      "forecast_at": "2026-12-27T20:10:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "428a7f44cdabf6064893cdab527cb2a2ec3ab047fb8485f7a3bd949397e2a44d",
+      "h_feature": 0.0,
+      "home": "LAC",
+      "key_players_out": [
+        {
+          "coach": "unverified",
+          "feature": 0.0,
+          "matched_absence_games": 0,
+          "player_id": "1627742",
+          "team": "LAC"
+        },
+        {
+          "coach": "unverified",
+          "feature": 0.0,
+          "matched_absence_games": 0,
+          "player_id": "1629636",
+          "team": "LAC"
+        },
+        {
+          "coach": "unverified",
+          "feature": -0.6828160600385247,
+          "matched_absence_games": 3,
+          "player_id": "2544",
+          "team": "PHI"
+        }
+      ],
+      "market_key": "2026-12-27|PHI @ LAC",
+      "production_commit": "1b9f0ce2e5241c132c4649c673d8b0f662752912",
+      "raw_features": [
+        0.0,
+        -0.6828160600385247
+      ],
+      "report_team_coverage": [
+        true,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "989882c1c451c1f1c30d4b2d3676cda33d00e6a1237ad84c2a2093e3ae005795",
+    "source_manifest_sha256": "5d3e8fa445cf35b992c60360a45ae66b03a342843c1b5eaed42cde7b91182156"
+  },
+  {
+    "forecast": {
+      "baseline_p": 0.648,
+      "candidate_p": 0.648,
+      "game_id": "0022600457",
+      "injury_report_at": "2026-12-28T00:45:00+00:00",
+      "key_out": true,
+      "supported": false,
+      "tipoff": "2026-12-28T02:00:00+00:00"
+    },
+    "frozen_at": "2026-12-28T01:18:26.749968+00:00",
+    "live": {
+      "a_feature": -0.43028625901080425,
+      "away": "MEM",
+      "feature_supported": true,
+      "fit": {
+        "feature_supported": 0,
+        "n": 1
+      },
+      "forecast_at": "2026-12-27T20:10:00+00:00",
+      "forecast_file": "previsioni/2026-12-27.json.gz",
+      "forecast_sha256": "428a7f44cdabf6064893cdab527cb2a2ec3ab047fb8485f7a3bd949397e2a44d",
+      "h_feature": -0.7433269467566243,
+      "home": "LAL",
+      "key_players_out": [
+        {
+          "coach": "JJ Redick",
+          "feature": -0.7433269467566243,
+          "matched_absence_games": 3,
+          "player_id": "1629029",
+          "team": "LAL"
+        },
+        {
+          "coach": "unverified",
+          "feature": -0.43028625901080425,
+          "matched_absence_games": 9,
+          "player_id": "1629660",
+          "team": "MEM"
+        }
+      ],
+      "market_key": "2026-12-27|MEM @ LAL",
+      "production_commit": "1b9f0ce2e5241c132c4649c673d8b0f662752912",
+      "raw_features": [
+        -0.7433269467566243,
+        -0.43028625901080425
+      ],
+      "report_team_coverage": [
+        true,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "8712ee78a2db25f64252be46a46242bf776a3759e82c3ed002c752c40daaf63a",
+    "source_manifest_sha256": "5d3e8fa445cf35b992c60360a45ae66b03a342843c1b5eaed42cde7b91182156"
+  }
+]
