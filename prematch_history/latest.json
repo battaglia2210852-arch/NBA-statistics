@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-28T00:13:08.442954+00:00",
-  "games": 7,
+  "captured_at": "2026-12-28T01:24:06.702237+00:00",
+  "games": 6,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "IND @ DEN",
-      "minutes_to_tip": 46.9,
+      "game": "MIN @ GS",
+      "minutes_to_tip": 5.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -24,56 +24,13 @@
       },
       "teams": [
         {
-          "team": "IND",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Ben Sheppard"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "DEN",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Cam Whitmore"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "MIN @ GS",
-      "minutes_to_tip": 76.9,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
           "team": "MIN",
           "roster_ok": true,
           "missing_from_site": [
             "Anthony Edwards"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Jonathan Kuminga"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -85,16 +42,14 @@
             "Kristaps Porzingis"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Stephen Curry"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "PHI @ LAC",
-      "minutes_to_tip": 106.9,
+      "minutes_to_tip": 35.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -131,16 +86,14 @@
             "Jordan Miller"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Baba Miller"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "MEM @ LAL",
-      "minutes_to_tip": 106.9,
+      "minutes_to_tip": 35.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -166,8 +119,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Kris Murray",
-            "Scotty Pippen Jr."
+            "Kris Murray"
           ],
           "official_submission": "submitted"
         },
@@ -181,8 +133,6 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Cameron Carr",
-            "Luka Doncic",
             "Austin Reaves"
           ],
           "official_submission": "submitted"
@@ -191,7 +141,7 @@
     },
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 1456.9,
+      "minutes_to_tip": 1385.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -268,7 +218,7 @@
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 1486.9,
+      "minutes_to_tip": 1415.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -325,7 +275,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 1546.9,
+      "minutes_to_tip": 1475.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -378,22 +328,12 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         }
       ]
     }
   ],
   "checkpoints": {
-    "401910203": {
-      "1440": null,
-      "360": null,
-      "60": {
-        "captured_at": "2026-12-27T23:40:42.972973+00:00",
-        "minutes_to_tip": 79.3,
-        "complete": false
-      },
-      "15": null
-    },
     "401910204": {
       "1440": null,
       "360": null,
@@ -408,13 +348,21 @@
       "1440": null,
       "360": null,
       "60": null,
-      "15": null
+      "15": {
+        "captured_at": "2026-12-28T01:24:06.702237+00:00",
+        "minutes_to_tip": 35.9,
+        "complete": false
+      }
     },
     "401910206": {
       "1440": null,
       "360": null,
       "60": null,
-      "15": null
+      "15": {
+        "captured_at": "2026-12-28T01:24:06.702237+00:00",
+        "minutes_to_tip": 35.9,
+        "complete": false
+      }
     },
     "401910207": {
       "1440": {
@@ -437,7 +385,11 @@
       "15": null
     },
     "401910209": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-28T01:24:06.702237+00:00",
+        "minutes_to_tip": 1475.9,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
