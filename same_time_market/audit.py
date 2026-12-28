@@ -50,27 +50,34 @@ def read_archive(root, asof, errors):
                 except (KeyError, ValueError, TypeError):
                     errors[f"invalid_{name}"]+=1
     return games, receipts, outcomes
-def read_odds(directory, game_identities, asof, errors):
+def read_odds(directory, game_identities, asof, errors, tip_tolerance=0):
     matches=defaultdict(list); files=0; diagnostics=Counter(); near=defaultdict(set)
     days={d.date().isoformat() for _,_,tip in game_identities for d in (tip,tip-timedelta(days=1))}
     for day in sorted(days):
         for p in sorted((directory/day).glob("*.jsonl")):
             files+=1
-            for line in p.open():
+            for line in p.read_text().splitlines():
                 try:
                     z=json.loads(line)
                     if z.get("market")!="h2h": continue
                     diagnostics["moneyline_rows"]+=1
                     ident=identity(z,"odds")
-                    if ident not in game_identities:
-                        for target in game_identities:
-                            if ident[:2]==target[:2] and abs(mins(ident[2],target[2]))<=720:
-                                near[target].add(round(mins(ident[2],target[2]),3))
+                    candidates=[]
+                    for target in game_identities:
+                        if target[:2]!=ident[:2]: continue
+                        delta=mins(ident[2],target[2])
+                        if delta and abs(delta)<=720: near[target].add(round(delta,3))
+                        if abs(delta)<=tip_tolerance: candidates.append(target)
+                    if len(candidates)!=1:
+                        if len(candidates)>1: diagnostics["ambiguous_game_rows"]+=1
                         continue
-                    diagnostics["exact_identity_rows"]+=1
+                    target=candidates[0]
+                    exact=target==ident
+                    diagnostics["exact_identity_rows" if exact else "offset_identity_rows"]+=1
                     at=utc(z["observed_at"])
-                    if at<=asof and at<ident[2]:
-                        matches[ident].append((at,z));diagnostics["exact_pregame_rows"]+=1
+                    # Always stop at the earlier of official and provider time.
+                    if at<=asof and at<min(ident[2],target[2]):
+                        matches[target].append((at,z));diagnostics["exact_pregame_rows" if exact else "offset_pregame_rows"]+=1
                 except (KeyError,ValueError,TypeError):
                     errors["invalid_odds_row"]+=1
     return matches, files, dict(diagnostics), near
@@ -85,9 +92,10 @@ def choose_forecast(rows, cutoff, tolerance):
     if mins(cutoff,r[1])>2*tolerance: return None,"stale_forecast_generation"
     return r,"ok"
 def choose_market(rows, cutoff, tolerance, forecast_at=None):
-    seen=[(at,z) for at,z in rows if at<=cutoff and mins(cutoff,at)<=tolerance]
+    earlier=[(at,z) for at,z in rows if at<=cutoff]
+    seen=[(at,z) for at,z in earlier if mins(cutoff,at)<=tolerance]
     if not seen: return None,"no_recent_odds"
-    if len({z.get("event_id") for _,z in seen})!=1 or not seen[0][1].get("event_id"): return None,"ambiguous_event"
+    if len({z.get("event_id") for _,z in earlier})!=1 or not seen[0][1].get("event_id"): return None,"ambiguous_event"
     snapshots=defaultdict(list)
     for at,z in seen:
         if z.get("bookmaker"): snapshots[(z["bookmaker"],at)].append(z)
@@ -138,7 +146,7 @@ def metrics(rows):
         pairs=[(r[name],r["win"]) for r in q]
         ans[name]={"accuracy":mean(int((p>=.5)==y) for p,y in pairs),"brier":mean((p-y)**2 for p,y in pairs),"logloss":mean(-math.log(p if y else 1-p) for p,y in pairs)}
     return ans
-def run(production, archive, asof):
+def run(production, archive, asof, tip_tolerance=0):
     errors=Counter(); games,receipts,outcomes=read_archive(archive,asof,errors)
     ids={}
     for gid,rows in games.items():
@@ -147,7 +155,7 @@ def run(production, archive, asof):
         ids[gid]=next(iter(identities))
     counts=Counter(ids.values())
     ids={g:i for g,i in ids.items() if counts[i]==1}
-    odds,files,odds_diag,near=read_odds(production/"odds_history",set(ids.values()),asof,errors)
+    odds,files,odds_diag,near=read_odds(production/"odds_history",set(ids.values()),asof,errors,tip_tolerance)
     results=[]; report={}
     for horizon,tolerance in WINDOWS.items():
         rows=[]
@@ -173,7 +181,7 @@ def run(production, archive, asof):
         report[str(horizon)]=dict(games_with_earlier_exact_odds=len(ages),median_age_minutes=median(ages) if ages else None,book_rejections=dict(rejections),opportunities=len(rows),forecast_status=dict(Counter(z["forecast_status"] for z in rows)),market_status=dict(Counter(z["market_status"] for z in rows)),matched=len(matched),completed=sum(z["win"] is not None for z in rows),scored=metrics(rows),gap_ge_10pp=sum(z["gap"]>=.1 for z in matched),mean_gap=mean(z["gap"] for z in matched) if matched else None)
         results.extend(rows)
     common=set.intersection(*[{z["game_id"] for z in results if z["horizon"]==h and z["matched"] and z["win"] is not None} for h in WINDOWS])
-    return dict(protocol="same-time-moneyline-v1",as_of=asof.isoformat(),observed_games=len(ids),odds_files_scanned=files,odds_diagnostics=odds_diag,games_with_exact_pregame_odds=len(odds),near_tip_mismatches={g:sorted(near[i]) for g,i in ids.items() if i in near},errors=dict(errors),windows=report,common_completed_games=len(common),common_cohort={str(h):metrics([z for z in results if z["horizon"]==h and z["game_id"] in common]) for h in WINDOWS}),results
+    return dict(protocol="same-time-moneyline-v1",tip_tolerance_minutes=tip_tolerance,as_of=asof.isoformat(),observed_games=len(ids),odds_files_scanned=files,odds_diagnostics=odds_diag,games_with_exact_pregame_odds=len(odds),near_tip_mismatches={g:sorted(near[i]) for g,i in ids.items() if i in near},errors=dict(errors),windows=report,common_completed_games=len(common),common_cohort={str(h):metrics([z for z in results if z["horizon"]==h and z["game_id"] in common]) for h in WINDOWS}),results
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--production",type=Path,required=True); p.add_argument("--archive",type=Path,required=True); p.add_argument("--out",type=Path,required=True); p.add_argument("--as-of")
@@ -182,4 +190,9 @@ def main():
     (a.out/"report.json").write_text(json.dumps(r,indent=2,allow_nan=False))
     (a.out/"pairs.json").write_text(json.dumps(rows,indent=2,allow_nan=False))
     print("TIME_REPORT",json.dumps(r,allow_nan=False),flush=True)
+    # Sensitivity only: the exact match remains the primary result.
+    alt,altrows=run(a.production,a.archive,utc(a.as_of) if a.as_of else utc(r["as_of"]),15)
+    (a.out/"offset_report.json").write_text(json.dumps(alt,indent=2,allow_nan=False))
+    (a.out/"offset_pairs.json").write_text(json.dumps(altrows,indent=2,allow_nan=False))
+    print("OFFSET_REPORT",json.dumps(alt,allow_nan=False),flush=True)
 if __name__=="__main__":main()

@@ -12,3 +12,9 @@ coverage is restricted to games seen by the shadow collector, and outcomes to ga
 Cross-window skill comparisons require the common completed cohort. Report missingness and do not infer
 a winner for unscored observations. This audit cannot by itself attribute differences to injuries.
 Thresholds are prespecified operational freshness guards, not tuned for outcomes.
+
+Sensitivity audit (separately reported): provider scheduled tip may differ from NBA calendar by
+up to 15 minutes, established from the strict diagnostic. Require unique oriented game and
+provider event ID as of cutoff; use the NBA tip for windows and exclude at or after the earlier
+of official and provider start. This is not a verified exact-event mapping and must not replace
+the primary strict results until the source schedule conventions are independently confirmed.

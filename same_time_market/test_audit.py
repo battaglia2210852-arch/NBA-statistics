@@ -1,4 +1,5 @@
 import unittest
+from tempfile import TemporaryDirectory
 from datetime import timedelta
 from same_time_market.audit import *
 T=utc("2026-12-29T00:00:00Z")
@@ -32,6 +33,18 @@ class Temporal(unittest.TestCase):
     def test_duplicate_conflict(self):
         d,s=choose_market(legs("a",C)+legs("a",C,price=(1.9,2.1))+legs("b",C),C,30)
         self.assertEqual(s,"insufficient_fresh_paired_books");self.assertEqual(d["book_count"],1)
+    def test_earlier_event_ambiguity(self):
+        self.assertEqual(choose_market(legs("a",C)+legs("b",C)+legs("c",C-timedelta(hours=2),event="two"),C,30)[1],"ambiguous_event")
+    def test_tip_offset_sensitivity_uses_earlier_tip(self):
+        with TemporaryDirectory() as d:
+            root=Path(d); day=root/T.date().isoformat(); day.mkdir()
+            rows=[]
+            for at,z in legs("a",C)+legs("b",T+timedelta(minutes=1)):
+                rows.append(dict(z,market="h2h",observed_at=at.isoformat(),commence_time=(T+timedelta(minutes=10)).isoformat()))
+            (day/"odds.jsonl").write_text("\n".join(map(json.dumps,rows)))
+            strict,*_=read_odds(root,{I},T+timedelta(hours=1),Counter())
+            alt,*_=read_odds(root,{I},T+timedelta(hours=1),Counter(),15)
+            self.assertFalse(strict);self.assertEqual(len(alt[I]),2)
     def test_no_single_book(self):
         self.assertEqual(choose_market(legs("a",C),C,30)[1],"insufficient_fresh_paired_books")
     def test_score_only_same_pairs(self):
