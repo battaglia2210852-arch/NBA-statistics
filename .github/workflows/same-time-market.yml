@@ -1,0 +1,35 @@
+name: NBA same-time market audit
+on:
+  push:
+    branches: [key-player-impact]
+    paths: ['same_time_market/**','.github/workflows/same-time-market.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: nba-shadow-history
+          path: archive
+          persist-credentials: false
+      - name: Record input commits
+        run: |
+          git -C production rev-parse HEAD
+          git -C archive rev-parse HEAD
+      - run: python -m unittest same_time_market.test_audit -v
+      - run: python -m same_time_market.audit --production production --archive archive/prospective_archive --out same-time-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: same-time-market-audit
+          path: same-time-results/
+          retention-days: 90
