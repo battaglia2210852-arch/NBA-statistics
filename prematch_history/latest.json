@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-29T03:53:29.064578+00:00",
+  "captured_at": "2026-12-29T05:42:17.793479+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 1206.5,
+      "minutes_to_tip": 1097.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -86,7 +86,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 1206.5,
+      "minutes_to_tip": 1097.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -166,7 +166,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 1206.5,
+      "minutes_to_tip": 1097.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -247,7 +247,7 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 1266.5,
+      "minutes_to_tip": 1157.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -321,7 +321,7 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 1266.5,
+      "minutes_to_tip": 1157.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -401,7 +401,7 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 1266.5,
+      "minutes_to_tip": 1157.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -475,7 +475,7 @@
     },
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 1386.5,
+      "minutes_to_tip": 1277.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -553,7 +553,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 1386.5,
+      "minutes_to_tip": 1277.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -629,7 +629,7 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 1416.5,
+      "minutes_to_tip": 1307.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
