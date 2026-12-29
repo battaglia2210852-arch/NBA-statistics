@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-29T18:23:29.333924+00:00",
+  "captured_at": "2026-12-29T19:26:33.437221+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 336.5,
+      "minutes_to_tip": 273.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -55,7 +55,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 336.5,
+      "minutes_to_tip": 273.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -84,9 +84,7 @@
             "Noah Penda"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Jase Richardson"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -109,7 +107,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 336.5,
+      "minutes_to_tip": 273.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -160,21 +158,23 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 396.5,
+      "minutes_to_tip": 333.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -204,21 +204,23 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 396.5,
+      "minutes_to_tip": 333.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -252,21 +254,23 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 396.5,
+      "minutes_to_tip": 333.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -294,7 +298,7 @@
     },
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 516.5,
+      "minutes_to_tip": 453.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -340,7 +344,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 516.5,
+      "minutes_to_tip": 453.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -387,7 +391,7 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 546.5,
+      "minutes_to_tip": 483.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
