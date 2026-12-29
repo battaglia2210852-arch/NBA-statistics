@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-29T15:32:29.551457+00:00",
+  "captured_at": "2026-12-29T16:33:03.202255+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 507.5,
+      "minutes_to_tip": 446.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -29,7 +29,8 @@
           "missing_from_site": [],
           "not_on_roster": [],
           "source_disagreements": [
-            "Nic Claxton"
+            "Nic Claxton",
+            "Zach Collins"
           ],
           "official_submission": "submitted"
         },
@@ -52,7 +53,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 507.5,
+      "minutes_to_tip": 446.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,7 +105,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 507.5,
+      "minutes_to_tip": 446.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -153,7 +154,7 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 567.5,
+      "minutes_to_tip": 506.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -197,7 +198,7 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 567.5,
+      "minutes_to_tip": 506.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -245,7 +246,7 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 567.5,
+      "minutes_to_tip": 506.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -287,7 +288,7 @@
     },
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 687.5,
+      "minutes_to_tip": 626.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -333,7 +334,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 687.5,
+      "minutes_to_tip": 626.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -379,7 +380,7 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 717.5,
+      "minutes_to_tip": 656.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
