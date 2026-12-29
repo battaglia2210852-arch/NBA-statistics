@@ -1,0 +1,15 @@
+[
+  {
+    "away": "MIN",
+    "baseline_p": 0.6917,
+    "forecast_at": "2026-12-29T00:04:00+00:00",
+    "forecast_file": "previsioni/2026-12-28.json.gz",
+    "forecast_sha256": "2c17aafae413dd3b90853bd16220c33b5a9c550d46bd2a5b62e46313057387d8",
+    "game_id": "0022600461",
+    "home": "DEN",
+    "market_key": "2026-12-28|MIN @ DEN",
+    "observed_at": "2026-12-29T01:56:38.991948+00:00",
+    "receipt_sha256": "4dc37294447d3e0cf48e61099ed73df73ee60fcef76579073fbe1951920e4896",
+    "tipoff": "2026-12-29T03:30:00+00:00"
+  }
+]

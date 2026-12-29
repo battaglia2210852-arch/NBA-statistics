@@ -1,0 +1,42 @@
+[
+  {
+    "forecast": {
+      "baseline_p": 0.6917,
+      "candidate_p": 0.6917,
+      "game_id": "0022600461",
+      "injury_report_at": "2026-12-29T01:30:00+00:00",
+      "key_out": false,
+      "supported": false,
+      "tipoff": "2026-12-29T03:30:00+00:00"
+    },
+    "frozen_at": "2026-12-29T01:56:38.991948+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "MIN",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 5,
+        "n": 12
+      },
+      "forecast_at": "2026-12-29T00:04:00+00:00",
+      "forecast_file": "previsioni/2026-12-28.json.gz",
+      "forecast_sha256": "2c17aafae413dd3b90853bd16220c33b5a9c550d46bd2a5b62e46313057387d8",
+      "h_feature": 0.0,
+      "home": "DEN",
+      "key_players_out": [],
+      "market_key": "2026-12-28|MIN @ DEN",
+      "production_commit": "c8fec2912fd6f0a54672775a8eac22c6d16b7a15",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "4dc37294447d3e0cf48e61099ed73df73ee60fcef76579073fbe1951920e4896",
+    "source_manifest_sha256": "aa7484de67e04c5ec77cdeca984c4f58d353f770ebc8aa843d017acd2c9230aa"
+  }
+]
