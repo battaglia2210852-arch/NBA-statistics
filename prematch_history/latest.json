@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-29T21:30:34.853965+00:00",
-  "games": 9,
+  "captured_at": "2026-12-29T22:05:38.180906+00:00",
+  "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 149.4,
+      "minutes_to_tip": 114.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -55,7 +55,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 149.4,
+      "minutes_to_tip": 114.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -107,7 +107,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 149.4,
+      "minutes_to_tip": 114.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -158,7 +158,7 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 209.4,
+      "minutes_to_tip": 174.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -204,7 +204,7 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 209.4,
+      "minutes_to_tip": 174.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -254,7 +254,7 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 209.4,
+      "minutes_to_tip": 174.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -298,7 +298,7 @@
     },
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 329.4,
+      "minutes_to_tip": 294.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -345,7 +345,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 329.4,
+      "minutes_to_tip": 294.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -393,21 +393,23 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 359.4,
+      "minutes_to_tip": 324.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -431,6 +433,86 @@
           "not_on_roster": [],
           "source_disagreements": [
             "Luka Doncic"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "NO @ DET",
+      "minutes_to_tip": 1554.4,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "NO",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Saddiq Bey",
+            "Malik Dia",
+            "Jeremiah Fears",
+            "Jalen Green",
+            "AJ Johnson",
+            "Herbert Jones",
+            "DeAndre Jordan",
+            "Terance Mann",
+            "Bennedict Mathurin",
+            "Karlo Matkovic",
+            "Bryce McGowens",
+            "Yves Missi",
+            "Jaron Pierre Jr.",
+            "Michael Porter Jr.",
+            "Derik Queen",
+            "Julian Reese",
+            "Trendon Watford",
+            "Zion Williamson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Saddiq Bey"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "DET",
+          "roster_ok": true,
+          "missing_from_site": [
+            "John Collins",
+            "Cade Cunningham",
+            "Jalen Duren",
+            "Javonte Green",
+            "Elijah Harkless",
+            "Ronald Holland II",
+            "Kevin Huerter",
+            "Daniss Jenkins",
+            "Isaiah Joe",
+            "Isaac Jones",
+            "Chaz Lanier",
+            "Ebuka Okorie",
+            "Ugonna Onyenso",
+            "Taurean Prince",
+            "Paul Reed",
+            "Duncan Robinson",
+            "Tolu Smith",
+            "Ausar Thompson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Jalen Duren",
+            "Tolu Smith"
           ],
           "official_submission": "submitted"
         }
@@ -549,6 +631,12 @@
         "minutes_to_tip": 398.3,
         "complete": false
       },
+      "60": null,
+      "15": null
+    },
+    "401910220": {
+      "1440": null,
+      "360": null,
       "60": null,
       "15": null
     }
