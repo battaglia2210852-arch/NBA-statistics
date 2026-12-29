@@ -1,100 +1,12 @@
 {
-  "captured_at": "2026-12-29T01:54:37.564364+00:00",
-  "games": 11,
+  "captured_at": "2026-12-29T03:53:29.064578+00:00",
+  "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "GS @ PHX",
-      "minutes_to_tip": 5.4,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "GS",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jimmy Butler III",
-            "Moses Moody",
-            "Kristaps Porzingis"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "PHX",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Mark Williams"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "MIN @ DEN",
-      "minutes_to_tip": 95.4,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": false,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "MIN",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Anthony Edwards"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "DEN",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [
-            "DeMar DeRozan"
-          ],
-          "source_disagreements": [
-            "Rui Hachimura"
-          ],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 1325.4,
+      "minutes_to_tip": 1206.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -174,7 +86,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 1325.4,
+      "minutes_to_tip": 1206.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -254,7 +166,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 1325.4,
+      "minutes_to_tip": 1206.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -335,7 +247,7 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 1385.4,
+      "minutes_to_tip": 1266.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -409,7 +321,7 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 1385.4,
+      "minutes_to_tip": 1266.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -489,7 +401,7 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 1385.4,
+      "minutes_to_tip": 1266.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -563,7 +475,7 @@
     },
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 1505.4,
+      "minutes_to_tip": 1386.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -641,7 +553,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 1505.4,
+      "minutes_to_tip": 1386.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -717,7 +629,7 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 1535.4,
+      "minutes_to_tip": 1416.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -794,34 +706,6 @@
     }
   ],
   "checkpoints": {
-    "401910209": {
-      "1440": {
-        "captured_at": "2026-12-28T01:24:06.702237+00:00",
-        "minutes_to_tip": 1475.9,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-28T19:23:00.222504+00:00",
-        "minutes_to_tip": 397.0,
-        "complete": false
-      },
-      "60": null,
-      "15": null
-    },
-    "401910210": {
-      "1440": {
-        "captured_at": "2026-12-28T02:58:11.269924+00:00",
-        "minutes_to_tip": 1471.8,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-28T21:29:49.273116+00:00",
-        "minutes_to_tip": 360.2,
-        "complete": false
-      },
-      "60": null,
-      "15": null
-    },
     "401910211": {
       "1440": {
         "captured_at": "2026-12-28T23:30:41.170573+00:00",
