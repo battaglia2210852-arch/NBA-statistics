@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-29T10:34:16.299556+00:00",
+  "captured_at": "2026-12-29T11:32:31.077556+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 805.7,
+      "minutes_to_tip": 747.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -52,7 +52,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 805.7,
+      "minutes_to_tip": 747.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,7 +104,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 805.7,
+      "minutes_to_tip": 747.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -153,7 +153,7 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 865.7,
+      "minutes_to_tip": 807.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -197,7 +197,7 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 865.7,
+      "minutes_to_tip": 807.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -245,7 +245,7 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 865.7,
+      "minutes_to_tip": 807.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -287,7 +287,7 @@
     },
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 985.7,
+      "minutes_to_tip": 927.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -333,7 +333,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 985.7,
+      "minutes_to_tip": 927.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -379,7 +379,7 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 1015.7,
+      "minutes_to_tip": 957.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
