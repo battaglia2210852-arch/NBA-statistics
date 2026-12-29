@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-29T20:12:59.479063+00:00",
+  "captured_at": "2026-12-29T20:51:43.609965+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 227.0,
+      "minutes_to_tip": 188.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -55,7 +55,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 227.0,
+      "minutes_to_tip": 188.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -107,7 +107,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 227.0,
+      "minutes_to_tip": 188.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -158,7 +158,7 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 287.0,
+      "minutes_to_tip": 248.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -204,7 +204,7 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 287.0,
+      "minutes_to_tip": 248.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -254,7 +254,7 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 287.0,
+      "minutes_to_tip": 248.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -298,7 +298,7 @@
     },
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 407.0,
+      "minutes_to_tip": 368.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -344,7 +344,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 407.0,
+      "minutes_to_tip": 368.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -391,20 +391,20 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 437.0,
+      "minutes_to_tip": 398.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -413,7 +413,9 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [],
+          "source_disagreements": [
+            "Tari Eason"
+          ],
           "official_submission": "submitted"
         },
         {
@@ -520,19 +522,31 @@
     },
     "401910217": {
       "1440": null,
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-29T20:51:43.609965+00:00",
+        "minutes_to_tip": 368.3,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
     "401910218": {
       "1440": null,
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-29T20:51:43.609965+00:00",
+        "minutes_to_tip": 368.3,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
     "401910219": {
       "1440": null,
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-29T20:51:43.609965+00:00",
+        "minutes_to_tip": 398.3,
+        "complete": false
+      },
       "60": null,
       "15": null
     }
