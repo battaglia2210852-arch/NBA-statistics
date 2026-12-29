@@ -1,0 +1,2650 @@
+[
+  {
+    "game_id": "0022600446",
+    "home": "HOU",
+    "away": "OKC",
+    "tipoff": "2026-12-27T20:30:00+00:00",
+    "cutoff": "2026-12-27T14:30:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 30.184369150000002,
+    "forecast_status": "no_earlier_forecast",
+    "market_status": "ok",
+    "matched": false,
+    "win": 0,
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:06+00:00",
+        "p": 0.8872651356993737
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:58:50+00:00",
+        "p": 0.8741258741258742
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:42+00:00",
+        "p": 0.9051724137931034
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:30+00:00",
+        "p": 0.8812636165577342
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:34+00:00",
+        "p": 0.8741258741258742
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:43+00:00",
+        "p": 0.865265760197775
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:38+00:00",
+        "p": 0.8901322482197355
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:56:43+00:00",
+        "p": 0.8810572687224669
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:06+00:00",
+        "p": 0.8839190628328008
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:05+00:00",
+        "p": 0.900473933649289
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:05+00:00",
+        "p": 0.893574297188755
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:35+00:00",
+        "p": 0.9051724137931034
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:43+00:00",
+        "p": 0.8769931662870158
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:58:47+00:00",
+        "p": 0.8741258741258742
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:31+00:00",
+        "p": 0.9042076991942704
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:41+00:00",
+        "p": 0.8893401015228426
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:58:53+00:00",
+        "p": 0.8928571428571429
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:37+00:00",
+        "p": 0.8741258741258742
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:09+00:00",
+        "p": 0.8695652173913043
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:13+00:00",
+        "p": 0.8716136631330977
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:58:45+00:00",
+        "p": 0.8979206049149338
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:11+00:00",
+        "p": 0.8979206049149338
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:06+00:00",
+        "p": 0.8741258741258742
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:19+00:00",
+        "p": 0.8757062146892656
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-27T13:59:48.937851+00:00",
+        "source_updated_at": "2026-12-27T13:59:31+00:00",
+        "p": 0.8575197889182057
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.8812636165577342
+  },
+  {
+    "game_id": "0022600447",
+    "home": "CLE",
+    "away": "WAS",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T17:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 180.18436914999998,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.7384,
+    "forecast_at": "2026-12-27T16:17:00+00:00",
+    "observed_at": "2026-12-27T16:23:21.564954+00:00",
+    "forecast_age": 43.0,
+    "observation_age": 36.6405841,
+    "forecast_sha256": "7143026c8fec581d4f652bba0500a5161651c1055a45c0954a1dcc285fad30a8"
+  },
+  {
+    "game_id": "0022600448",
+    "home": "MIA",
+    "away": "CHA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T17:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 180.18436914999998,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0,
+    "baseline_p": 0.639,
+    "forecast_at": "2026-12-27T16:17:00+00:00",
+    "observed_at": "2026-12-27T16:23:21.564954+00:00",
+    "forecast_age": 43.0,
+    "observation_age": 36.6405841,
+    "forecast_sha256": "7143026c8fec581d4f652bba0500a5161651c1055a45c0954a1dcc285fad30a8"
+  },
+  {
+    "game_id": "0022600449",
+    "home": "NYK",
+    "away": "BKN",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T17:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 180.18436914999998,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.6822,
+    "forecast_at": "2026-12-27T16:17:00+00:00",
+    "observed_at": "2026-12-27T16:23:21.564954+00:00",
+    "forecast_age": 43.0,
+    "observation_age": 36.6405841,
+    "forecast_sha256": "7143026c8fec581d4f652bba0500a5161651c1055a45c0954a1dcc285fad30a8"
+  },
+  {
+    "game_id": "0022600450",
+    "home": "ORL",
+    "away": "MIL",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T17:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 180.18436914999998,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.7366,
+    "forecast_at": "2026-12-27T16:17:00+00:00",
+    "observed_at": "2026-12-27T16:23:21.564954+00:00",
+    "forecast_age": 43.0,
+    "observation_age": 36.6405841,
+    "forecast_sha256": "7143026c8fec581d4f652bba0500a5161651c1055a45c0954a1dcc285fad30a8"
+  },
+  {
+    "game_id": "0022600451",
+    "home": "SAC",
+    "away": "UTA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T17:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 180.18436914999998,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0,
+    "baseline_p": 0.5253,
+    "forecast_at": "2026-12-27T16:17:00+00:00",
+    "observed_at": "2026-12-27T16:23:21.564954+00:00",
+    "forecast_age": 43.0,
+    "observation_age": 36.6405841,
+    "forecast_sha256": "7143026c8fec581d4f652bba0500a5161651c1055a45c0954a1dcc285fad30a8"
+  },
+  {
+    "game_id": "0022600452",
+    "home": "DET",
+    "away": "POR",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T18:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 37.80916190000001,
+    "forecast_status": "stale_observation",
+    "market_status": "ok",
+    "matched": false,
+    "win": 1,
+    "event_id": "c15b99332759d26013dbcfb249f371cb",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:38+00:00",
+        "p": 0.5526992287917738
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:15:51+00:00",
+        "p": 0.5549738219895288
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:57+00:00",
+        "p": 0.5513784461152882
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:10+00:00",
+        "p": 0.5564102564102563
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:14+00:00",
+        "p": 0.549738219895288
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:09+00:00",
+        "p": 0.5485564304461943
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:08+00:00",
+        "p": 0.558974358974359
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:19:55+00:00",
+        "p": 0.5526992287917738
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:05+00:00",
+        "p": 0.5526992287917738
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:47+00:00",
+        "p": 0.5473684210526316
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:49+00:00",
+        "p": 0.5647668393782384
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:03+00:00",
+        "p": 0.5513784461152882
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:15+00:00",
+        "p": 0.5595854922279793
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:21+00:00",
+        "p": 0.549738219895288
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:31+00:00",
+        "p": 0.564885496183206
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:56+00:00",
+        "p": 0.5510204081632654
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:51+00:00",
+        "p": 0.548913043478261
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:51+00:00",
+        "p": 0.5584415584415584
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:09+00:00",
+        "p": 0.5628272251308901
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:33+00:00",
+        "p": 0.5481283422459893
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:10+00:00",
+        "p": 0.548469387755102
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:52+00:00",
+        "p": 0.548469387755102
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:26+00:00",
+        "p": 0.5584415584415584
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:25+00:00",
+        "p": 0.5498721227621484
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:27+00:00",
+        "p": 0.5466666666666666
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.5513784461152882
+  },
+  {
+    "game_id": "0022600453",
+    "home": "SAS",
+    "away": "ATL",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T18:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 37.80916190000001,
+    "forecast_status": "stale_observation",
+    "market_status": "ok",
+    "matched": false,
+    "win": 1,
+    "event_id": "f6dae664b09deb354075b57032fdf18c",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:38+00:00",
+        "p": 0.6588235294117647
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:15:51+00:00",
+        "p": 0.6635071090047394
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:57+00:00",
+        "p": 0.6606334841628959
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:10+00:00",
+        "p": 0.6674364896073903
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:14+00:00",
+        "p": 0.6521739130434782
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:09+00:00",
+        "p": 0.6563245823389022
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:08+00:00",
+        "p": 0.6682027649769585
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:19:55+00:00",
+        "p": 0.6588235294117647
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:05+00:00",
+        "p": 0.6643356643356644
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:47+00:00",
+        "p": 0.6619385342789598
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:49+00:00",
+        "p": 0.6539379474940334
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:03+00:00",
+        "p": 0.6621621621621622
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:15+00:00",
+        "p": 0.6689976689976691
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:21+00:00",
+        "p": 0.6521739130434782
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:31+00:00",
+        "p": 0.6533957845433255
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:56+00:00",
+        "p": 0.6581986143187067
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:51+00:00",
+        "p": 0.6650246305418719
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:51+00:00",
+        "p": 0.6744186046511629
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:09+00:00",
+        "p": 0.6635071090047394
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:33+00:00",
+        "p": 0.6511056511056511
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:10+00:00",
+        "p": 0.6620689655172414
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:52+00:00",
+        "p": 0.6620689655172414
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:26+00:00",
+        "p": 0.6744186046511629
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:25+00:00",
+        "p": 0.6612529002320187
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:27+00:00",
+        "p": 0.6537530266343825
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.6619385342789598
+  },
+  {
+    "game_id": "0022600454",
+    "home": "DEN",
+    "away": "IND",
+    "tipoff": "2026-12-28T01:00:00+00:00",
+    "cutoff": "2026-12-27T19:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 97.80916189999999,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.6838,
+    "forecast_at": "2026-12-27T18:26:00+00:00",
+    "observed_at": "2026-12-27T18:52:04.190045+00:00",
+    "forecast_age": 34.0,
+    "observation_age": 7.930165916666667,
+    "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f"
+  },
+  {
+    "game_id": "0022600455",
+    "home": "GSW",
+    "away": "MIN",
+    "tipoff": "2026-12-28T01:30:00+00:00",
+    "cutoff": "2026-12-27T19:30:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 127.80916189999999,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.5493,
+    "forecast_at": "2026-12-27T18:26:00+00:00",
+    "observed_at": "2026-12-27T18:52:04.190045+00:00",
+    "forecast_age": 64.0,
+    "observation_age": 37.93016591666667,
+    "forecast_sha256": "4767a3696cc75203f875441d357cd5cbd85414f5fa8acfc34ab2606e5f72981f"
+  },
+  {
+    "game_id": "0022600456",
+    "home": "LAC",
+    "away": "PHI",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600457",
+    "home": "LAL",
+    "away": "MEM",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600458",
+    "home": "TOR",
+    "away": "NOP",
+    "tipoff": "2026-12-29T00:30:00+00:00",
+    "cutoff": "2026-12-28T18:30:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 52.5621434,
+    "forecast_status": "stale_observation",
+    "market_status": "ok",
+    "matched": false,
+    "win": 1,
+    "event_id": "ceaad85f17bd8cb38c3d891b53f18dc7",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:56+00:00",
+        "p": 0.5970149253731344
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:00+00:00",
+        "p": 0.6140350877192983
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:24+00:00",
+        "p": 0.6091127098321343
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:33+00:00",
+        "p": 0.6034482758620691
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:34:16+00:00",
+        "p": 0.5959079283887467
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:16+00:00",
+        "p": 0.6040609137055837
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:54+00:00",
+        "p": 0.6
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:35:13+00:00",
+        "p": 0.5970149253731344
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:38+00:00",
+        "p": 0.5985037406483791
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:13+00:00",
+        "p": 0.6075949367088608
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:47+00:00",
+        "p": 0.6035353535353536
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:11+00:00",
+        "p": 0.6091127098321343
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:19+00:00",
+        "p": 0.6030150753768844
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:25+00:00",
+        "p": 0.5959079283887467
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:03+00:00",
+        "p": 0.6029776674937966
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:24+00:00",
+        "p": 0.5985221674876848
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:52+00:00",
+        "p": 0.6202531645569621
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:44+00:00",
+        "p": 0.6203473945409429
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:39+00:00",
+        "p": 0.6075949367088608
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:09+00:00",
+        "p": 0.6041131105398457
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:59+00:00",
+        "p": 0.6265060240963857
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:11+00:00",
+        "p": 0.6265060240963857
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:45+00:00",
+        "p": 0.6203473945409429
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:37:11+00:00",
+        "p": 0.6079404466501241
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-28T17:37:26.271396+00:00",
+        "source_updated_at": "2026-12-28T17:36:51+00:00",
+        "p": 0.606060606060606
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.6041131105398457
+  },
+  {
+    "game_id": "0022600459",
+    "home": "BOS",
+    "away": "CLE",
+    "tipoff": "2026-12-29T01:00:00+00:00",
+    "cutoff": "2026-12-28T19:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 82.5621434,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.8164,
+    "forecast_at": "2026-12-28T18:22:00+00:00",
+    "observed_at": "2026-12-28T18:58:35.830011+00:00",
+    "forecast_age": 38.0,
+    "observation_age": 1.40283315,
+    "forecast_sha256": "63f51d621b1b5d3948defe6876b64152a15737478d7f1055d3896300cb39b750"
+  },
+  {
+    "game_id": "0022600460",
+    "home": "PHX",
+    "away": "GSW",
+    "tipoff": "2026-12-29T02:00:00+00:00",
+    "cutoff": "2026-12-28T20:00:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 142.5621434,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600461",
+    "home": "DEN",
+    "away": "MIN",
+    "tipoff": "2026-12-29T03:30:00+00:00",
+    "cutoff": "2026-12-28T21:30:00+00:00",
+    "horizon": 360,
+    "nearest_earlier_odds_age": 40.59243575,
+    "forecast_status": "ok",
+    "market_status": "ok",
+    "matched": true,
+    "win": null,
+    "baseline_p": 0.6917,
+    "forecast_at": "2026-12-28T20:48:00+00:00",
+    "observed_at": "2026-12-28T20:51:03.670596+00:00",
+    "forecast_age": 42.0,
+    "observation_age": 38.938823400000004,
+    "forecast_sha256": "db90e113ef526d48e10b90553e1425e0c4da19de672b161f80bd7c0b06f18b43",
+    "event_id": "0089ab0a60332be8537d525b8b1f2d65",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:39+00:00",
+        "p": 0.6643356643356644
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:02+00:00",
+        "p": 0.6635071090047394
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:10+00:00",
+        "p": 0.6621621621621622
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:20+00:00",
+        "p": 0.6635730858468678
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:34+00:00",
+        "p": 0.6610978520286396
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:52+00:00",
+        "p": 0.6563245823389022
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:00+00:00",
+        "p": 0.6627906976744187
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:46:10+00:00",
+        "p": 0.6697459584295612
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:46+00:00",
+        "p": 0.6643356643356644
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:46+00:00",
+        "p": 0.6563245823389022
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:07+00:00",
+        "p": 0.6627358490566039
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:11+00:00",
+        "p": 0.6621621621621622
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:57+00:00",
+        "p": 0.6580188679245282
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:55+00:00",
+        "p": 0.6610978520286396
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:30+00:00",
+        "p": 0.662037037037037
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:04+00:00",
+        "p": 0.6674259681093395
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:04+00:00",
+        "p": 0.6705882352941177
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:52+00:00",
+        "p": 0.6563245823389022
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:06+00:00",
+        "p": 0.6744186046511629
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:18+00:00",
+        "p": 0.6563245823389022
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:58+00:00",
+        "p": 0.6735159817351598
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:38+00:00",
+        "p": 0.6735159817351598
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:10+00:00",
+        "p": 0.6563245823389022
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:27+00:00",
+        "p": 0.6612529002320187
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:34+00:00",
+        "p": 0.6563245823389022
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.6621621621621622,
+    "gap": 0.02953783783783781
+  },
+  {
+    "game_id": "0022600446",
+    "home": "HOU",
+    "away": "OKC",
+    "tipoff": "2026-12-27T20:30:00+00:00",
+    "cutoff": "2026-12-27T17:30:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 7.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "ok",
+    "matched": false,
+    "win": 0,
+    "event_id": "1d08c42d1c7e9e05aa7999caa59e843d",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:38+00:00",
+        "p": 0.8963178294573644
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:15:51+00:00",
+        "p": 0.8820286659316426
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:57+00:00",
+        "p": 0.90595340811044
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:10+00:00",
+        "p": 0.8935960591133005
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:14+00:00",
+        "p": 0.8820286659316426
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:09+00:00",
+        "p": 0.8810572687224669
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:08+00:00",
+        "p": 0.8901322482197355
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:19:55+00:00",
+        "p": 0.8842443729903536
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:05+00:00",
+        "p": 0.8933859822309971
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:47+00:00",
+        "p": 0.9057971014492753
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:49+00:00",
+        "p": 0.900473933649289
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:03+00:00",
+        "p": 0.90595340811044
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:15+00:00",
+        "p": 0.8898043254376931
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:21+00:00",
+        "p": 0.8820286659316426
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:31+00:00",
+        "p": 0.9113712374581939
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:56+00:00",
+        "p": 0.8948393378773126
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:51+00:00",
+        "p": 0.8991008991008991
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:51+00:00",
+        "p": 0.889121338912134
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:10+00:00",
+        "p": 0.8695652173913043
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:33+00:00",
+        "p": 0.8810572687224669
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:22:10+00:00",
+        "p": 0.9075194468452895
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:52+00:00",
+        "p": 0.9075194468452895
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:26+00:00",
+        "p": 0.8881922675026124
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:25+00:00",
+        "p": 0.8928571428571428
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-27T17:22:11.450286+00:00",
+        "source_updated_at": "2026-12-27T17:21:27+00:00",
+        "p": 0.8761682242990654
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.8928571428571428
+  },
+  {
+    "game_id": "0022600447",
+    "home": "CLE",
+    "away": "WAS",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600448",
+    "home": "MIA",
+    "away": "CHA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600449",
+    "home": "NYK",
+    "away": "BKN",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600450",
+    "home": "ORL",
+    "away": "MIL",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600451",
+    "home": "SAC",
+    "away": "UTA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600452",
+    "home": "DET",
+    "away": "POR",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T21:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 217.80916190000002,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.5764,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "observed_at": "2026-12-27T20:44:06.494444+00:00",
+    "forecast_age": 50.0,
+    "observation_age": 15.891759266666666,
+    "forecast_sha256": "a363eb54300c8a12a02b89a53c7fe965d6ce84db702c37fcddbe491e6f13b1e2"
+  },
+  {
+    "game_id": "0022600453",
+    "home": "SAS",
+    "away": "ATL",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T21:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 217.80916190000002,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.6954,
+    "forecast_at": "2026-12-27T20:10:00+00:00",
+    "observed_at": "2026-12-27T20:44:06.494444+00:00",
+    "forecast_age": 50.0,
+    "observation_age": 15.891759266666666,
+    "forecast_sha256": "a363eb54300c8a12a02b89a53c7fe965d6ce84db702c37fcddbe491e6f13b1e2"
+  },
+  {
+    "game_id": "0022600454",
+    "home": "DEN",
+    "away": "IND",
+    "tipoff": "2026-12-28T01:00:00+00:00",
+    "cutoff": "2026-12-27T22:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 277.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600455",
+    "home": "GSW",
+    "away": "MIN",
+    "tipoff": "2026-12-28T01:30:00+00:00",
+    "cutoff": "2026-12-27T22:30:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 307.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600456",
+    "home": "LAC",
+    "away": "PHI",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-27T23:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 337.8091619,
+    "forecast_status": "stale_forecast_generation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600457",
+    "home": "LAL",
+    "away": "MEM",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-27T23:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 337.8091619,
+    "forecast_status": "stale_forecast_generation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600458",
+    "home": "TOR",
+    "away": "NOP",
+    "tipoff": "2026-12-29T00:30:00+00:00",
+    "cutoff": "2026-12-28T21:30:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 40.59243575,
+    "forecast_status": "ok",
+    "market_status": "ok",
+    "matched": true,
+    "win": 1,
+    "baseline_p": 0.5713,
+    "forecast_at": "2026-12-28T20:48:00+00:00",
+    "observed_at": "2026-12-28T20:51:03.670596+00:00",
+    "forecast_age": 42.0,
+    "observation_age": 38.938823400000004,
+    "forecast_sha256": "db90e113ef526d48e10b90553e1425e0c4da19de672b161f80bd7c0b06f18b43",
+    "event_id": "ceaad85f17bd8cb38c3d891b53f18dc7",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:39+00:00",
+        "p": 0.6112469437652811
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:02+00:00",
+        "p": 0.6140350877192983
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:10+00:00",
+        "p": 0.6128266033254157
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:20+00:00",
+        "p": 0.6034482758620691
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:34+00:00",
+        "p": 0.6075949367088608
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:52+00:00",
+        "p": 0.6055276381909548
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:00+00:00",
+        "p": 0.6
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:46:10+00:00",
+        "p": 0.6112469437652811
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:46+00:00",
+        "p": 0.6064356435643565
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:46+00:00",
+        "p": 0.6075949367088608
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:07+00:00",
+        "p": 0.5928753180661578
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:11+00:00",
+        "p": 0.6142857142857143
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:57+00:00",
+        "p": 0.6030150753768844
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:55+00:00",
+        "p": 0.6075949367088608
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:30+00:00",
+        "p": 0.5925
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:04+00:00",
+        "p": 0.6131386861313868
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:04+00:00",
+        "p": 0.6186868686868687
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:52+00:00",
+        "p": 0.6203473945409429
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:06+00:00",
+        "p": 0.6218905472636816
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:18+00:00",
+        "p": 0.6041131105398457
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:58+00:00",
+        "p": 0.625
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:38+00:00",
+        "p": 0.625
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:49:10+00:00",
+        "p": 0.6203473945409429
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:27+00:00",
+        "p": 0.6079404466501241
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-28T20:49:24.453855+00:00",
+        "source_updated_at": "2026-12-28T20:48:34+00:00",
+        "p": 0.606060606060606
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.6079404466501241,
+    "gap": 0.036640446650124114
+  },
+  {
+    "game_id": "0022600459",
+    "home": "BOS",
+    "away": "CLE",
+    "tipoff": "2026-12-29T01:00:00+00:00",
+    "cutoff": "2026-12-28T22:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 70.59243575,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600460",
+    "home": "PHX",
+    "away": "GSW",
+    "tipoff": "2026-12-29T02:00:00+00:00",
+    "cutoff": "2026-12-28T23:00:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 130.59243575,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.6995,
+    "forecast_at": "2026-12-28T22:48:00+00:00",
+    "observed_at": "2026-12-28T22:50:17.559444+00:00",
+    "forecast_age": 12.0,
+    "observation_age": 9.7073426,
+    "forecast_sha256": "44aedb441a5a33be33a850c088a15f2aae0430a258ff2ab871275a77c7185764"
+  },
+  {
+    "game_id": "0022600461",
+    "home": "DEN",
+    "away": "MIN",
+    "tipoff": "2026-12-29T03:30:00+00:00",
+    "cutoff": "2026-12-29T00:30:00+00:00",
+    "horizon": 180,
+    "nearest_earlier_odds_age": 24.895824366666666,
+    "forecast_status": "ok",
+    "market_status": "ok",
+    "matched": true,
+    "win": null,
+    "baseline_p": 0.6917,
+    "forecast_at": "2026-12-29T00:04:00+00:00",
+    "observed_at": "2026-12-29T00:05:10.596193+00:00",
+    "forecast_age": 26.0,
+    "observation_age": 24.823396783333333,
+    "forecast_sha256": "79218e6207928b7603f9fc4dbfad63d076b0cad96ad3999d0bece258eb995d35",
+    "event_id": "0089ab0a60332be8537d525b8b1f2d65",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:58+00:00",
+        "p": 0.6735159817351598
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:03:04+00:00",
+        "p": 0.6782407407407407
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:59+00:00",
+        "p": 0.6798245614035088
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:34+00:00",
+        "p": 0.6824324324324323
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:54+00:00",
+        "p": 0.677570093457944
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:35+00:00",
+        "p": 0.6728538283062646
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:22+00:00",
+        "p": 0.6772727272727272
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:02:10+00:00",
+        "p": 0.6735159817351598
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:44+00:00",
+        "p": 0.676605504587156
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:48+00:00",
+        "p": 0.6744186046511629
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:52+00:00",
+        "p": 0.6863636363636364
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:05:05+00:00",
+        "p": 0.683297180043384
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:41+00:00",
+        "p": 0.674364896073903
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:53+00:00",
+        "p": 0.677570093457944
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:53+00:00",
+        "p": 0.6859688195991093
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:05:06+00:00",
+        "p": 0.6851441241685144
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:59+00:00",
+        "p": 0.6705882352941177
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:55+00:00",
+        "p": 0.6744186046511629
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:05:03+00:00",
+        "p": 0.6864988558352403
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:21+00:00",
+        "p": 0.6744186046511629
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:41+00:00",
+        "p": 0.6735159817351598
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:22+00:00",
+        "p": 0.6735159817351598
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:28+00:00",
+        "p": 0.6744186046511629
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:26+00:00",
+        "p": 0.6772009029345373
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:55+00:00",
+        "p": 0.6728538283062646
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.676605504587156,
+    "gap": 0.015094495412844022
+  },
+  {
+    "game_id": "0022600446",
+    "home": "HOU",
+    "away": "OKC",
+    "tipoff": "2026-12-27T20:30:00+00:00",
+    "cutoff": "2026-12-27T19:30:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 127.80916189999999,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600447",
+    "home": "CLE",
+    "away": "WAS",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 277.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600448",
+    "home": "MIA",
+    "away": "CHA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 277.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600449",
+    "home": "NYK",
+    "away": "BKN",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 277.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600450",
+    "home": "ORL",
+    "away": "MIL",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 277.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600451",
+    "home": "SAC",
+    "away": "UTA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 277.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600452",
+    "home": "DET",
+    "away": "POR",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T23:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 337.8091619,
+    "forecast_status": "stale_forecast_generation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600453",
+    "home": "SAS",
+    "away": "ATL",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T23:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 337.8091619,
+    "forecast_status": "stale_forecast_generation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600454",
+    "home": "DEN",
+    "away": "IND",
+    "tipoff": "2026-12-28T01:00:00+00:00",
+    "cutoff": "2026-12-28T00:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 397.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600455",
+    "home": "GSW",
+    "away": "MIN",
+    "tipoff": "2026-12-28T01:30:00+00:00",
+    "cutoff": "2026-12-28T00:30:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 17.05945085,
+    "forecast_status": "stale_observation",
+    "market_status": "ok",
+    "matched": false,
+    "win": 1,
+    "event_id": "0c4be7559b2ad55500930c8d4fb66a9f",
+    "book_count": 24,
+    "books": [
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:11+00:00",
+        "p": 0.5132275132275131
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:51+00:00",
+        "p": 0.5050505050505051
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:29+00:00",
+        "p": 0.4947643979057591
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:33+00:00",
+        "p": 0.5
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:22+00:00",
+        "p": 0.5065616797900262
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:36+00:00",
+        "p": 0.5
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:33+00:00",
+        "p": 0.5
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:15+00:00",
+        "p": 0.5
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:46+00:00",
+        "p": 0.48941798941798953
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:19+00:00",
+        "p": 0.49340369393139843
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:53+00:00",
+        "p": 0.506265664160401
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:11:06+00:00",
+        "p": 0.5078125
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:23+00:00",
+        "p": 0.5
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:22+00:00",
+        "p": 0.4935400516795866
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:45+00:00",
+        "p": 0.5064267352185091
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:34+00:00",
+        "p": 0.4903581267217631
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:15+00:00",
+        "p": 0.5263157894736842
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:04+00:00",
+        "p": 0.5132978723404255
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:35+00:00",
+        "p": 0.5081081081081081
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:30+00:00",
+        "p": 0.4896373056994819
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:16+00:00",
+        "p": 0.4896373056994819
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:10+00:00",
+        "p": 0.5263157894736842
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:41+00:00",
+        "p": 0.5077720207253886
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:36+00:00",
+        "p": 0.5080213903743315
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.5025252525252526
+  },
+  {
+    "game_id": "0022600456",
+    "home": "LAC",
+    "away": "PHI",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-28T01:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 47.05945085,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600457",
+    "home": "LAL",
+    "away": "MEM",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-28T01:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 47.05945085,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600458",
+    "home": "TOR",
+    "away": "NOP",
+    "tipoff": "2026-12-29T00:30:00+00:00",
+    "cutoff": "2026-12-28T23:30:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 160.59243575,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600459",
+    "home": "BOS",
+    "away": "CLE",
+    "tipoff": "2026-12-29T01:00:00+00:00",
+    "cutoff": "2026-12-29T00:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 190.59243575,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.8164,
+    "forecast_at": "2026-12-28T23:30:00+00:00",
+    "observed_at": "2026-12-28T23:30:35.485988+00:00",
+    "forecast_age": 30.0,
+    "observation_age": 29.408566866666668,
+    "forecast_sha256": "04ac0fefb4d253189bdb89f1697fc1f79d37e7fdf8887fa453ce625b830c2d61"
+  },
+  {
+    "game_id": "0022600460",
+    "home": "PHX",
+    "away": "GSW",
+    "tipoff": "2026-12-29T02:00:00+00:00",
+    "cutoff": "2026-12-29T01:00:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 54.89582436666667,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600461",
+    "home": "DEN",
+    "away": "MIN",
+    "tipoff": "2026-12-29T03:30:00+00:00",
+    "cutoff": "2026-12-29T02:30:00+00:00",
+    "horizon": 60,
+    "nearest_earlier_odds_age": 144.89582436666666,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": null
+  },
+  {
+    "game_id": "0022600446",
+    "home": "HOU",
+    "away": "OKC",
+    "tipoff": "2026-12-27T20:30:00+00:00",
+    "cutoff": "2026-12-27T20:00:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 157.80916190000002,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600447",
+    "home": "CLE",
+    "away": "WAS",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 307.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600448",
+    "home": "MIA",
+    "away": "CHA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 307.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600449",
+    "home": "NYK",
+    "away": "BKN",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 307.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600450",
+    "home": "ORL",
+    "away": "MIL",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 307.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600451",
+    "home": "SAC",
+    "away": "UTA",
+    "tipoff": "2026-12-27T23:00:00+00:00",
+    "cutoff": "2026-12-27T22:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 307.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600452",
+    "home": "DET",
+    "away": "POR",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T23:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 367.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600453",
+    "home": "SAS",
+    "away": "ATL",
+    "tipoff": "2026-12-28T00:00:00+00:00",
+    "cutoff": "2026-12-27T23:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 367.8091619,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600454",
+    "home": "DEN",
+    "away": "IND",
+    "tipoff": "2026-12-28T01:00:00+00:00",
+    "cutoff": "2026-12-28T00:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 17.05945085,
+    "forecast_status": "stale_observation",
+    "market_status": "ok",
+    "matched": false,
+    "win": 1,
+    "event_id": "169054107e05e46cd457492d878e90fe",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:17+00:00",
+        "p": 0.8077544426494345
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:11+00:00",
+        "p": 0.8088235294117647
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:51+00:00",
+        "p": 0.8157099697885197
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:29+00:00",
+        "p": 0.8009950248756219
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:33+00:00",
+        "p": 0.7972270363951472
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:22+00:00",
+        "p": 0.8059210526315791
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:36+00:00",
+        "p": 0.8135860979462876
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:33+00:00",
+        "p": 0.7999999999999999
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:15+00:00",
+        "p": 0.8045977011494254
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:46+00:00",
+        "p": 0.8146964856230031
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:19+00:00",
+        "p": 0.8176100628930819
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:53+00:00",
+        "p": 0.8157099697885197
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:11:06+00:00",
+        "p": 0.8077544426494345
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:23+00:00",
+        "p": 0.7972270363951472
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:22+00:00",
+        "p": 0.8187403993855606
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:45+00:00",
+        "p": 0.8070175438596491
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:34+00:00",
+        "p": 0.813953488372093
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:15+00:00",
+        "p": 0.802675585284281
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:04+00:00",
+        "p": 0.8040201005025126
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:35+00:00",
+        "p": 0.7968476357267951
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:30+00:00",
+        "p": 0.8166409861325115
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:16+00:00",
+        "p": 0.8166409861325115
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:10+00:00",
+        "p": 0.802675585284281
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:41+00:00",
+        "p": 0.8108108108108107
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-28T00:12:56.432949+00:00",
+        "source_updated_at": "2026-12-28T00:12:36+00:00",
+        "p": 0.8006814310051107
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.8077544426494345
+  },
+  {
+    "game_id": "0022600455",
+    "home": "GSW",
+    "away": "MIN",
+    "tipoff": "2026-12-28T01:30:00+00:00",
+    "cutoff": "2026-12-28T01:00:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 47.05945085,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600456",
+    "home": "LAC",
+    "away": "PHI",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-28T01:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 77.05945085,
+    "forecast_status": "stale_forecast_generation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 0
+  },
+  {
+    "game_id": "0022600457",
+    "home": "LAL",
+    "away": "MEM",
+    "tipoff": "2026-12-28T02:00:00+00:00",
+    "cutoff": "2026-12-28T01:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 77.05945085,
+    "forecast_status": "stale_forecast_generation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600458",
+    "home": "TOR",
+    "away": "NOP",
+    "tipoff": "2026-12-29T00:30:00+00:00",
+    "cutoff": "2026-12-29T00:00:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 190.59243575,
+    "forecast_status": "ok",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1,
+    "baseline_p": 0.5713,
+    "forecast_at": "2026-12-28T23:30:00+00:00",
+    "observed_at": "2026-12-28T23:30:35.485988+00:00",
+    "forecast_age": 30.0,
+    "observation_age": 29.408566866666668,
+    "forecast_sha256": "388e210e3310e62d8fcd1cb81dc5a613298f9e207ef54c1fe190bffef33467e7"
+  },
+  {
+    "game_id": "0022600459",
+    "home": "BOS",
+    "away": "CLE",
+    "tipoff": "2026-12-29T01:00:00+00:00",
+    "cutoff": "2026-12-29T00:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 24.895824366666666,
+    "forecast_status": "ok",
+    "market_status": "ok",
+    "matched": true,
+    "win": 1,
+    "baseline_p": 0.8164,
+    "forecast_at": "2026-12-29T00:04:00+00:00",
+    "observed_at": "2026-12-29T00:05:10.596193+00:00",
+    "forecast_age": 26.0,
+    "observation_age": 24.823396783333333,
+    "forecast_sha256": "4d83af31a63777c335a2dd71a6be9bc9d4e6109ea00eb12ca398c10cccb31e67",
+    "event_id": "c8af0d9a043ca46ba977a5446546b950",
+    "book_count": 25,
+    "books": [
+      {
+        "book": "betanysports",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:58+00:00",
+        "p": 0.7706422018348623
+      },
+      {
+        "book": "betclic_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:03:04+00:00",
+        "p": 0.7692307692307693
+      },
+      {
+        "book": "betfair_ex_eu",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:59+00:00",
+        "p": 0.7692307692307692
+      },
+      {
+        "book": "betonlineag",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:34+00:00",
+        "p": 0.7649253731343283
+      },
+      {
+        "book": "betsson",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:54+00:00",
+        "p": 0.7489878542510121
+      },
+      {
+        "book": "codere_it",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:35+00:00",
+        "p": 0.7677902621722846
+      },
+      {
+        "book": "coolbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:22+00:00",
+        "p": 0.7706422018348623
+      },
+      {
+        "book": "everygame",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:02:10+00:00",
+        "p": 0.7649253731343283
+      },
+      {
+        "book": "gtbets",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:44+00:00",
+        "p": 0.7663551401869159
+      },
+      {
+        "book": "leovegas_se",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:48+00:00",
+        "p": 0.7648183556405354
+      },
+      {
+        "book": "marathonbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:52+00:00",
+        "p": 0.7465069860279441
+      },
+      {
+        "book": "matchbook",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:05:05+00:00",
+        "p": 0.7692307692307692
+      },
+      {
+        "book": "mybookieag",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:41+00:00",
+        "p": 0.7676579925650557
+      },
+      {
+        "book": "nordicbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:53+00:00",
+        "p": 0.7489878542510121
+      },
+      {
+        "book": "onexbet",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:53+00:00",
+        "p": 0.7470588235294118
+      },
+      {
+        "book": "pinnacle",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:05:06+00:00",
+        "p": 0.7652495378927912
+      },
+      {
+        "book": "pmu_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:59+00:00",
+        "p": 0.777988614800759
+      },
+      {
+        "book": "sport888",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:55+00:00",
+        "p": 0.7749077490774907
+      },
+      {
+        "book": "tipico_de",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:05:03+00:00",
+        "p": 0.7706766917293233
+      },
+      {
+        "book": "unibet_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:21+00:00",
+        "p": 0.756972111553785
+      },
+      {
+        "book": "unibet_nl",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:41+00:00",
+        "p": 0.7801418439716313
+      },
+      {
+        "book": "unibet_se",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:22+00:00",
+        "p": 0.7801418439716313
+      },
+      {
+        "book": "williamhill",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:28+00:00",
+        "p": 0.7749077490774907
+      },
+      {
+        "book": "winamax_de",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:26+00:00",
+        "p": 0.7761732851985559
+      },
+      {
+        "book": "winamax_fr",
+        "observed_at": "2026-12-29T00:05:06.250538+00:00",
+        "source_updated_at": "2026-12-29T00:04:55+00:00",
+        "p": 0.7692307692307693
+      }
+    ],
+    "rejected": {},
+    "market_p": 0.7692307692307692,
+    "gap": 0.04716923076923085
+  },
+  {
+    "game_id": "0022600460",
+    "home": "PHX",
+    "away": "GSW",
+    "tipoff": "2026-12-29T02:00:00+00:00",
+    "cutoff": "2026-12-29T01:30:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 84.89582436666666,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": 1
+  },
+  {
+    "game_id": "0022600461",
+    "home": "DEN",
+    "away": "MIN",
+    "tipoff": "2026-12-29T03:30:00+00:00",
+    "cutoff": "2026-12-29T03:00:00+00:00",
+    "horizon": 30,
+    "nearest_earlier_odds_age": 174.89582436666666,
+    "forecast_status": "stale_observation",
+    "market_status": "no_recent_odds",
+    "matched": false,
+    "win": null
+  }
+]
