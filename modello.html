@@ -936,6 +936,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(max-width:365px){#global-account{padding:8px 9px;max-width:99px}#tabs>button{font-size:8.5px}header .w{column-gap:6px}.wm span{letter-spacing:.23em}.wm b{font-size:17px}}
 
 /* Period market comparison: actual bookmaker lines, independent of the model. */
+
+.h1-gap summary{cursor:pointer;font-weight:700;color:var(--fg);padding:4px 0}
+.h1-gap summary small{font-weight:500;display:inline}
+.h1-gap-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.h1-gap-meta label{display:grid;gap:4px;font-size:12px}
+.h1-gap-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 38px;gap:7px;align-items:center;margin:5px 0}
+.h1-gap-row input,.h1-gap-meta input{width:100%;min-width:0;box-sizing:border-box}
+.h1-gap-row button{padding:7px;min-width:0}
+.h1-gap-labels{font-size:11px;color:var(--mut)}
+.h1-gap-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+@media(max-width:520px){.h1-gap-meta{grid-template-columns:1fr}}
+
 .period-market{margin:12px 0 15px;padding:14px;border:1px solid var(--line);border-radius:11px;background:#14212b;min-width:0}
 .period-market h4,.period-market-table h4{margin:0 0 5px;color:var(--fg);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
 .period-market .mut,.period-market-table .mut{font-size:11.5px;line-height:1.5;margin:5px 0}
@@ -1608,6 +1620,75 @@ function periodoMercato(rows,mu,sd,nomeQ,isQuarter){
  return{summary,table,update}
 }
 
+
+/* ---------- research: manual H1 market curve, no API requests ---------- */
+const gapNum=v=>{const s=String(v??"").trim();return /^\d+(?:[.,]\d+)?$/.test(s)?Number(s.replace(",",".")):NaN};
+function gapQuantile(p){let lo=-8,hi=8;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(fi(m)<p)lo=m;else hi=m}return(lo+hi)/2}
+function gapAnalysis(input,mu,sd){
+ const rows=[],issues=[],seen=new Set();
+ for(const x of input){
+  const l=gapNum(x.l),o=gapNum(x.o),u=gapNum(x.u),hasO=Number.isFinite(o)&&o>1,hasU=Number.isFinite(u)&&u>1;
+  if(!String(x.o??"").trim()&&!String(x.u??"").trim())continue;
+  if(!Number.isFinite(l)||l<=0||Math.abs(l*2-Math.round(l*2))>1e-8||(!hasO&&!hasU)||(!hasO&&String(x.o??"").trim())||(!hasU&&String(x.u??"").trim())){issues.push("Riga non valida: usa una linea intera o a mezzo punto e quote decimali > 1.");continue}
+  if(seen.has(l)){issues.push("Linea duplicata "+l+": usa una sola coppia dello stesso bookmaker e orario.");continue}seen.add(l);
+  const model=periodOver(l,mu,sd),rawO=hasO?1/o:null,rawU=hasU?1/u:null,margin=hasO&&hasU?rawO+rawU-1:null,market=margin===null?null:rawO/(1+margin);
+  rows.push({l,o:hasO?o:null,u:hasU?u:null,model,rawO,rawU,margin,market,rawGap:hasO?model-rawO:1-model-rawU,rawSide:hasO?"O":"U",fairGap:market===null?null:model-market})
+ }
+ rows.sort((a,b)=>a.l-b.l);
+ const paired=rows.filter(x=>x.market!==null),half=paired.filter(x=>!Number.isInteger(x.l)&&x.margin>=0&&x.market>.01&&x.market<.99);
+ if(paired.some(x=>x.margin<0))issues.push("Somma sotto il 100%: controlla che le due quote appartengano alla stessa rilevazione.");
+ const monotone=half.every((x,i)=>!i||x.market<=half[i-1].market+.015);
+ if(!monotone)issues.push("Curva incoerente: la probabilità Over sale al crescere della linea. Controlla quote, orario e bookmaker.");
+ let fit=null;
+ if(!issues.length&&monotone&&half.length>=3&&half.at(-1).l-half[0].l>=4&&half[0].market>=.5&&half.at(-1).market<=.5){
+  const z=half.map(x=>gapQuantile(1-x.market)),mx=half.reduce((s,x)=>s+x.l,0)/half.length,mz=z.reduce((s,x)=>s+x,0)/z.length;
+  const den=half.reduce((s,x)=>s+(x.l-mx)**2,0),b=half.reduce((s,x,i)=>s+(x.l-mx)*(z[i]-mz),0)/den;
+  if(b>0&&Number.isFinite(b)){const marketSd=1/b,center=mx-mz/b,mae=half.reduce((s,x)=>s+Math.abs(periodOver(x.l,center,marketSd)-x.market),0)/half.length;fit={n:half.length,center,sd:marketSd,mae,centerGap:mu-center,sdGap:sd-marketSd}}
+ }
+ return{rows,issues,fit,paired:paired.length}
+}
+function h1GapPanel(id,mu,sd,feed,anchor,modelInfo){
+ const key="h1-gap-draft-v1:"+D.giorno+":"+id,initial=(center=anchor())=>[-4,-2,0,2,4].map(d=>({l:String(Math.max(.5,Math.round(center-.5)+.5+d)),o:"",u:""})),
+ draft=load(key,{book:"",observed:"",rows:initial()}),rows=draft.rows,root=el("details","period-market h1-gap"),summary=el("summary","","Analisi del divario · quote alternative");
+ const flagged=feed.filter(x=>x.o>1&&x.u>1).map(x=>({b:x.b,l:x.l,gap:periodOver(x.l,mu,sd)-(1/x.o)/(1/x.o+1/x.u)})).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap));
+ const large=flagged.find(x=>Math.abs(x.gap)>=.10);
+ root.open=!!large||rows.some(x=>x.o||x.u);
+ if(large)summary.append(el("small","att"," · scarto "+segno(100*large.gap,1)+" pp su "+large.b+" (linea "+it(large.l,1)+")"));
+ root.append(summary,el("p","mut","Inserisci quote pre-partita dello stesso bookmaker, rilevate nello stesso momento. Usa almeno 3 coppie Over/Under su linee a mezzo punto (distanza totale ≥ 4 punti), idealmente attorno al 50%."));
+ const book=el("input");book.type="text";book.placeholder="es. Sisal";book.value=draft.book||"";book.setAttribute("aria-label","Bookmaker della rilevazione");
+ const observed=el("input");observed.type="datetime-local";observed.value=draft.observed||"";observed.setAttribute("aria-label","Data e ora locale della rilevazione");
+ const persist=()=>{draft.book=book.value;draft.observed=observed.value;save(key,draft)};
+ const inputs=el("div","h1-gap-inputs"),result=el("div",""),status=el("p","mut");
+ const button=btn("Esporta osservazione JSON",()=>{const a=gapAnalysis(rows,mu,sd),date=new Date(observed.value),tip=riskGameTime(id);
+  if(!book.value.trim()||!Number.isFinite(date.getTime())||!Number.isFinite(tip)||date.getTime()>=tip||date.getTime()>Date.now()||!a.rows.length||a.issues.length)return;
+  persist();
+  const receipt={schema:"h1-gap-manual-v1",game:id,game_date:D.giorno,tip_utc:new Date(tip).toISOString(),bookmaker:book.value.trim(),quote_observed_at:date.toISOString(),recorded_at:new Date().toISOString(),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,source:"user_manual_unverified",model:{mu,sd,version:modelInfo.model,independent:modelInfo.independent,data_through:modelInfo.through,page_label:D.agg},...a};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:"application/json"})),link=el("a");link.href=url;link.download="h1-gap-"+D.giorno+"-"+id.replace(/[^A-Z0-9]+/g,"-")+".json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="Osservazione esportata. Condividi il JSON nella chat di ricerca; non è una prova temporale indipendentemente verificata.";
+ },"p");
+ function renderResult(){
+  const a=gapAnalysis(rows,mu,sd),cols=["Linea","Over","Under","Margine","Modello O","Mercato O senza margine","Gap grezzo","Gap senza margine"],v=(x,s=1)=>x===null?"—":it(x*100,s)+"%",pp=x=>x===null?"—":segno(x*100,1)+" pp";
+  const table=el("table","period-market-data",el("thead","",el("tr","",...cols.map(c=>el("th","",c)))),el("tbody","",...a.rows.map(x=>el("tr","",...[it(x.l,1),x.o===null?"—":it(x.o,2),x.u===null?"—":it(x.u,2),v(x.margin),v(x.model),v(x.market),x.rawSide+" "+pp(x.rawGap),pp(x.fairGap)].map((t,i)=>{const td=el("td",i===7&&x.fairGap!==null&&Math.abs(x.fairGap)>=.10?"att":"",t);td.setAttribute("data-label",cols[i]);return td})))));
+  const fit=a.fit;
+  result.replaceChildren(a.rows.length?el("div","period-market-scroll",table):el("p","mut","Aggiungi quote per calcolare il divario."),...a.issues.map(x=>el("p","att",x)),
+   a.rows.length?el("p","mut","Gap grezzo O/U = modello meno probabilità implicita della quota di quel lato; gap senza margine = modello Over meno mercato Over normalizzato. Con una sola quota il margine non è identificabile. Le linee intere sono condizionate al mancato rimborso."):null,
+   fit?el("div","period-market-selected",el("b","","Curva di mercato implicita · approssimazione normale"),el("p","","Centro modello "+it(mu,1)+" · centro mercato "+it(fit.center,1)+" · differenza "+segno(fit.centerGap,1)+" punti"),el("p","","Dispersione modello "+it(sd,1)+" · mercato "+it(fit.sd,1)+" · differenza "+segno(fit.sdGap,1)+" punti"),el("p","mut","Errore medio di adattamento "+it(fit.mae*100,1)+" pp su "+fit.n+" linee. "+(fit.mae>.04?"Curva poco compatibile con la forma normale. ":"")+"Uno scarto di centro o dispersione indica una differenza di distribuzione implicita, non dimostra perché il bookmaker l'abbia scelta.")):
+   a.paired?el("p","mut","Per stimare centro e dispersione servono almeno tre coppie coerenti a mezzo punto, estese su 4+ punti e comprendenti il 50% di probabilità Over."):null);
+  const date=new Date(observed.value),tip=riskGameTime(id);
+  button.disabled=!(book.value.trim()&&Number.isFinite(date.getTime())&&Number.isFinite(tip)&&date.getTime()<tip&&date.getTime()<=Date.now()&&a.rows.length&&!a.issues.length);
+ }
+ function renderInputs(){
+  inputs.replaceChildren(el("div","h1-gap-row h1-gap-labels",el("span","","Linea"),el("span","","Over"),el("span","","Under"),el("span","","")),...rows.map((x,i)=>{
+   const field=(k,ph)=>campo(ph,x[k],v=>{x[k]=v;persist();renderResult()},ph+" riga "+(i+1));
+   const remove=btn("×",()=>{rows.splice(i,1);persist();renderInputs();renderResult()});remove.setAttribute("aria-label","Rimuovi riga "+(i+1));return el("div","h1-gap-row",field("l","Linea"),field("o","Over"),field("u","Under"),remove);
+  }));
+ }
+ book.oninput=observed.oninput=()=>{persist();renderResult()};
+ root.append(el("div","h1-gap-meta",el("label","","Bookmaker",book),el("label","","Data e ora locale dello screenshot",observed)),inputs,
+  el("div","h1-gap-actions",btn("+ Aggiungi linea",()=>{if(rows.length>=20)return;rows.push({l:"",o:"",u:""});persist();renderInputs();renderResult()}),btn("Usa linea selezionata",()=>{if(rows.some(x=>x.o||x.u)){status.textContent="Rimuovi prima le quote inserite per ricentrare le linee.";return}rows.splice(0,rows.length,...initial());persist();renderInputs();renderResult()}),large?btn("Usa linea segnalata",()=>{if(rows.some(x=>x.o||x.u)){status.textContent="Rimuovi prima le quote inserite per ricentrare le linee.";return}rows.splice(0,rows.length,...initial(large.l));persist();renderInputs();renderResult()}):null),result,
+  el("p","mut","Le bozze rimangono in questo browser. L'export salva dati manuali e ipotesi del modello, non una conferma di vantaggio statistico. Nessuna chiamata API."),button,status);
+ renderInputs();renderResult();return root;
+}
+
 function quarti(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={}),pe=periodEstimate(a,h,r),SDT=8.5,SDM=8.6;
  const mu=pe.qp.slice();mu.push(mu[0]+mu[1],mu[2]+mu[3]);const SD=()=>qSel<4?SDT:qSel===4?pe.sd1:pe.sd2,pCasa=fi(-(.28*r.m+.4)/SDM);
  const TQ=periodoQuote(id,["q1","q2","q3","q4","h1","h2"][qSel]),lineaQ=()=>num(g["lq"+qSel])>0?num(g["lq"+qSel]):(modaLinea(TQ.map(x=>({...x})),null)??Math.round(mu[qSel]-.5)+.5),pO=()=>periodOver(lineaQ(),mu[qSel],SD());
@@ -1619,7 +1700,7 @@ function quarti(a,h){const r=squadre(a,h),id=a+" @ "+h,g=quote[id]||(quote[id]={
  return el("div","",el("div","alert","Stime dei periodi sperimentali e non calibrate: il valore mostrato non è un vantaggio validato."),el("div","qs",...mu.slice(0,4).map((m,i)=>el("div","",el("span","mut","Q"+(i+1)),el("b","",it(pe.away[i],0)+" - "+it(pe.home[i],0)),el("div","t",it(m,0)),el("span","mut","totale"),el("div","mut","±"+it(SDT,0))))),
   el("p","mut",pe.independent?"1° tempo stimato direttamente dai punteggi per tempo (dati fino al "+pe.through+"). 2° tempo ancora derivato dal totale partita; le due stime non sono vincolate al totale gara.":"Dati del modello autonomo non disponibili o incompleti: ripartizione del totale gara, solo indicativa."),
   el("p","",el("b","","1° tempo: "+it(mu[4],1)+" ±"+it(pe.sd1,1)),"  ·  ",el("b","","2° tempo: "+it(mu[5],1)+" ±"+it(pe.sd2,1)),el("div","mut","Incertezza modellata (deviazione standard): "+it(SDT,1)+" punti a quarto. Per linee intere, Over e Under escludono il rimborso. Valore non validato.")),
-  seg([[0,"Q1"],[1,"Q2"],[2,"Q3"],[3,"Q4"],[4,"1° T"],[5,"2° T"]],qSel,v=>{qSel=v;draw()}),mercato.summary,el("label","","Linea totale "+nomeQ),inp,el("p"),el("div","duo",ov.node,un.node),mercato.table)}
+  seg([[0,"Q1"],[1,"Q2"],[2,"Q3"],[3,"Q4"],[4,"1° T"],[5,"2° T"]],qSel,v=>{qSel=v;draw()}),mercato.summary,el("label","","Linea totale "+nomeQ),inp,el("p"),el("div","duo",ov.node,un.node),qSel===4?h1GapPanel(id,mu[4],pe.sd1,TQ,lineaQ,pe):null,mercato.table)}
 
 /* ---------- serie e registro ---------- */
 const nomeGara=x=>{if(x.giocatore.includes("@"))return x.giocatore;const p=D.players.find(o=>o.n===x.giocatore),g=p&&gioco(p);return g?g.id:x.giocatore};

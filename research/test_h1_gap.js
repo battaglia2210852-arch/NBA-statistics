@@ -1,0 +1,21 @@
+// Run with node --test research/test_h1_gap.js
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const source=fs.readFileSync(path.join(__dirname,"..","modello.html"),"utf8");
+const normal=source.split("\n").find(x=>x.startsWith("const fi=x=>"));
+const period=source.slice(source.indexOf("function periodOver("),source.indexOf("\n\nlet QS",source.indexOf("function periodOver(")));
+const gap=source.slice(source.indexOf("const gapNum="),source.indexOf("function h1GapPanel("));
+const {gapAnalysis,periodOver}=vm.runInNewContext(normal+"\n"+period+"\n"+gap+"\n;({gapAnalysis,periodOver})");
+const analyze=rows=>gapAnalysis(rows,111.6,12.5);
+const half=[101.5,105.5,109.5,113.5,117.5].map(l=>{const p=periodOver(l,109.5,12);return{l,o:1/(1.04*p),u:1/(1.04*(1-p))}});
+test("paired market removes overround",()=>{const r=analyze([{l:"103,5",o:"1,45",u:"2,80"}]).rows[0];assert(Math.abs(r.market-2.8/4.25)<1e-10);assert(Math.abs(r.margin-(1/1.45+1/2.8-1))<1e-10);assert(Math.abs(r.fairGap-(r.model-r.market))<1e-10)});
+test("one-sided quote cannot identify margin",()=>{const r=analyze([{l:103.5,o:1.45,u:""}]);assert.equal(r.rows[0].market,null);assert.equal(r.fit,null)});
+test("under-only comparison is correctly oriented",()=>{const r=analyze([{l:103.5,o:"",u:2.8}]).rows[0];assert.equal(r.rawSide,"U");assert(Math.abs(r.rawGap-(1-r.model-1/2.8))<1e-10)});
+test("recover center and dispersion from a known normal curve",()=>{const f=analyze(half).fit;assert(f);assert(Math.abs(f.center-109.5)<1e-5);assert(Math.abs(f.sd-12)<1e-5);assert(Math.abs(f.centerGap-2.1)<1e-5)});
+test("duplicate lines invalidate fit",()=>{const r=analyze([...half,half[0]]);assert(r.issues.length);assert.equal(r.fit,null)});
+test("integer lines excluded from distribution fit",()=>assert.equal(analyze([{l:100,o:1.9,u:1.9},{l:105,o:1.9,u:1.9},{l:110,o:1.9,u:1.9}]).fit,null));
+test("invalid inputs rejected",()=>{for(const x of [{l:100.3,o:1.9,u:1.9},{l:100.5,o:1,u:2},{l:100.5,o:"text",u:2}])assert(analyze([x]).issues.length)});
+test("underround is flagged",()=>assert(analyze([{l:100.5,o:2.1,u:2.1}]).issues.length));
+test("increasing Over curve is rejected",()=>assert.equal(analyze(half.map((x,i)=>({...x,o:half[half.length-i-1].o,u:half[half.length-i-1].u}))).fit,null));
+test("requires span and bracket of 50%",()=>{assert.equal(analyze(half.slice(0,2)).fit,null);assert.equal(analyze(half.slice(2).map(x=>({...x,o:3,u:1.5}))).fit,null)});
