@@ -1,0 +1,210 @@
+{
+  "scope": "Research only; past-day features, expanding monthly fits; 2026/27 already used in other research, not a pristine holdout. Core reconstruction excludes historical absences inferred from played roster. Archive closing timestamp unverified, not simultaneous comparison. Fixed specs, no optimization on test.",
+  "games_total": 5386,
+  "excluded": {
+    "other_team": 7,
+    "bad_box": 1
+  },
+  "dates": {
+    "from": "2022-10-18",
+    "to": "2026-12-28"
+  },
+  "metrics": {
+    "2026": {
+      "CORE": {
+        "n": 1224,
+        "accuracy": 0.6830065359477124,
+        "logloss": 0.5978407700523237,
+        "brier": 0.20549589897038456,
+        "margin_mae": 11.34202297334629,
+        "total_mae": 15.200881286662515
+      },
+      "POS_EFF": {
+        "n": 1224,
+        "accuracy": 0.6838235294117647,
+        "logloss": 0.5977387402393121,
+        "brier": 0.205456601234352,
+        "margin_mae": 11.342741996718685,
+        "total_mae": 15.0804492787664,
+        "delta_logloss_ci95": [
+          -0.0008074979826549726,
+          0.000602536945908246
+        ],
+        "delta_total_mae_ci95": [
+          -0.20733259937899784,
+          -0.019078029409498928
+        ]
+      },
+      "FOUR_FACTORS": {
+        "n": 1224,
+        "accuracy": 0.6870915032679739,
+        "logloss": 0.5976151006044083,
+        "brier": 0.2054793453306378,
+        "margin_mae": 11.33433747016973,
+        "total_mae": 15.060737925735038,
+        "delta_logloss_ci95": [
+          -0.0014390191079676966,
+          0.0009355364247144471
+        ],
+        "delta_total_mae_ci95": [
+          -0.25860315894438135,
+          -0.015298131334134525
+        ]
+      }
+    },
+    "2027": {
+      "CORE": {
+        "n": 480,
+        "accuracy": 0.6395833333333333,
+        "logloss": 0.6283976953278535,
+        "brier": 0.21959812594195738,
+        "margin_mae": 11.291725684416555,
+        "total_mae": 14.512948494040375
+      },
+      "POS_EFF": {
+        "n": 480,
+        "accuracy": 0.6416666666666667,
+        "logloss": 0.6297666231945338,
+        "brier": 0.22020435203145533,
+        "margin_mae": 11.298206854613682,
+        "total_mae": 14.533527817305517,
+        "delta_logloss_ci95": [
+          0.0003421637360387209,
+          0.0022344080940906318
+        ],
+        "delta_total_mae_ci95": [
+          -0.19923075702638385,
+          0.26274430484811023
+        ]
+      },
+      "FOUR_FACTORS": {
+        "n": 480,
+        "accuracy": 0.6354166666666666,
+        "logloss": 0.6305517753049702,
+        "brier": 0.22056821923273,
+        "margin_mae": 11.341133926119596,
+        "total_mae": 14.528208749052279,
+        "delta_logloss_ci95": [
+          0.00048471168352188333,
+          0.004060029411592968
+        ],
+        "delta_total_mae_ci95": [
+          -0.29633488012779313,
+          0.29744241940147503
+        ]
+      }
+    }
+  },
+  "market": {
+    "2026": {
+      "CORE": {
+        "n": 1224,
+        "accuracy": 0.6830065359477124,
+        "logloss": 0.5978407700523237,
+        "brier": 0.20549589897038456,
+        "margin_mae": 11.34202297334629,
+        "total_mae": 15.200881286662515,
+        "delta_logloss_market_ci95": [
+          0.017721156588710166,
+          0.03759045897538924
+        ]
+      },
+      "POS_EFF": {
+        "n": 1224,
+        "accuracy": 0.6838235294117647,
+        "logloss": 0.5977387402393122,
+        "brier": 0.205456601234352,
+        "margin_mae": 11.342741996718685,
+        "total_mae": 15.0804492787664,
+        "delta_logloss_market_ci95": [
+          0.017444958552062177,
+          0.03754002360445694
+        ]
+      },
+      "FOUR_FACTORS": {
+        "n": 1224,
+        "accuracy": 0.6870915032679739,
+        "logloss": 0.5976151006044083,
+        "brier": 0.20547934533063777,
+        "margin_mae": 11.33433747016973,
+        "total_mae": 15.060737925735035,
+        "delta_logloss_market_ci95": [
+          0.017853182875747643,
+          0.03697488083768178
+        ]
+      },
+      "MARKET": {
+        "n": 1224,
+        "accuracy": 0.6936274509803921,
+        "logloss": 0.5701782089715062,
+        "brier": 0.19449598114507077,
+        "margin_mae": 10.888071895424837,
+        "total_mae": 14.602941176470589
+      }
+    },
+    "2027": {
+      "CORE": {
+        "n": 480,
+        "accuracy": 0.6395833333333333,
+        "logloss": 0.6283976953278535,
+        "brier": 0.21959812594195738,
+        "margin_mae": 11.291725684416555,
+        "total_mae": 14.512948494040375,
+        "delta_logloss_market_ci95": [
+          0.0037186324720115058,
+          0.04332348639833657
+        ]
+      },
+      "POS_EFF": {
+        "n": 480,
+        "accuracy": 0.6416666666666667,
+        "logloss": 0.6297666231945339,
+        "brier": 0.22020435203145533,
+        "margin_mae": 11.298206854613683,
+        "total_mae": 14.533527817305517,
+        "delta_logloss_market_ci95": [
+          0.00529673984533082,
+          0.044653591869481424
+        ]
+      },
+      "FOUR_FACTORS": {
+        "n": 480,
+        "accuracy": 0.6354166666666666,
+        "logloss": 0.63055177530497,
+        "brier": 0.22056821923273,
+        "margin_mae": 11.341133926119596,
+        "total_mae": 14.528208749052279,
+        "delta_logloss_market_ci95": [
+          0.005556295615425757,
+          0.04540976302537243
+        ]
+      },
+      "MARKET": {
+        "n": 480,
+        "accuracy": 0.6666666666666666,
+        "logloss": 0.6073417154693367,
+        "brier": 0.21016999240071116,
+        "margin_mae": 10.920833333333333,
+        "total_mae": 14.020833333333334
+      }
+    }
+  },
+  "input_sha256": {
+    "games_2026.parquet": "6d0fff15e167bb8aee7b2eb25cc77ed4fdd39f4daa58d95e7b23f9e55ab180e9",
+    "games_2027.parquet": "df4cb618cdc23c432c77e093cd4f40ed81282ffdf89343ff41cecd128628d65b",
+    "team_seasons_2027.parquet": "b658e3c45738e15838fb4a685ddd6c9dbc83fd36342151191bc2a498f89f9aa3",
+    "team_seasons_2026.parquet": "b51902fe7c68d5459c6531a8471afc8a7faee795677ff90cc530a32803bfaee7",
+    "market_2026.parquet": "6e511a2f5d3bf65463d3e2e74bf74335d05d07e74c3e542cc6951fc686659297",
+    "market_2027.parquet": "9325a97f0473a73b2fd7e2b2ac850849c81ef09ae6f6a781390324d91d219a53",
+    "team_box_2025.csv": "b743e0ec639e9312764c463798008e8b7b913cc2a356b02eb12af90435222119",
+    "team_box_2027.csv": "8f774eff71c2efefdb964a18bf580e3bee3b6b7020dea349928d98a7073debe9",
+    "team_box_2024.csv": "738cb9786e25f3405b8ee738b868b9dc6309f1ffcc9cf907627a1e691e345ad9",
+    "team_box_2023.csv": "9922b4df5e391399a3cd4750f74eadb8ec2891c929de4bcad272ce5d33c9e4a6",
+    "team_box_2026.csv": "a4c79702a01a13d5755092a3167300259e48111ddce65a1e9c79e9b836eb138d",
+    "schedule_2027.csv": "deea63b57f6ee4437f50f04a2dd3c965f89a459a0902dc885ac9518dc8d5e69e",
+    "schedule_2023.csv": "71aad62f4c082455ba7659b5cc900745a72b113b85bc22727ac04a603a9b5dca",
+    "schedule_2024.csv": "ae89a6e51dec1817b41e457d02ffc4cfc26d25b411d318906c1ec5f39a6c5527",
+    "schedule_2026.csv": "5a4a7473fce1c49d56382211c5955ad405f421d59869143b1d501e997e79223e",
+    "schedule_2025.csv": "a7a5b6607a256c84a324f819e4461248bdff90a78b1ddb675a5a117a9a94e74f"
+  }
+}
