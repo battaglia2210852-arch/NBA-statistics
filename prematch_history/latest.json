@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-28T23:30:41.170573+00:00",
+  "captured_at": "2026-12-29T00:05:18.943750+00:00",
   "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ TOR",
-      "minutes_to_tip": 59.3,
+      "minutes_to_tip": 24.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -15,7 +15,7 @@
         "model_available": true,
         "timestamped_h1": true,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
@@ -44,33 +44,28 @@
             "Kevin McCullar Jr."
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Jamison Battle",
-            "Nate Bittle"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "CLE @ BOS",
-      "minutes_to_tip": 89.3,
+      "minutes_to_tip": 54.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
+        "valid": 8,
+        "rejected": {}
       },
       "teams": [
         {
@@ -95,7 +90,7 @@
     },
     {
       "game": "GS @ PHX",
-      "minutes_to_tip": 149.3,
+      "minutes_to_tip": 114.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -140,7 +135,7 @@
     },
     {
       "game": "MIN @ DEN",
-      "minutes_to_tip": 239.3,
+      "minutes_to_tip": 204.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -185,7 +180,7 @@
     },
     {
       "game": "CHI @ ATL",
-      "minutes_to_tip": 1469.3,
+      "minutes_to_tip": 1434.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -265,7 +260,7 @@
     },
     {
       "game": "ORL @ CHA",
-      "minutes_to_tip": 1469.3,
+      "minutes_to_tip": 1434.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -345,7 +340,7 @@
     },
     {
       "game": "LAC @ IND",
-      "minutes_to_tip": 1469.3,
+      "minutes_to_tip": 1434.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -426,7 +421,7 @@
     },
     {
       "game": "MIA @ DAL",
-      "minutes_to_tip": 1529.3,
+      "minutes_to_tip": 1494.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -500,7 +495,7 @@
     },
     {
       "game": "SA @ MEM",
-      "minutes_to_tip": 1529.3,
+      "minutes_to_tip": 1494.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -580,7 +575,7 @@
     },
     {
       "game": "MIL @ OKC",
-      "minutes_to_tip": 1529.3,
+      "minutes_to_tip": 1494.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -666,7 +661,11 @@
         "complete": false
       },
       "60": null,
-      "15": null
+      "15": {
+        "captured_at": "2026-12-29T00:05:18.943750+00:00",
+        "minutes_to_tip": 24.7,
+        "complete": false
+      }
     },
     "401910208": {
       "1440": {
@@ -745,19 +744,31 @@
       "15": null
     },
     "401910214": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-29T00:05:18.943750+00:00",
+        "minutes_to_tip": 1494.7,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910215": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-29T00:05:18.943750+00:00",
+        "minutes_to_tip": 1494.7,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910216": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-29T00:05:18.943750+00:00",
+        "minutes_to_tip": 1494.7,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
