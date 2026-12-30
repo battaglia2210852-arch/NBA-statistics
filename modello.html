@@ -2836,7 +2836,7 @@ function goalOptimizerView(context){
 'use strict';
 const $=id=>root.querySelector('#go-'+id);
 const $$=s=>root.querySelectorAll(s);
- const modeControl=el('select');modeControl.id='go-marketMode';modeControl.append(...[['real','Ultime quote archiviate · simulazione'],['theory','Profili teorici · confronto']].map(([value,label])=>{const o=el('option','',label);o.value=value;return o}));modeControl.value=riskSetting('go-marketMode','real')==='theory'?'theory':'real';root.querySelector('.goal-title').append(el('label','field','Modalità di analisi',modeControl));
+ const modeControl=el('select');modeControl.id='go-marketMode';modeControl.append(...[['theory','Quote ipotetiche · simulazione'],['real','Ultime quote archiviate · simulazione']].map(([value,label])=>{const o=el('option','',label);o.value=value;return o}));modeControl.value=riskSetting('go-marketMode-v2','theory')==='real'?'real':'theory';root.querySelector('.goal-title').append(el('label','field','Modalità di analisi',modeControl));
 const fmt=(n,d=2)=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const eur=(n,d=2)=>fmt(n,d)+' €', signed=n=>(n>0?'+':'')+eur(n), pct=n=>fmt(100*n,1)+'%', pp=n=>fmt(n*100,1)+'%';
 const EPS=1e-8, sum=a=>a.reduce((s,x)=>s+x,0), round=n=>Math.round((n+EPS)*100)/100;
@@ -2980,6 +2980,13 @@ function riskReasons(m,c){const d=m.low,reasons=[];
   }
   const pool=[...found.values()].sort((a,b)=>a.gid.localeCompare(b.gid)||a.q-b.q||a.key.localeCompare(b.key));diag.eligible=pool.length;diag.distinct=new Set(pool.map(x=>x.gid)).size;return{pool,diag}
  }
+ function goMatchArchive(positions,pool,c){
+ const taken=new Set();
+ return positions.map(b=>{
+  const rows=pool.map(x=>{const req=Math.max(b.p*100,required(x.q,c.min,c.haircut)),gap=Math.max(0,req-x.p),ev=x.p/100*x.q-1,delta=Math.abs(x.q-b.q);return{...x,req,gap,near:gap>EPS||delta>.15||ev>.10+EPS,delta}}).sort((a,b)=>Number(a.near)-Number(b.near)||a.delta-b.delta||a.gap-b.gap||a.gid.localeCompare(b.gid));
+  const picks=[],local=new Set();for(const x of rows){if(local.has(x.gid)||(!picks.length&&taken.has(x.gid)))continue;local.add(x.gid);picks.push(x);if(picks.length===3)break}if(picks.length)taken.add(picks[0].gid);return picks
+ })
+}
  function goPosition(x,t){const {p,on,...rest}=x;return {...rest,p:p/100,s:fromTicks(t)}}
  const goEsc=x=>String(x??"").replace(/[&<>"']/g,v=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[v]));
 function search(c,actual=null){
@@ -3078,43 +3085,39 @@ let open=riskSetting('go-open',null),frozen=riskSetting('go-frozen',null);
 
 // ---- Eventi reali che rispettano quota e probabilità richieste da ogni ipotesi (prima i totali Over/Under) ----
 function goSuggest(s,c){
- const used=new Set(context.open.map(x=>riskGid(x)).filter(Boolean)),pool=[];
- for(const x of vociMercato()){
-  if(x.tipo!=='gara'||!(x.q>1)||!Number.isFinite(x.p)||used.has(x.gid)||x.ev>.10+EPS)continue;
-  pool.push({...x,tot:/^(Over|Under) /.test(x.stat),req:required(x.q,c.min,c.haircut)})
- }
- const out=[],taken=new Set();
- s.A.forEach(b=>{
-  const ok=pool.filter(x=>x.p*100>=x.req-EPS&&x.p>=c.min-EPS&&Math.abs(x.q-b.q)<=.15).map(x=>({...x,d:Math.abs(x.q-b.q)+(x.tot?0:.08)-(x.p*100-x.req)/400})).sort((a,b)=>a.d-b.d);
-  const near=ok.length?[]:pool.filter(x=>x.p>=c.min-EPS&&Math.abs(x.q-b.q)<=.25).map(x=>({...x,near:true,gap:x.req-x.p*100,d:x.req-x.p*100+Math.abs(x.q-b.q)*10+(x.tot?0:1)})).sort((a,b)=>a.d-b.d);
-  const pick=[],g=new Set();
-  for(const x of ok.length?ok:near){if(g.has(x.gid)||(!pick.length&&taken.has(x.gid)))continue;g.add(x.gid);pick.push(x);if(pick.length>=(ok.length?3:2))break}
-  if(pick[0])taken.add(pick[0].gid);out.push(pick)
- });
- return out
+ const used=new Set(context.today.map(riskGid).filter(Boolean));
+ const data=goMarketPool(D.games,D.quote||{},D.alt||{},(a,h)=>({...squadre(a,h),sm:D.team.sm}),D.team.st,used,{...c,min:0},Date.now());
+ return goMatchArchive(s.A,data.pool,c);
 }
-function goSuggestRender(s,c){
- let sg;try{sg=goSuggest(s,c)}catch(e){return}
+function goOpenMatch(s){return !!open&&open.giorno===D.giorno&&open.slots.length===s.A.length&&s.A.every((b,i)=>Math.abs(open.slots[i].s-b.s)<EPS&&Math.abs(open.slots[i].q-b.q)<EPS&&Math.abs(open.slots[i].p-b.p)<EPS)}
+function goSuggestRender(s,c,real){
+ let sg;try{sg=real?s.A.map(b=>b.gid?[{...b,p:b.p*100,req:required(b.q,c.min,c.haircut),near:false}]:[]):goSuggest(s,c)}catch(e){return}
  $('result').querySelectorAll('[data-ip]').forEach(row=>{
   const i=+row.dataset.ip,list=sg[i]||[],b=s.A[i],box=document.createElement('div');box.className='sugg';
-  const h=document.createElement('div');h.className='sugg-h';h.textContent=list.length&&list[0].near?'Nessun evento rispetta del tutto questa ipotesi. Più vicini (quota ~'+fmt(b.q)+'):':list.length?'Eventi reali che rispettano questa ipotesi (quota ~'+fmt(b.q)+', prob. ≥ '+fmt(b.p*100,1)+'%)':'Nessun evento reale oggi con quota vicina a '+fmt(b.q)+' e probabilità sufficiente: attendi nuove quote o cambia profilo.';box.append(h);
-  list.forEach((x,k)=>{
-   const r=document.createElement('div');r.className='sugg-r'+(k?' alt':'');
-   const t=document.createElement('div');t.className='sugg-t';const nm=document.createElement('b');nm.textContent=(x.near?'Quasi · ':k?'Alternativa · ':'Proposta · ')+x.stat;const sub=document.createElement('small');sub.textContent=x.gid+' · '+x.sub.replace(/^.* a /,'quota ');t.append(nm,sub);
-   if(typeof x.go==='function'){t.classList.add('lnk');t.tabIndex=0;t.setAttribute('role','link');t.title='Apri la partita e la quota';const op=document.createElement('span');op.className='sugg-open';op.textContent='Apri la giocata ›';t.append(op);const go=()=>x.go();t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
-   const m=document.createElement('div');m.className='sugg-m';m.innerHTML='<span>Quota <b>'+fmt(x.q)+'</b></span><span>Nostra <b>'+fmt(x.p*100,1)+'%</b></span><span>Serve ≥ <b>'+fmt(x.req,1)+'%</b></span>'+(x.near?'<span class="red">Manca <b>'+fmt(x.gap,1)+' pt</b></span>':'')+'<span class="'+(x.ev>0?'green':'red')+'">Valore <b>'+(x.ev>0?'+':'')+fmt(x.ev*100,0)+'%</b></span>';
+  const h=document.createElement('div');h.className='sugg-h';h.textContent=real?'Evento archiviato · verifica il prezzo attuale':list.length?'Quote archiviate vicine al profilo '+fmt(b.q)+' · probabilità stimate, non validate':'Nessuna quota archiviata per un evento distinto: profilo solo teorico.';box.append(h);
+  list.forEach(x=>{
+   const r=document.createElement('div');r.className='sugg-r';
+   const t=document.createElement('div');t.className='sugg-t';const nm=document.createElement('b');nm.textContent=x.stat;const sub=document.createElement('small');sub.textContent=x.gid+' · '+x.book+' · '+(x.stamp===null?'Orario non verificabile':new Date(x.stamp).toLocaleString('it-IT',{timeZone:'Europe/Rome'}));t.append(nm,sub);
+   const gameIndex=D.games.findIndex(([a,h])=>a+" @ "+h===x.gid);
+   if(gameIndex>=0){t.classList.add('lnk');t.tabIndex=0;t.setAttribute('role','link');t.title='Apri partita e mercati per la registrazione manuale';const op=document.createElement('span');op.className='sugg-open';op.textContent='Apri evento ›';t.append(op);const go=()=>{subM="merc";avanti({m:gameIndex})};t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+   const m=document.createElement('div');m.className='sugg-m';const ev=x.p/100*x.q-1;m.innerHTML='<span>Quota <b>'+fmt(x.q)+'</b></span><span>Stima <b>'+fmt(x.p,1)+'%</b></span><span>Soglia profilo <b>'+fmt(x.req,1)+'%</b></span>'+(x.near?'<span class="red">Profilo non rispettato</span>':'')+'<span>EV teorico <b>'+ (ev>0?'+':'')+fmt(ev*100,1)+'%</b></span>'+(ev>.10+EPS?'<span class="red">EV da verificare</span>':'');
    r.append(t,m);
-   if(open&&open.slots[i]){const u=document.createElement('button');u.type='button';u.className='secondary';u.textContent='Metti nel trovato';u.onclick=()=>{const z=open.slots[i];z.t=x.gid+' '+x.stat;z.fq=String(x.q);z.fp=String(Math.round(x.p*1000)/10);persistOpen();renderOpen()};r.append(u)}
+   const u=document.createElement('button');u.type='button';u.className='secondary';u.textContent='Simula con questa quota';u.onclick=()=>{
+    if(!goOpenMatch(s)){if(open){error('Per non perdere la simulazione aperta, usa prima il pulsante Sostituisci simulazione in fondo al piano.');return}fillOpen(s,tags[selected])}
+    const z=open.slots[i];if(!z||z.reg){error('Questa ipotesi è già registrata: crea una nuova simulazione per modificarla.');return}
+    if(open.slots.some((v,j)=>j!==i&&v.gid===x.gid)){error('La stessa partita è già presente nella simulazione. Scegli un evento distinto.');return}
+    z.gid=x.gid;z.t=x.gid+' '+x.stat;z.fq=String(x.q);z.fp=String(x.p);z.fs=String(b.s);persistOpen();renderOpen();error('');$('openSim').scrollIntoView({block:'start',behavior:'smooth'});
+   };r.append(u);
+   if(gameIndex>=0){const regBtn=document.createElement('button');regBtn.type='button';regBtn.className='secondary';regBtn.textContent='Registra manualmente';regBtn.onclick=()=>{const [away,home]=D.games[gameIndex],stat=x.kind==='vincente'?(x.stat==='Vince '+home?'1 (vince '+home+')':'2 (vince '+away+')'):x.stat;registraDialog({giocatore:x.gid,stat,avv:'',min:'',gid:x.gid},x.p/100,x.q)};r.append(regBtn)}
    box.append(r)
-  });
-  row.after(box)
+  });row.after(box)
  })
 }
 const goSig=()=>JSON.stringify([context.open.map(x=>[stk(x),+x.quota,+x.p]),round(context.rem),round(context.realized||0),context.budget,context.slots]);
 function freeze(){frozen={sig:goSig(),giorno:D.giorno,ts:Date.now(),sel:selected,nOpen:state.c.open.length,c:state.c,r:state.r};save('go-frozen',frozen)}
 function persistOpen(){save('go-open',open)}
 function autoOpen(){if(open)return;const r=state.r,s=r.target||r.candidate;if(s&&s.A.length)fillOpen(s,r.target?tags.target:tags.candidate)}
-function fillOpen(s,label){open={ts:Date.now(),giorno:D.giorno,scen:label,budget:context.budget,slots:s.A.map(b=>({s:b.s,q:b.q,p:b.p,t:'',fq:'',fp:'',fs:'',reg:false}))};persistOpen();renderOpen()}
+function fillOpen(s,label){open={ts:Date.now(),giorno:D.giorno,scen:label,budget:context.budget,slots:s.A.map(b=>({s:b.s,q:b.q,p:b.p,gid:b.gid||null,t:b.gid?b.gid+' '+b.stat:'',fq:b.gid?String(b.q):'',fp:b.gid?String(b.p*100):'',fs:b.gid?String(b.s):'',reg:false}))};persistOpen();renderOpen()}
 const osNum=v=>{const n=Number(String(v).replace(',','.'));return String(v).trim()!==''&&Number.isFinite(n)?n:NaN};
 function osStatus(x){
  const fq=osNum(x.fq),fp=osNum(x.fp);
@@ -3152,12 +3155,12 @@ function renderOpen(){
  const box=$('openSim');if(!box)return;box.replaceChildren();if(!open)return;
  const d=new Date(open.ts),when=d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
  const sec=document.createElement('section');sec.className='panel os';
- sec.innerHTML='<div class="section-title"><h2>Simulazione aperta</h2><span class="mini muted" data-found></span></div><p class="mini muted">Creata il '+when+' · '+open.scen+' · budget '+eur(open.budget)+'. Resta qui finché non la chiudi. <span data-live></span> Man mano che trovi le giocate, scrivi quota e probabilità reali: vedi subito la differenza con quanto era consigliato.</p><div data-slots></div><div data-wi></div><button type="button" class="secondary" data-close>Chiudi simulazione</button>';
+ sec.innerHTML='<div class="section-title"><h2>Simulazione aperta</h2><span class="mini muted" data-found></span></div><p class="mini muted">Creata il '+when+' · '+open.scen+' · budget '+eur(open.budget)+'. Resta qui finché non la chiudi. <span data-live></span> Man mano che trovi le giocate, scrivi quota e probabilità stimate: vedi subito la differenza con quanto era consigliato.</p><div data-slots></div><div data-wi></div><button type="button" class="secondary" data-close>Chiudi simulazione</button>';
  const list=sec.querySelector('[data-slots]');
  open.slots.forEach((x,i)=>{
   const w=document.createElement('div');w.className='os-slot';w.dataset.i=i;
-  w.innerHTML='<div class="os-head"><b>Ipotesi '+(i+1)+'</b><span class="os-status" data-st></span></div><div class="os-cols"><div class="os-plan"><small>Scenario teorico</small><div><span>Importo</span><strong>'+eur(x.s)+'</strong></div><div><span>Quota</span><strong>'+fmt(x.q)+'</strong></div><div><span>Prob. minima</span><strong>'+fmt(x.p*100,1)+'%</strong></div></div><div class="os-found"><small>Trovato da te</small><label>Giocata (facoltativo)<input data-k="t" type="text" placeholder="es. DEN @ GS Under 242,5"></label><div class="os-in3"><label>Quota<input data-k="fq" type="number" inputmode="decimal" min="1.01" step=".01"></label><label>Prob. (%)<input data-k="fp" type="number" inputmode="decimal" min="1" max="99" step=".1"></label><label>Importo (€)<input data-k="fs" type="number" inputmode="decimal" min="0" step=".05" placeholder="'+fmt(x.s)+'"></label></div></div></div><div class="os-delta" data-d></div><label class="os-reg"><input data-k="reg" type="checkbox"> Già registrata nel Portafoglio</label>';
-  w.querySelectorAll('[data-k]').forEach(inp=>{const k=inp.dataset.k;if(k==='reg')inp.checked=!!x.reg;else inp.value=x[k]||'';inp.addEventListener('input',()=>{x[k]=k==='reg'?inp.checked:inp.value;persistOpen();refreshOpen()})});
+  w.innerHTML='<div class="os-head"><b>Ipotesi '+(i+1)+'</b><span class="os-status" data-st></span></div><div class="os-cols"><div class="os-plan"><small>Scenario di riferimento</small><div><span>Importo</span><strong>'+eur(x.s)+'</strong></div><div><span>Quota</span><strong>'+fmt(x.q)+'</strong></div><div><span>Prob. minima</span><strong>'+fmt(x.p*100,1)+'%</strong></div></div><div class="os-found"><small>Quota da simulare</small><label>Giocata (facoltativo)<input data-k="t" type="text" placeholder="es. DEN @ GS Under 242,5"></label><div class="os-in3"><label>Quota<input data-k="fq" type="number" inputmode="decimal" min="1.01" step=".01"></label><label>Prob. (%)<input data-k="fp" type="number" inputmode="decimal" min="1" max="99" step=".1"></label><label>Importo (€)<input data-k="fs" type="number" inputmode="decimal" min="0" step=".05" placeholder="'+fmt(x.s)+'"></label></div></div></div><div class="os-delta" data-d></div><label class="os-reg"><input data-k="reg" type="checkbox"> Già registrata nel Portafoglio</label>';
+  w.querySelectorAll('[data-k]').forEach(inp=>{const k=inp.dataset.k;if(k==='reg')inp.checked=!!x.reg;else inp.value=x[k]||'';inp.addEventListener('input',()=>{x[k]=k==='reg'?inp.checked:inp.value;if(k==='t')x.gid=null;persistOpen();refreshOpen()})});
   list.append(w)
  });
  sec.querySelector('[data-close]').onclick=()=>{open=null;persistOpen();renderOpen()};
@@ -3190,7 +3193,7 @@ function showResult(){
  const grouped=Array.from({length:bets.length+1},(_,i)=>{const items=d.d.filter(x=>x.e===i),w=sum(items.map(x=>x.w));return {i,w,v:w?sum(items.map(x=>x.w*x.v))/w:0,min:items.length?Math.min(...items.map(x=>x.v)):0,max:items.length?Math.max(...items.map(x=>x.v)):0}}).filter(x=>x.w>EPS);
  $('result').innerHTML='<div class="panel-head"><div><h2>'+tags[selected]+'</h2><p class="mini muted">'+(selected==='base'?'Nessuna nuova ipotesi':s.A.length+(r.real?' eventi distinti · importi simulati, quote archiviate':' nuove ipotesi · quote e importi simulati'))+'</p></div><div class="total">'+eur(s.total)+'</div></div><div class="list">'+rows+'</div>'+(warnings.length?'<div class="notice">'+warnings.join(' ')+'</div>':'')+'<div class="info">'+note+'</div><div class="section-title"><h3>Come potrebbe finire la giornata</h3><span class="mini muted">Prova prudente −'+fmt(c.haircut*100,0)+' pt</span></div><div class="split">'+metric('In utile',pct(d.positive),'green','Probabilità ipotetica')+metric('In perdita',pct(d.loss),'red','Qualunque perdita netta')+metric('Perdita massima',signed(d.worst),riskColor(d.worst),'Se perdono tutte le aperte')+metric('Utile medio',signed(d.ev),riskColor(d.ev),c.budget>0?'ROI sul budget '+(d.ev>0?'+':'')+pct(d.ev/c.budget):'Budget nullo')+'</div><div class="outcome-bar" aria-label="Distribuzione esiti"><i style="width:'+d.positive*100+'%;background:var(--green)"></i><i style="width:'+d.even*100+'%;background:var(--blue)"></i><i style="width:'+d.loss*100+'%;background:var(--red)"></i></div><div class="legend"><span style="--c:var(--green)">Utile '+pct(d.positive)+'</span><span style="--c:var(--blue)">Pareggio '+pct(d.even)+'</span><span style="--c:var(--red)">Perdita '+pct(d.loss)+'</span></div><div class="subline"></div><div class="split">'+metric('Se sbagli 1 · peggiore',d.oneWorst===null?'–':signed(d.oneWorst),d.oneWorst===null?'':riskColor(d.oneWorst),'Altre aperte tutte vinte')+metric('Se sbagli 2 · peggiore',d.twoWorst===null?'–':signed(d.twoWorst),d.twoWorst===null?'':riskColor(d.twoWorst),'Altre aperte tutte vinte')+metric('Perdita oltre '+eur(c.lossBand),pct(d.lossSevere),'red','Probabilità ipotetica') +metric('Media dei casi peggiori',signed(d.tail),riskColor(d.tail),'20% degli esiti più sfavorevoli')+'</div><div class="subline"></div><div class="split">'+metric('Se vincono tutte',signed(d.best),riskColor(d.best),'Risultato massimo possibile')+metric('Obiettivo '+eur(c.goal*c.budget),pct(d.hit),'blue','Prob. condizionata')+metric('Almeno '+signed(Math.max(c.goal,.5)*c.budget),pct(d.hitUpper),'blue','Margine ≥ '+fmt(Math.max(c.goal,.5)*100,0)+'%')+metric('Se chiudi in perdita','−'+eur(d.avgLoss),'red','Perdita media nei soli esiti negativi')+'</div><div class="split">'+metric('Almeno '+signed(r.fallbackAmount),pct(d.hitReduced),'blue','Margine ridotto')+metric('Obiettivo senza stress',pct(normal.hit),'','Prob. senza riduzione ipotetica')+metric('Perdita media per giornata','−'+eur(d.lossValue),'','Media incluse giornate senza perdita')+metric('Cap singola nuova',eur(r.cap),'','Limite effettivo')+'</div><details open><summary>Se sbagli una o più giocate</summary><p class="mini muted">Il numero di errori riguarda le giocate ancora aperte. Importi netti, vinti meno persi; le partite già chiuse restano nel saldo.</p><div class="matrix"><table class="smalltable"><thead><tr><th>Errori</th><th>Probabilità</th><th>Saldo medio</th><th>Min / max</th></tr></thead><tbody>'+grouped.map(x=>'<tr><td>'+x.i+' di '+bets.length+'</td><td>'+pct(x.w)+'</td><td class="'+riskColor(x.v)+'">'+signed(x.v)+'</td><td>'+signed(x.min)+' / '+signed(x.max)+'</td></tr>').join('')+'</tbody></table></div></details><details><summary>Se le giocate non sono indipendenti</summary><p class="mini muted">Stress estremo: tutte le giocate sono legate a uno stesso fattore ipotetico. Non è la correlazione NBA reale. Probabilità di perdita: <b>'+pct(joint.loss)+'</b>; di utile: <b>'+pct(joint.positive)+'</b>. Non è un limite matematico generale.</p></details>';
  // Real scenarios have the actual event identity in each row; theory is deliberately separate.
- if(!r.real&&['target','candidate','mixed','full'].includes(selected)&&s.A.length){const ob=document.createElement('button');ob.type='button';ob.className='secondary';ob.style.marginTop='10px';ob.textContent=open?'Sostituisci la simulazione aperta con questa':'Tieni aperta questa simulazione';ob.onclick=()=>{fillOpen(s,tags[selected]);showResult()};$('result').append(ob)}
+ if(['preview','target','candidate','mixed','full','outside'].includes(selected)&&s.A.length){goSuggestRender(s,c,r.real);const ob=document.createElement('button');ob.type='button';ob.className='secondary';ob.style.marginTop='10px';ob.textContent=open?'Sostituisci simulazione aperta con questa':'Tieni aperta questa simulazione';ob.onclick=()=>{fillOpen(s,tags[selected]);showResult()};$('result').append(ob)}
  renderComparison()
 }
 function renderComparison(){const r=state.r;const keys=['preview','target','base','candidate','mixed','outside','manual'];$('comparison').innerHTML='<div class="matrix"><table><thead><tr><th>Scenario</th><th>Nuovi €</th><th>In perdita</th><th>Perdita rilevante</th><th>Perdita media se perdi</th><th>Obiettivo</th><th>1 errore · min</th><th>20% pegg.</th><th>Peggiore</th><th>Utile medio</th></tr></thead><tbody>'+keys.map(k=>{const s=r[k];return s?'<tr class="'+(k===selected?'comparisonSelected':'')+'"><td><b>'+({preview:'Ripartizione simulata',target:'Obiettivo',base:'Fermarsi',candidate:'Margine ridotto',mixed:'Quote diverse',outside:'Fuori vincoli',full:'Residuo intero',manual:'Prova manuale'}[k])+'</b></td><td>'+eur(s.total)+'</td><td>'+pct(s.low.loss)+'</td><td>'+pct(s.low.lossSevere)+'</td><td>−'+eur(s.low.avgLoss)+'</td><td>'+pct(s.low.hit)+'</td><td>'+(s.low.oneWorst===null?'–':signed(s.low.oneWorst))+'</td><td>'+signed(s.low.tail)+'</td><td class="'+riskColor(s.low.worst)+'">'+signed(s.low.worst)+'</td><td class="'+riskColor(s.low.ev)+'">'+signed(s.low.ev)+'</td></tr>':''}).join('')+'</tbody></table></div><p class="mini muted">La ripartizione simulata rispetta i tetti di budget, numero e importo; i filtri di rischio e valore possono non essere soddisfatti e vengono segnalati. Il piano obiettivo rispetta anche questi filtri. Tra le ripartizioni esplorate a non più di 3 punti percentuali (e non oltre il 10% relativo) dalla miglior probabilità obiettivo sceglie quella con meno rischio di perdita rilevante; a seguire, perdita media e gravità degli scenari peggiori. Se l’obiettivo non è compatibile, ripete la ricerca su metà del margine richiesto. Un confronto fuori vincoli è separato e non è una soluzione. La ricerca usa le quote disponibili nella modalità selezionata e affina gli importi a passi di 0,05 €; è approssimata, non garantisce l’ottimo globale.</p>'+(r.bestProtection?'':'<div class="notice">Nessuna nuova combinazione esplorata rispetta tutti i limiti. Nessuna spesa aggiuntiva viene presunta.</div>')+(r.candidate&&!r.mixed?'<p class="mini muted">Nessuna combinazione con quote diverse trovata nei limiti.</p>':'')}
@@ -3214,7 +3217,7 @@ $$('aside input,aside select').forEach(x=>x.addEventListener('input',dirty));$('
 $('minProb').addEventListener('change',()=>{syncProfiles();renderProfiles()});
 $('resetProfiles').onclick=()=>{defaultProfiles();dirty()};
 $('run').onclick=()=>{selected='target';schedule()};
- function syncMode(){const real=isReal();$('modeNote').textContent=real?'Simula con le ultime quote registrate e le probabilità del modello, anche se le rilevazioni sono vecchie o senza orario. Non sono prezzi in tempo reale. Nessuna giocata è effettuata.':'Confronto di profili matematici: quote e probabilità richieste non sono eventi disponibili. Nessuna giocata è effettuata.';$('profiles').closest('details').hidden=real;$('openSim').hidden=real;root.querySelector('[data-tab="manual"]').hidden=real;root.querySelector('[data-tab="preview"]').hidden=!real;save('go-marketMode',modeControl.value)}
+ function syncMode(){const real=isReal();$('modeNote').textContent=real?'Simula con le ultime quote registrate e le probabilità del modello, anche se le rilevazioni sono vecchie o senza orario. Non sono prezzi in tempo reale. Nessuna giocata è effettuata.':'Simula quote ipotetiche e confrontale con gli eventi archiviati. Le probabilità richieste sono soglie matematiche, non previsioni. Apri gli eventi o prova le quote nel simulatore, senza effettuare scommesse.';$('profiles').closest('details').hidden=real;$('openSim').hidden=false;root.querySelector('[data-tab="manual"]').hidden=real;root.querySelector('[data-tab="preview"]').hidden=!real;save('go-marketMode-v2',modeControl.value)}
  modeControl.onchange=()=>{syncMode();selected=isReal()?'preview':'target';state=null;$('result').textContent='Premi Calcola ripartizione per la modalità selezionata.';$('targetSummary').replaceChildren();$('comparison').replaceChildren();$('tested').textContent='';$$('[data-tab]').forEach(x=>x.disabled=true);schedule()};
 $$('[data-tab]').forEach(x=>x.onclick=()=>{selected=x.dataset.tab;showResult()});
 $('manualRows').addEventListener('click',e=>{if(e.target.dataset.remove!==undefined)try{manual=manualRead();manual.splice(+e.target.dataset.remove,1);renderManual();$('dirty').textContent='Prova manuale modificata: ricalcola.'}catch(err){error(err.message)}});
