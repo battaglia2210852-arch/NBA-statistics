@@ -1,0 +1,183 @@
+{
+  "day": "2026-12-29",
+  "receipts": 29,
+  "games": 9,
+  "records": 210,
+  "statuses": {
+    "insufficient_fresh_books": 105,
+    "no_archived_event": 12,
+    "fresh": 93
+  },
+  "offsets": {
+    "10.0": 198
+  },
+  "fresh_rows": 93,
+  "unique_fresh_games": 9,
+  "distinct_game_capture_pairs": 42,
+  "near_simultaneous_rows": 51,
+  "near_simultaneous_unique_games": 9,
+  "latest_tight": {
+    "n": 9,
+    "model": {
+      "accuracy": 0.8888888888888888,
+      "brier": 0.15912393666666666,
+      "logloss": 0.49816641059683914
+    },
+    "market": {
+      "accuracy": 0.7777777777777778,
+      "brier": 0.14907298751183612,
+      "logloss": 0.47293970919457423
+    }
+  },
+  "fixed_fresh": {
+    "360": {
+      "unique_games": 9,
+      "unique_quote_captures": 2,
+      "n": 9,
+      "model": {
+        "accuracy": 0.8888888888888888,
+        "brier": 0.15661215,
+        "logloss": 0.49253932917253307
+      },
+      "market": {
+        "accuracy": 0.7777777777777778,
+        "brier": 0.1427698144745354,
+        "logloss": 0.46040944111810056
+      }
+    },
+    "180": {
+      "unique_games": 7,
+      "unique_quote_captures": 2,
+      "n": 7,
+      "model": {
+        "accuracy": 0.8571428571428571,
+        "brier": 0.16981213428571426,
+        "logloss": 0.5179175097591406
+      },
+      "market": {
+        "accuracy": 0.7142857142857143,
+        "brier": 0.17273791987948217,
+        "logloss": 0.5238914319619438
+      }
+    },
+    "60": {
+      "unique_games": 0,
+      "unique_quote_captures": 0,
+      "n": 0
+    },
+    "30": {
+      "unique_games": 3,
+      "unique_quote_captures": 1,
+      "n": 3,
+      "model": {
+        "accuracy": 1.0,
+        "brier": 0.13272157666666667,
+        "logloss": 0.42660835574662903
+      },
+      "market": {
+        "accuracy": 0.6666666666666666,
+        "brier": 0.15869417979145342,
+        "logloss": 0.48798429988121433
+      }
+    }
+  },
+  "fixed_tight": {
+    "360": {
+      "unique_games": 6,
+      "unique_quote_captures": 2,
+      "n": 6,
+      "model": {
+        "accuracy": 0.8333333333333334,
+        "brier": 0.16855743666666664,
+        "logloss": 0.525504815885485
+      },
+      "market": {
+        "accuracy": 0.8333333333333334,
+        "brier": 0.13409021301982,
+        "logloss": 0.44471934323025236
+      }
+    },
+    "180": {
+      "unique_games": 4,
+      "unique_quote_captures": 2,
+      "n": 4,
+      "model": {
+        "accuracy": 0.75,
+        "brier": 0.1976300525,
+        "logloss": 0.5863993752685244
+      },
+      "market": {
+        "accuracy": 0.75,
+        "brier": 0.18485193762467209,
+        "logloss": 0.5535440951596937
+      }
+    },
+    "60": {
+      "unique_games": 0,
+      "unique_quote_captures": 0,
+      "n": 0
+    },
+    "30": {
+      "unique_games": 3,
+      "unique_quote_captures": 1,
+      "n": 3,
+      "model": {
+        "accuracy": 1.0,
+        "brier": 0.13272157666666667,
+        "logloss": 0.42660835574662903
+      },
+      "market": {
+        "accuracy": 0.6666666666666666,
+        "brier": 0.15869417979145342,
+        "logloss": 0.48798429988121433
+      }
+    }
+  },
+  "timing_capacity": {
+    "observed_h2h_capture_times": [
+      "2026-12-29T10:34:05.512614+00:00",
+      "2026-12-29T13:46:51.904776+00:00",
+      "2026-12-29T17:30:33.533525+00:00",
+      "2026-12-29T20:51:33.132262+00:00",
+      "2026-12-30T00:00:31.926525+00:00"
+    ],
+    "number_of_calls": 5,
+    "actual_ideal_cells": 13,
+    "actual_ideal_per_horizon": {
+      "360": 6,
+      "180": 4,
+      "60": 0,
+      "30": 3
+    },
+    "greedy_replay_times": [
+      "2026-12-29T17:30:42.685161+00:00",
+      "2026-12-29T18:23:22.389206+00:00",
+      "2026-12-29T20:51:37.472646+00:00",
+      "2026-12-29T21:30:29.183730+00:00",
+      "2026-12-29T23:41:23.866653+00:00"
+    ],
+    "greedy_ideal_cells": 21,
+    "greedy_ideal_per_horizon": {
+      "360": 9,
+      "180": 9,
+      "60": 3,
+      "30": 0
+    },
+    "balanced_replay_times": [
+      "2026-12-29T17:30:42.685161+00:00",
+      "2026-12-29T20:51:37.472646+00:00",
+      "2026-12-29T23:13:58.852180+00:00",
+      "2026-12-29T23:41:23.866653+00:00",
+      "2026-12-30T02:11:00.193344+00:00"
+    ],
+    "balanced_ideal_cells": 21,
+    "balanced_ideal_per_horizon": {
+      "360": 6,
+      "180": 6,
+      "60": 4,
+      "30": 5
+    },
+    "possible_cells": 36,
+    "note": "Retrospective timing capacity only; uses actual job completion times, assumes new fresh prices if captured; no hypothetical model or odds accuracy, no credits spent."
+  }
+}
