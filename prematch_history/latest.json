@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-30T21:47:47.322264+00:00",
+  "captured_at": "2026-12-30T22:24:59.164169+00:00",
   "games": 12,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 132.2,
+      "minutes_to_tip": 95.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -35,9 +35,7 @@
             "Julian Reese"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Michael Porter Jr."
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -59,7 +57,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 162.2,
+      "minutes_to_tip": 125.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -114,7 +112,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 192.2,
+      "minutes_to_tip": 155.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -158,7 +156,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 252.2,
+      "minutes_to_tip": 215.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -201,7 +199,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 252.2,
+      "minutes_to_tip": 215.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -246,7 +244,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 312.2,
+      "minutes_to_tip": 275.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -297,11 +295,11 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1212.2,
+      "minutes_to_tip": 1175.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
@@ -338,7 +336,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         },
         {
           "team": "CHA",
@@ -365,22 +363,22 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 1332.2,
+      "minutes_to_tip": 1295.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 0,
@@ -411,10 +409,7 @@
             "Kel'el Ware"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Kyle Kuzma",
-            "Ryan Rollins"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -442,22 +437,22 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 1332.2,
+      "minutes_to_tip": 1295.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -488,8 +483,12 @@
             "Keaton Wagler"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Darius Garland",
+            "Baba Miller",
+            "Keaton Wagler"
+          ],
+          "official_submission": "submitted"
         },
         {
           "team": "CLE",
@@ -515,17 +514,17 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 1332.2,
+      "minutes_to_tip": 1295.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
@@ -590,13 +589,13 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 1392.2,
+      "minutes_to_tip": 1355.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -605,7 +604,7 @@
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -662,14 +661,16 @@
             "Rocco Zikarsky"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Jaylen Clark"
+          ],
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 1512.2,
+      "minutes_to_tip": 1475.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -878,7 +879,11 @@
       "15": null
     },
     "401910231": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-30T22:24:59.164169+00:00",
+        "minutes_to_tip": 1475.0,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
