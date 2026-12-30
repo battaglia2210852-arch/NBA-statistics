@@ -1,0 +1,47 @@
+[
+  {
+    "completed_at": "2026-12-30T05:04:21.848688+00:00",
+    "dataset": "schedule",
+    "retrieved_at": "2026-12-30T05:04:21.674134+00:00",
+    "rows": 1298,
+    "sha256": "f6447d750708ea5ead54cc16c0bf3e3d1a91dcde1134466906e4a00418f785db",
+    "url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet"
+  },
+  {
+    "completed_at": "2026-12-30T05:04:21.905488+00:00",
+    "dataset": "team_seasons",
+    "retrieved_at": "2026-12-30T05:04:21.848739+00:00",
+    "rows": 31,
+    "sha256": "5823e3d9dd2d0202e0b262ccf0a21055f5746325656cdd7d84566dd0651f0986",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet"
+  },
+  {
+    "completed_at": "2026-12-30T05:04:21.983072+00:00",
+    "dataset": "injury_report",
+    "retrieved_at": "2026-12-30T05:04:21.905510+00:00",
+    "rows": 35521,
+    "sha256": "5f96249f26b1022bb8ec0993b5cf556edd008eb16def1c00fcfb92671bad52dc",
+    "url": "https://basketball-data.billmill.org/nba/stats/injury_report/season=2027/data.parquet"
+  },
+  {
+    "completed_at": "2026-12-30T05:04:22.046666+00:00",
+    "dataset": "team_game_logs",
+    "retrieved_at": "2026-12-30T05:04:21.983155+00:00",
+    "rows": 1108,
+    "sha256": "229f87b4c0250a5b0472cd73c6df6b6fed0116ada8fafd15e94e204241558f7c",
+    "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet"
+  },
+  {
+    "completed_at": "2026-12-30T05:04:22.161173+00:00",
+    "dataset": "player_game_logs",
+    "retrieved_at": "2026-12-30T05:04:22.046728+00:00",
+    "rows": 12719,
+    "sha256": "e3a155481b690bece5b211e8811c407ba2a129c8715083a687af903109fbb87f",
+    "url": "https://basketball-data.billmill.org/nba/stats/player_game_logs/season=2027/data.parquet"
+  },
+  {
+    "completed_at": "2026-12-29T15:01:11.253879+00:00",
+    "dataset": "derived_absence_history",
+    "sha256": "a81eadad62e22df9833900097b9601467fd5d9a803e1bfa94df063b8db92bfd3"
+  }
+]
