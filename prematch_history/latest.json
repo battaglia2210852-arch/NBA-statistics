@@ -1,26 +1,28 @@
 {
-  "captured_at": "2026-12-30T02:11:06.260529+00:00",
+  "captured_at": "2026-12-30T02:58:16.116144+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 48.9,
+      "minutes_to_tip": 1.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -49,21 +51,23 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 48.9,
+      "minutes_to_tip": 1.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -73,10 +77,7 @@
             "Ariel Hukporti"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Joel Embiid",
-            "LeBron James"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -95,23 +96,21 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 78.9,
+      "minutes_to_tip": 31.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
+        "valid": 8,
+        "rejected": {}
       },
       "teams": [
         {
@@ -119,9 +118,7 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Tari Eason"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -133,16 +130,14 @@
             "AK Okereke"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Luka Doncic"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 1308.9,
+      "minutes_to_tip": 1261.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -222,7 +217,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 1338.9,
+      "minutes_to_tip": 1291.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -305,7 +300,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 1368.9,
+      "minutes_to_tip": 1321.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -364,7 +359,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 1428.9,
+      "minutes_to_tip": 1381.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -421,7 +416,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 1428.9,
+      "minutes_to_tip": 1381.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -497,7 +492,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 1488.9,
+      "minutes_to_tip": 1441.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -585,7 +580,11 @@
         "minutes_to_tip": 78.9,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-30T02:58:16.116144+00:00",
+        "minutes_to_tip": 31.7,
+        "complete": false
+      }
     },
     "401910220": {
       "1440": {
@@ -639,8 +638,8 @@
     },
     "401910225": {
       "1440": {
-        "captured_at": "2026-12-30T02:11:06.260529+00:00",
-        "minutes_to_tip": 1488.9,
+        "captured_at": "2026-12-30T02:58:16.116144+00:00",
+        "minutes_to_tip": 1441.7,
         "complete": false
       },
       "360": null,
