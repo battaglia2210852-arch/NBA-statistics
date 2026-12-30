@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-30T11:27:00.714378+00:00",
+  "captured_at": "2026-12-30T12:26:25.777617+00:00",
   "games": 6,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 753.0,
+      "minutes_to_tip": 693.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -56,7 +56,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 783.0,
+      "minutes_to_tip": 723.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -112,7 +112,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 813.0,
+      "minutes_to_tip": 753.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -153,7 +153,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 873.0,
+      "minutes_to_tip": 813.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -194,7 +194,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 873.0,
+      "minutes_to_tip": 813.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -237,7 +237,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 933.0,
+      "minutes_to_tip": 873.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
