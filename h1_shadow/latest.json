@@ -1,155 +1,155 @@
 {
   "protocol": "H1-four-way-v1",
-  "updated_at": "2026-12-30T08:55:39.336840+00:00",
+  "updated_at": "2026-12-30T12:57:05.478341+00:00",
   "target_completed_games": 300,
-  "completed": 15,
-  "pending": 9,
-  "common_supported": 12,
+  "completed": 24,
+  "pending": 0,
+  "common_supported": 20,
   "market_games": 1,
   "unique_games_frozen": 24,
   "support": {
-    "A": 15,
-    "B": 13,
-    "C": 12,
-    "D": 12
+    "A": 24,
+    "B": 21,
+    "C": 20,
+    "D": 20
   },
   "all": {
     "A": {
-      "n": 15,
-      "mae": 8.45852,
-      "rmse": 9.956751507488766,
-      "bias": 0.44383047619047794,
-      "errors15": 2,
+      "n": 24,
+      "mae": 9.26946994047619,
+      "rmse": 11.121585321225352,
+      "bias": 2.164412202380953,
+      "errors15": 5,
       "synthetic_probability": {
-        "n": 75,
-        "brier": 0.1824346873140927,
-        "logloss": 0.5466251745608599
+        "n": 120,
+        "brier": 0.1923546104054203,
+        "logloss": 0.569437343849794
       },
       "confidence75": {
-        "n": 30,
-        "mean_probability": 0.788082072237668,
-        "observed": 0.9
+        "n": 48,
+        "mean_probability": 0.7880893631402989,
+        "observed": 0.8541666666666666
       }
     },
     "B": {
-      "n": 15,
-      "mae": 8.324049503960852,
-      "rmse": 9.937770764493413,
-      "bias": 0.399858113786172,
-      "errors15": 2,
+      "n": 24,
+      "mae": 9.196873203952633,
+      "rmse": 11.090221228579884,
+      "bias": 2.0464946953465586,
+      "errors15": 6,
       "synthetic_probability": {
-        "n": 75,
-        "brier": 0.1846960996718739,
-        "logloss": 0.5509715201791997
+        "n": 120,
+        "brier": 0.19389566261929492,
+        "logloss": 0.5722284738262398
       },
       "confidence75": {
-        "n": 28,
-        "mean_probability": 0.791682539262549,
-        "observed": 0.8928571428571429
+        "n": 46,
+        "mean_probability": 0.7902189888614692,
+        "observed": 0.8478260869565217
       }
     },
     "C": {
-      "n": 15,
-      "mae": 8.0585443282779,
-      "rmse": 9.717729079217897,
-      "bias": 0.47405529133903124,
-      "errors15": 2,
+      "n": 24,
+      "mae": 9.046219420022114,
+      "rmse": 10.937886880860496,
+      "bias": 2.124785604614031,
+      "errors15": 5,
       "synthetic_probability": {
-        "n": 75,
-        "brier": 0.17983319556986194,
-        "logloss": 0.5406056715971207
+        "n": 120,
+        "brier": 0.190437445698927,
+        "logloss": 0.5646912381299333
       },
       "confidence75": {
-        "n": 28,
-        "mean_probability": 0.791518727174911,
-        "observed": 0.8928571428571429
+        "n": 46,
+        "mean_probability": 0.790146123861231,
+        "observed": 0.8478260869565217
       }
     },
     "D": {
-      "n": 15,
-      "mae": 8.063786721784142,
-      "rmse": 9.722243628751055,
-      "bias": 0.47433931227523657,
-      "errors15": 2,
+      "n": 24,
+      "mae": 9.050313709410483,
+      "rmse": 10.947644855180245,
+      "bias": 2.1243469868752047,
+      "errors15": 5,
       "synthetic_probability": {
-        "n": 75,
-        "brier": 0.17991984008149164,
-        "logloss": 0.5407545796706389
+        "n": 120,
+        "brier": 0.19059320183550243,
+        "logloss": 0.5650342343964166
       },
       "confidence75": {
-        "n": 29,
-        "mean_probability": 0.7901028429818335,
-        "observed": 0.896551724137931
+        "n": 47,
+        "mean_probability": 0.789305884144823,
+        "observed": 0.851063829787234
       }
     }
   },
   "common_supported_metrics": {
     "A": {
-      "n": 12,
-      "mae": 8.10210119047619,
-      "rmse": 9.459032821215327,
-      "bias": 3.0258369047619076,
-      "errors15": 1,
+      "n": 20,
+      "mae": 8.809371785714285,
+      "rmse": 10.674062664951284,
+      "bias": 4.911286785714287,
+      "errors15": 3,
       "synthetic_probability": {
-        "n": 60,
-        "brier": 0.1786889128233097,
-        "logloss": 0.5379331410556432
+        "n": 100,
+        "brier": 0.18639418499217475,
+        "logloss": 0.5559805166050777
       },
       "confidence75": {
-        "n": 24,
-        "mean_probability": 0.7880711043849482,
-        "observed": 0.9166666666666666
+        "n": 40,
+        "mean_probability": 0.7880817146340326,
+        "observed": 0.875
       }
     },
     "B": {
-      "n": 12,
-      "mae": 7.7583656048014396,
-      "rmse": 9.29254998804315,
-      "bias": 3.146518917382341,
-      "errors15": 1,
+      "n": 20,
+      "mae": 8.616867222510525,
+      "rmse": 10.559817688593467,
+      "bias": 4.875174256648504,
+      "errors15": 4,
       "synthetic_probability": {
-        "n": 60,
-        "brier": 0.1780342994878289,
-        "logloss": 0.5358878496573272
+        "n": 100,
+        "brier": 0.1861546203791999,
+        "logloss": 0.5548429385240682
       },
       "confidence75": {
-        "n": 23,
-        "mean_probability": 0.7904882546689925,
-        "observed": 0.9130434782608695
+        "n": 39,
+        "mean_probability": 0.7894340272354178,
+        "observed": 0.8717948717948718
       }
     },
     "C": {
-      "n": 12,
-      "mae": 7.602131600823566,
-      "rmse": 9.143030091650436,
-      "bias": 3.063617923697599,
-      "errors15": 1,
+      "n": 20,
+      "mae": 8.541471161169396,
+      "rmse": 10.443795526950579,
+      "bias": 4.863734868393981,
+      "errors15": 3,
       "synthetic_probability": {
-        "n": 60,
-        "brier": 0.17543704814302127,
-        "logloss": 0.5304087623509692
+        "n": 100,
+        "brier": 0.18409358734438278,
+        "logloss": 0.5502851897412449
       },
       "confidence75": {
-        "n": 22,
-        "mean_probability": 0.7924440317730103,
-        "observed": 0.9090909090909091
+        "n": 38,
+        "mean_probability": 0.790571075059042,
+        "observed": 0.868421052631579
       }
     },
     "D": {
-      "n": 12,
-      "mae": 7.608684592706368,
-      "rmse": 9.149027415876898,
-      "bias": 3.0639729498678556,
-      "errors15": 1,
+      "n": 20,
+      "mae": 8.54638430843544,
+      "rmse": 10.456057342839035,
+      "bias": 4.863208527107389,
+      "errors15": 3,
       "synthetic_probability": {
-        "n": 60,
-        "brier": 0.1755453537825584,
-        "logloss": 0.5305948974428668
+        "n": 100,
+        "brier": 0.1842804947082733,
+        "logloss": 0.5506967852610248
       },
       "confidence75": {
-        "n": 23,
-        "mean_probability": 0.7906185558513867,
-        "observed": 0.9130434782608695
+        "n": 39,
+        "mean_probability": 0.7895475822931703,
+        "observed": 0.8717948717948718
       }
     }
   },
@@ -188,59 +188,59 @@
   "integrity_rejected_receipts": 0,
   "invalid_results": [],
   "source_quality": {
-    "verified_rotations": 473,
-    "unverified_final": 17,
-    "verified_finals": 473
+    "verified_rotations": 482,
+    "unverified_final": 8,
+    "verified_finals": 482
   },
   "last_run_skips": [],
   "sources": {
     "schedule": {
       "url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
-      "fetched_at": "2026-12-30T08:55:35.831587+00:00",
-      "sha256": "6b5c61b48e9746de4c5d3c1f2f665ea0fd841ee29011022532851cac8d8ccf0c"
+      "fetched_at": "2026-12-30T12:57:01.845775+00:00",
+      "sha256": "6835a7db674c0d6e005387e5340ca9fc8ef45f9826fff3919831417921c83634"
     },
     "team_seasons": {
       "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
-      "fetched_at": "2026-12-30T08:55:35.839609+00:00",
-      "sha256": "c701ca7c4c7f5df96daccbf8f57a6a6261d2f21b95b5d550b9a17627621c7f7d"
+      "fetched_at": "2026-12-30T12:57:01.834706+00:00",
+      "sha256": "68f296ed681514f31dd2433d9a095058038bdcb91b634fd30365fd8558394dd9"
     },
     "player_seasons": {
       "url": "https://basketball-data.billmill.org/nba/stats/player_seasons/season=2027/data.parquet",
-      "fetched_at": "2026-12-30T08:55:35.839508+00:00",
-      "sha256": "85906d5725f54d0c887ce39506f1acb2c3237a4bd59f0c6c151efb17bdb6597f"
+      "fetched_at": "2026-12-30T12:57:01.843000+00:00",
+      "sha256": "14f7a37c945aefba2906c81e39ee187bebc6af7e9070f168ecc130d71d85c525"
     },
     "game_events": {
       "url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2027/data.parquet",
-      "fetched_at": "2026-12-30T08:55:35.870492+00:00",
-      "sha256": "d924837a85a2bf26d4a1c038011225bd3329595f5e6616c811199cb98ebbbd62"
+      "fetched_at": "2026-12-30T12:57:02.118289+00:00",
+      "sha256": "1f7380aa4e1901b865dd232b7c31c0fca398a627c096ef952b04929fd6ea4304"
     },
     "game_rotations": {
       "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season=2027/data.parquet",
-      "fetched_at": "2026-12-30T08:55:35.888559+00:00",
-      "sha256": "fe3df19feec4674040e1f9ba3306788ef93bd3518d04b81c5a20ffab6aa8b1be"
+      "fetched_at": "2026-12-30T12:57:01.926338+00:00",
+      "sha256": "9cbb5a89d42f43dbceedd47e0f1f3c6b188cd2deaa2492a364534f0c5eba0198"
     },
     "team_game_logs": {
       "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
-      "fetched_at": "2026-12-30T08:55:35.880102+00:00",
-      "sha256": "633aad8b0ead78edf36edf15152bd648dd4a56c1891daaaffcea02c72c4c351a"
+      "fetched_at": "2026-12-30T12:57:01.890998+00:00",
+      "sha256": "7fd0036dbd80df54f2dcb0350ac864e248a274af5d0ab7b4e33f36bcddd46710"
     },
     "espn": {
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2027.csv",
-      "fetched_at": "2026-12-30T08:55:36.079122+00:00",
-      "sha256": "deea63b57f6ee4437f50f04a2dd3c965f89a459a0902dc885ac9518dc8d5e69e"
+      "fetched_at": "2026-12-30T12:57:02.352025+00:00",
+      "sha256": "f3b53a83fbb773e69841c1199d35ac0e6410027396aade47b193b276fb67050a"
     },
     "report_index": {
       "url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-      "fetched_at": "2026-12-30T08:55:39.310893+00:00",
-      "sha256": "063f07f1e1fda3bd5954fe21031279bcfa2f353c04650760ceb0b3269fc125bf"
+      "fetched_at": "2026-12-30T12:57:05.451510+00:00",
+      "sha256": "612df3c137ba36a1b31b71be7106cb3e7645e3fa8d193aea01524d999650387a"
     },
     "site": {
       "url": "https://battaglia2210852-arch.github.io/NBA-statistics/",
-      "fetched_at": "2026-12-30T08:55:39.060028+00:00",
-      "sha256": "dcaf0483c2156951268461b142f986d3bbe2923323c4e9ddedf94d3967415016"
+      "fetched_at": "2026-12-30T12:57:05.225865+00:00",
+      "sha256": "b908875e9f87558cc2e24b1bda9b28885bc08f5ea7f69e276c80ac163b8d8372"
     }
   },
   "gate": "Research only; >=300 completed and >=100 all-supported, >=8 weeks, paired uncertainty, no automatic promotion. Market at freeze, not closing.",
-  "observed_span_days": 2,
+  "observed_span_days": 3,
   "review_threshold_met": false
 }
