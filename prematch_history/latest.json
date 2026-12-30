@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-30T20:26:04.999891+00:00",
-  "games": 11,
+  "captured_at": "2026-12-30T21:09:30.572665+00:00",
+  "games": 12,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 213.9,
+      "minutes_to_tip": 170.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -59,7 +59,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 243.9,
+      "minutes_to_tip": 200.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -114,7 +114,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 273.9,
+      "minutes_to_tip": 230.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -158,22 +158,22 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 333.9,
+      "minutes_to_tip": 290.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 6,
+        "valid": 0,
         "rejected": {
-          "stale_source": 2
+          "stale_source": 8
         }
       },
       "teams": [
@@ -201,22 +201,22 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 333.9,
+      "minutes_to_tip": 290.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 4,
+        "valid": 0,
         "rejected": {
-          "stale_source": 4
+          "stale_source": 8
         }
       },
       "teams": [
@@ -246,7 +246,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 393.9,
+      "minutes_to_tip": 350.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -259,8 +259,10 @@
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 6,
+        "rejected": {
+          "stale_source": 2
+        }
       },
       "teams": [
         {
@@ -282,6 +284,7 @@
             "Draymond Green"
           ],
           "source_disagreements": [
+            "Gary Payton II",
             "Will Richard"
           ],
           "official_submission": "submitted"
@@ -290,7 +293,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1293.9,
+      "minutes_to_tip": 1250.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -364,7 +367,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 1413.9,
+      "minutes_to_tip": 1370.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -438,7 +441,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 1413.9,
+      "minutes_to_tip": 1370.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -511,7 +514,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 1413.9,
+      "minutes_to_tip": 1370.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -586,7 +589,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 1473.9,
+      "minutes_to_tip": 1430.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -650,6 +653,80 @@
             "Terrence Shannon Jr.",
             "Cody Williams",
             "Rocco Zikarsky"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
+    },
+    {
+      "game": "BKN @ SAC",
+      "minutes_to_tip": 1550.5,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "BKN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Tyler Bilodeau",
+            "Mikel Brown Jr.",
+            "Noah Clowney",
+            "Egor Demin",
+            "Keon Ellis",
+            "Joshua Jefferson",
+            "Chaney Johnson",
+            "Josh Minott",
+            "Trey Murphy III",
+            "Grant Nelson",
+            "Jordan Poole",
+            "Drake Powell",
+            "Julius Randle",
+            "Ben Saraf",
+            "Day'Ron Sharpe",
+            "Nolan Traore",
+            "Moritz Wagner",
+            "Danny Wolf"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "SAC",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Precious Achiuwa",
+            "Darius Acuff Jr.",
+            "Leaky Black",
+            "Dylan Cardwell",
+            "De'Andre Hunter",
+            "Alex Karaban",
+            "Zach LaVine",
+            "Jonathan Mogbo",
+            "Malik Monk",
+            "Keegan Murray",
+            "Sean Pedulla",
+            "Daeqwon Plowden",
+            "Maxime Raynaud",
+            "Domantas Sabonis",
+            "Emanuel Sharp",
+            "Ben Simmons",
+            "Gabe Vincent"
           ],
           "not_on_roster": [],
           "source_disagreements": [],
@@ -789,6 +866,12 @@
         "minutes_to_tip": 1473.9,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910231": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
