@@ -1,0 +1,80 @@
+[
+  {
+    "away": "NOP",
+    "baseline_p": 0.7548,
+    "forecast_at": "2026-12-30T20:25:00+00:00",
+    "forecast_file": "previsioni/2026-12-30.json.gz",
+    "forecast_sha256": "10bd22e2d929d7f650f4f9e932cb8d1b43fc95b85a91914efaab3dde1894fea0",
+    "game_id": "0022600471",
+    "home": "DET",
+    "market_key": "2026-12-30|NO @ DET",
+    "observed_at": "2026-12-30T20:51:43.605620+00:00",
+    "receipt_sha256": "b8b9a4216d9e7eb24109397cd777c133af40490fc15ea797b93e0c96bc9d7c4a",
+    "tipoff": "2026-12-31T00:00:00+00:00"
+  },
+  {
+    "away": "WAS",
+    "baseline_p": 0.7191,
+    "forecast_at": "2026-12-30T20:25:00+00:00",
+    "forecast_file": "previsioni/2026-12-30.json.gz",
+    "forecast_sha256": "10bd22e2d929d7f650f4f9e932cb8d1b43fc95b85a91914efaab3dde1894fea0",
+    "game_id": "0022600472",
+    "home": "TOR",
+    "market_key": "2026-12-30|WSH @ TOR",
+    "observed_at": "2026-12-30T20:51:43.605620+00:00",
+    "receipt_sha256": "82d8652ed2481a08450cd9977e27346e31e18b5de9e226bb7184ccd548c5f131",
+    "tipoff": "2026-12-31T00:30:00+00:00"
+  },
+  {
+    "away": "BOS",
+    "baseline_p": 0.209,
+    "forecast_at": "2026-12-30T20:25:00+00:00",
+    "forecast_file": "previsioni/2026-12-30.json.gz",
+    "forecast_sha256": "10bd22e2d929d7f650f4f9e932cb8d1b43fc95b85a91914efaab3dde1894fea0",
+    "game_id": "0022600473",
+    "home": "CHI",
+    "market_key": "2026-12-30|BOS @ CHI",
+    "observed_at": "2026-12-30T20:51:43.605620+00:00",
+    "receipt_sha256": "1732bfdaba55b8faaad8337294a388a5a89ce93f16f605cf75ce512967033ebf",
+    "tipoff": "2026-12-31T01:00:00+00:00"
+  },
+  {
+    "away": "PHI",
+    "baseline_p": 0.6258,
+    "forecast_at": "2026-12-30T20:25:00+00:00",
+    "forecast_file": "previsioni/2026-12-30.json.gz",
+    "forecast_sha256": "10bd22e2d929d7f650f4f9e932cb8d1b43fc95b85a91914efaab3dde1894fea0",
+    "game_id": "0022600474",
+    "home": "PHX",
+    "market_key": "2026-12-30|PHI @ PHX",
+    "observed_at": "2026-12-30T20:51:43.605620+00:00",
+    "receipt_sha256": "312af0824704cfd00942cb824e666c578199f8aa8113f4a47f051f21fd8a9dbf",
+    "tipoff": "2026-12-31T02:00:00+00:00"
+  },
+  {
+    "away": "NYK",
+    "baseline_p": 0.3532,
+    "forecast_at": "2026-12-30T20:25:00+00:00",
+    "forecast_file": "previsioni/2026-12-30.json.gz",
+    "forecast_sha256": "10bd22e2d929d7f650f4f9e932cb8d1b43fc95b85a91914efaab3dde1894fea0",
+    "game_id": "0022600475",
+    "home": "UTA",
+    "market_key": "2026-12-30|NY @ UTAH",
+    "observed_at": "2026-12-30T20:51:43.605620+00:00",
+    "receipt_sha256": "93cb5127b9217f772ccdf9732cd2df64615119c7268d1aa9e113fab71d954069",
+    "tipoff": "2026-12-31T02:00:00+00:00"
+  },
+  {
+    "away": "HOU",
+    "baseline_p": 0.3118,
+    "forecast_at": "2026-12-30T20:25:00+00:00",
+    "forecast_file": "previsioni/2026-12-30.json.gz",
+    "forecast_sha256": "10bd22e2d929d7f650f4f9e932cb8d1b43fc95b85a91914efaab3dde1894fea0",
+    "game_id": "0022600476",
+    "home": "GSW",
+    "market_key": "2026-12-30|HOU @ GS",
+    "observed_at": "2026-12-30T20:51:43.605620+00:00",
+    "receipt_sha256": "698316ea440ea32c614cda52a657a51104fe1863b605066e3ca3114aa43a772f",
+    "tipoff": "2026-12-31T03:00:00+00:00"
+  }
+]
