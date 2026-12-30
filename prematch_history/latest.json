@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-30T18:57:27.145874+00:00",
-  "games": 10,
+  "captured_at": "2026-12-30T19:42:06.420714+00:00",
+  "games": 11,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 302.5,
+      "minutes_to_tip": 257.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -59,7 +59,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 332.5,
+      "minutes_to_tip": 287.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -114,7 +114,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 362.5,
+      "minutes_to_tip": 317.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -158,20 +158,20 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 422.5,
+      "minutes_to_tip": 377.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -199,20 +199,20 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 422.5,
+      "minutes_to_tip": 377.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -242,7 +242,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 482.5,
+      "minutes_to_tip": 437.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -286,7 +286,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1382.5,
+      "minutes_to_tip": 1337.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -360,7 +360,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 1502.5,
+      "minutes_to_tip": 1457.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -434,7 +434,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 1502.5,
+      "minutes_to_tip": 1457.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -507,7 +507,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 1502.5,
+      "minutes_to_tip": 1457.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -579,6 +579,79 @@
           "official_submission": "not_submitted"
         }
       ]
+    },
+    {
+      "game": "DEN @ MIN",
+      "minutes_to_tip": 1517.9,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "DEN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Marvin Bagley III",
+            "Christian Braun",
+            "Trevon Brazile",
+            "Alpha Diallo",
+            "Kris Dunn",
+            "Rui Hachimura",
+            "DaRon Holmes II",
+            "Bryce Hopkins",
+            "Cameron Johnson",
+            "Nikola Jokic",
+            "Spencer Jones",
+            "Tyus Jones",
+            "Derrick Jones Jr.",
+            "Jamal Murray",
+            "Ryan Nembhard",
+            "Julian Strawther",
+            "Cam Whitmore"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "MIN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "LaMelo Ball",
+            "Joan Beringer",
+            "Johni Broome",
+            "Jaylen Clark",
+            "Donte DiVincenzo",
+            "Ayo Dosunmu",
+            "Anthony Edwards",
+            "Isaiah Evans",
+            "Rudy Gobert",
+            "Bones Hyland",
+            "Jonathan Kuminga",
+            "Trey Lyles",
+            "Jaden McDaniels",
+            "Zyon Pullin",
+            "Terrence Shannon Jr.",
+            "Cody Williams",
+            "Rocco Zikarsky"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
@@ -630,7 +703,11 @@
         "minutes_to_tip": 1483.3,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-30T19:42:06.420714+00:00",
+        "minutes_to_tip": 377.9,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -640,7 +717,11 @@
         "minutes_to_tip": 1483.3,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-30T19:42:06.420714+00:00",
+        "minutes_to_tip": 377.9,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -665,18 +746,36 @@
       "15": null
     },
     "401910227": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-30T19:42:06.420714+00:00",
+        "minutes_to_tip": 1457.9,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910228": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-30T19:42:06.420714+00:00",
+        "minutes_to_tip": 1457.9,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910229": {
+      "1440": {
+        "captured_at": "2026-12-30T19:42:06.420714+00:00",
+        "minutes_to_tip": 1457.9,
+        "complete": false
+      },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910230": {
       "1440": null,
       "360": null,
       "60": null,
