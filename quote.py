@@ -101,7 +101,7 @@ def mercato_evento(eid, chiave, mercati, tipo):
             for (nome, pt), x in per.items():
                 if tipo == "alt":
                     if m["key"] == "alternate_totals" and ("Over" in x or "Under" in x):
-                        out.setdefault("alt", []).append({"b": b["title"], "l": pt, "o": x["Over"]["price"] if "Over" in x else None, "u": x["Under"]["price"] if "Under" in x else None})
+                        out.setdefault("alt", []).append({"b": b["title"], "l": pt, "o": x["Over"]["price"] if "Over" in x else None, "u": x["Under"]["price"] if "Under" in x else None, "fetched_at": fetched, "source_updated_at": m.get("last_update") or b.get("last_update")})
                     continue
                 if "Over" not in x or "Under" not in x:
                     continue
