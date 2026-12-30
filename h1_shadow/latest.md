@@ -1,4 +1,4 @@
-# H1 shadow comparison — 2026-12-29T23:37:58.566158+00:00
+# H1 shadow comparison — 2026-12-30T00:58:32.938581+00:00
 
 Research only — no production change.
 
