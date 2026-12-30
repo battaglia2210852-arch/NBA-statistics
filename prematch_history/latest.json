@@ -1,28 +1,26 @@
 {
-  "captured_at": "2026-12-30T01:16:40.012033+00:00",
+  "captured_at": "2026-12-30T02:11:06.260529+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "BKN @ POR",
-      "minutes_to_tip": 103.3,
+      "minutes_to_tip": 48.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
+        "valid": 8,
+        "rejected": {}
       },
       "teams": [
         {
@@ -44,32 +42,28 @@
             "Shaedon Sharpe"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Donovan Clingan"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 103.3,
+      "minutes_to_tip": 48.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
+        "valid": 8,
+        "rejected": {}
       },
       "teams": [
         {
@@ -101,7 +95,7 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 133.3,
+      "minutes_to_tip": 78.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -148,7 +142,7 @@
     },
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 1363.3,
+      "minutes_to_tip": 1308.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -228,7 +222,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 1393.3,
+      "minutes_to_tip": 1338.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -311,7 +305,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 1423.3,
+      "minutes_to_tip": 1368.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -370,7 +364,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 1483.3,
+      "minutes_to_tip": 1428.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -427,7 +421,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 1483.3,
+      "minutes_to_tip": 1428.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -503,7 +497,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 1543.3,
+      "minutes_to_tip": 1488.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -586,7 +580,11 @@
         "minutes_to_tip": 398.3,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-30T02:11:06.260529+00:00",
+        "minutes_to_tip": 78.9,
+        "complete": false
+      },
       "15": null
     },
     "401910220": {
@@ -640,7 +638,11 @@
       "15": null
     },
     "401910225": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-30T02:11:06.260529+00:00",
+        "minutes_to_tip": 1488.9,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
