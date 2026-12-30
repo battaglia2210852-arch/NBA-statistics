@@ -1,143 +1,12 @@
 {
-  "captured_at": "2026-12-30T00:17:06.561859+00:00",
-  "games": 11,
+  "captured_at": "2026-12-30T01:16:40.012033+00:00",
+  "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "MIA @ DAL",
-      "minutes_to_tip": 42.9,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "MIA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Vladislav Goldin"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "DAL",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Tarik Biberovic",
-            "Jett Howard",
-            "Tobi Lawal",
-            "Dereck Lively II"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "SA @ MEM",
-      "minutes_to_tip": 42.9,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "SA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jayden Quaintance"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "MEM",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Karim Lopez",
-            "Lawson Lovering",
-            "Richie Saunders"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Kris Murray"
-          ],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "MIL @ OKC",
-      "minutes_to_tip": 42.9,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "MIL",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "OKC",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Chet Holmgren",
-            "Thomas Sorber",
-            "Cason Wallace",
-            "Jalen Williams"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "BKN @ POR",
-      "minutes_to_tip": 162.9,
+      "minutes_to_tip": 103.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -184,7 +53,7 @@
     },
     {
       "game": "PHI @ SAC",
-      "minutes_to_tip": 162.9,
+      "minutes_to_tip": 103.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -232,7 +101,7 @@
     },
     {
       "game": "HOU @ LAL",
-      "minutes_to_tip": 192.9,
+      "minutes_to_tip": 133.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -279,7 +148,7 @@
     },
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 1422.9,
+      "minutes_to_tip": 1363.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -359,7 +228,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 1452.9,
+      "minutes_to_tip": 1393.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -442,7 +311,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 1482.9,
+      "minutes_to_tip": 1423.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -491,7 +360,9 @@
           "team": "CHI",
           "roster_ok": true,
           "missing_from_site": [],
-          "not_on_roster": [],
+          "not_on_roster": [
+            "Drew Peterson"
+          ],
           "source_disagreements": [],
           "official_submission": "not_submitted"
         }
@@ -499,7 +370,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 1542.9,
+      "minutes_to_tip": 1483.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -556,11 +427,11 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 1542.9,
+      "minutes_to_tip": 1483.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
@@ -608,12 +479,12 @@
             "Jonas Aidoo",
             "Ace Bailey",
             "Mo Bamba",
-            "Kobe Bufkin",
             "Isaiah Collier",
             "Kyle Filipowski",
             "Keyonte George",
             "Josh Green",
             "Jaxson Hayes",
+            "Chucky Hepburn",
             "Harrison Ingram",
             "Jaren Jackson Jr.",
             "Lauri Markkanen",
@@ -629,75 +500,65 @@
           "official_submission": "submitted"
         }
       ]
+    },
+    {
+      "game": "HOU @ GS",
+      "minutes_to_tip": 1543.3,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "HOU",
+          "roster_ok": true,
+          "missing_from_site": [],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "GS",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Charles Bassey",
+            "Jimmy Butler III",
+            "LJ Cryer",
+            "Stephen Curry",
+            "Anthony Davis",
+            "Al Horford",
+            "Graham Ike",
+            "Yaxel Lendeborg",
+            "Malevy Leons",
+            "De'Anthony Melton",
+            "Georges Niang",
+            "Gary Payton II",
+            "Brandin Podziemski",
+            "Will Richard",
+            "Gui Santos",
+            "Brandon Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Will Richard"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
-    "401910214": {
-      "1440": {
-        "captured_at": "2026-12-29T00:05:18.943750+00:00",
-        "minutes_to_tip": 1494.7,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-29T18:23:29.333924+00:00",
-        "minutes_to_tip": 396.5,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-29T23:41:29.695061+00:00",
-        "minutes_to_tip": 78.5,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-30T00:17:06.561859+00:00",
-        "minutes_to_tip": 42.9,
-        "complete": false
-      }
-    },
-    "401910215": {
-      "1440": {
-        "captured_at": "2026-12-29T00:05:18.943750+00:00",
-        "minutes_to_tip": 1494.7,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-29T18:23:29.333924+00:00",
-        "minutes_to_tip": 396.5,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-29T23:41:29.695061+00:00",
-        "minutes_to_tip": 78.5,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-30T00:17:06.561859+00:00",
-        "minutes_to_tip": 42.9,
-        "complete": false
-      }
-    },
-    "401910216": {
-      "1440": {
-        "captured_at": "2026-12-29T00:05:18.943750+00:00",
-        "minutes_to_tip": 1494.7,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-29T18:23:29.333924+00:00",
-        "minutes_to_tip": 396.5,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-29T23:41:29.695061+00:00",
-        "minutes_to_tip": 78.5,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-30T00:17:06.561859+00:00",
-        "minutes_to_tip": 42.9,
-        "complete": false
-      }
-    },
     "401910217": {
       "1440": null,
       "360": {
@@ -759,12 +620,26 @@
       "15": null
     },
     "401910223": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-30T01:16:40.012033+00:00",
+        "minutes_to_tip": 1483.3,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910224": {
+      "1440": {
+        "captured_at": "2026-12-30T01:16:40.012033+00:00",
+        "minutes_to_tip": 1483.3,
+        "complete": false
+      },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910225": {
       "1440": null,
       "360": null,
       "60": null,
