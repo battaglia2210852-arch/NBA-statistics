@@ -2891,7 +2891,7 @@ function mobileRiskGroup(parent,nodes,title){
  const content=el("div","mobile-risk-advanced-content"),toggle=btn(title,()=>{const on=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!on))},"mobile-risk-advanced-toggle");toggle.type="button";toggle.setAttribute("aria-expanded","false");
  const group=el("div","mobile-risk-advanced",toggle,content);parent.insertBefore(group,nodes[0]);content.append(...nodes);
 }
-function mobileRiskScroll(target){if(target&&matchMedia("(max-width:760px)").matches){target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+function mobileRiskScroll(target){if(target&&typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches){target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 function mobileRiskSetup(root){
  if(matchMedia("(max-width:760px)").matches){const aside=root.querySelector("aside .panel"),grids=aside.querySelectorAll(".form-grid"),extra=grids[1];
  const primary=el("div","form-grid");extra.before(primary);for(const id of ["go-minProb","go-goal"])primary.append(root.querySelector("#"+id).closest("label"));
@@ -3326,7 +3326,7 @@ function vRischio(){const c=riskContext(),S0=saldoPf(),out=[el("h2","","Risk Man
  settings.id="mobile-risk-budget";optimizer.id="mobile-risk-simulator";ledger.id="mobile-risk-ledger";plan.id="mobile-risk-plan";
  for(const item of [settings,optimizer,ledger,plan])item.classList.add("mobile-risk-anchor");
  const heading=settings.querySelector(".risk-plain-heading"),controls=[];for(let n=heading;n;n=n.nextElementSibling)controls.push(n);
- if(matchMedia("(max-width:760px)").matches)mobileRiskGroup(settings,controls,"Stress delle probabilità e guida");settings.querySelector("input").inputMode="decimal";
+ if(typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches)mobileRiskGroup(settings,controls,"Stress delle probabilità e guida");settings.querySelector("input").inputMode="decimal";
  const links=el("div","mobile-risk-nav",...[["Budget e limiti",settings],["Simulazione",optimizer],["Risultati",optimizer.querySelector("#mobile-risk-result")],["Giocate di oggi",ledger]].map(([label,target])=>btn(label,()=>mobileRiskScroll(target))));
  out.push(links,settings,optimizer,ledger,plan);
  const same=el("details","card",el("summary","","Confronto a quota e probabilità uguali (strumento precedente)"));same.open=aperti.has("risk-same");
@@ -3386,7 +3386,7 @@ function draw(){disegnaNav();drawAccount();const y=scrollY;let v;
  if(cur&&cur.m!==undefined)v=vMatch(cur.m);else if(cur&&cur.p)v=vGiocatore(cur);else v=VISTE[tab][2]();
  $("view").setAttribute("data-view",cur?.m!==undefined?"match":cur?.p?"player":tab);
  $("view").replaceChildren(...v.filter(Boolean));
- if(matchMedia("(max-width:760px)").matches){for(const table of $("view").querySelectorAll("table")){if(table.closest(".ovx,.stat-table,.matrix,.mobile-table-scroll"))continue;const wrapper=el("div","mobile-table-scroll");wrapper.tabIndex=0;wrapper.setAttribute("role","region");wrapper.setAttribute("aria-label","Tabella scorrevole orizzontalmente");table.before(wrapper);wrapper.append(table)}}
+ if(typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches){for(const table of $("view").querySelectorAll("table")){if(table.closest(".ovx,.stat-table,.matrix,.mobile-table-scroll"))continue;const wrapper=el("div","mobile-table-scroll");wrapper.tabIndex=0;wrapper.setAttribute("role","region");wrapper.setAttribute("aria-label","Tabella scorrevole orizzontalmente");table.before(wrapper);wrapper.append(table)}}
  const top=$("top"),b=top.querySelector(".bk");if(b)b.remove();
  if(cur){const k=btn("",indietro,"bk");k.append(sv("svg",{viewBox:"0 0 24 24",width:16,height:16,fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"},sv("path",{d:"M15 5l-7 7 7 7"})),"Indietro");k.setAttribute("aria-label","Indietro");top.prepend(k)}
  scrollTo(0,y)}
