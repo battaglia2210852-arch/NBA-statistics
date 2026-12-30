@@ -1,28 +1,26 @@
 {
-  "captured_at": "2026-12-30T22:24:59.164169+00:00",
-  "games": 12,
+  "captured_at": "2026-12-30T23:01:41.270160+00:00",
+  "games": 14,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 95.0,
+      "minutes_to_tip": 58.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
+        "received": 7,
+        "valid": 7,
+        "rejected": {}
       },
       "teams": [
         {
@@ -47,7 +45,6 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Jalen Duren",
             "Ugonna Onyenso",
             "Tolu Smith"
           ],
@@ -57,7 +54,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 125.0,
+      "minutes_to_tip": 88.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -103,7 +100,6 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Nate Bittle",
             "Immanuel Quickley"
           ],
           "official_submission": "submitted"
@@ -112,7 +108,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 155.0,
+      "minutes_to_tip": 118.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -156,7 +152,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 215.0,
+      "minutes_to_tip": 178.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -199,7 +195,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 215.0,
+      "minutes_to_tip": 178.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -244,7 +240,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 275.0,
+      "minutes_to_tip": 238.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -295,7 +291,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1175.0,
+      "minutes_to_tip": 1138.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -369,7 +365,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 1295.0,
+      "minutes_to_tip": 1258.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -443,7 +439,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 1295.0,
+      "minutes_to_tip": 1258.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -520,7 +516,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 1295.0,
+      "minutes_to_tip": 1258.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -595,16 +591,16 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 1355.0,
+      "minutes_to_tip": 1318.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 0,
@@ -636,7 +632,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         },
         {
           "team": "MIN",
@@ -661,16 +657,14 @@
             "Rocco Zikarsky"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Jaylen Clark"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 1475.0,
+      "minutes_to_tip": 1438.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -741,6 +735,142 @@
           "official_submission": "not_submitted"
         }
       ]
+    },
+    {
+      "game": "LAL @ NO",
+      "minutes_to_tip": 1558.3,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "LAL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Cameron Carr",
+            "Carson Cooper",
+            "Luka Doncic",
+            "Quentin Grimes",
+            "Jaden Hardy",
+            "Bronny James",
+            "Arthur Kaluma",
+            "Walker Kessler",
+            "Jake LaRavia",
+            "Kevon Looney",
+            "Sandro Mamukelashvili",
+            "Chris Manon",
+            "AK Okereke",
+            "Austin Reaves",
+            "Collin Sexton",
+            "Adou Thiero",
+            "Matisse Thybulle",
+            "Jarred Vanderbilt",
+            "Ziaire Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "NO",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Malik Dia",
+            "AJ Johnson",
+            "Jaron Pierre Jr.",
+            "Julian Reese"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
+    },
+    {
+      "game": "MIA @ OKC",
+      "minutes_to_tip": 1558.3,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "MIA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Bam Adebayo",
+            "Giannis Antetokounmpo",
+            "Ryan Conwell",
+            "Tre Donaldson",
+            "Simone Fontecchio",
+            "Myron Gardner",
+            "Vladislav Goldin",
+            "Tim Hardaway Jr.",
+            "Keshad Johnson",
+            "Nikola Jovic",
+            "Pelle Larsson",
+            "Davion Mitchell",
+            "Bobby Portis",
+            "Nick Richards",
+            "Dru Smith",
+            "Klay Thompson",
+            "Andrew Wiggins"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "OKC",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Brooks Barnhizer",
+            "Alex Caruso",
+            "Nique Clifford",
+            "Josh Dix",
+            "Shai Gilgeous-Alexander",
+            "Isaiah Hartenstein",
+            "Chet Holmgren",
+            "Aday Mara",
+            "Jared McCain",
+            "Ajay Mitchell",
+            "Micah Peavy",
+            "Thomas Sorber",
+            "Bennett Stirtz",
+            "Nikola Topic",
+            "Cason Wallace",
+            "Jalen Williams",
+            "Jaylin Williams",
+            "Kenrich Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
@@ -769,7 +899,11 @@
         "minutes_to_tip": 379.8,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-30T23:01:41.270160+00:00",
+        "minutes_to_tip": 88.3,
+        "complete": false
+      },
       "15": null
     },
     "401910222": {
@@ -884,6 +1018,18 @@
         "minutes_to_tip": 1475.0,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910232": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910233": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
