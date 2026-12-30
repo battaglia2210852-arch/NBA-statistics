@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-30T17:32:28.190075+00:00",
-  "games": 7,
+  "captured_at": "2026-12-30T18:10:09.046540+00:00",
+  "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 387.5,
+      "minutes_to_tip": 349.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -57,7 +57,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 417.5,
+      "minutes_to_tip": 379.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -89,10 +89,7 @@
           "not_on_roster": [
             "Anthony Davis"
           ],
-          "source_disagreements": [
-            "Kyshawn George",
-            "Will Riley"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -113,20 +110,20 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 447.5,
+      "minutes_to_tip": 409.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -154,7 +151,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 507.5,
+      "minutes_to_tip": 469.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -195,7 +192,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 507.5,
+      "minutes_to_tip": 469.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -236,7 +233,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 567.5,
+      "minutes_to_tip": 529.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -280,7 +277,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1467.5,
+      "minutes_to_tip": 1429.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -351,6 +348,228 @@
           "official_submission": "not_submitted"
         }
       ]
+    },
+    {
+      "game": "MIL @ ATL",
+      "minutes_to_tip": 1549.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "MIL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Nate Ament",
+            "Brayden Burries",
+            "Ousmane Dieng",
+            "AJ Green",
+            "Tyler Herro",
+            "Kasparas Jakucionis",
+            "Jaime Jaquez Jr.",
+            "Kam Jones",
+            "Kyle Kuzma",
+            "Caris LeVert",
+            "Bogoljub Markovic",
+            "Pete Nance",
+            "Ryan Rollins",
+            "Cormac Ryan",
+            "Jericho Sims",
+            "Myles Turner",
+            "Kel'el Ware"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "ATL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Nickeil Alexander-Walker",
+            "Rafael Castro",
+            "Dyson Daniels",
+            "RayJ Dennis",
+            "Luguentz Dort",
+            "Zuby Ejiofor",
+            "Dorian Finney-Smith",
+            "Kingston Flemings",
+            "Mouhamed Gueye",
+            "Jalen Johnson",
+            "Corey Kispert",
+            "Jock Landale",
+            "CJ McCollum",
+            "Asa Newell",
+            "Onyeka Okongwu",
+            "Henri Veesaar",
+            "Aaron Wiggins",
+            "Jalen Wilson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
+    },
+    {
+      "game": "LAC @ CLE",
+      "minutes_to_tip": 1549.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "LAC",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Bradley Beal",
+            "Cam Christie",
+            "Gradey Dick",
+            "Darius Garland",
+            "Aaron Gordon",
+            "Brandon Ingram",
+            "Isaiah Jackson",
+            "Brook Lopez",
+            "Nick Martinelli",
+            "Baba Miller",
+            "Jordan Miller",
+            "Yanic Konan Niederhauser",
+            "Zeke Nnaji",
+            "Jalen Pickett",
+            "Kobe Sanders",
+            "Max Strus",
+            "Keaton Wagler"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "CLE",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Jarrett Allen",
+            "Zack Austin",
+            "Thomas Bryant",
+            "Khalifa Diop",
+            "James Harden",
+            "Mario Hezonja",
+            "Sam Merrill",
+            "Donovan Mitchell",
+            "Evan Mobley",
+            "Norchad Omier",
+            "Craig Porter Jr.",
+            "Tyrese Proctor",
+            "Meleek Thomas",
+            "Nae'Qwan Tomlin",
+            "Jaylon Tyson",
+            "Ernest Udeh Jr.",
+            "Peyton Watson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
+    },
+    {
+      "game": "ORL @ IND",
+      "minutes_to_tip": 1549.8,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "ORL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Paolo Banchero",
+            "Desmond Bane",
+            "Goga Bitadze",
+            "Anthony Black",
+            "Jamal Cain",
+            "Jevon Carter",
+            "Wendell Carter Jr.",
+            "Colin Castleton",
+            "Tristan da Silva",
+            "Jonathan Isaac",
+            "Alex Morales",
+            "Izaiyah Nelson",
+            "Noah Penda",
+            "Kevin Porter Jr.",
+            "Jase Richardson",
+            "Jalen Suggs",
+            "Nikola Vucevic",
+            "Franz Wagner"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "IND",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Kobe Brown",
+            "Johnny Furphy",
+            "Tyrese Haliburton",
+            "Jay Huff",
+            "Quenton Jackson",
+            "T.J. McConnell",
+            "Larry Nance Jr.",
+            "Andrew Nembhard",
+            "Aaron Nesmith",
+            "Kelly Oubre Jr.",
+            "Ben Sheppard",
+            "Pascal Siakam",
+            "Jalen Slawson",
+            "Braden Smith",
+            "Obi Toppin",
+            "Jarace Walker",
+            "Blake Wesley",
+            "Ivica Zubac"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
@@ -374,7 +593,11 @@
         "minutes_to_tip": 1452.9,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-30T18:10:09.046540+00:00",
+        "minutes_to_tip": 379.8,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -424,6 +647,24 @@
         "minutes_to_tip": 1467.5,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910227": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910228": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910229": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
