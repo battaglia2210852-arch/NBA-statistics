@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-30T21:09:30.572665+00:00",
+  "captured_at": "2026-12-30T21:47:47.322264+00:00",
   "games": 12,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 170.5,
+      "minutes_to_tip": 132.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -59,7 +59,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 200.5,
+      "minutes_to_tip": 162.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -114,7 +114,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 230.5,
+      "minutes_to_tip": 192.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -158,7 +158,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 290.5,
+      "minutes_to_tip": 252.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -201,7 +201,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 290.5,
+      "minutes_to_tip": 252.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -246,22 +246,22 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 350.5,
+      "minutes_to_tip": 312.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 6,
+        "valid": 0,
         "rejected": {
-          "stale_source": 2
+          "stale_source": 8
         }
       },
       "teams": [
@@ -270,8 +270,12 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Tari Eason",
+            "Julian Phillips",
+            "Alperen Sengun"
+          ],
+          "official_submission": "submitted"
         },
         {
           "team": "GS",
@@ -293,7 +297,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1250.5,
+      "minutes_to_tip": 1212.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -367,7 +371,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 1370.5,
+      "minutes_to_tip": 1332.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -376,7 +380,7 @@
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -407,8 +411,11 @@
             "Kel'el Ware"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Kyle Kuzma",
+            "Ryan Rollins"
+          ],
+          "official_submission": "submitted"
         },
         {
           "team": "ATL",
@@ -441,7 +448,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 1370.5,
+      "minutes_to_tip": 1332.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -514,7 +521,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 1370.5,
+      "minutes_to_tip": 1332.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -556,7 +563,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         },
         {
           "team": "IND",
@@ -589,7 +596,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 1430.5,
+      "minutes_to_tip": 1392.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -662,7 +669,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 1550.5,
+      "minutes_to_tip": 1512.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
