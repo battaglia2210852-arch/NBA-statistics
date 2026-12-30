@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-30T15:32:57.328020+00:00",
-  "games": 6,
+  "captured_at": "2026-12-30T16:30:21.961878+00:00",
+  "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 507.0,
+      "minutes_to_tip": 449.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -48,6 +48,7 @@
           "not_on_roster": [],
           "source_disagreements": [
             "Jalen Duren",
+            "Ugonna Onyenso",
             "Tolu Smith"
           ],
           "official_submission": "submitted"
@@ -56,7 +57,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 537.0,
+      "minutes_to_tip": 479.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -112,7 +113,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 567.0,
+      "minutes_to_tip": 509.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -153,7 +154,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 627.0,
+      "minutes_to_tip": 569.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -194,7 +195,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 627.0,
+      "minutes_to_tip": 569.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -237,7 +238,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 687.0,
+      "minutes_to_tip": 629.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -276,6 +277,80 @@
             "Will Richard"
           ],
           "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "SA @ CHA",
+      "minutes_to_tip": 1529.6,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "SA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Harrison Barnes",
+            "Maliq Brown",
+            "Carter Bryant",
+            "Stephon Castle",
+            "Julian Champagnie",
+            "De'Aaron Fox",
+            "Ja'Kobi Gillespie",
+            "Dylan Harper",
+            "Tobias Harris",
+            "Keldon Johnson",
+            "David Jones Garcia",
+            "Luke Kornet",
+            "Jordan McLaughlin",
+            "Jayden Quaintance",
+            "Tarris Reed Jr.",
+            "Devin Vassell",
+            "Victor Wembanyama"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "CHA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Michael Ajayi",
+            "Grayson Allen",
+            "Christian Anderson",
+            "Kylan Boswell",
+            "Moussa Diabate",
+            "PJ Hall",
+            "Sion James",
+            "Ryan Kalkbrenner",
+            "Kon Knueppel",
+            "Liam McNeeley",
+            "Brandon Miller",
+            "Royce O'Neale",
+            "Naz Reid",
+            "Tidjane Salaun",
+            "Dennis Schroder",
+            "Hannes Steinbach",
+            "Coby White",
+            "Grant Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
         }
       ]
     }
@@ -337,6 +412,12 @@
         "minutes_to_tip": 1441.7,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910226": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
