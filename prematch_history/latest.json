@@ -1,143 +1,12 @@
 {
-  "captured_at": "2026-12-30T02:58:16.116144+00:00",
-  "games": 9,
+  "captured_at": "2026-12-30T03:43:34.396302+00:00",
+  "games": 6,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "BKN @ POR",
-      "minutes_to_tip": 1.7,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": false,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "BKN",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Drake Powell",
-            "Ben Saraf"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "POR",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Vit Krejci",
-            "Shaedon Sharpe"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "PHI @ SAC",
-      "minutes_to_tip": 1.7,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "PHI",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Ariel Hukporti"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "SAC",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jonathan Mogbo",
-            "Sean Pedulla",
-            "Ben Simmons"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "HOU @ LAL",
-      "minutes_to_tip": 31.7,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "HOU",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "LAL",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Arthur Kaluma",
-            "Chris Manon",
-            "AK Okereke"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "NO @ DET",
-      "minutes_to_tip": 1261.7,
+      "minutes_to_tip": 1216.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -217,7 +86,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 1291.7,
+      "minutes_to_tip": 1246.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -300,7 +169,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 1321.7,
+      "minutes_to_tip": 1276.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -359,7 +228,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 1381.7,
+      "minutes_to_tip": 1336.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -416,7 +285,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 1381.7,
+      "minutes_to_tip": 1336.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -492,7 +361,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 1441.7,
+      "minutes_to_tip": 1396.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -548,44 +417,6 @@
     }
   ],
   "checkpoints": {
-    "401910217": {
-      "1440": null,
-      "360": {
-        "captured_at": "2026-12-29T20:51:43.609965+00:00",
-        "minutes_to_tip": 368.3,
-        "complete": false
-      },
-      "60": null,
-      "15": null
-    },
-    "401910218": {
-      "1440": null,
-      "360": {
-        "captured_at": "2026-12-29T20:51:43.609965+00:00",
-        "minutes_to_tip": 368.3,
-        "complete": false
-      },
-      "60": null,
-      "15": null
-    },
-    "401910219": {
-      "1440": null,
-      "360": {
-        "captured_at": "2026-12-29T20:51:43.609965+00:00",
-        "minutes_to_tip": 398.3,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-30T02:11:06.260529+00:00",
-        "minutes_to_tip": 78.9,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-30T02:58:16.116144+00:00",
-        "minutes_to_tip": 31.7,
-        "complete": false
-      }
-    },
     "401910220": {
       "1440": {
         "captured_at": "2026-12-29T23:41:29.695061+00:00",
