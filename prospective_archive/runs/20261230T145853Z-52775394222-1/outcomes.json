@@ -1,0 +1,34 @@
+[
+  {
+    "away_pts": 99.0,
+    "game_id": "0022600465",
+    "home_pts": 115.0,
+    "home_win": 1,
+    "observed_at": "2026-12-30T15:01:14.317958+00:00",
+    "receipt_sha256": "2fe3814521db2b37e2914ffae610261b648c5a4dcbf903e7e613d7ec3de7cd04"
+  },
+  {
+    "away_pts": 118.0,
+    "game_id": "0022600468",
+    "home_pts": 132.0,
+    "home_win": 1,
+    "observed_at": "2026-12-30T15:01:14.317958+00:00",
+    "receipt_sha256": "9968d29048f7c72508637415242ce0dc87067bd7165e6a38c38b6923892f8428"
+  },
+  {
+    "away_pts": 128.0,
+    "game_id": "0022600469",
+    "home_pts": 85.0,
+    "home_win": 0,
+    "observed_at": "2026-12-30T15:01:14.317958+00:00",
+    "receipt_sha256": "31d3371ac112c3a8289580d0875ee4c61cc667b26caf0093e1981cc0ae4f592d"
+  },
+  {
+    "away_pts": 113.0,
+    "game_id": "0022600470",
+    "home_pts": 131.0,
+    "home_win": 1,
+    "observed_at": "2026-12-30T15:01:14.317958+00:00",
+    "receipt_sha256": "5d7f295fe40961dde149ffb7283d58d123f1e2f9d1c67451c6f5c69ab4271854"
+  }
+]
