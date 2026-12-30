@@ -1,8 +1,8 @@
-# H1 shadow comparison — 2026-12-30T19:51:47.932690+00:00
+# H1 shadow comparison — 2026-12-30T20:44:48.391453+00:00
 
 Research only — no production change.
 
-Completed: 24 / 300 | Pending: 0 | All supported: 20 | Timestamped market lines: 1
+Completed: 24 / 300 | Pending: 2 | All supported: 20 | Timestamped market lines: 1
 
 | Model | Games | MAE | RMSE | Brier | 15+ point errors |
 |---|---:|---:|---:|---:|---:|
