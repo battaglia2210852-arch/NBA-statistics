@@ -1,0 +1,15 @@
+[
+  {
+    "away": "HOU",
+    "baseline_p": 0.5173,
+    "forecast_at": "2026-12-29T23:40:00+00:00",
+    "forecast_file": "previsioni/2026-12-29.json.gz",
+    "forecast_sha256": "9ab514c8161a67eaafedf6ce3227d2934eaa2e133b57e31da77249f59c695383",
+    "game_id": "0022600470",
+    "home": "LAL",
+    "market_key": "2026-12-29|HOU @ LAL",
+    "observed_at": "2026-12-30T02:58:12.853906+00:00",
+    "receipt_sha256": "5d7f295fe40961dde149ffb7283d58d123f1e2f9d1c67451c6f5c69ab4271854",
+    "tipoff": "2026-12-30T03:30:00+00:00"
+  }
+]
