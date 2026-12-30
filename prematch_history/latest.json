@@ -1,25 +1,25 @@
 {
-  "captured_at": "2026-12-30T16:30:21.961878+00:00",
+  "captured_at": "2026-12-30T17:28:53.035978+00:00",
   "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NO @ DET",
-      "minutes_to_tip": 449.6,
+      "minutes_to_tip": 391.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -34,7 +34,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Saddiq Bey"
+            "Michael Porter Jr."
           ],
           "official_submission": "submitted"
         },
@@ -57,7 +57,7 @@
     },
     {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 479.6,
+      "minutes_to_tip": 421.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -113,7 +113,7 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 509.6,
+      "minutes_to_tip": 451.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -154,7 +154,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 569.6,
+      "minutes_to_tip": 511.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -195,7 +195,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 569.6,
+      "minutes_to_tip": 511.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -204,7 +204,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 0,
@@ -217,9 +217,7 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Landry Shamet"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -238,7 +236,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 629.6,
+      "minutes_to_tip": 571.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -282,7 +280,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1529.6,
+      "minutes_to_tip": 1471.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -362,7 +360,11 @@
         "minutes_to_tip": 1458.5,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-30T17:28:53.035978+00:00",
+        "minutes_to_tip": 391.1,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -417,7 +419,11 @@
       "15": null
     },
     "401910226": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-30T17:28:53.035978+00:00",
+        "minutes_to_tip": 1471.1,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
