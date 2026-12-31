@@ -1,0 +1,285 @@
+{
+  "protocol": "same-time-moneyline-v1",
+  "tip_tolerance_minutes": 15,
+  "synchronized_forecast_records": 537,
+  "as_of": "2026-12-31T22:46:39.913584+00:00",
+  "observed_games": 40,
+  "odds_files_scanned": 220,
+  "odds_diagnostics": {
+    "moneyline_rows": 11588,
+    "offset_identity_rows": 9674,
+    "offset_pregame_rows": 9426
+  },
+  "games_with_exact_pregame_odds": 40,
+  "near_tip_mismatches": {
+    "0022600446": [
+      10.0
+    ],
+    "0022600447": [
+      10.0
+    ],
+    "0022600448": [
+      10.0
+    ],
+    "0022600449": [
+      10.0
+    ],
+    "0022600450": [
+      10.0
+    ],
+    "0022600451": [
+      10.0
+    ],
+    "0022600452": [
+      10.0
+    ],
+    "0022600453": [
+      10.0
+    ],
+    "0022600454": [
+      10.0
+    ],
+    "0022600455": [
+      10.0
+    ],
+    "0022600456": [
+      10.0
+    ],
+    "0022600457": [
+      10.0
+    ],
+    "0022600458": [
+      10.0
+    ],
+    "0022600459": [
+      10.0
+    ],
+    "0022600460": [
+      10.0
+    ],
+    "0022600461": [
+      10.0
+    ],
+    "0022600462": [
+      10.0
+    ],
+    "0022600463": [
+      10.0
+    ],
+    "0022600464": [
+      10.0
+    ],
+    "0022600465": [
+      10.0
+    ],
+    "0022600466": [
+      10.0
+    ],
+    "0022600467": [
+      10.0
+    ],
+    "0022600468": [
+      10.0
+    ],
+    "0022600469": [
+      10.0
+    ],
+    "0022600470": [
+      10.0
+    ],
+    "0022600471": [
+      10.0
+    ],
+    "0022600472": [
+      10.0
+    ],
+    "0022600473": [
+      10.0
+    ],
+    "0022600474": [
+      10.0
+    ],
+    "0022600475": [
+      10.0
+    ],
+    "0022600476": [
+      10.0
+    ],
+    "0022600477": [
+      10.0
+    ],
+    "0022600478": [
+      10.0
+    ],
+    "0022600479": [
+      10.0
+    ],
+    "0022600480": [
+      10.0
+    ],
+    "0022600481": [
+      10.0
+    ],
+    "0022600482": [
+      10.0
+    ],
+    "0022600483": [
+      10.0
+    ],
+    "0022600484": [
+      10.0
+    ],
+    "0022600485": [
+      10.0,
+      11.0
+    ]
+  },
+  "errors": {},
+  "windows": {
+    "360": {
+      "games_with_earlier_exact_odds": 40,
+      "median_age_minutes": 89.44110791666667,
+      "book_rejections": {},
+      "opportunities": 40,
+      "forecast_status": {
+        "no_earlier_forecast": 1,
+        "ok": 33,
+        "stale_observation": 6
+      },
+      "market_status": {
+        "ok": 15,
+        "no_recent_odds": 25
+      },
+      "matched": 11,
+      "completed": 32,
+      "scored": {
+        "n": 8,
+        "baseline_p": {
+          "accuracy": 0.75,
+          "brier": 0.19373956874999998,
+          "logloss": 0.5763766631113356
+        },
+        "market_p": {
+          "accuracy": 0.75,
+          "brier": 0.16206058544305194,
+          "logloss": 0.5020647009935444
+        }
+      },
+      "gap_ge_10pp": 0,
+      "mean_gap": 0.049615500825518195
+    },
+    "180": {
+      "games_with_earlier_exact_odds": 39,
+      "median_age_minutes": 130.59243575,
+      "book_rejections": {},
+      "opportunities": 39,
+      "forecast_status": {
+        "stale_observation": 9,
+        "ok": 28,
+        "stale_forecast_generation": 2
+      },
+      "market_status": {
+        "ok": 12,
+        "no_recent_odds": 27
+      },
+      "matched": 11,
+      "completed": 32,
+      "scored": {
+        "n": 8,
+        "baseline_p": {
+          "accuracy": 0.75,
+          "brier": 0.19691732499999998,
+          "logloss": 0.5807915523130027
+        },
+        "market_p": {
+          "accuracy": 0.75,
+          "brier": 0.1820799084612369,
+          "logloss": 0.5442325386751713
+        }
+      },
+      "gap_ge_10pp": 2,
+      "mean_gap": 0.04280503221819416
+    },
+    "60": {
+      "games_with_earlier_exact_odds": 37,
+      "median_age_minutes": 140.6889910666667,
+      "book_rejections": {},
+      "opportunities": 37,
+      "forecast_status": {
+        "stale_observation": 15,
+        "stale_forecast_generation": 5,
+        "ok": 17
+      },
+      "market_status": {
+        "no_recent_odds": 34,
+        "ok": 3
+      },
+      "matched": 2,
+      "completed": 32,
+      "scored": {
+        "n": 2,
+        "baseline_p": {
+          "accuracy": 1,
+          "brier": 0.13238793999999998,
+          "logloss": 0.4522212995132703
+        },
+        "market_p": {
+          "accuracy": 1,
+          "brier": 0.13965325650598676,
+          "logloss": 0.4671212545859542
+        }
+      },
+      "gap_ge_10pp": 0,
+      "mean_gap": 0.020032349959802853
+    },
+    "30": {
+      "games_with_earlier_exact_odds": 37,
+      "median_age_minutes": 149.46789124999998,
+      "book_rejections": {
+        "stale_source_update": 30
+      },
+      "opportunities": 37,
+      "forecast_status": {
+        "stale_observation": 13,
+        "stale_forecast_generation": 5,
+        "ok": 19
+      },
+      "market_status": {
+        "no_recent_odds": 32,
+        "ok": 5
+      },
+      "matched": 4,
+      "completed": 32,
+      "scored": {
+        "n": 4,
+        "baseline_p": {
+          "accuracy": 1,
+          "brier": 0.10796842250000001,
+          "logloss": 0.3706689788215836
+        },
+        "market_p": {
+          "accuracy": 0.75,
+          "brier": 0.13267325826592885,
+          "logloss": 0.432074833532184
+        }
+      },
+      "gap_ge_10pp": 0,
+      "mean_gap": 0.0464942078271906
+    }
+  },
+  "common_completed_games": 0,
+  "common_cohort": {
+    "360": {
+      "n": 0
+    },
+    "180": {
+      "n": 0
+    },
+    "60": {
+      "n": 0
+    },
+    "30": {
+      "n": 0
+    }
+  }
+}
