@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T17:30:41.202725+00:00",
+  "captured_at": "2026-12-31T17:37:20.318883+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 29.3,
+      "minutes_to_tip": 22.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -52,7 +52,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 149.3,
+      "minutes_to_tip": 142.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -95,7 +95,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 149.3,
+      "minutes_to_tip": 142.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -144,7 +144,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 149.3,
+      "minutes_to_tip": 142.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +192,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 209.3,
+      "minutes_to_tip": 202.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -235,7 +235,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 329.3,
+      "minutes_to_tip": 322.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -284,7 +284,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 449.3,
+      "minutes_to_tip": 442.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -332,7 +332,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 449.3,
+      "minutes_to_tip": 442.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -377,7 +377,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 509.3,
+      "minutes_to_tip": 502.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -433,8 +433,8 @@
         "complete": false
       },
       "15": {
-        "captured_at": "2026-12-31T17:30:41.202725+00:00",
-        "minutes_to_tip": 29.3,
+        "captured_at": "2026-12-31T17:37:20.318883+00:00",
+        "minutes_to_tip": 22.7,
         "complete": false
       }
     },
