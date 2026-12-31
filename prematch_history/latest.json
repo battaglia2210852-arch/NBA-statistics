@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T13:52:34.911742+00:00",
+  "captured_at": "2026-12-31T14:38:25.886442+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 247.4,
+      "minutes_to_tip": 201.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -52,21 +52,23 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 367.4,
+      "minutes_to_tip": 321.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 7,
-        "valid": 7,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 7
+        }
       },
       "teams": [
         {
@@ -93,21 +95,23 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 367.4,
+      "minutes_to_tip": 321.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 7,
-        "valid": 7,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 7
+        }
       },
       "teams": [
         {
@@ -140,21 +144,23 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 367.4,
+      "minutes_to_tip": 321.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 7,
-        "valid": 7,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 7
+        }
       },
       "teams": [
         {
@@ -184,20 +190,20 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 427.4,
+      "minutes_to_tip": 381.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -225,7 +231,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 547.4,
+      "minutes_to_tip": 501.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -272,7 +278,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 667.4,
+      "minutes_to_tip": 621.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -320,7 +326,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 667.4,
+      "minutes_to_tip": 621.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -365,7 +371,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 727.4,
+      "minutes_to_tip": 681.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -466,7 +472,11 @@
         "minutes_to_tip": 1473.9,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-31T14:38:25.886442+00:00",
+        "minutes_to_tip": 381.6,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
