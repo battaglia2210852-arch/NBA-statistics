@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T18:23:03.304312+00:00",
+  "captured_at": "2026-12-31T19:15:17.173480+00:00",
   "games": 8,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 96.9,
+      "minutes_to_tip": 44.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -49,7 +49,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 96.9,
+      "minutes_to_tip": 44.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -77,9 +77,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Darius Garland",
-            "Baba Miller",
-            "Keaton Wagler"
+            "Darius Garland"
           ],
           "official_submission": "submitted"
         },
@@ -98,7 +96,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 96.9,
+      "minutes_to_tip": 44.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -107,7 +105,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 7,
@@ -137,16 +135,14 @@
             "Ben Sheppard"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "T.J. McConnell"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 156.9,
+      "minutes_to_tip": 104.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -189,7 +185,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 276.9,
+      "minutes_to_tip": 224.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -198,7 +194,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
@@ -228,31 +224,30 @@
             "Ben Simmons"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "De'Andre Hunter",
-            "Keegan Murray"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 396.9,
+      "minutes_to_tip": 344.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -279,28 +274,33 @@
             "Julian Reese"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Saddiq Bey",
+            "Michael Porter Jr."
+          ],
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 396.9,
+      "minutes_to_tip": 344.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -311,7 +311,9 @@
             "Keshad Johnson"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
+          "source_disagreements": [
+            "Tim Hardaway Jr."
+          ],
           "official_submission": "submitted"
         },
         {
@@ -331,7 +333,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 456.9,
+      "minutes_to_tip": 404.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -382,7 +384,11 @@
         "complete": false
       },
       "60": null,
-      "15": null
+      "15": {
+        "captured_at": "2026-12-31T19:15:17.173480+00:00",
+        "minutes_to_tip": 44.7,
+        "complete": false
+      }
     },
     "401910228": {
       "1440": {
@@ -396,7 +402,11 @@
         "complete": false
       },
       "60": null,
-      "15": null
+      "15": {
+        "captured_at": "2026-12-31T19:15:17.173480+00:00",
+        "minutes_to_tip": 44.7,
+        "complete": false
+      }
     },
     "401910229": {
       "1440": {
@@ -410,7 +420,11 @@
         "complete": false
       },
       "60": null,
-      "15": null
+      "15": {
+        "captured_at": "2026-12-31T19:15:17.173480+00:00",
+        "minutes_to_tip": 44.7,
+        "complete": false
+      }
     },
     "401910230": {
       "1440": {
@@ -474,7 +488,11 @@
         "minutes_to_tip": 1455.4,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-31T19:15:17.173480+00:00",
+        "minutes_to_tip": 404.7,
+        "complete": false
+      },
       "60": null,
       "15": null
     }
