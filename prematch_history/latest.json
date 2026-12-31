@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T23:28:52.029129+00:00",
-  "games": 7,
+  "captured_at": "2026-12-31T23:58:22.250380+00:00",
+  "games": 8,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 91.1,
+      "minutes_to_tip": 61.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -58,7 +58,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 91.1,
+      "minutes_to_tip": 61.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -67,7 +67,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
@@ -85,9 +85,7 @@
             "Keshad Johnson"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Tim Hardaway Jr."
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -107,7 +105,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 151.1,
+      "minutes_to_tip": 121.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -148,7 +146,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1351.1,
+      "minutes_to_tip": 1321.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -211,7 +209,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 1501.1,
+      "minutes_to_tip": 1471.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -274,7 +272,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 1501.1,
+      "minutes_to_tip": 1471.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -336,7 +334,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 1531.1,
+      "minutes_to_tip": 1501.6,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -391,6 +389,87 @@
           "official_submission": "not_submitted"
         }
       ]
+    },
+    {
+      "game": "DAL @ HOU",
+      "minutes_to_tip": 1531.6,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "DAL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Santi Aldama",
+            "Tarik Biberovic",
+            "Max Christie",
+            "Moussa Cisse",
+            "Walter Clayton Jr.",
+            "Sergio de Larrea",
+            "Cooper Flagg",
+            "Daniel Gafford",
+            "Jett Howard",
+            "Kyrie Irving",
+            "Morez Johnson Jr.",
+            "Tobi Lawal",
+            "Dereck Lively II",
+            "Naji Marshall",
+            "Caleb Martin",
+            "Zaccharie Risacher",
+            "Marcus Sasser",
+            "P.J. Washington"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Cooper Flagg",
+            "Daniel Gafford",
+            "Caleb Martin"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "HOU",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Steven Adams",
+            "Bogdan Bogdanovic",
+            "Clint Capela",
+            "Quadir Copeland",
+            "Isaiah Crawford",
+            "Kevin Durant",
+            "Tari Eason",
+            "Julian Phillips",
+            "Alperen Sengun",
+            "Reed Sheppard",
+            "Marcus Smart",
+            "Jabari Smith Jr.",
+            "Jae'Sean Tate",
+            "Amen Thompson",
+            "Bruce Thornton",
+            "Oscar Tshiebwe",
+            "Fred VanVleet"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Tari Eason",
+            "Julian Phillips"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
@@ -405,7 +484,11 @@
         "minutes_to_tip": 396.9,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-31T23:58:22.250380+00:00",
+        "minutes_to_tip": 61.6,
+        "complete": false
+      },
       "15": null
     },
     "401910233": {
@@ -419,7 +502,11 @@
         "minutes_to_tip": 396.9,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-31T23:58:22.250380+00:00",
+        "minutes_to_tip": 61.6,
+        "complete": false
+      },
       "15": null
     },
     "401910234": {
@@ -447,18 +534,32 @@
       "15": null
     },
     "401910236": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-31T23:58:22.250380+00:00",
+        "minutes_to_tip": 1471.6,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910237": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-31T23:58:22.250380+00:00",
+        "minutes_to_tip": 1471.6,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910238": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910239": {
       "1440": null,
       "360": null,
       "60": null,
