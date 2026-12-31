@@ -1,0 +1,386 @@
+{
+  "input_commit": "09fa0a8c3b8a6b36ddf371f2298ebf2290590085",
+  "frozen_policy_commit": "82b1f5079fd4da12d82b73fa56e3be23e81067a9",
+  "audit_commit": "7e8e3331e4de0f9fca817cbf8c31cf15c35907e2",
+  "latest_tight_29": {
+    "n": 9,
+    "model": {
+      "accuracy": 0.8888888888888888,
+      "brier": 0.15912393666666666,
+      "logloss": 0.49816641059683914
+    },
+    "market": {
+      "accuracy": 0.7777777777777778,
+      "brier": 0.14907298751183612,
+      "logloss": 0.47293970919457423
+    }
+  },
+  "audit30": {
+    "day": "2026-12-30",
+    "receipts": 30,
+    "games": 6,
+    "records": 151,
+    "statuses": {
+      "insufficient_fresh_books": 73,
+      "no_archived_event": 20,
+      "fresh": 58
+    },
+    "offsets": {
+      "10.0": 131
+    },
+    "fresh_rows": 58,
+    "unique_fresh_games": 6,
+    "distinct_game_capture_pairs": 28,
+    "near_simultaneous_rows": 34,
+    "near_simultaneous_unique_games": 6,
+    "latest_tight": {
+      "n": 6,
+      "model": {
+        "accuracy": 0.8333333333333334,
+        "brier": 0.14172147000000002,
+        "logloss": 0.4594989282972257
+      },
+      "market": {
+        "accuracy": 0.8333333333333334,
+        "brier": 0.1384454367224709,
+        "logloss": 0.44970519144013743
+      }
+    },
+    "fixed_fresh": {
+      "360": {
+        "unique_games": 3,
+        "unique_quote_captures": 1,
+        "n": 3,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.060902950000000004,
+          "logloss": 0.28183820852530456
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.056092429953114996,
+          "logloss": 0.2668327355527307
+        }
+      },
+      "180": {
+        "unique_games": 2,
+        "unique_quote_captures": 1,
+        "n": 2,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.06129290500000001,
+          "logloss": 0.28210608004408594
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.052862907490331366,
+          "logloss": 0.2565616121948865
+        }
+      },
+      "60": {
+        "unique_games": 2,
+        "unique_quote_captures": 1,
+        "n": 2,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.13238793999999998,
+          "logloss": 0.4522212995132703
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.13965325650598676,
+          "logloss": 0.4671212545859542
+        }
+      },
+      "30": {
+        "unique_games": 0,
+        "unique_quote_captures": 0,
+        "n": 0
+      }
+    },
+    "fixed_tight": {
+      "360": {
+        "unique_games": 2,
+        "unique_quote_captures": 1,
+        "n": 2,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.086341645,
+          "logloss": 0.3450114331582894
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.06755866474372524,
+          "logloss": 0.2997422584260425
+        }
+      },
+      "180": {
+        "unique_games": 2,
+        "unique_quote_captures": 1,
+        "n": 2,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.06129290500000001,
+          "logloss": 0.28210608004408594
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.052862907490331366,
+          "logloss": 0.2565616121948865
+        }
+      },
+      "60": {
+        "unique_games": 2,
+        "unique_quote_captures": 1,
+        "n": 2,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.13238793999999998,
+          "logloss": 0.4522212995132703
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.13965325650598676,
+          "logloss": 0.4671212545859542
+        }
+      },
+      "30": {
+        "unique_games": 0,
+        "unique_quote_captures": 0,
+        "n": 0
+      }
+    },
+    "timing_capacity": {
+      "observed_h2h_capture_times": [
+        "2026-12-30T10:31:20.063074+00:00",
+        "2026-12-30T13:44:19.848585+00:00",
+        "2026-12-30T17:28:40.237105+00:00",
+        "2026-12-30T21:09:18.660536+00:00",
+        "2026-12-31T00:39:06.781416+00:00"
+      ],
+      "number_of_calls": 5,
+      "actual_ideal_cells": 5,
+      "actual_ideal_per_horizon": {
+        "360": 1,
+        "180": 2,
+        "60": 2,
+        "30": 0
+      },
+      "greedy_replay_times": [
+        "2026-12-30T17:32:22.358083+00:00",
+        "2026-12-30T19:41:59.328203+00:00",
+        "2026-12-30T20:25:52.635307+00:00",
+        "2026-12-30T21:09:25.096338+00:00",
+        "2026-12-30T23:01:34.294420+00:00"
+      ],
+      "greedy_ideal_cells": 11,
+      "greedy_ideal_per_horizon": {
+        "360": 5,
+        "180": 4,
+        "60": 1,
+        "30": 1
+      },
+      "balanced_replay_times": [
+        "2026-12-30T17:32:22.358083+00:00",
+        "2026-12-30T19:41:59.328203+00:00",
+        "2026-12-30T20:25:52.635307+00:00",
+        "2026-12-30T23:01:34.294420+00:00",
+        "2026-12-30T23:30:51.387455+00:00"
+      ],
+      "balanced_ideal_cells": 11,
+      "balanced_ideal_per_horizon": {
+        "360": 5,
+        "180": 2,
+        "60": 2,
+        "30": 2
+      },
+      "possible_cells": 24,
+      "note": "Retrospective timing capacity only; uses actual job completion times, assumes new fresh prices if captured; no hypothetical model or odds accuracy, no credits spent."
+    }
+  },
+  "combined_latest_tight": {
+    "n": 15,
+    "model": {
+      "accuracy": 0.8666666666666667,
+      "brier": 0.15216295000000002,
+      "logloss": 0.48269941767699376
+    },
+    "market": {
+      "accuracy": 0.8,
+      "brier": 0.14482196719609006,
+      "logloss": 0.4636459020927995
+    }
+  },
+  "replay29": {
+    "complete_receipt_span": true,
+    "actual_raw_times": [
+      "2026-12-29T10:34:05.512614+00:00",
+      "2026-12-29T13:46:51.904776+00:00",
+      "2026-12-29T17:30:33.533525+00:00",
+      "2026-12-29T20:51:33.132262+00:00",
+      "2026-12-30T00:00:31.926525+00:00"
+    ],
+    "actual_timing_capacity": {
+      "calls": 5,
+      "credits": 10,
+      "cells": 13,
+      "possible": 36,
+      "by_horizon": {
+        "360": 6,
+        "180": 4,
+        "60": 0,
+        "30": 3
+      }
+    },
+    "replay": {
+      "old": {
+        "calls": 5,
+        "credits": 10,
+        "cells": 13,
+        "possible": 36,
+        "by_horizon": {
+          "360": 6,
+          "180": 4,
+          "60": 0,
+          "30": 3
+        }
+      },
+      "new": {
+        "calls": 5,
+        "credits": 10,
+        "cells": 18,
+        "possible": 36,
+        "by_horizon": {
+          "360": 3,
+          "180": 6,
+          "60": 6,
+          "30": 3
+        }
+      },
+      "old_times": [
+        "2026-12-29T10:34:09.591118+00:00",
+        "2026-12-29T13:46:56.756727+00:00",
+        "2026-12-29T17:30:42.685161+00:00",
+        "2026-12-29T20:51:37.472646+00:00",
+        "2026-12-30T00:00:37.893348+00:00"
+      ],
+      "new_times": [
+        "2026-12-29T10:34:09.591118+00:00",
+        "2026-12-29T20:51:37.472646+00:00",
+        "2026-12-29T22:42:53.016278+00:00",
+        "2026-12-29T23:13:58.852180+00:00",
+        "2026-12-29T23:41:23.866653+00:00"
+      ]
+    },
+    "cap_reconstructed_from_actual_calls": 5,
+    "games": 9,
+    "first_receipt": "2026-12-29T07:38:29.198893+00:00",
+    "last_receipt": "2026-12-30T05:35:05.262738+00:00"
+  },
+  "replay30": {
+    "complete_receipt_span": true,
+    "actual_raw_times": [
+      "2026-12-30T10:31:20.063074+00:00",
+      "2026-12-30T13:44:19.848585+00:00",
+      "2026-12-30T17:28:40.237105+00:00",
+      "2026-12-30T21:09:18.660536+00:00",
+      "2026-12-31T00:39:06.781416+00:00"
+    ],
+    "actual_timing_capacity": {
+      "calls": 5,
+      "credits": 10,
+      "cells": 5,
+      "possible": 24,
+      "by_horizon": {
+        "360": 1,
+        "180": 2,
+        "60": 2,
+        "30": 0
+      }
+    },
+    "replay": {
+      "old": {
+        "calls": 5,
+        "credits": 10,
+        "cells": 5,
+        "possible": 24,
+        "by_horizon": {
+          "360": 1,
+          "180": 2,
+          "60": 2,
+          "30": 0
+        }
+      },
+      "new": {
+        "calls": 5,
+        "credits": 10,
+        "cells": 9,
+        "possible": 24,
+        "by_horizon": {
+          "360": 2,
+          "180": 1,
+          "60": 4,
+          "30": 2
+        }
+      },
+      "old_times": [
+        "2026-12-30T10:31:24.022173+00:00",
+        "2026-12-30T13:44:23.368930+00:00",
+        "2026-12-30T17:28:46.124771+00:00",
+        "2026-12-30T21:09:25.096338+00:00",
+        "2026-12-31T00:39:10.937456+00:00"
+      ],
+      "new_times": [
+        "2026-12-30T10:31:24.022173+00:00",
+        "2026-12-30T18:10:02.544671+00:00",
+        "2026-12-30T23:01:34.294420+00:00",
+        "2026-12-30T23:30:51.387455+00:00",
+        "2026-12-31T00:39:10.937456+00:00"
+      ]
+    },
+    "cap_reconstructed_from_actual_calls": 5,
+    "games": 6,
+    "first_receipt": "2026-12-30T06:32:41.753766+00:00",
+    "last_receipt": "2026-12-31T05:24:10.051789+00:00"
+  },
+  "injury_availability30": {
+    "game_count": 6,
+    "pregame_snapshot_rows": 206,
+    "team_states_repeated_rows": {
+      "submitted": 340,
+      "not_submitted": 72
+    },
+    "fixed_horizons": {
+      "360": {
+        "eligible_games": 6,
+        "both_submitted_with_provenance": 4,
+        "team_states": {
+          "submitted": 10,
+          "not_submitted": 2
+        }
+      },
+      "180": {
+        "eligible_games": 6,
+        "both_submitted_with_provenance": 6,
+        "team_states": {
+          "submitted": 12
+        }
+      },
+      "60": {
+        "eligible_games": 5,
+        "both_submitted_with_provenance": 5,
+        "team_states": {
+          "submitted": 10
+        }
+      },
+      "30": {
+        "eligible_games": 4,
+        "both_submitted_with_provenance": 4,
+        "team_states": {
+          "submitted": 8
+        }
+      }
+    },
+    "note": "Availability only; not a same-time injury/market join or a test of predictive gains."
+  }
+}
