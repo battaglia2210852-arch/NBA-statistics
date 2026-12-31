@@ -1,28 +1,26 @@
 {
-  "captured_at": "2026-12-31T16:32:45.894878+00:00",
+  "captured_at": "2026-12-31T17:30:41.202725+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 87.2,
+      "minutes_to_tip": 29.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
-        "received": 3,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 3
-        }
+        "received": 8,
+        "valid": 8,
+        "rejected": {}
       },
       "teams": [
         {
@@ -32,7 +30,9 @@
             "Jayden Quaintance"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
+          "source_disagreements": [
+            "Maliq Brown"
+          ],
           "official_submission": "submitted"
         },
         {
@@ -52,7 +52,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 207.2,
+      "minutes_to_tip": 149.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -95,7 +95,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 207.2,
+      "minutes_to_tip": 149.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -144,7 +144,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 207.2,
+      "minutes_to_tip": 149.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +192,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 267.2,
+      "minutes_to_tip": 209.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -235,21 +235,23 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 387.2,
+      "minutes_to_tip": 329.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -282,7 +284,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 507.2,
+      "minutes_to_tip": 449.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -330,7 +332,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 507.2,
+      "minutes_to_tip": 449.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -375,7 +377,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 567.2,
+      "minutes_to_tip": 509.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -430,7 +432,11 @@
         "minutes_to_tip": 87.2,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-31T17:30:41.202725+00:00",
+        "minutes_to_tip": 29.3,
+        "complete": false
+      }
     },
     "401910227": {
       "1440": {
