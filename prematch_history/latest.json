@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T21:44:05.447516+00:00",
+  "captured_at": "2026-12-31T22:20:12.321988+00:00",
   "games": 5,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 75.9,
+      "minutes_to_tip": 39.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -52,7 +52,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 195.9,
+      "minutes_to_tip": 159.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -106,7 +106,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 195.9,
+      "minutes_to_tip": 159.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -155,7 +155,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 255.9,
+      "minutes_to_tip": 219.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -196,7 +196,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1455.9,
+      "minutes_to_tip": 1419.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -205,7 +205,7 @@
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -249,8 +249,11 @@
             "Trae Young"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Will Riley",
+            "Alex Sarr"
+          ],
+          "official_submission": "submitted"
         }
       ]
     }
@@ -272,7 +275,11 @@
         "minutes_to_tip": 75.9,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-31T22:20:12.321988+00:00",
+        "minutes_to_tip": 39.8,
+        "complete": false
+      }
     },
     "401910232": {
       "1440": {
