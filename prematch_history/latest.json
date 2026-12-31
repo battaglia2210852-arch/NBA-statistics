@@ -1,58 +1,12 @@
 {
-  "captured_at": "2026-12-31T22:20:12.321988+00:00",
-  "games": 5,
+  "captured_at": "2026-12-31T23:00:45.929977+00:00",
+  "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "BKN @ SAC",
-      "minutes_to_tip": 39.8,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "BKN",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Drake Powell",
-            "Ben Saraf"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "SAC",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jonathan Mogbo",
-            "Sean Pedulla",
-            "Ben Simmons"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "LAL @ NO",
-      "minutes_to_tip": 159.8,
+      "minutes_to_tip": 119.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -106,7 +60,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 159.8,
+      "minutes_to_tip": 119.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -155,7 +109,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 219.8,
+      "minutes_to_tip": 179.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -196,7 +150,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1419.8,
+      "minutes_to_tip": 1379.2,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -256,31 +210,189 @@
           "official_submission": "submitted"
         }
       ]
+    },
+    {
+      "game": "ORL @ DET",
+      "minutes_to_tip": 1529.2,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "ORL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Paolo Banchero",
+            "Jonathan Isaac",
+            "Izaiyah Nelson",
+            "Noah Penda"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "DET",
+          "roster_ok": true,
+          "missing_from_site": [
+            "John Collins",
+            "Cade Cunningham",
+            "Jalen Duren",
+            "Javonte Green",
+            "Elijah Harkless",
+            "Ronald Holland II",
+            "Kevin Huerter",
+            "Daniss Jenkins",
+            "Isaiah Joe",
+            "Isaac Jones",
+            "Chaz Lanier",
+            "Ebuka Okorie",
+            "Ugonna Onyenso",
+            "Taurean Prince",
+            "Paul Reed",
+            "Duncan Robinson",
+            "Tolu Smith",
+            "Ausar Thompson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Ugonna Onyenso"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "LAC @ TOR",
+      "minutes_to_tip": 1529.2,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "LAC",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Bradley Beal",
+            "Jordan Miller"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "TOR",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Kyle Anderson",
+            "Scottie Barnes",
+            "RJ Barrett",
+            "Jamison Battle",
+            "Nate Bittle",
+            "Jaden Bradley",
+            "Allen Graves",
+            "Trayce Jackson-Davis",
+            "Tyreke Key",
+            "Kawhi Leonard",
+            "Alijah Martin",
+            "Kevin McCullar Jr.",
+            "Collin Murray-Boyles",
+            "Jakob Poeltl",
+            "Immanuel Quickley",
+            "Jamal Shead",
+            "Malachi Smith",
+            "Ja'Kobe Walter"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Jakob Poeltl",
+            "Immanuel Quickley"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "PHI @ MIL",
+      "minutes_to_tip": 1559.2,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "PHI",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Dominick Barlow",
+            "Adem Bona",
+            "Jaylen Brown",
+            "Kentavious Caldwell-Pope",
+            "VJ Edgecombe",
+            "Justin Edwards",
+            "Joel Embiid",
+            "Tacko Fall",
+            "Ariel Hukporti",
+            "LeBron James",
+            "Caleb Love",
+            "Tyrese Maxey",
+            "Labaron Philon Jr.",
+            "Rayan Rupert",
+            "Anfernee Simons",
+            "Dean Wade",
+            "Jabari Walker"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "MIL",
+          "roster_ok": true,
+          "missing_from_site": [],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
-    "401910231": {
-      "1440": {
-        "captured_at": "2026-12-30T22:24:59.164169+00:00",
-        "minutes_to_tip": 1475.0,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-31T16:32:45.894878+00:00",
-        "minutes_to_tip": 387.2,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-31T21:44:05.447516+00:00",
-        "minutes_to_tip": 75.9,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-31T22:20:12.321988+00:00",
-        "minutes_to_tip": 39.8,
-        "complete": false
-      }
-    },
     "401910232": {
       "1440": {
         "captured_at": "2026-12-31T00:39:17.494390+00:00",
@@ -329,6 +441,24 @@
         "minutes_to_tip": 1455.9,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910236": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910237": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910238": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
