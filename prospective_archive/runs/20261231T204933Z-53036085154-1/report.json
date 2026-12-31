@@ -1,0 +1,83 @@
+{
+  "audit": {
+    "adjusted": 0,
+    "feature_supported": 0,
+    "frozen": 4,
+    "key_out": 1,
+    "partial_report": 0
+  },
+  "history_audit": {
+    "lineups": {
+      "complete_lineup_shots": 71742,
+      "contexts": 13205,
+      "matched_shots": 74148
+    },
+    "match": {
+      "accepted_games": 451,
+      "accepted_pbp_3pa": 33801,
+      "accepted_pbp_fga": 78770,
+      "accepted_pbp_made": 36283,
+      "accepted_tracking_fga": 74658,
+      "candidate_partial_matches": 73689,
+      "candidate_partial_pbp_fga": 78818,
+      "candidate_partial_track_fga": 74213,
+      "context_denominator_drift": 270,
+      "context_exact": 320,
+      "context_matched_fga": 1009961,
+      "context_partial": 12885,
+      "context_pbp_fga": 1071301,
+      "contexts": 13205,
+      "exact_team_matches": 17,
+      "explicit_absent": 3542,
+      "matched_3pa": 32537,
+      "matched_made": 35300,
+      "matched_shots": 74148,
+      "partial_coverage_low": 13,
+      "partial_team_matches": 889,
+      "strict_count_mismatch": 898,
+      "strict_identity_mismatch": 4,
+      "team_games": 902
+    },
+    "quality": {
+      "fga_or_roster_mismatch": 4,
+      "games_qualified": 464,
+      "rotation_invalid": 8
+    }
+  },
+  "new_outcomes": 0,
+  "observed_at": "2026-12-31T20:49:34.016643+00:00",
+  "production_commit": "555da6f130afe5a42636211a4b13ec4a222aed35",
+  "protocol": "production-matched-absence-v1",
+  "score": {
+    "all": {
+      "baseline_accuracy": 0.8387096774193549,
+      "baseline_logloss": 0.5372762309410943,
+      "candidate_accuracy": 0.8387096774193549,
+      "candidate_logloss": 0.5372762309410943,
+      "ci95_week": null,
+      "delta_logloss": 0.0,
+      "n": 31,
+      "weeks": 2
+    },
+    "key_out": {
+      "baseline_accuracy": 0.875,
+      "baseline_logloss": 0.5454633365201709,
+      "candidate_accuracy": 0.875,
+      "candidate_logloss": 0.5454633365201709,
+      "ci95_week": null,
+      "delta_logloss": 0.0,
+      "n": 16,
+      "weeks": 2
+    },
+    "status": "hold research only",
+    "supported": {
+      "n": 0
+    },
+    "unresolved": 9
+  },
+  "total_receipts": 40,
+  "train": {
+    "feature_supported": 13,
+    "n": 31
+  }
+}
