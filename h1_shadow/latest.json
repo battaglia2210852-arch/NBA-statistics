@@ -1,6 +1,6 @@
 {
   "protocol": "H1-four-way-v1",
-  "updated_at": "2026-12-31T02:52:44.020077+00:00",
+  "updated_at": "2026-12-31T03:53:29.867165+00:00",
   "target_completed_games": 300,
   "completed": 24,
   "pending": 6,
@@ -189,55 +189,55 @@
   "invalid_results": [],
   "source_quality": {
     "verified_rotations": 482,
-    "unverified_final": 8,
+    "unverified_final": 11,
     "verified_finals": 482
   },
   "last_run_skips": [],
   "sources": {
     "schedule": {
       "url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
-      "fetched_at": "2026-12-31T02:52:39.201748+00:00",
-      "sha256": "45d409706405632c78e29d452fb1913aca8dd541aa183607d0836194f498bfbd"
+      "fetched_at": "2026-12-31T03:53:25.794703+00:00",
+      "sha256": "07901cdc40e79cb9256d413e825a0dabda9bf71d9b1b9686cf56d5744d33e415"
     },
     "team_seasons": {
       "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
-      "fetched_at": "2026-12-31T02:52:39.212203+00:00",
-      "sha256": "ec539d0bcb04900bcb1e52177b37ec4bb4b0f19551faf86cda6b09b21500d2ee"
+      "fetched_at": "2026-12-31T03:53:25.803971+00:00",
+      "sha256": "396bfd7f1409d36ec9e96a45fb349a51eb91ea2613612c36a4c37dc859aac9aa"
     },
     "player_seasons": {
       "url": "https://basketball-data.billmill.org/nba/stats/player_seasons/season=2027/data.parquet",
-      "fetched_at": "2026-12-31T02:52:39.201827+00:00",
-      "sha256": "80471077566dd768ffef373095501bf073b0c5955ada327ffa1e5be1f4e8a692"
+      "fetched_at": "2026-12-31T03:53:25.804233+00:00",
+      "sha256": "42fc7cf9491b5069dd6eb56e83d99a11c7cb12ff8c8b2a2599bebca3e2efe151"
     },
     "game_events": {
       "url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2027/data.parquet",
-      "fetched_at": "2026-12-31T02:52:39.334181+00:00",
-      "sha256": "d9eb2776974952ff6d398d9aea0c4b2c3170860e2547fcd0931430e9b83af0bf"
+      "fetched_at": "2026-12-31T03:53:25.931491+00:00",
+      "sha256": "a11f9dad557d935afd2dacb87ae61bda45e8cc0eaa62f59a0ded6c017b049dbd"
     },
     "game_rotations": {
       "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season=2027/data.parquet",
-      "fetched_at": "2026-12-31T02:52:39.268014+00:00",
-      "sha256": "2722d1fcca045f072474f4e924a25047d20bee68fb7a628affee408e83553ec6"
+      "fetched_at": "2026-12-31T03:53:25.960945+00:00",
+      "sha256": "e74fe5cf586d6b0bbae8977705e77cad27459849b02e989c3367a4e5fb77e8ba"
     },
     "team_game_logs": {
       "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
-      "fetched_at": "2026-12-31T02:52:39.267266+00:00",
-      "sha256": "c4f53c65e775345aa25054d22c2277ee07845c1062179435a7fc2c32495d57fa"
+      "fetched_at": "2026-12-31T03:53:25.856448+00:00",
+      "sha256": "897f73fa99a63ae629354aeb046ad1fe9ee2184bb923aa59b58d0a3320fc6594"
     },
     "espn": {
       "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_schedules/nba_schedule_2027.csv",
-      "fetched_at": "2026-12-31T02:52:39.622700+00:00",
+      "fetched_at": "2026-12-31T03:53:26.075065+00:00",
       "sha256": "f3b53a83fbb773e69841c1199d35ac0e6410027396aade47b193b276fb67050a"
     },
     "report_index": {
       "url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-      "fetched_at": "2026-12-31T02:52:43.976076+00:00",
-      "sha256": "f7e44a310661cd76152dd16a6f5d66b0eb77dd3afe2b53c541ab68be5b52b18c"
+      "fetched_at": "2026-12-31T03:53:29.830181+00:00",
+      "sha256": "054c8cf641ab6d564ccf94aa1bd2e5ce0ef7641dc5eeb16e7a406318001d6c20"
     },
     "site": {
       "url": "https://battaglia2210852-arch.github.io/NBA-statistics/",
-      "fetched_at": "2026-12-31T02:52:43.678032+00:00",
-      "sha256": "347cb16af5ab0872516ac56351f81902415bb005c41a8f7ef457a508d62876b9"
+      "fetched_at": "2026-12-31T03:53:29.505671+00:00",
+      "sha256": "21e1c2ab3f142f8a0a1daf0b201ad9355c3ae5b29e0db4d844e5b0cda73b6c00"
     }
   },
   "gate": "Research only; >=300 completed and >=100 all-supported, >=8 weeks, paired uncertainty, no automatic promotion. Market at freeze, not closing.",
