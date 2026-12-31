@@ -1,0 +1,1447 @@
+{
+  "protocol": "same-refresh-moneyline-v1",
+  "mode": "live_capture",
+  "captured_at": "2026-12-31T00:39:10.937456+00:00",
+  "input_commit": "8496db8477a3e3f7b70a7cf4f3f75f12225b2c42",
+  "run_id": "52871964082-1",
+  "site_sha256": "c3bd85222934dcf099748e4fc87ccf4cb8c63bd653914b6b8f37de9cb586d9a7",
+  "forecast_snapshot_sha256": "d34be56f81a2a27c71911250f5e048cfaf956e87edc3020e5224053f7b689d7c",
+  "forecast_label": "31/12 alle 01:38",
+  "nba_day": "2026-12-30",
+  "summary": {
+    "games": 4,
+    "fresh_pairs": 4,
+    "market_status": {
+      "fresh": 4
+    },
+    "excluded": {
+      "started": 2
+    }
+  },
+  "games": [
+    {
+      "espn_game_id": "401910222",
+      "home": "CHI",
+      "away": "BOS",
+      "tipoff": "2026-12-31T01:00:00+00:00",
+      "market_key": "2026-12-30|BOS @ CHI",
+      "baseline_p": 0.209,
+      "forecast_at": "2026-12-31T00:38:00+00:00",
+      "observed_at": "2026-12-31T00:39:10.937456+00:00",
+      "minutes_to_tip": 20.817709066666666,
+      "forecast_sha256": "1434f48a853a322e5a1d47fae5636d4f57d465ebf0ea54646d2ca96101bbfae3",
+      "market": {
+        "status": "fresh",
+        "event_id": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+        "provider_tip": "2026-12-31T01:10:00+00:00",
+        "provider_offset_minutes": 10.0,
+        "identity_basis": "oriented teams + unique event + scheduled tip tolerance; cache ID corroborated",
+        "observed_at": "2026-12-31T00:39:06.781416+00:00",
+        "observation_age_minutes": 0.06926733333333333,
+        "max_age_minutes": 30,
+        "paired_books": 25,
+        "fresh_books": 25,
+        "rejected": {},
+        "books": [
+          {
+            "book": "betanysports",
+            "home_price": 5.25,
+            "away_price": 1.17,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.1822429906542056,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betclic_fr",
+            "home_price": 5.1,
+            "away_price": 1.16,
+            "home_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "source_age_minutes": 1.6322909333333333,
+            "p": 0.1853035143769968,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betfair_ex_eu",
+            "home_price": 6.2,
+            "away_price": 1.18,
+            "home_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "source_age_minutes": 0.18229093333333332,
+            "p": 0.15989159891598914,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betonlineag",
+            "home_price": 5.34,
+            "away_price": 1.17,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.17972350230414746,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betsson",
+            "home_price": 5.0,
+            "away_price": 1.15,
+            "home_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "source_age_minutes": 0.1489576,
+            "p": 0.18699186991869918,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "codere_it",
+            "home_price": 5.2,
+            "away_price": 1.17,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.18367346938775508,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "coolbet",
+            "home_price": 5.6,
+            "away_price": 1.16,
+            "home_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "source_age_minutes": 0.5656242666666667,
+            "p": 0.1715976331360947,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "everygame",
+            "home_price": 5.1,
+            "away_price": 1.18,
+            "home_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "source_age_minutes": 0.3989576,
+            "p": 0.1878980891719745,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "gtbets",
+            "home_price": 5.35,
+            "away_price": 1.17,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.1794478527607362,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "leovegas_se",
+            "home_price": 5.0,
+            "away_price": 1.16,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.1883116883116883,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "marathonbet",
+            "home_price": 5.55,
+            "away_price": 1.14,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.1704035874439462,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "matchbook",
+            "home_price": 6.0,
+            "away_price": 1.19,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.16550764951321278,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "mybookieag",
+            "home_price": 5.3,
+            "away_price": 1.17,
+            "home_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "source_age_minutes": 1.5322909333333332,
+            "p": 0.18083462132921174,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "nordicbet",
+            "home_price": 5.0,
+            "away_price": 1.15,
+            "home_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "source_age_minutes": 0.7989575999999999,
+            "p": 0.18699186991869918,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "onexbet",
+            "home_price": 5.49,
+            "away_price": 1.17,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.17567567567567566,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pinnacle",
+            "home_price": 5.58,
+            "away_price": 1.18,
+            "home_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "source_age_minutes": 0.21562426666666665,
+            "p": 0.17455621301775145,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pmu_fr",
+            "home_price": 4.9,
+            "away_price": 1.12,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.18604651162790697,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "sport888",
+            "home_price": 4.8,
+            "away_price": 1.18,
+            "home_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "source_age_minutes": 0.5989576,
+            "p": 0.19732441471571904,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "tipico_de",
+            "home_price": 5.5,
+            "away_price": 1.14,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.1716867469879518,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_fr",
+            "home_price": 4.7,
+            "away_price": 1.15,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.19658119658119655,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_nl",
+            "home_price": 5.3,
+            "away_price": 1.19,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.18335901386748843,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_se",
+            "home_price": 5.3,
+            "away_price": 1.19,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.18335901386748843,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "williamhill",
+            "home_price": 4.8,
+            "away_price": 1.18,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.19732441471571904,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_de",
+            "home_price": 5.4,
+            "away_price": 1.18,
+            "home_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "source_age_minutes": 0.16562426666666666,
+            "p": 0.17933130699088143,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_fr",
+            "home_price": 4.7,
+            "away_price": 1.15,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.19658119658119655,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          }
+        ],
+        "market_p": 0.18335901386748843
+      },
+      "forecast_age_minutes": 1.1822909333333333,
+      "comparison_status": "fresh",
+      "gap_pp": 2.564098613251156
+    },
+    {
+      "espn_game_id": "401910223",
+      "home": "PHX",
+      "away": "PHI",
+      "tipoff": "2026-12-31T02:00:00+00:00",
+      "market_key": "2026-12-30|PHI @ PHX",
+      "baseline_p": 0.6258,
+      "forecast_at": "2026-12-31T00:38:00+00:00",
+      "observed_at": "2026-12-31T00:39:10.937456+00:00",
+      "minutes_to_tip": 80.81770906666667,
+      "forecast_sha256": "e75819ee1b74def3ba98543ee3bee0c016d7e7e31ba8d45bca1dfcd5675d859e",
+      "market": {
+        "status": "fresh",
+        "event_id": "2067f17f6f4960ab53cebd83111bac60",
+        "provider_tip": "2026-12-31T02:10:00+00:00",
+        "provider_offset_minutes": 10.0,
+        "identity_basis": "oriented teams + unique event + scheduled tip tolerance; cache ID corroborated",
+        "observed_at": "2026-12-31T00:39:06.781416+00:00",
+        "observation_age_minutes": 0.06926733333333333,
+        "max_age_minutes": 60,
+        "paired_books": 25,
+        "fresh_books": 25,
+        "rejected": {},
+        "books": [
+          {
+            "book": "betanysports",
+            "home_price": 1.62,
+            "away_price": 2.4,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.5970149253731344,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betclic_fr",
+            "home_price": 1.58,
+            "away_price": 2.33,
+            "home_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "source_age_minutes": 1.6322909333333333,
+            "p": 0.5959079283887467,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betfair_ex_eu",
+            "home_price": 1.67,
+            "away_price": 2.46,
+            "home_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "source_age_minutes": 0.18229093333333332,
+            "p": 0.5956416464891041,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betonlineag",
+            "home_price": 1.62,
+            "away_price": 2.4,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.5970149253731344,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betsson",
+            "home_price": 1.62,
+            "away_price": 2.25,
+            "home_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "source_age_minutes": 0.1489576,
+            "p": 0.5813953488372093,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "codere_it",
+            "home_price": 1.58,
+            "away_price": 2.4,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.6030150753768844,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "coolbet",
+            "home_price": 1.63,
+            "away_price": 2.35,
+            "home_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "source_age_minutes": 0.5656242666666667,
+            "p": 0.5904522613065327,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "everygame",
+            "home_price": 1.62,
+            "away_price": 2.4,
+            "home_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "source_age_minutes": 0.3989576,
+            "p": 0.5970149253731344,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "gtbets",
+            "home_price": 1.61,
+            "away_price": 2.4,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.5985037406483791,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "leovegas_se",
+            "home_price": 1.57,
+            "away_price": 2.35,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.5994897959183673,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "marathonbet",
+            "home_price": 1.59,
+            "away_price": 2.35,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.5964467005076142,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "matchbook",
+            "home_price": 1.66,
+            "away_price": 2.46,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.5970873786407767,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "mybookieag",
+            "home_price": 1.6,
+            "away_price": 2.42,
+            "home_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "source_age_minutes": 1.5322909333333332,
+            "p": 0.6019900497512438,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "nordicbet",
+            "home_price": 1.62,
+            "away_price": 2.25,
+            "home_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "source_age_minutes": 0.7989575999999999,
+            "p": 0.5813953488372093,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "onexbet",
+            "home_price": 1.6,
+            "away_price": 2.42,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.6019900497512438,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pinnacle",
+            "home_price": 1.67,
+            "away_price": 2.37,
+            "home_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "source_age_minutes": 0.21562426666666665,
+            "p": 0.5866336633663367,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pmu_fr",
+            "home_price": 1.49,
+            "away_price": 2.33,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.6099476439790575,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "sport888",
+            "home_price": 1.67,
+            "away_price": 2.2,
+            "home_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "source_age_minutes": 0.5989576,
+            "p": 0.5684754521963824,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "tipico_de",
+            "home_price": 1.65,
+            "away_price": 2.2,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.5714285714285715,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_fr",
+            "home_price": 1.56,
+            "away_price": 2.4,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.606060606060606,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_nl",
+            "home_price": 1.57,
+            "away_price": 2.5,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.6142506142506142,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_se",
+            "home_price": 1.57,
+            "away_price": 2.5,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.6142506142506142,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "williamhill",
+            "home_price": 1.67,
+            "away_price": 2.2,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.5684754521963824,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_de",
+            "home_price": 1.62,
+            "away_price": 2.4,
+            "home_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "source_age_minutes": 0.16562426666666666,
+            "p": 0.5970149253731344,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_fr",
+            "home_price": 1.56,
+            "away_price": 2.25,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.5905511811023622,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          }
+        ],
+        "market_p": 0.5970149253731344
+      },
+      "forecast_age_minutes": 1.1822909333333333,
+      "comparison_status": "fresh",
+      "gap_pp": 2.8785074626865637
+    },
+    {
+      "espn_game_id": "401910224",
+      "home": "UTA",
+      "away": "NYK",
+      "tipoff": "2026-12-31T02:00:00+00:00",
+      "market_key": "2026-12-30|NY @ UTAH",
+      "baseline_p": 0.3532,
+      "forecast_at": "2026-12-31T00:38:00+00:00",
+      "observed_at": "2026-12-31T00:39:10.937456+00:00",
+      "minutes_to_tip": 80.81770906666667,
+      "forecast_sha256": "e9b4cdd634e42dce602bff5ebc859a10443c1ceca9a7fcef779822be1347296f",
+      "market": {
+        "status": "fresh",
+        "event_id": "3a1916abebfd93832e2e4509c09135a8",
+        "provider_tip": "2026-12-31T02:10:00+00:00",
+        "provider_offset_minutes": 10.0,
+        "identity_basis": "oriented teams + unique event + scheduled tip tolerance; cache ID corroborated",
+        "observed_at": "2026-12-31T00:39:06.781416+00:00",
+        "observation_age_minutes": 0.06926733333333333,
+        "max_age_minutes": 60,
+        "paired_books": 25,
+        "fresh_books": 25,
+        "rejected": {},
+        "books": [
+          {
+            "book": "betanysports",
+            "home_price": 2.8,
+            "away_price": 1.45,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.34117647058823525,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betclic_fr",
+            "home_price": 2.77,
+            "away_price": 1.43,
+            "home_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "source_age_minutes": 1.6322909333333333,
+            "p": 0.3404761904761905,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betfair_ex_eu",
+            "home_price": 3.0,
+            "away_price": 1.49,
+            "home_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "source_age_minutes": 0.18229093333333332,
+            "p": 0.33184855233853,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betonlineag",
+            "home_price": 2.77,
+            "away_price": 1.49,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.3497652582159624,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betsson",
+            "home_price": 2.7,
+            "away_price": 1.44,
+            "home_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "source_age_minutes": 0.1489576,
+            "p": 0.3478260869565217,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "codere_it",
+            "home_price": 2.75,
+            "away_price": 1.45,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.3452380952380952,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "coolbet",
+            "home_price": 2.82,
+            "away_price": 1.46,
+            "home_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "source_age_minutes": 0.5656242666666667,
+            "p": 0.34112149532710284,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "everygame",
+            "home_price": 2.8,
+            "away_price": 1.45,
+            "home_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "source_age_minutes": 0.3989576,
+            "p": 0.34117647058823525,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "gtbets",
+            "home_price": 2.8,
+            "away_price": 1.45,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.34117647058823525,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "leovegas_se",
+            "home_price": 2.75,
+            "away_price": 1.44,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.3436754176610979,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "marathonbet",
+            "home_price": 2.7,
+            "away_price": 1.46,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.35096153846153844,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "matchbook",
+            "home_price": 3.0,
+            "away_price": 1.49,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.33184855233853,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "mybookieag",
+            "home_price": 2.81,
+            "away_price": 1.46,
+            "home_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "source_age_minutes": 1.5322909333333332,
+            "p": 0.34192037470725994,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "nordicbet",
+            "home_price": 2.7,
+            "away_price": 1.44,
+            "home_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "source_age_minutes": 0.7989575999999999,
+            "p": 0.3478260869565217,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "onexbet",
+            "home_price": 2.8,
+            "away_price": 1.47,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.34426229508196726,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pinnacle",
+            "home_price": 2.9,
+            "away_price": 1.48,
+            "home_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "source_age_minutes": 0.21562426666666665,
+            "p": 0.33789954337899547,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pmu_fr",
+            "home_price": 2.8,
+            "away_price": 1.35,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.3253012048192771,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "sport888",
+            "home_price": 2.75,
+            "away_price": 1.44,
+            "home_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "source_age_minutes": 0.5989576,
+            "p": 0.3436754176610979,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "tipico_de",
+            "home_price": 2.8,
+            "away_price": 1.42,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.33649289099526064,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_fr",
+            "home_price": 2.65,
+            "away_price": 1.42,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.3488943488943489,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_nl",
+            "home_price": 2.95,
+            "away_price": 1.43,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.32648401826484014,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_se",
+            "home_price": 2.95,
+            "away_price": 1.43,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.32648401826484014,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "williamhill",
+            "home_price": 2.75,
+            "away_price": 1.44,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.3436754176610979,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_de",
+            "home_price": 2.8,
+            "away_price": 1.47,
+            "home_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "source_age_minutes": 0.16562426666666666,
+            "p": 0.34426229508196726,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_fr",
+            "home_price": 2.65,
+            "away_price": 1.42,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.3488943488943489,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          }
+        ],
+        "market_p": 0.34192037470725994
+      },
+      "forecast_age_minutes": 1.1822909333333333,
+      "comparison_status": "fresh",
+      "gap_pp": 1.127962529274007
+    },
+    {
+      "espn_game_id": "401910225",
+      "home": "GSW",
+      "away": "HOU",
+      "tipoff": "2026-12-31T03:00:00+00:00",
+      "market_key": "2026-12-30|HOU @ GS",
+      "baseline_p": 0.3653,
+      "forecast_at": "2026-12-31T00:38:00+00:00",
+      "observed_at": "2026-12-31T00:39:10.937456+00:00",
+      "minutes_to_tip": 140.81770906666668,
+      "forecast_sha256": "fc519b3ba411ee138ba2cbd3eb638bd98994d830d89654509b24333a464a57ff",
+      "market": {
+        "status": "fresh",
+        "event_id": "9391e1cfef8d16e9f36568a37301f825",
+        "provider_tip": "2026-12-31T03:10:00+00:00",
+        "provider_offset_minutes": 10.0,
+        "identity_basis": "oriented teams + unique event + scheduled tip tolerance; cache ID corroborated",
+        "observed_at": "2026-12-31T00:39:06.781416+00:00",
+        "observation_age_minutes": 0.06926733333333333,
+        "max_age_minutes": 60,
+        "paired_books": 25,
+        "fresh_books": 25,
+        "rejected": {},
+        "books": [
+          {
+            "book": "betanysports",
+            "home_price": 2.6,
+            "away_price": 1.54,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.3719806763285024,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betclic_fr",
+            "home_price": 2.45,
+            "away_price": 1.53,
+            "home_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:33+00:00",
+            "source_age_minutes": 1.6322909333333333,
+            "p": 0.3844221105527638,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betfair_ex_eu",
+            "home_price": 2.7,
+            "away_price": 1.57,
+            "home_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:00+00:00",
+            "source_age_minutes": 0.18229093333333332,
+            "p": 0.36768149882903983,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betonlineag",
+            "home_price": 2.61,
+            "away_price": 1.54,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.37108433734939755,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "betsson",
+            "home_price": 2.45,
+            "away_price": 1.53,
+            "home_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:02+00:00",
+            "source_age_minutes": 0.1489576,
+            "p": 0.3844221105527638,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "codere_it",
+            "home_price": 2.45,
+            "away_price": 1.56,
+            "home_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:45+00:00",
+            "source_age_minutes": 0.43229093333333335,
+            "p": 0.38902743142144636,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "coolbet",
+            "home_price": 2.5,
+            "away_price": 1.56,
+            "home_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:37+00:00",
+            "source_age_minutes": 0.5656242666666667,
+            "p": 0.38423645320197053,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "everygame",
+            "home_price": 2.6,
+            "away_price": 1.56,
+            "home_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:47+00:00",
+            "source_age_minutes": 0.3989576,
+            "p": 0.375,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "gtbets",
+            "home_price": 2.55,
+            "away_price": 1.54,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.3765281173594133,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "leovegas_se",
+            "home_price": 2.45,
+            "away_price": 1.53,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.3844221105527638,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "marathonbet",
+            "home_price": 2.54,
+            "away_price": 1.51,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.37283950617283945,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "matchbook",
+            "home_price": 2.72,
+            "away_price": 1.57,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.36596736596736595,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "mybookieag",
+            "home_price": 2.45,
+            "away_price": 1.58,
+            "home_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "away_source_updated_at": "2026-12-31T00:37:39+00:00",
+            "source_age_minutes": 1.5322909333333332,
+            "p": 0.39205955334987597,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "nordicbet",
+            "home_price": 2.45,
+            "away_price": 1.53,
+            "home_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:23+00:00",
+            "source_age_minutes": 0.7989575999999999,
+            "p": 0.3844221105527638,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "onexbet",
+            "home_price": 2.56,
+            "away_price": 1.55,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.3771289537712896,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pinnacle",
+            "home_price": 2.58,
+            "away_price": 1.56,
+            "home_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:58+00:00",
+            "source_age_minutes": 0.21562426666666665,
+            "p": 0.37681159420289856,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "pmu_fr",
+            "home_price": 2.5,
+            "away_price": 1.42,
+            "home_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:34+00:00",
+            "source_age_minutes": 0.6156242666666666,
+            "p": 0.3622448979591837,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "sport888",
+            "home_price": 2.6,
+            "away_price": 1.5,
+            "home_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:35+00:00",
+            "source_age_minutes": 0.5989576,
+            "p": 0.3658536585365854,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "tipico_de",
+            "home_price": 2.55,
+            "away_price": 1.5,
+            "home_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:59+00:00",
+            "source_age_minutes": 0.19895759999999998,
+            "p": 0.3703703703703704,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_fr",
+            "home_price": 2.45,
+            "away_price": 1.54,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.38596491228070173,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_nl",
+            "home_price": 2.7,
+            "away_price": 1.51,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.35866983372921607,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "unibet_se",
+            "home_price": 2.7,
+            "away_price": 1.51,
+            "home_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:21+00:00",
+            "source_age_minutes": 0.8322909333333333,
+            "p": 0.35866983372921607,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "williamhill",
+            "home_price": 2.6,
+            "away_price": 1.5,
+            "home_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:09+00:00",
+            "source_age_minutes": 1.0322909333333332,
+            "p": 0.3658536585365854,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_de",
+            "home_price": 2.5,
+            "away_price": 1.58,
+            "home_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "away_source_updated_at": "2026-12-31T00:39:01+00:00",
+            "source_age_minutes": 0.16562426666666666,
+            "p": 0.3872549019607843,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          },
+          {
+            "book": "winamax_fr",
+            "home_price": 2.35,
+            "away_price": 1.52,
+            "home_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "away_source_updated_at": "2026-12-31T00:38:36+00:00",
+            "source_age_minutes": 0.5822909333333333,
+            "p": 0.39276485788113696,
+            "fresh": true,
+            "raw_files": {
+              "2026-12-31/003906781416-54b2aed0c1454241bdf4cdcbf54b027c.jsonl": "00f9c584b19e6c534db357d12cae583b003a060ddcff9e14048e9c5bfa338130"
+            }
+          }
+        ],
+        "market_p": 0.3765281173594133
+      },
+      "forecast_age_minutes": 1.1822909333333333,
+      "comparison_status": "fresh",
+      "gap_pp": -1.1228117359413259
+    }
+  ]
+}

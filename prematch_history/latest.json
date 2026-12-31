@@ -1,62 +1,12 @@
 {
-  "captured_at": "2026-12-31T00:00:32.115833+00:00",
-  "games": 14,
+  "captured_at": "2026-12-31T00:39:17.494390+00:00",
+  "games": 13,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "WSH @ TOR",
-      "minutes_to_tip": 29.5,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": false,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "WSH",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Justin Champagnie",
-            "Anthony Gill",
-            "Draymond Green",
-            "Moses Moody",
-            "Kristaps Porzingis",
-            "Tristan Vukcevic",
-            "Jamir Watkins"
-          ],
-          "not_on_roster": [
-            "Anthony Davis"
-          ],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "TOR",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Kawhi Leonard",
-            "Kevin McCullar Jr."
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 59.5,
+      "minutes_to_tip": 20.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -95,7 +45,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 119.5,
+      "minutes_to_tip": 80.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -138,7 +88,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 119.5,
+      "minutes_to_tip": 80.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -183,7 +133,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 179.5,
+      "minutes_to_tip": 140.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -233,7 +183,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1079.5,
+      "minutes_to_tip": 1040.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -307,7 +257,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 1199.5,
+      "minutes_to_tip": 1160.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -381,7 +331,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 1199.5,
+      "minutes_to_tip": 1160.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -458,7 +408,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 1199.5,
+      "minutes_to_tip": 1160.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -533,7 +483,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 1259.5,
+      "minutes_to_tip": 1220.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -606,7 +556,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 1379.5,
+      "minutes_to_tip": 1340.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -680,7 +630,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 1499.5,
+      "minutes_to_tip": 1460.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -744,7 +694,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 1499.5,
+      "minutes_to_tip": 1460.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -818,7 +768,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 1559.5,
+      "minutes_to_tip": 1520.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -857,28 +807,6 @@
     }
   ],
   "checkpoints": {
-    "401910221": {
-      "1440": {
-        "captured_at": "2026-12-30T00:17:06.561859+00:00",
-        "minutes_to_tip": 1452.9,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-30T18:10:09.046540+00:00",
-        "minutes_to_tip": 379.8,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-30T23:25:03.678172+00:00",
-        "minutes_to_tip": 64.9,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-31T00:00:32.115833+00:00",
-        "minutes_to_tip": 29.5,
-        "complete": false
-      }
-    },
     "401910222": {
       "1440": {
         "captured_at": "2026-12-30T00:17:06.561859+00:00",
@@ -895,7 +823,11 @@
         "minutes_to_tip": 89.0,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-31T00:39:17.494390+00:00",
+        "minutes_to_tip": 20.7,
+        "complete": false
+      }
     },
     "401910223": {
       "1440": {
@@ -908,7 +840,11 @@
         "minutes_to_tip": 377.9,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-31T00:39:17.494390+00:00",
+        "minutes_to_tip": 80.7,
+        "complete": false
+      },
       "15": null
     },
     "401910224": {
@@ -922,7 +858,11 @@
         "minutes_to_tip": 377.9,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-31T00:39:17.494390+00:00",
+        "minutes_to_tip": 80.7,
+        "complete": false
+      },
       "15": null
     },
     "401910225": {
@@ -1001,8 +941,8 @@
     },
     "401910232": {
       "1440": {
-        "captured_at": "2026-12-31T00:00:32.115833+00:00",
-        "minutes_to_tip": 1499.5,
+        "captured_at": "2026-12-31T00:39:17.494390+00:00",
+        "minutes_to_tip": 1460.7,
         "complete": false
       },
       "360": null,
@@ -1011,8 +951,8 @@
     },
     "401910233": {
       "1440": {
-        "captured_at": "2026-12-31T00:00:32.115833+00:00",
-        "minutes_to_tip": 1499.5,
+        "captured_at": "2026-12-31T00:39:17.494390+00:00",
+        "minutes_to_tip": 1460.7,
         "complete": false
       },
       "360": null,
