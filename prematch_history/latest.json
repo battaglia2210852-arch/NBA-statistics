@@ -1,58 +1,12 @@
 {
-  "captured_at": "2026-12-31T17:37:20.318883+00:00",
-  "games": 9,
+  "captured_at": "2026-12-31T18:23:03.304312+00:00",
+  "games": 8,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "SA @ CHA",
-      "minutes_to_tip": 22.7,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 8,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "SA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jayden Quaintance"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Maliq Brown"
-          ],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "CHA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Michael Ajayi",
-            "Kylan Boswell",
-            "PJ Hall",
-            "Kon Knueppel"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 142.7,
+      "minutes_to_tip": 96.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -95,7 +49,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 142.7,
+      "minutes_to_tip": 96.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -144,7 +98,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 142.7,
+      "minutes_to_tip": 96.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +146,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 202.7,
+      "minutes_to_tip": 156.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -235,7 +189,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 322.7,
+      "minutes_to_tip": 276.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -284,20 +238,20 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 442.7,
+      "minutes_to_tip": 396.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -332,20 +286,20 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 442.7,
+      "minutes_to_tip": 396.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 8,
+        "valid": 8,
         "rejected": {}
       },
       "teams": [
@@ -377,7 +331,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 502.7,
+      "minutes_to_tip": 456.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -416,28 +370,6 @@
     }
   ],
   "checkpoints": {
-    "401910226": {
-      "1440": {
-        "captured_at": "2026-12-30T17:32:28.190075+00:00",
-        "minutes_to_tip": 1467.5,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-31T11:30:44.278556+00:00",
-        "minutes_to_tip": 389.3,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-31T16:32:45.894878+00:00",
-        "minutes_to_tip": 87.2,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-31T17:37:20.318883+00:00",
-        "minutes_to_tip": 22.7,
-        "complete": false
-      }
-    },
     "401910227": {
       "1440": {
         "captured_at": "2026-12-30T19:42:06.420714+00:00",
@@ -514,7 +446,11 @@
         "minutes_to_tip": 1460.7,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-31T18:23:03.304312+00:00",
+        "minutes_to_tip": 396.9,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -524,7 +460,11 @@
         "minutes_to_tip": 1460.7,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-31T18:23:03.304312+00:00",
+        "minutes_to_tip": 396.9,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
