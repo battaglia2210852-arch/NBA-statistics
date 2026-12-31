@@ -30,7 +30,8 @@ child_js = r'''
   if(innerWidth===390){q('#go-run').click();for(let i=0;i<100&&q('#go-run').disabled;i++)await new Promise(r=>setTimeout(r,80));check(q('#view').dataset.riskScreen==='results','calculate navigates to results');check(q('#go-result').textContent.length>20,'calculated or explicit notice');overflow('calculated')}
   visit('consigli');overflow('events');visit('ver');overflow('verification');visit('reg');overflow('wallet');
   q('#tabs>.mobile-more-toggle').click();check(visible('.mobile-more-menu')&&visible('.mobile-more-menu button[data-view="stat"]'),'more sheet');q('.mobile-more-menu button[data-view="stat"]').click();check(q('#view').dataset.view==='stat','statistics from more');overflow('statistics');
-  visit('gare');const m=q('.mc');if(m){m.click();check(q('#view').dataset.view==='match','match detail');overflow('match')}
+  for(const key of ['news','oltre']){q('#tabs>.mobile-more-toggle').click();q('.mobile-more-menu button[data-view="'+key+'"]').click();check(q('#view').dataset.view===key,'more '+key);overflow(key)}
+  visit('gare');const m=q('.mc');if(m){m.click();check(q('#view').dataset.view==='match','match detail');overflow('match');const labels=[...document.querySelectorAll('.mx-match-tabs button')].map(b=>b.textContent);for(const label of labels){const b=[...document.querySelectorAll('.mx-match-tabs button')].find(x=>x.textContent===label);if(b){b.click();check(q('#view').dataset.view==='match','match '+label);overflow('match '+label)}}}
   check(report.overflow.length===0,'no page-level horizontal overflow');report.pass=true;
  }catch(e){report.pass=false;report.error=String(e)}
  parent.postMessage({mobileUI:report},'*');
