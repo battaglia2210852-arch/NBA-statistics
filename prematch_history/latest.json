@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T23:00:45.929977+00:00",
+  "captured_at": "2026-12-31T23:28:52.029129+00:00",
   "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 119.2,
+      "minutes_to_tip": 91.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -34,9 +34,7 @@
             "AK Okereke"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Walker Kessler"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -60,7 +58,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 119.2,
+      "minutes_to_tip": 91.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -109,7 +107,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 179.2,
+      "minutes_to_tip": 151.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -150,7 +148,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1379.2,
+      "minutes_to_tip": 1351.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -213,7 +211,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 1529.2,
+      "minutes_to_tip": 1501.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -276,7 +274,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 1529.2,
+      "minutes_to_tip": 1501.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -338,7 +336,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 1559.2,
+      "minutes_to_tip": 1531.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -347,7 +345,7 @@
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -378,8 +376,11 @@
             "Jabari Walker"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Kentavious Caldwell-Pope",
+            "VJ Edgecombe"
+          ],
+          "official_submission": "submitted"
         },
         {
           "team": "MIL",
