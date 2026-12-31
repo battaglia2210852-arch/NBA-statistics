@@ -1,25 +1,25 @@
 {
-  "captured_at": "2026-12-31T10:34:39.925766+00:00",
+  "captured_at": "2026-12-31T11:30:44.278556+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 445.3,
+      "minutes_to_tip": 389.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
-        "received": 0,
-        "valid": 0,
+        "received": 3,
+        "valid": 3,
         "rejected": {}
       },
       "teams": [
@@ -50,7 +50,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 565.3,
+      "minutes_to_tip": 509.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -91,7 +91,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 565.3,
+      "minutes_to_tip": 509.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -138,7 +138,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 565.3,
+      "minutes_to_tip": 509.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -182,7 +182,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 625.3,
+      "minutes_to_tip": 569.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -223,7 +223,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 745.3,
+      "minutes_to_tip": 689.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -270,7 +270,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 865.3,
+      "minutes_to_tip": 809.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -318,7 +318,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 865.3,
+      "minutes_to_tip": 809.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -363,7 +363,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 925.3,
+      "minutes_to_tip": 869.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -408,7 +408,11 @@
         "minutes_to_tip": 1467.5,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2026-12-31T11:30:44.278556+00:00",
+        "minutes_to_tip": 389.3,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
