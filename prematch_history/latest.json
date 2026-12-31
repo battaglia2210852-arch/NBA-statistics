@@ -1,55 +1,12 @@
 {
-  "captured_at": "2026-12-31T20:29:26.616240+00:00",
-  "games": 6,
+  "captured_at": "2026-12-31T21:05:11.024471+00:00",
+  "games": 5,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "DEN @ MIN",
-      "minutes_to_tip": 30.6,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "DEN",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [
-            "DeMar DeRozan"
-          ],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "MIN",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Anthony Edwards"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 150.6,
+      "minutes_to_tip": 114.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -95,7 +52,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 270.6,
+      "minutes_to_tip": 234.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -149,7 +106,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 270.6,
+      "minutes_to_tip": 234.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -198,7 +155,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 330.6,
+      "minutes_to_tip": 294.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -239,7 +196,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1530.6,
+      "minutes_to_tip": 1494.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -299,28 +256,6 @@
     }
   ],
   "checkpoints": {
-    "401910230": {
-      "1440": {
-        "captured_at": "2026-12-30T20:26:04.999891+00:00",
-        "minutes_to_tip": 1473.9,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-31T14:38:25.886442+00:00",
-        "minutes_to_tip": 381.6,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-31T19:52:35.723920+00:00",
-        "minutes_to_tip": 67.4,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2026-12-31T20:29:26.616240+00:00",
-        "minutes_to_tip": 30.6,
-        "complete": false
-      }
-    },
     "401910231": {
       "1440": {
         "captured_at": "2026-12-30T22:24:59.164169+00:00",
@@ -378,7 +313,11 @@
       "15": null
     },
     "401910235": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-31T21:05:11.024471+00:00",
+        "minutes_to_tip": 1494.8,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
