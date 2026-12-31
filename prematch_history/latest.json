@@ -1,60 +1,12 @@
 {
-  "captured_at": "2026-12-30T23:30:57.883589+00:00",
+  "captured_at": "2026-12-31T00:00:32.115833+00:00",
   "games": 14,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "NO @ DET",
-      "minutes_to_tip": 29.0,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": true,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 7,
-        "valid": 7,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "NO",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Malik Dia",
-            "AJ Johnson",
-            "Jaron Pierre Jr.",
-            "Julian Reese"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "DET",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Ugonna Onyenso",
-            "Taurean Prince"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Ugonna Onyenso",
-            "Tolu Smith"
-          ],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "WSH @ TOR",
-      "minutes_to_tip": 59.0,
+      "minutes_to_tip": 29.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,23 +56,21 @@
     },
     {
       "game": "BOS @ CHI",
-      "minutes_to_tip": 89.0,
+      "minutes_to_tip": 59.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": false,
+        "timestamped_h1": true,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
+        "valid": 8,
+        "rejected": {}
       },
       "teams": [
         {
@@ -145,7 +95,7 @@
     },
     {
       "game": "PHI @ PHX",
-      "minutes_to_tip": 149.0,
+      "minutes_to_tip": 119.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -188,7 +138,7 @@
     },
     {
       "game": "NY @ UTAH",
-      "minutes_to_tip": 149.0,
+      "minutes_to_tip": 119.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -233,7 +183,7 @@
     },
     {
       "game": "HOU @ GS",
-      "minutes_to_tip": 209.0,
+      "minutes_to_tip": 179.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -275,7 +225,6 @@
             "Draymond Green"
           ],
           "source_disagreements": [
-            "Gary Payton II",
             "Will Richard"
           ],
           "official_submission": "submitted"
@@ -284,7 +233,7 @@
     },
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 1109.0,
+      "minutes_to_tip": 1079.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -358,7 +307,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 1229.0,
+      "minutes_to_tip": 1199.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -432,7 +381,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 1229.0,
+      "minutes_to_tip": 1199.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -509,7 +458,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 1229.0,
+      "minutes_to_tip": 1199.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -584,7 +533,7 @@
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 1289.0,
+      "minutes_to_tip": 1259.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -657,7 +606,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 1409.0,
+      "minutes_to_tip": 1379.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -731,7 +680,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 1529.0,
+      "minutes_to_tip": 1499.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -795,7 +744,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 1529.0,
+      "minutes_to_tip": 1499.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -866,27 +815,48 @@
           "official_submission": "submitted"
         }
       ]
+    },
+    {
+      "game": "NY @ PHX",
+      "minutes_to_tip": 1559.5,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "NY",
+          "roster_ok": true,
+          "missing_from_site": [],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "PHX",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Mark Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
-    "401910220": {
-      "1440": {
-        "captured_at": "2026-12-29T23:41:29.695061+00:00",
-        "minutes_to_tip": 1458.5,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-30T17:32:28.190075+00:00",
-        "minutes_to_tip": 387.5,
-        "complete": false
-      },
-      "60": null,
-      "15": {
-        "captured_at": "2026-12-30T23:30:57.883589+00:00",
-        "minutes_to_tip": 29.0,
-        "complete": false
-      }
-    },
     "401910221": {
       "1440": {
         "captured_at": "2026-12-30T00:17:06.561859+00:00",
@@ -903,7 +873,11 @@
         "minutes_to_tip": 64.9,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2026-12-31T00:00:32.115833+00:00",
+        "minutes_to_tip": 29.5,
+        "complete": false
+      }
     },
     "401910222": {
       "1440": {
@@ -1026,12 +1000,26 @@
       "15": null
     },
     "401910232": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2026-12-31T00:00:32.115833+00:00",
+        "minutes_to_tip": 1499.5,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910233": {
+      "1440": {
+        "captured_at": "2026-12-31T00:00:32.115833+00:00",
+        "minutes_to_tip": 1499.5,
+        "complete": false
+      },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910234": {
       "1440": null,
       "360": null,
       "60": null,
