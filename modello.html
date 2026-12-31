@@ -1301,6 +1301,88 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 @media(max-width:380px){#view .card{padding:10px}.goal-opt .panel{padding:9px}.goal-opt .bet:not(.unspent){padding:9px;gap:5px}.goal-opt .bet strong{font-size:15px}.goal-opt .metric{padding:7px 5px}.goal-opt .summary .metric b{font-size:14px}.goal-opt .form-grid{gap:6px}.goal-opt .os{padding:9px}}
 
+/* Native-style mobile app shell. Existing desktop and calculation code are retained. */
+.mobile-app-only,.mobile-status-toggle,.mobile-more-scrim,.mobile-more-title,.mobile-risk-empty,.mobile-tools-title{display:none!important}
+@media(max-width:979px){
+ :root{--app-header-height:calc(58px + env(safe-area-inset-top));--app-nav-height:calc(66px + env(safe-area-inset-bottom))}
+ html{scroll-padding-top:calc(var(--app-header-height) + 10px);scroll-padding-bottom:var(--app-nav-height);-webkit-text-size-adjust:100%}
+ body{background:#0d141d;min-height:100dvh}
+ header{background:#101b26f7;border-bottom:1px solid #293d4b;box-shadow:none;padding:calc(5px + env(safe-area-inset-top)) 0 5px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ header #top{width:100%;max-width:100%;min-height:48px;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ header #top h1{flex:1;min-width:0;gap:8px;font-size:17px}header h1 .lg0{width:33px;height:33px}.wm b{font-size:18px}.wm span{letter-spacing:.16em;font-size:10px}
+ header #agg{display:none}header .app-data-details{padding:7px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));font-size:12px;line-height:1.55;border-top:1px solid #283946;color:#aabfce;overflow-wrap:anywhere;max-width:100%;margin:0}
+ header:not([data-status-open="true"]) .app-data-details:not(.app-data-warning){display:none}header[data-status-open="true"] .app-data-details{display:block!important}header .app-data-warning{color:#f5c46b!important;background:#30291c}
+ .mobile-status-toggle{display:flex!important;align-items:center;gap:5px;background:#1a2934;color:#c3d5e0;border:1px solid #344957;border-radius:20px;min-height:44px;padding:0 10px;font-size:11px;flex-shrink:0;font-weight:650}
+ .mobile-status-toggle::before{content:'';width:7px;height:7px;border-radius:50%;background:#76d7ae;flex:none}.mobile-status-toggle[data-ready="false"]::before{background:#efbf69}.mobile-status-toggle[aria-expanded=true]{border-color:#6a9c92}
+ header #global-account{width:44px;min-width:44px;height:44px;min-height:44px;max-width:none;padding:0;border-radius:50%;justify-content:center;flex:none;background:#1b2b36;border:1px solid #36505e;margin:0}header #global-account>span{display:none}header #global-account svg{width:21px;height:21px}
+ header .bk{width:40px;height:44px;min-height:44px;flex:none;justify-content:center;border-radius:12px;font-size:0;padding:0;gap:0}header .bk svg{width:23px;height:23px}
+ #tabs{display:flex;align-items:center;justify-content:space-between;gap:2px;min-height:var(--app-nav-height);padding:4px max(6px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:#101b26f7;border-top:1px solid #314451;box-shadow:0 -8px 24px #0005;isolation:isolate}
+ #tabs>button{height:56px;min-height:56px;flex:1 1 0;max-width:none;min-width:0;padding:4px 1px;gap:3px;color:#a9bac6;border-radius:12px;font-size:clamp(9px,2.4vw,11px);font-weight:550;line-height:1.15;position:relative}
+ #tabs>button i{width:44px;height:29px;display:flex;align-items:center;justify-content:center;max-width:100%;padding:2px 6px;border-radius:16px}#tabs>button i svg{width:23px;height:23px}
+ #tabs>button[aria-pressed=true]{color:#87e3bb;font-weight:750}#tabs>button[aria-pressed=true] i{background:#284e44;color:#a1ecca}
+ #tabs>button[data-view="reg"] .mobile-only{font-size:clamp(8px,2.3vw,10px)}
+ #tabs>.mobile-more-scrim{display:block!important;position:fixed;inset:0 0 var(--app-nav-height) 0;background:#0008;border:0;border-radius:0;padding:0;z-index:-1;min-height:0;height:auto;width:100%;max-width:none;touch-action:manipulation}
+ #tabs>.mobile-more-menu{position:absolute;inset:auto max(8px,env(safe-area-inset-right)) calc(var(--app-nav-height) + 8px) max(8px,env(safe-area-inset-left));width:auto;max-width:420px;margin-left:auto;border-radius:20px;padding:14px;gap:6px;border:1px solid #405463;background:#172634;box-shadow:0 20px 50px #0009;z-index:2}
+ #tabs>.mobile-more-menu button{min-height:54px;font-size:15px;justify-content:flex-start;border-radius:10px;background:#1d303d;padding:10px 12px;color:#dce7ed;gap:12px}#tabs>.mobile-more-menu button[aria-pressed=true]{background:#24493d;color:#93e5c3}
+ .mobile-more-title{display:flex!important;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;padding:2px 3px 4px;color:#e3edf3}
+ #tabs>.mobile-more-menu .mobile-close-more{width:44px;min-height:44px;height:44px;max-width:44px;padding:0;justify-content:center;font-size:24px;border-radius:50%;background:#253a47}
+ main.w{padding-bottom:calc(var(--app-nav-height) + 16px)}
+}
+@media(max-width:760px){
+ #view{padding-top:2px}main.w{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ #view>h2,#view .home-head>h2{font-size:25px;line-height:1.22;margin:13px 0 6px;letter-spacing:-.7px}
+ #view .card,#view .panel{border-radius:15px;box-shadow:none}#view .card{border-color:#2b3d4b;background:#131f2a;margin-top:12px;padding:13px}
+ #view .card h3{font-size:13px;letter-spacing:.2px;text-transform:none;color:#d6e5ec;line-height:1.35}
+ #view .card .mut,#view .mut{color:#a7bac8}#view .card button,#view .card select,#view .card input{touch-action:manipulation}
+ #view .account-entry{min-height:50px;border-radius:13px;padding:10px;margin:6px 0 0}
+ #view .home-head .khs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+ #view .home-head .kh{min-height:116px;padding:10px;gap:5px;background:#15232d;border-radius:13px;border-color:#2a404e}
+ #view .home-head .kt{min-height:28px;font-size:11px;gap:5px;color:#a9bfcc}
+ #view .home-head .kv b{font-size:clamp(22px,6.1vw,28px);line-height:1.08;overflow-wrap:normal;letter-spacing:-.6px}
+ #view .home-head .kh>.mut{font-size:11px;line-height:1.35}#view .home-head .kh-trend{padding-top:4px;gap:1px;font-size:9px}#view .home-head .kh-trend .spk{height:19px}#view .home-head .kh-trend .trend-empty{height:19px}
+ #view .home-head .kh-trend.no-trend{display:none}
+ #view .home{display:flex;flex-direction:column;gap:11px;margin-top:10px}#view .home .hside{display:contents}#view .home .hside>.card:first-child{order:-1;margin-top:0}#view .home .hside>.card:not(:first-child){order:2}#view .home .hmain{order:1}
+ #view .home .mcg{gap:9px;margin-top:8px}#view .home .mc{padding:11px;border:1px solid #2a4351;border-radius:15px;gap:8px;box-shadow:none;background:#162631}
+ #view .home .mc .vv .t .crest{width:44px;height:44px}#view .home .mc .vv .t{font-size:12px;gap:4px}#view .home .mc .vv .m{font-size:21px}
+ #view .home .mc .pp{font-size:15px}#view .home .mc .go{padding:7px!important;font-size:12px;min-height:34px}
+ #view .home .mc .tp{font-size:11px}#view .home .mc .pill{font-size:11px}#view .home .sez{margin:16px 0 0}#view .home .sez h3{font-size:14px;text-transform:none;letter-spacing:0;color:#d4e4ee}
+ #view .home .mobile-install-info summary{font-size:13px;font-weight:650;color:#c0d3de;padding:7px 0;min-height:44px}
+ #view .mx-match-tabs,#view .mx-primary-tabs,#view .mx-secondary-tabs{gap:5px;border-radius:13px;padding:5px!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;justify-content:flex-start}
+ #view .mx-match-tabs>button,#view .mx-primary-tabs>button,#view .mx-secondary-tabs>button{flex:0 0 auto;min-height:44px;white-space:nowrap;min-width:75px;border-radius:10px;padding:9px 12px;font-size:12px}
+ #view .mx-match-tabs>button[aria-pressed=true],#view .mx-primary-tabs>button[aria-pressed=true],#view .mx-secondary-tabs>button[aria-pressed=true]{color:#9ce3c2;background:#24453e;border-color:#4c806e}
+ #view .mx-fixtures{padding:4px 0 8px}#view .mx-fixture{border-radius:13px}
+ #view[data-view="risk"]>p.mut{font-size:12px;line-height:1.45;margin:4px 0 10px}
+ #view .mobile-risk-nav{position:sticky;top:var(--app-header-height);z-index:5;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#101b26;border:1px solid #304554;padding:5px;border-radius:14px;margin:8px 0 12px;box-shadow:0 8px 15px #0c151d66}
+ #view .mobile-risk-nav button{background:transparent;color:#aebfca;border:0;min-height:47px;font-size:11px;font-weight:600;line-height:1.2;text-align:center;padding:5px 2px;border-radius:10px}#view .mobile-risk-nav button[aria-selected="true"]{background:#284b40;color:#a3edc9;font-weight:750}
+ #view[data-view="risk"][data-risk-screen] #mobile-risk-budget,#view[data-view="risk"][data-risk-screen] #mobile-risk-ledger,#view[data-view="risk"][data-risk-screen] #mobile-risk-plan,#view[data-view="risk"][data-risk-screen]>.mobile-risk-legacy{display:none}
+ #view[data-risk-screen="plan"] #mobile-risk-budget,#view[data-risk-screen="ledger"] #mobile-risk-ledger,#view[data-risk-screen="ledger"] #mobile-risk-plan,#view[data-risk-screen="ledger"]>.mobile-risk-legacy{display:block!important}
+ #view[data-view="risk"][data-risk-screen] .goal-opt .goal-title,#view[data-view="risk"][data-risk-screen] #go-openSim,#view[data-view="risk"][data-risk-screen] .goal-opt .layout,#view[data-view="risk"][data-risk-screen] .goal-opt .layout>aside,#view[data-view="risk"][data-risk-screen] .goal-opt .layout>div,#view[data-view="risk"][data-risk-screen] .goal-opt{display:none}
+ #view[data-risk-screen="plan"] .goal-opt,#view[data-risk-screen="plan"] .goal-opt .goal-title,#view[data-risk-screen="plan"] .goal-opt .layout,#view[data-risk-screen="plan"] .goal-opt .layout>aside,#view[data-risk-screen="results"] .goal-opt,#view[data-risk-screen="results"] .goal-opt .layout,#view[data-risk-screen="results"] .goal-opt .layout>div,#view[data-risk-screen="sim"] .goal-opt,#view[data-risk-screen="sim"] #go-openSim:not([hidden]){display:block!important}
+ #view[data-risk-screen] .goal-opt{background:none;border:0;padding:0!important;margin:0;box-shadow:none}
+ #view[data-risk-screen="plan"] .goal-opt aside .summary{display:none} /* Budget, registered and remaining are already shown immediately above. */
+ #view[data-risk-screen="plan"] .goal-opt .goal-title{background:#142530;border:1px solid #2f4655;border-radius:14px;padding:12px;margin:10px 0}
+ #view[data-risk-screen="plan"] .goal-opt .layout>aside>.panel,#view[data-risk-screen="results"] .goal-opt .layout>div>.panel,#view[data-risk-screen="sim"] .goal-opt .os{padding:13px;border:1px solid #304654;background:#142530;border-radius:14px;margin:0 0 12px}
+ #view[data-risk-screen="results"] .goal-opt .layout>div{margin-top:0}#view[data-risk-screen="results"] .goal-opt #go-result{scroll-margin-top:calc(var(--app-header-height) + 60px)}
+ #view[data-risk-screen="plan"] #mobile-risk-budget{margin-top:0}#view #mobile-risk-budget .risk-dash{margin:9px 0}#view #mobile-risk-budget .risk-tile{padding:9px;background:#101c26}
+ #view .mobile-risk-empty{display:flex!important;flex-direction:column;gap:9px;padding:19px;background:#142530;border:1px solid #304654;border-radius:15px;margin:0;font-size:13px;color:#b9c9d4}
+ #view .mobile-risk-empty h3{font-size:16px;color:#e6f0f3;margin:0}#view .mobile-risk-empty button{min-height:46px;color:#0f271e;background:#79d9af;border-radius:11px;border:0;font-weight:700}
+ #view[data-risk-screen="ledger"] .mobile-tools-title{display:block!important;margin:20px 0 5px;font-size:15px;font-weight:700;color:#dce8ee}#view[data-risk-screen]:not([data-risk-screen="ledger"]) .mobile-tools-title{display:none!important}
+ #view .goal-opt .os-slot{border-radius:14px;background:#192a36;padding:13px;margin:10px 0}#view .goal-opt .os-head b{font-size:16px}#view .goal-opt .os-plan{padding:11px;background:#12212b;border-radius:10px}
+ #view .goal-opt .sugg-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0;gap:7px}#view .goal-opt .sugg-r .sugg-t,#view .goal-opt .sugg-r .sugg-m{grid-column:1/-1}#view .goal-opt .sugg-r button{min-height:44px;padding:8px 5px;font-size:12px;line-height:1.35;white-space:normal}
+ #view .goal-opt .bet:not(.unspent){border-radius:13px;padding:13px;background:#172b37}#view .goal-opt .bet:not(.unspent)>.label{font-size:15px}#view .goal-opt .bet strong{font-size:19px}#view .goal-opt .bet small{font-size:11px}
+ #view .goal-opt .sugg{margin:0 0 8px 0;padding:9px;border-radius:10px;border:1px solid #2d4652;background:#11212c}
+ #view .goal-opt .primary{min-height:52px;border-radius:12px;font-size:16px}
+ #view .goal-opt #go-result>button.secondary{width:100%;min-height:48px;border-radius:12px;color:#9be2c0;font-size:14px;background:#1d3c34;border-color:#4b7f69}
+ #view .goal-opt #go-comparison tr{border-radius:12px}
+ #view .mobile-risk-advanced-toggle::after{font-size:21px}
+ #view .risk-forecast,.goal-opt .matrix{max-width:100%;overflow-x:auto}
+ #view .risk-study{font-size:12px}
+ footer{font-size:10px;line-height:1.45;padding:8px 0 0;color:#91a5b1!important}
+ #account-dialog,#bet-dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:calc(100dvh - env(safe-area-inset-top) - 12px);border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:365px){header #top{gap:5px;padding-inline:9px}.wm span{font-size:9px;letter-spacing:.12em}.mobile-status-toggle{padding:0 8px}main.w{padding-inline:9px}#view .goal-opt .bet strong{font-size:16px}#view .mobile-risk-nav button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 <header><div class="w" id="top"><h1><svg class="lg0" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="114" fill="#101b26"/><defs><clipPath id="nbaBallHeader"><circle cx="256" cy="256" r="151"/></clipPath></defs><circle cx="256" cy="256" r="151" fill="#74e4b7"/><g clip-path="url(#nbaBallHeader)" fill="none" stroke="#101b26" stroke-linecap="round" stroke-linejoin="round"><path d="M350 72C285 134 285 191 310 238C335 285 366 338 337 439" stroke-width="23"/><path d="M83 325L170 325L230 255L280 283L425 147" stroke-width="27"/></g></svg><span class="wm"><b>NBA</b><span>Statistics</span></span></h1><div id="agg"></div><button id="global-account" type="button" aria-haspopup="dialog" aria-controls="account-dialog"></button></div></header>
 <dialog id="account-dialog" aria-labelledby="account-title"><div class="account-dialog-head"><h2 id="account-title">Il tuo account</h2><button id="close-account" type="button" aria-label="Chiudi account">×</button></div><div id="account-content"></div></dialog>
@@ -1945,6 +2027,7 @@ function vLista(){const V=D.verifica,rc=V&&V.recenti&&V.recenti.length?V.recenti
  if(ev.length)lato.push(el("div","card",el("h3","","Giocate consigliate"),...ev.map(x=>el("div","vsr side-pick",identity(x.p,el("span","",x.p.n+" · "+(x.sopra?"Over ":"Under ")+it(x.n-.5)+" "+ST[x.s][0]),"compact"),el("span","mut",pct(x.pr))))));
  if(rc)main.push(el("div","sez",el("h3","","Ultime partite finite"),el("span","",ddmm(rc.giorno))),el("div","mcg",...rc.partite.map(p=>cardFinita(rc,p))));
  main.push(el("div","card",el("h3","","Usalo come app sul telefono"),elenco([["","iPhone: apri il sito in Safari, tocca Condividi e poi «Aggiungi alla schermata Home». Android: menu di Chrome → «Installa app»."],["","Notifiche (quando una quota diventa vantaggiosa): installa l'app gratuita ntfy e iscriviti all'argomento che hai scelto. Le notifiche partono da GitHub, anche a computer spento."]])));
+ if(isMobileApp()){const last=main[main.length-1],h=last.querySelector("h3");if(h){const detail=el("details","mobile-install-info",el("summary","",h.textContent));h.remove();detail.append(...Array.from(last.children));last.append(detail)}}
  return[el("div","home-head",el("h2","",D.titolo),vKpiHome(),!acc?accountEntry():null),el("div","home",el("div","hmain",...main),el("aside","hside",...lato))]}
 const SUB=[["det","Panoramica"],["sta","Squadre"],["gio","Giocatori"],["h2h","Scontri diretti"],["merc","Quote e valore"],["zon","Zone"],["qua","Quarti"],["arb","Arbitri"]];
 function vMatch(i){const[a,h]=mxSelectGame(i),mh=mxHero(i,true);
@@ -2891,6 +2974,15 @@ function mobileRiskGroup(parent,nodes,title){
  const content=el("div","mobile-risk-advanced-content"),toggle=btn(title,()=>{const on=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!on))},"mobile-risk-advanced-toggle");toggle.type="button";toggle.setAttribute("aria-expanded","false");
  const group=el("div","mobile-risk-advanced",toggle,content);parent.insertBefore(group,nodes[0]);content.append(...nodes);
 }
+let mobileRiskScreen="plan";
+const isMobileApp=()=>typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches;
+function selectMobileRiskScreen(screen,scroll=true){
+ if(!isMobileApp())return;
+ const view=$("view");if(view.getAttribute("data-view")!=="risk")return;
+ mobileRiskScreen=screen;view.setAttribute("data-risk-screen",screen);
+ view.querySelectorAll(".mobile-risk-nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.screen===screen)));
+ if(scroll)scrollTo(0,0);
+}
 function mobileRiskScroll(target){if(target&&typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches){target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
 function mobileRiskSetup(root){
  if(matchMedia("(max-width:760px)").matches){const aside=root.querySelector("aside .panel"),grids=aside.querySelectorAll(".form-grid"),extra=grids[1];
@@ -3180,7 +3272,7 @@ function goSuggestRender(s,c,real){
     if(!goOpenMatch(s)){if(open){error('Per non perdere la simulazione aperta, usa prima il pulsante Sostituisci simulazione in fondo al piano.');return}fillOpen(s,tags[selected])}
     const z=open.slots[i];if(!z||z.reg){error('Questa ipotesi è già registrata: crea una nuova simulazione per modificarla.');return}
     if(open.slots.some((v,j)=>j!==i&&v.gid===x.gid)){error('La stessa partita è già presente nella simulazione. Scegli un evento distinto.');return}
-    z.gid=x.gid;z.t=x.gid+' '+x.stat;z.fq=String(x.q);z.fp=String(x.p);z.fs=String(b.s);persistOpen();renderOpen();error('');$('openSim').scrollIntoView({block:'start',behavior:'smooth'});
+    z.gid=x.gid;z.t=x.gid+' '+x.stat;z.fq=String(x.q);z.fp=String(x.p);z.fs=String(b.s);persistOpen();renderOpen();error('');if(isMobileApp())selectMobileRiskScreen('sim');else $('openSim').scrollIntoView({block:'start',behavior:'smooth'});
    };r.append(u);
    if(gameIndex>=0){const regBtn=document.createElement('button');regBtn.type='button';regBtn.className='secondary';regBtn.textContent='Registra manualmente';regBtn.onclick=()=>{const [away,home]=D.games[gameIndex],stat=x.kind==='vincente'?(x.stat==='Vince '+home?'1 (vince '+home+')':'2 (vince '+away+')'):x.stat;registraDialog({giocatore:x.gid,stat,avv:'',min:'',gid:x.gid},x.p/100,x.q)};r.append(regBtn)}
    box.append(r)
@@ -3226,7 +3318,7 @@ function refreshOpen(){
  box.querySelector('[data-wi]').innerHTML=osWhatIf()
 }
 function renderOpen(){
- const box=$('openSim');if(!box)return;box.replaceChildren();if(!open)return;
+ const box=$('openSim');if(!box)return;box.replaceChildren();if(!open){if(isMobileApp()){const empty=el('div','mobile-risk-empty',el('h3','','Nessuna simulazione aperta'),el('p','','Calcola un piano, poi tieni aperta una simulazione per confrontare quote, probabilità e importi.'),btn('Vai ai risultati',()=>selectMobileRiskScreen('results')),btn('Configura piano',()=>selectMobileRiskScreen('plan')));box.append(empty)}return;}
  const d=new Date(open.ts),when=d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
  const sec=document.createElement('section');sec.className='panel os';
  sec.innerHTML='<div class="section-title"><h2>Simulazione aperta</h2><span class="mini muted" data-found></span></div><p class="mini muted">Creata il '+when+' · '+open.scen+' · budget '+eur(open.budget)+'. Resta qui finché non la chiudi. <span data-live></span> Man mano che trovi le giocate, scrivi quota e probabilità stimate: vedi subito la differenza con quanto era consigliato.</p><div data-slots></div><div data-wi></div><button type="button" class="secondary" data-close>Chiudi simulazione</button>';
@@ -3267,7 +3359,7 @@ function showResult(){
  const grouped=Array.from({length:bets.length+1},(_,i)=>{const items=d.d.filter(x=>x.e===i),w=sum(items.map(x=>x.w));return {i,w,v:w?sum(items.map(x=>x.w*x.v))/w:0,min:items.length?Math.min(...items.map(x=>x.v)):0,max:items.length?Math.max(...items.map(x=>x.v)):0}}).filter(x=>x.w>EPS);
  $('result').innerHTML='<div class="panel-head"><div><h2>'+tags[selected]+'</h2><p class="mini muted">'+(selected==='base'?'Nessuna nuova ipotesi':s.A.length+(r.real?' eventi distinti · importi simulati, quote archiviate':' nuove ipotesi · quote e importi simulati'))+'</p></div><div class="total">'+eur(s.total)+'</div></div><div class="list">'+rows+'</div>'+(warnings.length?'<div class="notice">'+warnings.join(' ')+'</div>':'')+'<div class="info">'+note+'</div><div class="section-title"><h3>Come potrebbe finire la giornata</h3><span class="mini muted">Prova prudente −'+fmt(c.haircut*100,0)+' pt</span></div><div class="split">'+metric('In utile',pct(d.positive),'green','Probabilità ipotetica')+metric('In perdita',pct(d.loss),'red','Qualunque perdita netta')+metric('Perdita massima',signed(d.worst),riskColor(d.worst),'Se perdono tutte le aperte')+metric('Utile medio',signed(d.ev),riskColor(d.ev),c.budget>0?'ROI sul budget '+(d.ev>0?'+':'')+pct(d.ev/c.budget):'Budget nullo')+'</div><div class="outcome-bar" aria-label="Distribuzione esiti"><i style="width:'+d.positive*100+'%;background:var(--green)"></i><i style="width:'+d.even*100+'%;background:var(--blue)"></i><i style="width:'+d.loss*100+'%;background:var(--red)"></i></div><div class="legend"><span style="--c:var(--green)">Utile '+pct(d.positive)+'</span><span style="--c:var(--blue)">Pareggio '+pct(d.even)+'</span><span style="--c:var(--red)">Perdita '+pct(d.loss)+'</span></div><div class="subline"></div><div class="split">'+metric('Se sbagli 1 · peggiore',d.oneWorst===null?'–':signed(d.oneWorst),d.oneWorst===null?'':riskColor(d.oneWorst),'Altre aperte tutte vinte')+metric('Se sbagli 2 · peggiore',d.twoWorst===null?'–':signed(d.twoWorst),d.twoWorst===null?'':riskColor(d.twoWorst),'Altre aperte tutte vinte')+metric('Perdita oltre '+eur(c.lossBand),pct(d.lossSevere),'red','Probabilità ipotetica') +metric('Media dei casi peggiori',signed(d.tail),riskColor(d.tail),'20% degli esiti più sfavorevoli')+'</div><div class="subline"></div><div class="split">'+metric('Se vincono tutte',signed(d.best),riskColor(d.best),'Risultato massimo possibile')+metric('Obiettivo '+eur(c.goal*c.budget),pct(d.hit),'blue','Prob. condizionata')+metric('Almeno '+signed(Math.max(c.goal,.5)*c.budget),pct(d.hitUpper),'blue','Margine ≥ '+fmt(Math.max(c.goal,.5)*100,0)+'%')+metric('Se chiudi in perdita','−'+eur(d.avgLoss),'red','Perdita media nei soli esiti negativi')+'</div><div class="split">'+metric('Almeno '+signed(r.fallbackAmount),pct(d.hitReduced),'blue','Margine ridotto')+metric('Obiettivo senza stress',pct(normal.hit),'','Prob. senza riduzione ipotetica')+metric('Perdita media per giornata','−'+eur(d.lossValue),'','Media incluse giornate senza perdita')+metric('Cap singola nuova',eur(r.cap),'','Limite effettivo')+'</div><details open><summary>Se sbagli una o più giocate</summary><p class="mini muted">Il numero di errori riguarda le giocate ancora aperte. Importi netti, vinti meno persi; le partite già chiuse restano nel saldo.</p><div class="matrix"><table class="smalltable"><thead><tr><th>Errori</th><th>Probabilità</th><th>Saldo medio</th><th>Min / max</th></tr></thead><tbody>'+grouped.map(x=>'<tr><td>'+x.i+' di '+bets.length+'</td><td>'+pct(x.w)+'</td><td class="'+riskColor(x.v)+'">'+signed(x.v)+'</td><td>'+signed(x.min)+' / '+signed(x.max)+'</td></tr>').join('')+'</tbody></table></div></details><details><summary>Se le giocate non sono indipendenti</summary><p class="mini muted">Stress estremo: tutte le giocate sono legate a uno stesso fattore ipotetico. Non è la correlazione NBA reale. Probabilità di perdita: <b>'+pct(joint.loss)+'</b>; di utile: <b>'+pct(joint.positive)+'</b>. Non è un limite matematico generale.</p></details>';
  // Real scenarios have the actual event identity in each row; theory is deliberately separate.
- if(['preview','target','candidate','mixed','full','outside'].includes(selected)&&s.A.length){goSuggestRender(s,c,r.real);const ob=document.createElement('button');ob.type='button';ob.className='secondary';ob.style.marginTop='10px';ob.textContent=open?'Sostituisci simulazione aperta con questa':'Tieni aperta questa simulazione';ob.onclick=()=>{fillOpen(s,tags[selected]);showResult()};$('result').append(ob)}
+ if(['preview','target','candidate','mixed','full','outside'].includes(selected)&&s.A.length){goSuggestRender(s,c,r.real);const ob=document.createElement('button');ob.type='button';ob.className='secondary';ob.style.marginTop='10px';ob.textContent=open?'Sostituisci simulazione aperta con questa':'Tieni aperta questa simulazione';ob.onclick=()=>{fillOpen(s,tags[selected]);showResult();if(isMobileApp())selectMobileRiskScreen('sim')};$('result').append(ob)}
  renderComparison()
 }
 function renderComparison(){const r=state.r;const keys=['preview','target','base','candidate','mixed','outside','manual'];$('comparison').innerHTML='<div class="matrix"><table><thead><tr><th>Scenario</th><th>Nuovi €</th><th>In perdita</th><th>Perdita rilevante</th><th>Perdita media se perdi</th><th>Obiettivo</th><th>1 errore · min</th><th>20% pegg.</th><th>Peggiore</th><th>Utile medio</th></tr></thead><tbody>'+keys.map(k=>{const s=r[k];return s?'<tr class="'+(k===selected?'comparisonSelected':'')+'"><td><b>'+({preview:'Ripartizione simulata',target:'Obiettivo',base:'Fermarsi',candidate:'Margine ridotto',mixed:'Quote diverse',outside:'Fuori vincoli',full:'Residuo intero',manual:'Prova manuale'}[k])+'</b></td><td>'+eur(s.total)+'</td><td>'+pct(s.low.loss)+'</td><td>'+pct(s.low.lossSevere)+'</td><td>−'+eur(s.low.avgLoss)+'</td><td>'+pct(s.low.hit)+'</td><td>'+(s.low.oneWorst===null?'–':signed(s.low.oneWorst))+'</td><td>'+signed(s.low.tail)+'</td><td class="'+riskColor(s.low.worst)+'">'+signed(s.low.worst)+'</td><td class="'+riskColor(s.low.ev)+'">'+signed(s.low.ev)+'</td></tr>':''}).join('')+'</tbody></table></div><p class="mini muted">La ripartizione simulata rispetta i tetti di budget, numero e importo; i filtri di rischio e valore possono non essere soddisfatti e vengono segnalati. Il piano obiettivo rispetta anche questi filtri. Tra le ripartizioni esplorate a non più di 3 punti percentuali (e non oltre il 10% relativo) dalla miglior probabilità obiettivo sceglie quella con meno rischio di perdita rilevante; a seguire, perdita media e gravità degli scenari peggiori. Se l’obiettivo non è compatibile, ripete la ricerca su metà del margine richiesto. Un confronto fuori vincoli è separato e non è una soluzione. La ricerca usa le quote disponibili nella modalità selezionata e affina gli importi a passi di 0,05 €; è approssimata, non garantisce l’ottimo globale.</p>'+(r.bestProtection?'':'<div class="notice">Nessuna nuova combinazione esplorata rispetta tutti i limiti. Nessuna spesa aggiuntiva viene presunta.</div>')+(r.candidate&&!r.mixed?'<p class="mini muted">Nessuna combinazione con quote diverse trovata nei limiti.</p>':'');if(typeof $('comparison').querySelectorAll==='function'){const headers=Array.from($('comparison').querySelectorAll('thead th'),th=>th.textContent);$('comparison').querySelectorAll('tbody tr').forEach(tr=>Array.from(tr.cells).forEach((td,i)=>{td.dataset.label=headers[i]||''}))}}
@@ -3284,7 +3376,7 @@ function update(){
  $('tested').textContent=r.tested.toLocaleString('it-IT')+' scenari · '+(r.real?'quote archiviate':'quote 0,01')+' · importi 0,05 €';renderProfiles();error('');$('dirty').textContent='Simulazione aggiornata';if(r.real&&r.preview&&(!r[selected]||selected==='target'&&!r.target))selected='preview';else if(selected==='target'&&!r.target&&r.candidate)selected='candidate';else if(!r[selected]&&!['target','manual'].includes(selected))selected='target';if(!r.real)autoOpen();showResult();if(!r.real)freeze()
  }catch(e){error(e.message);$('dirty').textContent='Simulazione sospesa: controlla dati e vincoli.'}
 }
-function schedule(jump=false){if($('run').disabled)return;$('run').disabled=true;$('dirty').textContent='Calcolo delle combinazioni…';setTimeout(()=>{if(!root.isConnected)return;try{update();if(jump)mobileRiskScroll(root.querySelector('#mobile-risk-result'))}finally{$('run').disabled=false}},20)}
+function schedule(jump=false){if($('run').disabled)return;$('run').disabled=true;$('dirty').textContent='Calcolo delle combinazioni…';setTimeout(()=>{if(!root.isConnected)return;try{update();if(jump){if(isMobileApp())selectMobileRiskScreen('results');else mobileRiskScroll(root.querySelector('#mobile-risk-result'))}}finally{$('run').disabled=false}},20)}
 function capNote(){const s=Number($('maxStake').value),share=Number($('maxShare').value)/100;const cap=fromTicks(toTicks(Math.max(0,Math.min(Number.isFinite(s)?s:0,context.budget*share,context.rem,context.cashKnown?context.cash:context.rem))));$('effectiveCap').textContent='Tetto teorico per singola nuova ipotesi: '+eur(cap)+' (prima dei vincoli sulla perdita giornaliera).';$('lossBandNote').textContent='Perdita rilevante: saldo peggiore di −'+eur(context.budget*Number($('lossBand').value)/100)+'. Il tetto è ipotetico e non garantito.'}
 function dirty(){ $('dirty').textContent='Hai modificato un valore. Aggiorna la simulazione.';capNote() }
 $$('aside input,aside select').forEach(x=>x.addEventListener('input',dirty));$('profiles').addEventListener('input',dirty);
@@ -3327,15 +3419,16 @@ function vRischio(){const c=riskContext(),S0=saldoPf(),out=[el("h2","","Risk Man
  for(const item of [settings,optimizer,ledger,plan])item.classList.add("mobile-risk-anchor");
  const heading=settings.querySelector(".risk-plain-heading"),controls=[];for(let n=heading;n;n=n.nextElementSibling)controls.push(n);
  if(typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches)mobileRiskGroup(settings,controls,"Stress delle probabilità e guida");settings.querySelector("input").inputMode="decimal";
- const links=el("div","mobile-risk-nav",...[["Budget e limiti",settings],["Simulazione",optimizer],["Risultati",optimizer.querySelector("#mobile-risk-result")],["Giocate di oggi",ledger]].map(([label,target])=>btn(label,()=>mobileRiskScroll(target))));
- out.push(links,settings,optimizer,ledger,plan);
+ const links=el("div","mobile-risk-nav",...[["plan","Piano"],["results","Risultati"],["sim","Simulazione"],["ledger","Giocate"]].map(([screen,label])=>{const b=btn(label,()=>selectMobileRiskScreen(screen));b.dataset.screen=screen;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(mobileRiskScreen===screen));return b}));links.setAttribute("role","tablist");links.setAttribute("aria-label","Sezioni Risk Management");
+ out.push(links,settings,optimizer,ledger,plan,el("h3","mobile-tools-title","Altri strumenti"));
  const same=el("details","card",el("summary","","Confronto a quota e probabilità uguali (strumento precedente)"));same.open=aperti.has("risk-same");
  if(same.open)same.append(poView(c));same.ontoggle=()=>{if(same.open){aperti.add("risk-same");if(same.children.length===1)same.append(poView(c))}else aperti.delete("risk-same")};out.push(same);const e=rkEsposizione(S0);if(e)out.push(e);
  const old=el("details","card",el("summary","","Confronto con il piano a budget pieno (metodo precedente)"));old.open=aperti.has("risk-full");if(old.open)old.append(...rkPianoView());
  old.ontoggle=()=>{if(old.open){aperti.add("risk-full");if(old.children.length===1)old.append(...rkPianoView())}else aperti.delete("risk-full")};
  const d=el("details","card",el("summary","","Confronta giocate a mano"));d.open=aperti.has("risk-manual");if(d.open)d.append(...rkManuale());
  d.ontoggle=()=>{if(d.open){aperti.add("risk-manual");if(d.children.length===1)d.append(...rkManuale())}else aperti.delete("risk-manual")};
- out.push(old,d,el("p","risk-study","Metodi: Kelly frazionario (simulazione), diversificazione per partita, distribuzione esatta dei risultati binari e Expected Shortfall. Sizing e stress da validare fuori campione prima di interpretarli come affidabili."));return out}
+ out.push(old,d,el("p","risk-study","Metodi: Kelly frazionario (simulazione), diversificazione per partita, distribuzione esatta dei risultati binari e Expected Shortfall. Sizing e stress da validare fuori campione prima di interpretarli come affidabili."));
+ for(const item of out.slice(out.findIndex(x=>x?.classList?.contains("mobile-tools-title"))+1))if(item)item.classList.add("mobile-risk-legacy");return out}
 function rkManuale(){const out=[];
  // 2) scelta delle giocate
  const lista=[...rkLista(),...rkMan],scelte=lista.filter(x=>rkSel[x.id]);
@@ -3380,20 +3473,27 @@ function disegnaNav(){const mk=k=>{const [ic,t]=VISTE[k],b=btn("",()=>{mobileMor
  const more=btn("",()=>{mobileMoreOpen=!mobileMoreOpen;disegnaNav();if(mobileMoreOpen)$("tabs").querySelector(".mobile-more-menu")?.querySelector("button")?.focus();else $("tabs").querySelector(".mobile-more-toggle")?.focus()},"mobile-more-toggle");
  more.append(el("i","",sv("svg",{viewBox:"0 0 24 24",width:22,height:22,fill:"currentColor","aria-hidden":"true"},...[5,12,19].map(x=>sv("circle",{cx:x,cy:12,r:1.7})))),"Altro");
  more.setAttribute("data-view","more");more.setAttribute("aria-pressed",tab==="news"||tab==="oltre"||tab==="stat");more.setAttribute("aria-expanded",mobileMoreOpen);more.setAttribute("aria-label","Altre sezioni");
- const menu=mobileMoreOpen?el("div","mobile-more-menu",mk("stat"),mk("news"),mk("oltre")):null;
- $("tabs").replaceChildren(el("span","nav-label","Sport NBA"),...["gare","stat","news"].map(mk),el("span","nav-label","Analisi e verifica"),...["consigli","risk","oltre","ver","reg"].map(mk),more,...(menu?[menu]:[]))}
+ const closeMore=()=>{mobileMoreOpen=false;disegnaNav();$("tabs").querySelector(".mobile-more-toggle")?.focus()};
+ const close=btn("×",closeMore,"mobile-close-more");close.setAttribute("aria-label","Chiudi altre sezioni");const menu=mobileMoreOpen?el("div","mobile-more-menu",el("div","mobile-more-title","Altre sezioni",close),mk("stat"),mk("news"),mk("oltre")):null;
+ const scrim=mobileMoreOpen?btn("",closeMore,"mobile-more-scrim"):null;if(scrim)scrim.setAttribute("aria-label","Chiudi menu");
+ $("tabs").replaceChildren(el("span","nav-label","Sport NBA"),...["gare","stat","news"].map(mk),el("span","nav-label","Analisi e verifica"),...["consigli","risk","oltre","ver","reg"].map(mk),more,...(menu?[scrim,menu]:[]))}
 function draw(){disegnaNav();drawAccount();const y=scrollY;let v;
  if(cur&&cur.m!==undefined)v=vMatch(cur.m);else if(cur&&cur.p)v=vGiocatore(cur);else v=VISTE[tab][2]();
  $("view").setAttribute("data-view",cur?.m!==undefined?"match":cur?.p?"player":tab);
  $("view").replaceChildren(...v.filter(Boolean));
+ if(isMobileApp()&&$("view").getAttribute("data-view")==="risk")selectMobileRiskScreen(mobileRiskScreen,false);else if(typeof matchMedia==="function")$("view").removeAttribute("data-risk-screen");
  if(typeof matchMedia==="function"&&matchMedia("(max-width:760px)").matches){for(const table of $("view").querySelectorAll("table")){if(table.closest(".ovx,.stat-table,.matrix,.mobile-table-scroll"))continue;const wrapper=el("div","mobile-table-scroll");wrapper.tabIndex=0;wrapper.setAttribute("role","region");wrapper.setAttribute("aria-label","Tabella scorrevole orizzontalmente");table.before(wrapper);wrapper.append(table)}}
  const top=$("top"),b=top.querySelector(".bk");if(b)b.remove();
  if(cur){const k=btn("",indietro,"bk");k.append(sv("svg",{viewBox:"0 0 24 24",width:16,height:16,fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"},sv("path",{d:"M15 5l-7 7 7 7"})),"Indietro");k.setAttribute("aria-label","Indietro");top.prepend(k)}
  scrollTo(0,y)}
 $("agg").textContent="Pagina: "+D.agg+" · Risultati: "+D.data+" · Infortuni ESPN: "+D.inj;
+if(typeof matchMedia==="function"){
+ const header=$("top").parentNode,stamp=el("div","w app-data-details mobile-app-only",$("agg").textContent),status=btn("Dati",()=>{const on=header.getAttribute("data-status-open")==="true";header.setAttribute("data-status-open",String(!on));status.setAttribute("aria-expanded",String(!on))},"mobile-status-toggle");status.setAttribute("aria-expanded","false");status.setAttribute("aria-label","Dettagli aggiornamento dati");status.dataset.ready=String(!!D.freshness?.ready);header.append(stamp);$("top").insertBefore(status,$("global-account"));
+ if(typeof ResizeObserver==="function")new ResizeObserver(()=>document.documentElement.style.setProperty("--app-header-height",Math.ceil(header.getBoundingClientRect().height)+"px")).observe(header);
+}
 if(D.freshness){
  const f=D.freshness, txt=f.ready?"Controllo risultati ESPN: "+f.final_games+" finali verificati · "+f.repaired.length+" recuperati. Report infortuni: fonte ESPN, non formazioni confermate.":"DATI NON COMPLETI: "+(!f.checked?"verifica risultati non riuscita. ":f.missing.length+" finali mancanti. ")+(!f.injury?.live?"Infortuni non aggiornati. ":"")+"Stime provvisorie; avvisi automatici sospesi.";
- const notice=el("div","w",txt);notice.setAttribute("role","status");notice.style.cssText="font-size:12px;padding:8px 12px;color:"+(f.ready?"var(--mut,#aab9c5)":"#f5c46b");$("top").parentNode.append(notice);
+ const notice=el("div","w app-data-details"+(f.ready?"":" app-data-warning"),txt);notice.setAttribute("role","status");notice.style.cssText="font-size:12px;padding:8px 12px;color:"+(f.ready?"var(--mut,#aab9c5)":"#f5c46b");$("top").parentNode.append(notice);
 }
 setInterval(()=>{if(!cur&&document.activeElement.tagName!=="INPUT"&&location.hostname.endsWith("github.io"))location.reload()},15*60e3);
 if(D.games.length&&Date.now()>Date.parse(D.games.at(-1)[2])+3*36e5){$("old").hidden=false;$("old").textContent="Queste partite sono già finite: la pagina si aggiornerà con la prossima giornata."}
