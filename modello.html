@@ -1350,6 +1350,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  #view .mx-match-tabs,#view .mx-primary-tabs,#view .mx-secondary-tabs{gap:5px;border-radius:13px;padding:5px!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;justify-content:flex-start}
  #view .mx-match-tabs>button,#view .mx-primary-tabs>button,#view .mx-secondary-tabs>button{flex:0 0 auto;min-height:44px;white-space:nowrap;min-width:75px;border-radius:10px;padding:9px 12px;font-size:12px}
  #view .mx-match-tabs>button[aria-pressed=true],#view .mx-primary-tabs>button[aria-pressed=true],#view .mx-secondary-tabs>button[aria-pressed=true]{color:#9ce3c2;background:#24453e;border-color:#4c806e}
+ #view .mx-kpis{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}#view .mx-kpi{grid-template-columns:minmax(0,1fr);min-width:0}#view .mx-kpi-pair{min-width:0;gap:4px}#view .mx-kpi-pair b{font-size:clamp(17px,5vw,24px);overflow-wrap:anywhere}
  #view .mx-fixtures{padding:4px 0 8px}#view .mx-fixture{border-radius:13px}
  #view[data-view="risk"]>p.mut{font-size:12px;line-height:1.45;margin:4px 0 10px}
  #view .mobile-risk-nav{position:sticky;top:var(--app-header-height);z-index:5;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#101b26;border:1px solid #304554;padding:5px;border-radius:14px;margin:8px 0 12px;box-shadow:0 8px 15px #0c151d66}
@@ -1380,7 +1381,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  footer{font-size:10px;line-height:1.45;padding:8px 0 0;color:#91a5b1!important}
  #account-dialog,#bet-dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:calc(100dvh - env(safe-area-inset-top) - 12px);border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom);overflow-y:auto;overscroll-behavior:contain}
 }
-@media(max-width:365px){header #top{gap:5px;padding-inline:9px}.wm span{font-size:9px;letter-spacing:.12em}.mobile-status-toggle{padding:0 8px}main.w{padding-inline:9px}#view .goal-opt .bet strong{font-size:16px}#view .mobile-risk-nav button{font-size:10px}}
+@media(max-width:365px){#view .mx-kpis{grid-template-columns:minmax(0,1fr)}#view .mx-kpi-pair b{font-size:24px}header #top{gap:5px;padding-inline:9px}.wm span{font-size:9px;letter-spacing:.12em}.mobile-status-toggle{padding:0 8px}main.w{padding-inline:9px}#view .goal-opt .bet strong{font-size:16px}#view .mobile-risk-nav button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 </style>
