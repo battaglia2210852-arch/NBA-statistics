@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T14:38:25.886442+00:00",
+  "captured_at": "2026-12-31T15:32:44.469220+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ CHA",
-      "minutes_to_tip": 201.6,
+      "minutes_to_tip": 147.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -52,7 +52,7 @@
     },
     {
       "game": "MIL @ ATL",
-      "minutes_to_tip": 321.6,
+      "minutes_to_tip": 267.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -95,7 +95,7 @@
     },
     {
       "game": "LAC @ CLE",
-      "minutes_to_tip": 321.6,
+      "minutes_to_tip": 267.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -144,7 +144,7 @@
     },
     {
       "game": "ORL @ IND",
-      "minutes_to_tip": 321.6,
+      "minutes_to_tip": 267.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -153,7 +153,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 7,
@@ -183,28 +183,32 @@
             "Ben Sheppard"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
+          "source_disagreements": [
+            "T.J. McConnell"
+          ],
           "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "DEN @ MIN",
-      "minutes_to_tip": 381.6,
+      "minutes_to_tip": 327.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -231,7 +235,7 @@
     },
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 501.6,
+      "minutes_to_tip": 447.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -278,7 +282,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 621.6,
+      "minutes_to_tip": 567.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -326,7 +330,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 621.6,
+      "minutes_to_tip": 567.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -371,7 +375,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 681.6,
+      "minutes_to_tip": 627.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
