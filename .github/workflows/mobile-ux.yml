@@ -1,0 +1,15 @@
+name: Mobile UI smoke test
+on:
+  pull_request:
+    paths: ['modello.html', 'tests/mobile_ui_smoke.py', '.github/workflows/mobile-ux.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phone-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test real phone-sized Chromium viewports
+        run: python3 tests/mobile_ui_smoke.py
