@@ -1,15 +1,15 @@
-# H1 shadow comparison — 2026-12-31T08:54:48.715969+00:00
+# H1 shadow comparison — 2026-12-31T12:55:54.740526+00:00
 
 Research only — no production change.
 
-Completed: 24 / 300 | Pending: 6 | All supported: 20 | Timestamped market lines: 1
+Completed: 30 / 300 | Pending: 0 | All supported: 23 | Timestamped market lines: 2
 
 | Model | Games | MAE | RMSE | Brier | 15+ point errors |
 |---|---:|---:|---:|---:|---:|
-| A | 24 | 9.269 | 11.122 | 0.19235 | 5 |
-| B | 24 | 9.197 | 11.090 | 0.19390 | 6 |
-| C | 24 | 9.046 | 10.938 | 0.19044 | 5 |
-| D | 24 | 9.050 | 10.948 | 0.19059 | 5 |
+| A | 30 | 8.331 | 10.376 | 0.18911 | 5 |
+| B | 30 | 8.369 | 10.322 | 0.18874 | 6 |
+| C | 30 | 8.139 | 10.194 | 0.18660 | 5 |
+| D | 30 | 8.138 | 10.202 | 0.18675 | 5 |
 
 A = published current baseline; B = minutes; C = lineup mixture; D = player pairs. Synthetic lines used for comparable probability metrics. Same-line market metrics are in latest.json.
 
