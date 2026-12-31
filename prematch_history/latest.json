@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T21:05:11.024471+00:00",
+  "captured_at": "2026-12-31T21:44:05.447516+00:00",
   "games": 5,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "BKN @ SAC",
-      "minutes_to_tip": 114.8,
+      "minutes_to_tip": 75.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -52,7 +52,7 @@
     },
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 234.8,
+      "minutes_to_tip": 195.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -106,7 +106,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 234.8,
+      "minutes_to_tip": 195.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -155,7 +155,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 294.8,
+      "minutes_to_tip": 255.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -196,7 +196,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1494.8,
+      "minutes_to_tip": 1455.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -267,7 +267,11 @@
         "minutes_to_tip": 387.2,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2026-12-31T21:44:05.447516+00:00",
+        "minutes_to_tip": 75.9,
+        "complete": false
+      },
       "15": null
     },
     "401910232": {
@@ -314,8 +318,8 @@
     },
     "401910235": {
       "1440": {
-        "captured_at": "2026-12-31T21:05:11.024471+00:00",
-        "minutes_to_tip": 1494.8,
+        "captured_at": "2026-12-31T21:44:05.447516+00:00",
+        "minutes_to_tip": 1455.9,
         "complete": false
       },
       "360": null,
