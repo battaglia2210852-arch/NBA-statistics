@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-01T22:28:32.150057+00:00",
-  "games": 9,
+  "captured_at": "2027-01-01T22:59:59.813043+00:00",
+  "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 121.5,
+      "minutes_to_tip": 90.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -53,7 +53,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 121.5,
+      "minutes_to_tip": 90.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -90,8 +90,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Jakob Poeltl",
-            "Immanuel Quickley"
+            "Jakob Poeltl"
           ],
           "official_submission": "submitted"
         }
@@ -99,7 +98,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 151.5,
+      "minutes_to_tip": 120.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -143,7 +142,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 181.5,
+      "minutes_to_tip": 150.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -193,7 +192,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 241.5,
+      "minutes_to_tip": 210.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -237,7 +236,7 @@
     },
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 1171.5,
+      "minutes_to_tip": 1140.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -315,7 +314,7 @@
     },
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 1411.5,
+      "minutes_to_tip": 1380.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -324,7 +323,7 @@
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -381,14 +380,16 @@
             "Cam Whitmore"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Derrick Jones Jr."
+          ],
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 1531.5,
+      "minutes_to_tip": 1500.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -464,7 +465,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 1531.5,
+      "minutes_to_tip": 1500.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -473,7 +474,7 @@
         "model_available": false,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -531,8 +532,73 @@
             "Zion Williamson"
           ],
           "not_on_roster": [],
+          "source_disagreements": [
+            "Herbert Jones",
+            "Michael Porter Jr.",
+            "Zion Williamson"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "DAL @ ATL",
+      "minutes_to_tip": 1530.0,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "DAL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Tarik Biberovic",
+            "Jett Howard",
+            "Tobi Lawal",
+            "Dereck Lively II"
+          ],
+          "not_on_roster": [],
           "source_disagreements": [],
           "official_submission": "not_submitted"
+        },
+        {
+          "team": "ATL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Nickeil Alexander-Walker",
+            "Rafael Castro",
+            "Dyson Daniels",
+            "RayJ Dennis",
+            "Luguentz Dort",
+            "Zuby Ejiofor",
+            "Dorian Finney-Smith",
+            "Kingston Flemings",
+            "Mouhamed Gueye",
+            "Jalen Johnson",
+            "Corey Kispert",
+            "Jock Landale",
+            "CJ McCollum",
+            "Asa Newell",
+            "Onyeka Okongwu",
+            "Henri Veesaar",
+            "Aaron Wiggins",
+            "Jalen Wilson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
         }
       ]
     }
@@ -635,6 +701,12 @@
       "15": null
     },
     "401910244": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910245": {
       "1440": null,
       "360": null,
       "60": null,
