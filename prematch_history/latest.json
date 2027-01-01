@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-01T13:44:19.257172+00:00",
+  "captured_at": "2027-01-01T14:35:53.732784+00:00",
   "games": 6,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 495.7,
+      "minutes_to_tip": 444.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -57,7 +57,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 645.7,
+      "minutes_to_tip": 594.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,7 +104,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 645.7,
+      "minutes_to_tip": 594.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -150,7 +150,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 675.7,
+      "minutes_to_tip": 624.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +192,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 705.7,
+      "minutes_to_tip": 654.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -241,7 +241,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 765.7,
+      "minutes_to_tip": 714.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
