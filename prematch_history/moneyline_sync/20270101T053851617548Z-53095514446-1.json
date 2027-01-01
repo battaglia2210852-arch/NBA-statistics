@@ -1,0 +1,123 @@
+{
+  "protocol": "same-refresh-moneyline-v1",
+  "mode": "live_capture",
+  "captured_at": "2027-01-01T05:38:51.617548+00:00",
+  "input_commit": "17960f74b19439068dfe274f5aba3b743d03b832",
+  "run_id": "53095514446-1",
+  "site_sha256": "6179f97f0b26eae1651f1667a09cf4e6635c0920d34363e5d5b959e29979cea0",
+  "forecast_snapshot_sha256": "94d7c5f26bf76b609e861757ac3c3131d14245d283b27889dd34f5691df7d30a",
+  "forecast_label": "01/01 alle 06:38",
+  "nba_day": "2027-01-01",
+  "summary": {
+    "games": 6,
+    "fresh_pairs": 0,
+    "market_status": {
+      "no_archived_event": 6
+    },
+    "excluded": {}
+  },
+  "games": [
+    {
+      "espn_game_id": "401910235",
+      "home": "WAS",
+      "away": "SAS",
+      "tipoff": "2027-01-01T22:00:00+00:00",
+      "market_key": "2027-01-01|SA @ WSH",
+      "baseline_p": 0.1835,
+      "forecast_at": "2027-01-01T05:38:00+00:00",
+      "observed_at": "2027-01-01T05:38:51.617548+00:00",
+      "minutes_to_tip": 981.1397075333333,
+      "forecast_sha256": "6d0943dc34df9fb291ddc835c3c28e828823873190ba8087b3facd6a3d90e221",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 0.8602924666666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910236",
+      "home": "DET",
+      "away": "ORL",
+      "tipoff": "2027-01-02T00:30:00+00:00",
+      "market_key": "2027-01-01|ORL @ DET",
+      "baseline_p": 0.649,
+      "forecast_at": "2027-01-01T05:38:00+00:00",
+      "observed_at": "2027-01-01T05:38:51.617548+00:00",
+      "minutes_to_tip": 1131.1397075333334,
+      "forecast_sha256": "d2a14ea7c343d662b76a68d5d00f30760ffbad48d773144cb67b45473cdea7f0",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 0.8602924666666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910237",
+      "home": "TOR",
+      "away": "LAC",
+      "tipoff": "2027-01-02T00:30:00+00:00",
+      "market_key": "2027-01-01|LAC @ TOR",
+      "baseline_p": 0.6741,
+      "forecast_at": "2027-01-01T05:38:00+00:00",
+      "observed_at": "2027-01-01T05:38:51.617548+00:00",
+      "minutes_to_tip": 1131.1397075333334,
+      "forecast_sha256": "cdaca1059857389b49247b10a51139b6087826f5dfcadf844451672141e08e3b",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 0.8602924666666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910238",
+      "home": "MIL",
+      "away": "PHI",
+      "tipoff": "2027-01-02T01:00:00+00:00",
+      "market_key": "2027-01-01|PHI @ MIL",
+      "baseline_p": 0.1862,
+      "forecast_at": "2027-01-01T05:38:00+00:00",
+      "observed_at": "2027-01-01T05:38:51.617548+00:00",
+      "minutes_to_tip": 1161.1397075333334,
+      "forecast_sha256": "bf89d4d5d7721c1a462e2c4008b11cd2ece75d74f9077ca86d8b17b4574591cf",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 0.8602924666666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910239",
+      "home": "HOU",
+      "away": "DAL",
+      "tipoff": "2027-01-02T01:30:00+00:00",
+      "market_key": "2027-01-01|DAL @ HOU",
+      "baseline_p": 0.6841,
+      "forecast_at": "2027-01-01T05:38:00+00:00",
+      "observed_at": "2027-01-01T05:38:51.617548+00:00",
+      "minutes_to_tip": 1191.1397075333334,
+      "forecast_sha256": "b05a7370e360e2ad7304478c20ee6d84511d7b0838ef6a1bfdc6866406b30637",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 0.8602924666666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910240",
+      "home": "UTA",
+      "away": "BOS",
+      "tipoff": "2027-01-02T02:30:00+00:00",
+      "market_key": "2027-01-01|BOS @ UTAH",
+      "baseline_p": 0.1316,
+      "forecast_at": "2027-01-01T05:38:00+00:00",
+      "observed_at": "2027-01-01T05:38:51.617548+00:00",
+      "minutes_to_tip": 1251.1397075333334,
+      "forecast_sha256": "b23b7f1a6a3e82076cff4aee2ea8c2d76b1b47de3afdfd2d26a8cb068cef9815",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 0.8602924666666667,
+      "comparison_status": "no_archived_event"
+    }
+  ]
+}
