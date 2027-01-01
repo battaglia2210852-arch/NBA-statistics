@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-01T18:35:25.902418+00:00",
+  "captured_at": "2027-01-01T19:27:33.656618+00:00",
   "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 204.6,
+      "minutes_to_tip": 152.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -57,7 +57,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 354.6,
+      "minutes_to_tip": 302.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,7 +104,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 354.6,
+      "minutes_to_tip": 302.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -150,11 +150,11 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 384.6,
+      "minutes_to_tip": 332.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
         "timestamped_h1": false,
@@ -185,14 +185,16 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Ryan Rollins"
+          ],
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 414.6,
+      "minutes_to_tip": 362.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -242,7 +244,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 474.6,
+      "minutes_to_tip": 422.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -264,11 +266,7 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Devin Carter",
-            "Mitchell Robinson",
-            "Jayson Tatum"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -290,7 +288,7 @@
     },
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 1404.6,
+      "minutes_to_tip": 1352.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -426,7 +424,11 @@
         "minutes_to_tip": 1495.3,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2027-01-01T19:27:33.656618+00:00",
+        "minutes_to_tip": 362.4,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
