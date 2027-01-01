@@ -1,12 +1,12 @@
 {
-  "captured_at": "2026-12-31T23:58:22.250380+00:00",
-  "games": 8,
+  "captured_at": "2027-01-01T00:34:40.607529+00:00",
+  "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "LAL @ NO",
-      "minutes_to_tip": 61.6,
+      "minutes_to_tip": 25.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -48,9 +48,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Saddiq Bey",
-            "Herbert Jones",
-            "Michael Porter Jr."
+            "Saddiq Bey"
           ],
           "official_submission": "submitted"
         }
@@ -58,7 +56,7 @@
     },
     {
       "game": "MIA @ OKC",
-      "minutes_to_tip": 61.6,
+      "minutes_to_tip": 25.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -105,7 +103,7 @@
     },
     {
       "game": "NY @ PHX",
-      "minutes_to_tip": 121.6,
+      "minutes_to_tip": 85.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -114,7 +112,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 0,
@@ -127,9 +125,7 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [
-            "Jalen Brunson"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -146,7 +142,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1321.6,
+      "minutes_to_tip": 1285.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -209,7 +205,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 1471.6,
+      "minutes_to_tip": 1435.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -272,7 +268,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 1471.6,
+      "minutes_to_tip": 1435.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -334,7 +330,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 1501.6,
+      "minutes_to_tip": 1465.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -392,7 +388,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 1531.6,
+      "minutes_to_tip": 1495.3,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -470,6 +466,87 @@
           "official_submission": "submitted"
         }
       ]
+    },
+    {
+      "game": "BOS @ UTAH",
+      "minutes_to_tip": 1555.3,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "BOS",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Devin Carter",
+            "Chris Cenac Jr.",
+            "Mike Conley",
+            "Luka Garza",
+            "Paul George",
+            "Hugo Gonzalez",
+            "Ron Harper Jr.",
+            "Sam Hauser",
+            "Dillon Mitchell",
+            "Payton Pritchard",
+            "Neemias Queta",
+            "Mitchell Robinson",
+            "Baylor Scheierman",
+            "Jayson Tatum",
+            "Jordan Walsh",
+            "Derrick White",
+            "Amari Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Devin Carter",
+            "Mitchell Robinson",
+            "Jayson Tatum"
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "UTAH",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Jonas Aidoo",
+            "Ace Bailey",
+            "Mo Bamba",
+            "Isaiah Collier",
+            "Kyle Filipowski",
+            "Keyonte George",
+            "Josh Green",
+            "Jaxson Hayes",
+            "Chucky Hepburn",
+            "Harrison Ingram",
+            "Jaren Jackson Jr.",
+            "Lauri Markkanen",
+            "Svi Mykhailiuk",
+            "Jusuf Nurkic",
+            "Josh Okogie",
+            "Darryn Peterson",
+            "Brice Sensabaugh",
+            "Cam Thomas"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Chucky Hepburn",
+            "Harrison Ingram"
+          ],
+          "official_submission": "submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
@@ -489,7 +566,11 @@
         "minutes_to_tip": 61.6,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2027-01-01T00:34:40.607529+00:00",
+        "minutes_to_tip": 25.3,
+        "complete": false
+      }
     },
     "401910233": {
       "1440": {
@@ -507,7 +588,11 @@
         "minutes_to_tip": 61.6,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2027-01-01T00:34:40.607529+00:00",
+        "minutes_to_tip": 25.3,
+        "complete": false
+      }
     },
     "401910234": {
       "1440": {
@@ -520,7 +605,11 @@
         "minutes_to_tip": 367.4,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2027-01-01T00:34:40.607529+00:00",
+        "minutes_to_tip": 85.3,
+        "complete": false
+      },
       "15": null
     },
     "401910235": {
@@ -554,12 +643,26 @@
       "15": null
     },
     "401910238": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2027-01-01T00:34:40.607529+00:00",
+        "minutes_to_tip": 1465.3,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
     },
     "401910239": {
+      "1440": {
+        "captured_at": "2027-01-01T00:34:40.607529+00:00",
+        "minutes_to_tip": 1495.3,
+        "complete": false
+      },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910240": {
       "1440": null,
       "360": null,
       "60": null,
