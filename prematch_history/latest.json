@@ -1,16 +1,16 @@
 {
-  "captured_at": "2027-01-01T16:31:16.695858+00:00",
+  "captured_at": "2027-01-01T17:27:11.833563+00:00",
   "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 328.7,
+      "minutes_to_tip": 272.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
         "timestamped_h1": false,
@@ -31,7 +31,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         },
         {
           "team": "WSH",
@@ -57,7 +57,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 478.7,
+      "minutes_to_tip": 422.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,7 +104,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 478.7,
+      "minutes_to_tip": 422.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -150,7 +150,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 508.7,
+      "minutes_to_tip": 452.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +192,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 538.7,
+      "minutes_to_tip": 482.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -241,7 +241,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 598.7,
+      "minutes_to_tip": 542.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -289,7 +289,7 @@
     },
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 1528.7,
+      "minutes_to_tip": 1472.8,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -428,7 +428,11 @@
       "15": null
     },
     "401910241": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2027-01-01T17:27:11.833563+00:00",
+        "minutes_to_tip": 1472.8,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
