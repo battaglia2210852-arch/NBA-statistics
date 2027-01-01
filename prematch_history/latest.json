@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-01T20:47:05.903661+00:00",
+  "captured_at": "2027-01-01T21:19:16.851980+00:00",
   "games": 8,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 72.9,
+      "minutes_to_tip": 40.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -48,8 +48,7 @@
             "Anthony Davis"
           ],
           "source_disagreements": [
-            "Will Riley",
-            "Alex Sarr"
+            "Will Riley"
           ],
           "official_submission": "submitted"
         }
@@ -57,7 +56,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 222.9,
+      "minutes_to_tip": 190.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,7 +103,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 222.9,
+      "minutes_to_tip": 190.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -150,7 +149,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 252.9,
+      "minutes_to_tip": 220.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -194,7 +193,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 282.9,
+      "minutes_to_tip": 250.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -244,7 +243,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 342.9,
+      "minutes_to_tip": 310.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -288,7 +287,7 @@
     },
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 1272.9,
+      "minutes_to_tip": 1240.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -362,7 +361,7 @@
     },
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 1512.9,
+      "minutes_to_tip": 1480.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -451,7 +450,11 @@
         "minutes_to_tip": 72.9,
         "complete": false
       },
-      "15": null
+      "15": {
+        "captured_at": "2027-01-01T21:19:16.851980+00:00",
+        "minutes_to_tip": 40.7,
+        "complete": false
+      }
     },
     "401910236": {
       "1440": {
@@ -534,7 +537,11 @@
       "15": null
     },
     "401910242": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2027-01-01T21:19:16.851980+00:00",
+        "minutes_to_tip": 1480.7,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
