@@ -1,0 +1,108 @@
+{
+  "protocol": "same-refresh-moneyline-v1",
+  "mode": "live_capture",
+  "captured_at": "2027-01-01T22:28:24.688993+00:00",
+  "input_commit": "ee495573588615e74d5b339aca708b09f393c811",
+  "run_id": "53209287528-1",
+  "site_sha256": "46550ced3cbefbaac1f985e938330f5a8d69340935f480855ae08e259d9c560c",
+  "forecast_snapshot_sha256": "6fc1843038594fe16de6ccc76803c07d001306a3694248446fee5a459e119c10",
+  "forecast_label": "01/01 alle 23:27",
+  "nba_day": "2027-01-01",
+  "summary": {
+    "games": 5,
+    "fresh_pairs": 0,
+    "market_status": {
+      "no_archived_event": 5
+    },
+    "excluded": {
+      "started": 1
+    }
+  },
+  "games": [
+    {
+      "espn_game_id": "401910236",
+      "home": "DET",
+      "away": "ORL",
+      "tipoff": "2027-01-02T00:30:00+00:00",
+      "market_key": "2027-01-01|ORL @ DET",
+      "baseline_p": 0.649,
+      "forecast_at": "2027-01-01T22:27:00+00:00",
+      "observed_at": "2027-01-01T22:28:24.688993+00:00",
+      "minutes_to_tip": 121.58851678333333,
+      "forecast_sha256": "d987221e8f9f1ae9a96b20c2379dddccccc121a63a44be54c2035d68c41e355b",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 1.4114832166666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910237",
+      "home": "TOR",
+      "away": "LAC",
+      "tipoff": "2027-01-02T00:30:00+00:00",
+      "market_key": "2027-01-01|LAC @ TOR",
+      "baseline_p": 0.7306,
+      "forecast_at": "2027-01-01T22:27:00+00:00",
+      "observed_at": "2027-01-01T22:28:24.688993+00:00",
+      "minutes_to_tip": 121.58851678333333,
+      "forecast_sha256": "772bc180ee19766a4e8d447084ae7d4842767cbf48e5bb8b6c92c7ffe5e64d81",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 1.4114832166666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910238",
+      "home": "MIL",
+      "away": "PHI",
+      "tipoff": "2027-01-02T01:00:00+00:00",
+      "market_key": "2027-01-01|PHI @ MIL",
+      "baseline_p": 0.1862,
+      "forecast_at": "2027-01-01T22:27:00+00:00",
+      "observed_at": "2027-01-01T22:28:24.688993+00:00",
+      "minutes_to_tip": 151.58851678333335,
+      "forecast_sha256": "8b7834ae8f8226d422ede6a7359fb316948099d7f64d795d75bdb0f1606be151",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 1.4114832166666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910239",
+      "home": "HOU",
+      "away": "DAL",
+      "tipoff": "2027-01-02T01:30:00+00:00",
+      "market_key": "2027-01-01|DAL @ HOU",
+      "baseline_p": 0.6841,
+      "forecast_at": "2027-01-01T22:27:00+00:00",
+      "observed_at": "2027-01-01T22:28:24.688993+00:00",
+      "minutes_to_tip": 181.58851678333335,
+      "forecast_sha256": "46b52729e1bc8d0249418198f30c454028cdbdd47d0e88cbcdc04028e9418545",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 1.4114832166666667,
+      "comparison_status": "no_archived_event"
+    },
+    {
+      "espn_game_id": "401910240",
+      "home": "UTA",
+      "away": "BOS",
+      "tipoff": "2027-01-02T02:30:00+00:00",
+      "market_key": "2027-01-01|BOS @ UTAH",
+      "baseline_p": 0.1825,
+      "forecast_at": "2027-01-01T22:27:00+00:00",
+      "observed_at": "2027-01-01T22:28:24.688993+00:00",
+      "minutes_to_tip": 241.58851678333335,
+      "forecast_sha256": "c1f239bd489d6d4d3b7f1b257481dbad697d94165bad40cfbef2cb12d68615b1",
+      "market": {
+        "status": "no_archived_event"
+      },
+      "forecast_age_minutes": 1.4114832166666667,
+      "comparison_status": "no_archived_event"
+    }
+  ]
+}

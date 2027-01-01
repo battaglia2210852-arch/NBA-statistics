@@ -1,60 +1,12 @@
 {
-  "captured_at": "2027-01-01T21:59:24.628682+00:00",
-  "games": 8,
+  "captured_at": "2027-01-01T22:28:32.150057+00:00",
+  "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "SA @ WSH",
-      "minutes_to_tip": 0.6,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 0,
-        "valid": 0,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "SA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jayden Quaintance"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "WSH",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Justin Champagnie",
-            "Draymond Green",
-            "Moses Moody",
-            "Kristaps Porzingis",
-            "Tristan Vukcevic",
-            "Jamir Watkins"
-          ],
-          "not_on_roster": [
-            "Anthony Davis"
-          ],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "ORL @ DET",
-      "minutes_to_tip": 150.6,
+      "minutes_to_tip": 121.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -101,7 +53,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 150.6,
+      "minutes_to_tip": 121.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -147,7 +99,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 180.6,
+      "minutes_to_tip": 151.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -191,7 +143,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 210.6,
+      "minutes_to_tip": 181.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -241,7 +193,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 270.6,
+      "minutes_to_tip": 241.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -285,11 +237,11 @@
     },
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 1200.6,
+      "minutes_to_tip": 1171.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": false,
         "timestamped_h1": false,
@@ -357,13 +309,13 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         }
       ]
     },
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 1440.6,
+      "minutes_to_tip": 1411.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -433,31 +385,159 @@
           "official_submission": "not_submitted"
         }
       ]
+    },
+    {
+      "game": "MIN @ IND",
+      "minutes_to_tip": 1531.5,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": true,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": false
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "MIN",
+          "roster_ok": true,
+          "missing_from_site": [
+            "LaMelo Ball",
+            "Joan Beringer",
+            "Johni Broome",
+            "Jaylen Clark",
+            "Donte DiVincenzo",
+            "Ayo Dosunmu",
+            "Anthony Edwards",
+            "Isaiah Evans",
+            "Rudy Gobert",
+            "Bones Hyland",
+            "Jonathan Kuminga",
+            "Trey Lyles",
+            "Jaden McDaniels",
+            "Zyon Pullin",
+            "Terrence Shannon Jr.",
+            "Cody Williams",
+            "Rocco Zikarsky"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [
+            "Terrence Shannon Jr."
+          ],
+          "official_submission": "submitted"
+        },
+        {
+          "team": "IND",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Kobe Brown",
+            "Johnny Furphy",
+            "Tyrese Haliburton",
+            "Jay Huff",
+            "Quenton Jackson",
+            "T.J. McConnell",
+            "Larry Nance Jr.",
+            "Andrew Nembhard",
+            "Aaron Nesmith",
+            "Kelly Oubre Jr.",
+            "Ben Sheppard",
+            "Pascal Siakam",
+            "Jalen Slawson",
+            "Braden Smith",
+            "Obi Toppin",
+            "Jarace Walker",
+            "Blake Wesley",
+            "Ivica Zubac"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "MIA @ NO",
+      "minutes_to_tip": 1531.5,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "MIA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Bam Adebayo",
+            "Giannis Antetokounmpo",
+            "Ryan Conwell",
+            "Tre Donaldson",
+            "Simone Fontecchio",
+            "Myron Gardner",
+            "Vladislav Goldin",
+            "Tim Hardaway Jr.",
+            "Keshad Johnson",
+            "Nikola Jovic",
+            "Pelle Larsson",
+            "Davion Mitchell",
+            "Bobby Portis",
+            "Nick Richards",
+            "Dru Smith",
+            "Klay Thompson",
+            "Andrew Wiggins"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "NO",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Saddiq Bey",
+            "Malik Dia",
+            "Jeremiah Fears",
+            "Jalen Green",
+            "AJ Johnson",
+            "Herbert Jones",
+            "DeAndre Jordan",
+            "Terance Mann",
+            "Bennedict Mathurin",
+            "Karlo Matkovic",
+            "Bryce McGowens",
+            "Yves Missi",
+            "Jaron Pierre Jr.",
+            "Michael Porter Jr.",
+            "Derik Queen",
+            "Julian Reese",
+            "Trendon Watford",
+            "Zion Williamson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
-    "401910235": {
-      "1440": {
-        "captured_at": "2026-12-31T21:44:05.447516+00:00",
-        "minutes_to_tip": 1455.9,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2027-01-01T15:34:30.918423+00:00",
-        "minutes_to_tip": 385.5,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2027-01-01T20:47:05.903661+00:00",
-        "minutes_to_tip": 72.9,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2027-01-01T21:19:16.851980+00:00",
-        "minutes_to_tip": 40.7,
-        "complete": false
-      }
-    },
     "401910236": {
       "1440": {
         "captured_at": "2026-12-31T23:58:22.250380+00:00",
@@ -544,6 +624,18 @@
         "minutes_to_tip": 1440.6,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910243": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910244": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
