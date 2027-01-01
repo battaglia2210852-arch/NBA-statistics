@@ -1,0 +1,77 @@
+{
+  "audit": {},
+  "history_audit": {
+    "lineups": {
+      "complete_lineup_shots": 71742,
+      "contexts": 13205,
+      "matched_shots": 74148
+    },
+    "match": {
+      "accepted_games": 451,
+      "accepted_pbp_3pa": 33801,
+      "accepted_pbp_fga": 78770,
+      "accepted_pbp_made": 36283,
+      "accepted_tracking_fga": 74658,
+      "candidate_partial_matches": 73689,
+      "candidate_partial_pbp_fga": 78818,
+      "candidate_partial_track_fga": 74213,
+      "context_denominator_drift": 270,
+      "context_exact": 320,
+      "context_matched_fga": 1009961,
+      "context_partial": 12885,
+      "context_pbp_fga": 1071301,
+      "contexts": 13205,
+      "exact_team_matches": 17,
+      "explicit_absent": 3542,
+      "matched_3pa": 32537,
+      "matched_made": 35300,
+      "matched_shots": 74148,
+      "partial_coverage_low": 13,
+      "partial_team_matches": 889,
+      "strict_count_mismatch": 898,
+      "strict_identity_mismatch": 4,
+      "team_games": 902
+    },
+    "quality": {
+      "fga_or_roster_mismatch": 4,
+      "games_qualified": 464,
+      "rotation_invalid": 8
+    }
+  },
+  "new_outcomes": 2,
+  "observed_at": "2027-01-01T05:07:00.141911+00:00",
+  "production_commit": "17960f74b19439068dfe274f5aba3b743d03b832",
+  "protocol": "production-matched-absence-v1",
+  "score": {
+    "all": {
+      "baseline_accuracy": 0.8461538461538461,
+      "baseline_logloss": 0.5155926729896257,
+      "candidate_accuracy": 0.8461538461538461,
+      "candidate_logloss": 0.5155926729896257,
+      "ci95_week": null,
+      "delta_logloss": 0.0,
+      "n": 39,
+      "weeks": 2
+    },
+    "key_out": {
+      "baseline_accuracy": 0.8421052631578947,
+      "baseline_logloss": 0.5218684477925909,
+      "candidate_accuracy": 0.8421052631578947,
+      "candidate_logloss": 0.5218684477925909,
+      "ci95_week": null,
+      "delta_logloss": 0.0,
+      "n": 19,
+      "weeks": 2
+    },
+    "status": "hold research only",
+    "supported": {
+      "n": 0
+    },
+    "unresolved": 1
+  },
+  "total_receipts": 40,
+  "train": {
+    "feature_supported": 15,
+    "n": 39
+  }
+}
