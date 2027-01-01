@@ -3,12 +3,12 @@
   "date_basis": "Europe/Rome",
   "coverage": {
     "h2h": {
-      "families": 49,
+      "families": 51,
       "near_final": 11,
       "with_pairs": 11
     },
     "totals": {
-      "families": 49,
+      "families": 51,
       "near_final": 11,
       "with_pairs": 11
     },
@@ -18,7 +18,7 @@
       "with_pairs": 0
     },
     "totals_h1": {
-      "families": 47,
+      "families": 49,
       "near_final": 15,
       "with_pairs": 13
     },

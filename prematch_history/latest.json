@@ -1,109 +1,12 @@
 {
-  "captured_at": "2027-01-01T00:34:40.607529+00:00",
-  "games": 9,
+  "captured_at": "2027-01-01T01:51:29.875298+00:00",
+  "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "LAL @ NO",
-      "minutes_to_tip": 25.3,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "LAL",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Arthur Kaluma",
-            "Chris Manon",
-            "AK Okereke"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "NO",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Malik Dia",
-            "AJ Johnson",
-            "Jaron Pierre Jr.",
-            "Julian Reese"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Saddiq Bey"
-          ],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
-      "game": "MIA @ OKC",
-      "minutes_to_tip": 25.3,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "MIA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Vladislav Goldin",
-            "Keshad Johnson"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "OKC",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Chet Holmgren",
-            "Thomas Sorber",
-            "Cason Wallace",
-            "Jalen Williams"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "NY @ PHX",
-      "minutes_to_tip": 85.3,
+      "minutes_to_tip": 8.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -142,7 +45,7 @@
     },
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1285.3,
+      "minutes_to_tip": 1208.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -205,7 +108,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 1435.3,
+      "minutes_to_tip": 1358.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -268,7 +171,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 1435.3,
+      "minutes_to_tip": 1358.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -330,7 +233,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 1465.3,
+      "minutes_to_tip": 1388.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -388,7 +291,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 1495.3,
+      "minutes_to_tip": 1418.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -469,7 +372,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 1555.3,
+      "minutes_to_tip": 1478.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -550,50 +453,6 @@
     }
   ],
   "checkpoints": {
-    "401910232": {
-      "1440": {
-        "captured_at": "2026-12-31T00:39:17.494390+00:00",
-        "minutes_to_tip": 1460.7,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-31T18:23:03.304312+00:00",
-        "minutes_to_tip": 396.9,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-31T23:58:22.250380+00:00",
-        "minutes_to_tip": 61.6,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2027-01-01T00:34:40.607529+00:00",
-        "minutes_to_tip": 25.3,
-        "complete": false
-      }
-    },
-    "401910233": {
-      "1440": {
-        "captured_at": "2026-12-31T00:39:17.494390+00:00",
-        "minutes_to_tip": 1460.7,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-31T18:23:03.304312+00:00",
-        "minutes_to_tip": 396.9,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2026-12-31T23:58:22.250380+00:00",
-        "minutes_to_tip": 61.6,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2027-01-01T00:34:40.607529+00:00",
-        "minutes_to_tip": 25.3,
-        "complete": false
-      }
-    },
     "401910234": {
       "1440": {
         "captured_at": "2026-12-31T01:44:38.598439+00:00",
@@ -663,7 +522,11 @@
       "15": null
     },
     "401910240": {
-      "1440": null,
+      "1440": {
+        "captured_at": "2027-01-01T01:51:29.875298+00:00",
+        "minutes_to_tip": 1478.5,
+        "complete": false
+      },
       "360": null,
       "60": null,
       "15": null
