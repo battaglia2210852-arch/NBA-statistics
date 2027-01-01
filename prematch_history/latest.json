@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-01T17:30:20.878786+00:00",
+  "captured_at": "2027-01-01T18:00:03.884725+00:00",
   "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 269.7,
+      "minutes_to_tip": 239.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -57,11 +57,11 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 419.7,
+      "minutes_to_tip": 389.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
         "timestamped_h1": false,
@@ -85,7 +85,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "official_submission": "submitted"
         },
         {
           "team": "DET",
@@ -104,7 +104,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 419.7,
+      "minutes_to_tip": 389.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -150,7 +150,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 449.7,
+      "minutes_to_tip": 419.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +192,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 479.7,
+      "minutes_to_tip": 449.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -233,7 +233,8 @@
           "not_on_roster": [],
           "source_disagreements": [
             "Tari Eason",
-            "Julian Phillips"
+            "Julian Phillips",
+            "Marcus Smart"
           ],
           "official_submission": "submitted"
         }
@@ -241,7 +242,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 539.7,
+      "minutes_to_tip": 509.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -289,7 +290,7 @@
     },
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 1469.7,
+      "minutes_to_tip": 1439.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -383,7 +384,11 @@
         "minutes_to_tip": 1471.6,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2027-01-01T18:00:03.884725+00:00",
+        "minutes_to_tip": 389.9,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -393,7 +398,11 @@
         "minutes_to_tip": 1471.6,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2027-01-01T18:00:03.884725+00:00",
+        "minutes_to_tip": 389.9,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
