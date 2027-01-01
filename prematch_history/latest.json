@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-01T15:34:30.918423+00:00",
-  "games": 6,
+  "captured_at": "2027-01-01T16:31:16.695858+00:00",
+  "games": 7,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "SA @ WSH",
-      "minutes_to_tip": 385.5,
+      "minutes_to_tip": 328.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -57,7 +57,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 535.5,
+      "minutes_to_tip": 478.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -104,7 +104,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 535.5,
+      "minutes_to_tip": 478.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -150,7 +150,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 565.5,
+      "minutes_to_tip": 508.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -192,7 +192,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 595.5,
+      "minutes_to_tip": 538.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -241,7 +241,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 655.5,
+      "minutes_to_tip": 598.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -284,6 +284,80 @@
             "Harrison Ingram"
           ],
           "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "CLE @ CHA",
+      "minutes_to_tip": 1528.7,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "CLE",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Jarrett Allen",
+            "Zack Austin",
+            "Thomas Bryant",
+            "Khalifa Diop",
+            "James Harden",
+            "Mario Hezonja",
+            "Sam Merrill",
+            "Donovan Mitchell",
+            "Evan Mobley",
+            "Norchad Omier",
+            "Craig Porter Jr.",
+            "Tyrese Proctor",
+            "Meleek Thomas",
+            "Nae'Qwan Tomlin",
+            "Jaylon Tyson",
+            "Ernest Udeh Jr.",
+            "Peyton Watson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "CHA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Michael Ajayi",
+            "Grayson Allen",
+            "Christian Anderson",
+            "Kylan Boswell",
+            "Moussa Diabate",
+            "PJ Hall",
+            "Sion James",
+            "Ryan Kalkbrenner",
+            "Kon Knueppel",
+            "Liam McNeeley",
+            "Brandon Miller",
+            "Royce O'Neale",
+            "Naz Reid",
+            "Tidjane Salaun",
+            "Dennis Schroder",
+            "Hannes Steinbach",
+            "Coby White",
+            "Grant Williams"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
         }
       ]
     }
@@ -349,6 +423,12 @@
         "minutes_to_tip": 1478.5,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910241": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
