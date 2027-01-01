@@ -1508,7 +1508,7 @@ function bloccoBanda(id,r,i){const bd=bandaGara(id,r),b=el("div","",el("button",
  else for(const x of bd.righe){const v=el("div","vsr",el("span","",x.lato+" "+it(x.l)+" a "+it(x.q,2)+" · "+x.b),el("span",x.ev>.1?"att":x.ev>0?"ok":"no",pct(x.p)+" · valore "+segno(100*x.ev,0)+"%"));b.append(v)}
  return b}
 function vQuote(){const out=[],n=Object.keys(D.quote||{}).length;
- if(!n){out.push(el("div","alert","Quote di mercato non ancora disponibili: arrivano poche ore prima delle partite."));return out}
+ if(!n){out.push(el("div","alert","Feed quote non disponibile. I prezzi dei bookmaker non sono stati verificati."),modelReferenceCard(true));return out}
  const cb=el("div","card",el("h3","","Totale partita: giocate al 68–74%"),el("p","mut","Le linee del totale dove la nostra probabilità è tra il 68% e il 74%, con la quota reale più alta trovata sui siti (non Sisal). Valore = probabilità × quota − 1: verde se positivo, giallo oltre il 10% (stima da ricontrollare)."));
  D.games.forEach(([a,h],i)=>cb.append(bloccoBanda(a+" @ "+h,squadre(a,h),i)));
  out.push(cb,cardMercElenco());return out}
@@ -1524,6 +1524,38 @@ function rigaEvento(x){const b=el("div","ev"),ok=giaReg(x),match=String(x.gid||"
  const ring=el("div","ring",el("span","",Math.round(100*x.p)+"%"));ring.style.setProperty("--p",Math.round(100*x.p));
  const l=el("button","evl",ring,el("div","evt",el("div","event-title-id",person?playerFoto(person,"compact"):match.length===2?el("span","team-pair",...match.map(t=>crest(t))):null,el("b","",x.t)),el("div","mut",x.sub)),el("div","evv",el("em",x.ev>.1?"att":"",segno(100*x.ev,1)+"%"),el("small","","quota "+it(x.q,2))));l.onclick=x.go;
  const r=btn(ok?"Registrata":"Registra",()=>{registraDialog({giocatore:x.giocatore,stat:x.stat,avv:"",min:"",gid:x.gid},x.p,x.q)},ok?"":"p");r.disabled=ok;r.classList.add("evb");b.append(l,r);return b}
+function modelQuoteReferences(games,predict,sd,now,band){
+ const out=[];
+ for(const [a,h,start] of games){
+  const tip=Date.parse(start);if(!Number.isFinite(tip)||tip<=now)continue;
+  const r=predict(a,h),pHome=fi(r.m/r.sm),gid=a+" @ "+h;
+  const add=(stat,p,kind,line=null)=>{if(Number.isFinite(p)&&p>0&&p<1&&(!band||p>=.68&&p<=.74))out.push({gid,stat,p,q:1/p,kind,line,tip})};
+  add("1 (vince "+h+")",pHome,"vincente");add("2 (vince "+a+")",1-pHome,"vincente");
+  if(Number.isFinite(r.t)&&Number.isFinite(sd)&&sd>0){
+   // Nearby half-point lines are purely mathematical references, not quoted markets.
+   for(const side of ["Over","Under"]){let best=null;
+    for(let i=-Math.ceil(sd*2);i<=Math.ceil(sd*2);i++){const line=Math.floor(r.t)+i+.5;if(line<=0)continue;const under=fi((line-r.t)/sd),p=side==="Over"?1-under:under;
+     if(!best||Math.abs(p-.70)<Math.abs(best.p-.70))best={p,line}}
+    if(best)add(side+" "+it(best.line),best.p,"totale",best.line)
+   }
+  }
+ }
+ return out
+}
+function modelReferenceCard(missing=false){
+ const refs=modelQuoteReferences(D.games,(a,h)=>({...squadre(a,h),sm:D.team.sm}),D.team.st,Date.now(),evBanda==="banda");
+ const c=el("div","card",el("h3","","Quote di riferimento · modello"),el("p","mut","Quote eque teoriche (1 / probabilità stimata), senza margine del bookmaker. Non sono prezzi di mercato né opportunità validate. Le linee del totale sono ipotesi del modello."));
+ if(!refs.length){c.append(el("p","mut","Nessun riferimento per partite non iniziate con questi filtri."));return c}
+ for(const x of refs){
+  const match=String(x.gid).split(" @ "),idx=D.games.findIndex(([a,h])=>a+" @ "+h===x.gid);
+  const title=el("div","evt",el("div","event-title-id",el("span","team-pair",...match.map(z=>crest(z))),el("b","",x.gid)),el("div","mut",x.stat+" · "+ora(D.games[idx][2])),el("small","mut","Quota equa "+it(x.q,2)+" · nessun prezzo di mercato associato"));
+  const ring=el("div","ring",el("span","",Math.round(x.p*100)+"%"));ring.style.setProperty("--p",Math.round(x.p*100));
+  const open=el("button","evl",ring,title);open.onclick=()=>{subM="merc";avanti({m:idx})};
+  const action=btn("Confronta quota",()=>registraDialog({giocatore:x.gid,stat:x.stat,avv:"",min:"",gid:x.gid},x.p,undefined),"");
+  c.append(el("div","ev",open,action))
+ }
+ return c
+}
 function vEventi(){const l=consigliate(),T=vociMercato(true),n=Object.keys(D.quote||{}).length;
  let base=T.filter(x=>x.tipo!=="tempo"&&x.ev>0&&x.p>=.4&&x.p<=.85);
  if(evTipo!=="tutti")base=base.filter(x=>x.tipo===evTipo);
@@ -1531,7 +1563,7 @@ function vEventi(){const l=consigliate(),T=vociMercato(true),n=Object.keys(D.quo
  const unoPerGara=L=>{const m={};for(const x of L)if(!m[x.gid]||x.p>m[x.gid].p)m[x.gid]=x;return Object.values(m).sort((a,b)=>b.p-a.p)},pos=unoPerGara(base.filter(x=>x.ev<=.15)),anom=unoPerGara(base.filter(x=>x.ev>.15));
  const out=[el("h2","","Eventi favorevoli"),el("p","mut","Per ogni partita, l'evento a favore con la probabilità più alta: la quota reale trovata sui siti paga più del rischio secondo la nostra stima (valore tra 0 e 15%). Verifica sempre la tua quota prima di giocare.")];
  out.push(el("div","flt",seg([["tutti","Tutti"],["gara","Partita"],["tempo","1°/2° tempo"],["gioc","Giocatori"]],evTipo,v=>{evTipo=v;draw()}),seg([["tutte","Tutte le probabilità"],["banda","Fascia 68–74%"]],evBanda,v=>{evBanda=v;draw()})));
- if(!n)out.push(el("div","alert","Quote di mercato non ancora disponibili: arrivano poche ore prima delle partite."));
+ if(!n)out.push(el("div","alert","Feed quote non disponibile. I riferimenti del modello restano consultabili; nessun prezzo di mercato è stato verificato."));
  else{const c=el("div","card",el("div","sez0",el("h3","","Valore positivo"),el("span","mut",pos.length+(pos.length===1?" partita":" partite"))));
   if(pos.length)c.append(...pos.slice(0,40).map(rigaEvento));else c.append(el("p","mut","Nessun evento favorevole con questi filtri. Le quote si aggiornano ogni 3 ore."));out.push(c);
   if(anom.length)out.push(el("details","card",el("summary","","Valore oltre il 15%: da ricontrollare ("+anom.length+")"),el("p","mut","Tra il 10 e il 15% può essere un vero vantaggio nostro. Oltre il 15% quasi sempre la stima non vede qualcosa che il mercato sa (assenze, quintetti, linea diversa). Non sono consigliate."),...anom.slice(0,30).map(rigaEvento)))}
@@ -1541,6 +1573,7 @@ function vEventi(){const l=consigliate(),T=vociMercato(true),n=Object.keys(D.quo
   out.push(c1)}
  const bd=el("div","card",el("h3","","Totale partita: linee al 68–74%"),el("p","mut","Tutte le linee del totale dove la nostra probabilità è nella fascia 68–74%, con la quota più alta trovata."));
  if(n){D.games.forEach(([a,h],i)=>bd.append(bloccoBanda(a+" @ "+h,squadre(a,h),i)));out.push(bd)}
+ if(evTipo==="tutti"||evTipo==="gara"){const ref=modelReferenceCard(!n);if(!n)out.push(ref);else out.push(el("details","card",el("summary","","Quote eque di riferimento · modello"),ref))}
  const d=el("details","card",el("summary","","Alta probabilità, senza quota di mercato ("+l.length+")"),el("p","mut","Non sappiamo se la quota paga abbastanza: confrontala tu con Sisal."),...(l.length?[el("div","grid",...l.map(x=>scheda(x.p,x.s,x.n,x.pr,x.sopra,perche(x.p,x.s,x.r).slice(0,3))))]:[]));
  out.push(d);return out}
 function intuizioni(){const out=[],q=(k,f)=>{const v=Object.values(D.teams).map(t=>t[k]).sort((a,b)=>a-b);return v[Math.floor(v.length*f)]};

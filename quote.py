@@ -138,9 +138,28 @@ def aggiorna(partite, info, giorno):
         # 1) totale e vincente di tutte le partite, ogni 3 ore, da 14 ore prima del primo via
         future = [t for t in inizi.values() if ora < t < ora + timedelta(hours=14)]
         ultimo = datetime.fromisoformat(c["t"]) if c.get("t") else None
-        if future and (ultimo is None or ora - ultimo > timedelta(hours=3) or any(v.get("v") != 2 for k, v in c["storico"].items() if k.startswith(giorno + "|"))) and disponibile(c, ora) >= 2:
+        # Il saldo memorizzato del mese precedente non deve impedire la prima
+        # richiesta del nuovo mese. Una sola verifica al giorno finché il saldo
+        # non viene realmente confermato dal provider; nessun saldo inventato.
+        mese = ora.strftime("%Y-%m")
+        oggi = ora.strftime("%Y-%m-%d")
+        mese_crediti = c.get("credit_month") or (ultimo.strftime("%Y-%m") if ultimo else mese)
+        c["credit_month"] = mese_crediti
+        cambio_mese = mese_crediti != mese
+        verifica_mese = cambio_mese and c.get("month_probe_day") != oggi
+        scaduta = ultimo is None or ora - ultimo > timedelta(hours=3) or any(v.get("v") != 2 for k, v in c["storico"].items() if k.startswith(giorno + "|"))
+        saldo_giorno = disponibile(c, ora)
+        if future and (verifica_mese or (not cambio_mese and scaduta and saldo_giorno >= 2)):
+            if verifica_mese:
+                c["month_probe_day"] = oggi
             try:
-                dati, c["rimasti"] = chiama(BASE + "odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey=" + chiave)
+                precedente = c["rimasti"]
+                dati, nuovo = chiama(BASE + "odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey=" + chiave)
+                if math.isfinite(nuovo) and nuovo >= 0:
+                    c["rimasti"] = nuovo
+                    if cambio_mese and (precedente is None or not math.isfinite(precedente) or nuovo > precedente or nuovo >= 2 * (calendar.monthrange(ora.year, ora.month)[1] - ora.day + 1)):
+                        c["credit_month"] = mese
+                        c["inizio"] = {"g": oggi, "r": nuovo + 2}
                 c["t"] = ora.isoformat()
                 for ev in dati:
                     k, q = estrai(ev, info)
@@ -156,7 +175,7 @@ def aggiorna(partite, info, giorno):
         # for already begun games or overwrite a valid cache with empty data.
         def budget(costo):
             rim = c["rimasti"]
-            return (rim is None or (math.isfinite(rim) and rim >= max(10,costo))) and disponibile(c, ora) >= costo
+            return c.get("credit_month") == ora.strftime("%Y-%m") and (rim is None or (math.isfinite(rim) and rim >= max(10,costo))) and disponibile(c, ora) >= costo
 
         def eligible(k,q):
             gk=k.split("|")[-1]
