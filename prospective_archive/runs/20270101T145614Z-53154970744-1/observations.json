@@ -1,0 +1,80 @@
+[
+  {
+    "away": "SAS",
+    "baseline_p": 0.1835,
+    "forecast_at": "2027-01-01T14:35:00+00:00",
+    "forecast_file": "previsioni/2027-01-01.json.gz",
+    "forecast_sha256": "103788669d541554f00453e732bfbaf659e77656032210229852f850e14494a7",
+    "game_id": "0022600486",
+    "home": "WAS",
+    "market_key": "2027-01-01|SA @ WSH",
+    "observed_at": "2027-01-01T14:59:28.866304+00:00",
+    "receipt_sha256": "3693914df7e3b19450f96f68f94b70cee02fdd75ade6bc68423e254940f7fbf0",
+    "tipoff": "2027-01-01T22:00:00+00:00"
+  },
+  {
+    "away": "ORL",
+    "baseline_p": 0.649,
+    "forecast_at": "2027-01-01T14:35:00+00:00",
+    "forecast_file": "previsioni/2027-01-01.json.gz",
+    "forecast_sha256": "103788669d541554f00453e732bfbaf659e77656032210229852f850e14494a7",
+    "game_id": "0022600487",
+    "home": "DET",
+    "market_key": "2027-01-01|ORL @ DET",
+    "observed_at": "2027-01-01T14:59:28.866304+00:00",
+    "receipt_sha256": "065e74b5c2c1602fa49083a1fb60f72c9bb82825e73763a35f0057a8edf502ba",
+    "tipoff": "2027-01-02T00:30:00+00:00"
+  },
+  {
+    "away": "LAC",
+    "baseline_p": 0.6741,
+    "forecast_at": "2027-01-01T14:35:00+00:00",
+    "forecast_file": "previsioni/2027-01-01.json.gz",
+    "forecast_sha256": "103788669d541554f00453e732bfbaf659e77656032210229852f850e14494a7",
+    "game_id": "0022600488",
+    "home": "TOR",
+    "market_key": "2027-01-01|LAC @ TOR",
+    "observed_at": "2027-01-01T14:59:28.866304+00:00",
+    "receipt_sha256": "190c839dd90208b3c9955bd5c9156ecedca8ce0057fe57ab8fe8158a6416b79f",
+    "tipoff": "2027-01-02T00:30:00+00:00"
+  },
+  {
+    "away": "PHI",
+    "baseline_p": 0.1862,
+    "forecast_at": "2027-01-01T14:35:00+00:00",
+    "forecast_file": "previsioni/2027-01-01.json.gz",
+    "forecast_sha256": "103788669d541554f00453e732bfbaf659e77656032210229852f850e14494a7",
+    "game_id": "0022600489",
+    "home": "MIL",
+    "market_key": "2027-01-01|PHI @ MIL",
+    "observed_at": "2027-01-01T14:59:28.866304+00:00",
+    "receipt_sha256": "a3e77358fcb40b7e4367ef8cb4ecf3c11a181ca56a60fc5304c7cc75a67aa695",
+    "tipoff": "2027-01-02T01:00:00+00:00"
+  },
+  {
+    "away": "DAL",
+    "baseline_p": 0.6841,
+    "forecast_at": "2027-01-01T14:35:00+00:00",
+    "forecast_file": "previsioni/2027-01-01.json.gz",
+    "forecast_sha256": "103788669d541554f00453e732bfbaf659e77656032210229852f850e14494a7",
+    "game_id": "0022600490",
+    "home": "HOU",
+    "market_key": "2027-01-01|DAL @ HOU",
+    "observed_at": "2027-01-01T14:59:28.866304+00:00",
+    "receipt_sha256": "b35743d2e0ea3c5d50f2f0816100f78956b435c1abfed15082b5d3a88249bf9f",
+    "tipoff": "2027-01-02T01:30:00+00:00"
+  },
+  {
+    "away": "BOS",
+    "baseline_p": 0.1316,
+    "forecast_at": "2027-01-01T14:35:00+00:00",
+    "forecast_file": "previsioni/2027-01-01.json.gz",
+    "forecast_sha256": "103788669d541554f00453e732bfbaf659e77656032210229852f850e14494a7",
+    "game_id": "0022600491",
+    "home": "UTA",
+    "market_key": "2027-01-01|BOS @ UTAH",
+    "observed_at": "2027-01-01T14:59:28.866304+00:00",
+    "receipt_sha256": "a0bcc764845ad297406e145537612b85259ee790321534ed39c352fa85d9341a",
+    "tipoff": "2027-01-02T02:30:00+00:00"
+  }
+]
