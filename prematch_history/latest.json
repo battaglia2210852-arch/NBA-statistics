@@ -1,51 +1,12 @@
 {
-  "captured_at": "2027-01-01T01:51:29.875298+00:00",
-  "games": 7,
+  "captured_at": "2027-01-01T02:44:01.419577+00:00",
+  "games": 6,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "NY @ PHX",
-      "minutes_to_tip": 8.5,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": true
-      },
-      "quotes": {
-        "received": 0,
-        "valid": 0,
-        "rejected": {}
-      },
-      "teams": [
-        {
-          "team": "NY",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "PHX",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Mark Williams"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "SA @ WSH",
-      "minutes_to_tip": 1208.5,
+      "minutes_to_tip": 1156.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -108,7 +69,7 @@
     },
     {
       "game": "ORL @ DET",
-      "minutes_to_tip": 1358.5,
+      "minutes_to_tip": 1306.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -171,7 +132,7 @@
     },
     {
       "game": "LAC @ TOR",
-      "minutes_to_tip": 1358.5,
+      "minutes_to_tip": 1306.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -233,7 +194,7 @@
     },
     {
       "game": "PHI @ MIL",
-      "minutes_to_tip": 1388.5,
+      "minutes_to_tip": 1336.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -291,7 +252,7 @@
     },
     {
       "game": "DAL @ HOU",
-      "minutes_to_tip": 1418.5,
+      "minutes_to_tip": 1366.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -372,7 +333,7 @@
     },
     {
       "game": "BOS @ UTAH",
-      "minutes_to_tip": 1478.5,
+      "minutes_to_tip": 1426.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -453,24 +414,6 @@
     }
   ],
   "checkpoints": {
-    "401910234": {
-      "1440": {
-        "captured_at": "2026-12-31T01:44:38.598439+00:00",
-        "minutes_to_tip": 1455.4,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2026-12-31T19:52:35.723920+00:00",
-        "minutes_to_tip": 367.4,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2027-01-01T00:34:40.607529+00:00",
-        "minutes_to_tip": 85.3,
-        "complete": false
-      },
-      "15": null
-    },
     "401910235": {
       "1440": {
         "captured_at": "2026-12-31T21:44:05.447516+00:00",
