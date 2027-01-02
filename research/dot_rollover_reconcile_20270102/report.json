@@ -1,0 +1,363 @@
+{
+  "input_commit": "ae7981a519784aaf4af342a0cb60a5e61cd08b6c",
+  "existing_fix_commit": "73efbf4e187222af8f2a76008d46985fa505db3c",
+  "pre_fix_cache": {
+    "remaining": 7,
+    "days": 31,
+    "daily_credits": 0.22580645161290322,
+    "first_possible_date_without_new_balance": "2027-01-29"
+  },
+  "post_fix_cache": {
+    "t": "2027-01-02T06:05:45.905553+00:00",
+    "rimasti": 476.0,
+    "inizio": {
+      "g": "2027-01-02",
+      "r": 487.0
+    },
+    "credit_month": "2027-01",
+    "month_probe_day": "2027-01-01",
+    "slate_event_counts": {
+      "2027-01-01": 5,
+      "2027-01-02": 10
+    }
+  },
+  "audit_jan1": {
+    "day": "2027-01-01",
+    "receipts": 32,
+    "games": 6,
+    "records": 151,
+    "statuses": {
+      "no_archived_event": 141,
+      "fresh": 6,
+      "insufficient_fresh_books": 4
+    },
+    "offsets": {
+      "10.0": 10
+    },
+    "fresh_rows": 6,
+    "unique_fresh_games": 5,
+    "distinct_game_capture_pairs": 5,
+    "near_simultaneous_rows": 5,
+    "near_simultaneous_unique_games": 5,
+    "latest_tight": {
+      "n": 5,
+      "model": {
+        "accuracy": 0.8,
+        "brier": 0.149942654,
+        "logloss": 0.4696710862033171
+      },
+      "market": {
+        "accuracy": 0.8,
+        "brier": 0.19324033652270953,
+        "logloss": 0.6006183196302558
+      }
+    },
+    "fixed_fresh": {
+      "360": {
+        "unique_games": 0,
+        "unique_quote_captures": 0,
+        "n": 0
+      },
+      "180": {
+        "unique_games": 0,
+        "unique_quote_captures": 0,
+        "n": 0
+      },
+      "60": {
+        "unique_games": 1,
+        "unique_quote_captures": 1,
+        "n": 1,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.03279721000000001,
+          "logloss": 0.19979330270599455
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.03546129195479844,
+          "logloss": 0.20863886511132804
+        }
+      },
+      "30": {
+        "unique_games": 2,
+        "unique_quote_captures": 1,
+        "n": 2,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.1078085,
+          "logloss": 0.39736409046288224
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.07521881263959915,
+          "logloss": 0.31857127812059033
+        }
+      }
+    },
+    "fixed_tight": {
+      "360": {
+        "unique_games": 0,
+        "unique_quote_captures": 0,
+        "n": 0
+      },
+      "180": {
+        "unique_games": 0,
+        "unique_quote_captures": 0,
+        "n": 0
+      },
+      "60": {
+        "unique_games": 1,
+        "unique_quote_captures": 1,
+        "n": 1,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.03279721000000001,
+          "logloss": 0.19979330270599455
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.03546129195479844,
+          "logloss": 0.20863886511132804
+        }
+      },
+      "30": {
+        "unique_games": 2,
+        "unique_quote_captures": 1,
+        "n": 2,
+        "model": {
+          "accuracy": 1.0,
+          "brier": 0.1078085,
+          "logloss": 0.39736409046288224
+        },
+        "market": {
+          "accuracy": 1.0,
+          "brier": 0.07521881263959915,
+          "logloss": 0.31857127812059033
+        }
+      }
+    },
+    "timing_capacity": {
+      "observed_h2h_capture_times": [
+        "2027-01-01T23:58:06.059497+00:00"
+      ],
+      "number_of_calls": 1,
+      "actual_ideal_cells": 3,
+      "actual_ideal_per_horizon": {
+        "360": 0,
+        "180": 0,
+        "60": 1,
+        "30": 2
+      },
+      "greedy_replay_times": [
+        "2027-01-01T21:19:10.880261+00:00"
+      ],
+      "greedy_ideal_cells": 4,
+      "greedy_ideal_per_horizon": {
+        "360": 0,
+        "180": 3,
+        "60": 0,
+        "30": 1
+      },
+      "balanced_replay_times": [
+        "2027-01-01T21:19:10.880261+00:00"
+      ],
+      "balanced_ideal_cells": 4,
+      "balanced_ideal_per_horizon": {
+        "360": 0,
+        "180": 3,
+        "60": 0,
+        "30": 1
+      },
+      "possible_cells": 24,
+      "note": "Retrospective timing capacity only; uses actual job completion times, assumes new fresh prices if captured; no hypothetical model or odds accuracy, no credits spent."
+    }
+  },
+  "combined_latest_tight": {
+    "n": 29,
+    "model": {
+      "accuracy": 0.8275862068965517,
+      "brier": 0.14994744000000002,
+      "logloss": 0.4754100498112113
+    },
+    "market": {
+      "accuracy": 0.7931034482758621,
+      "brier": 0.15385941707996714,
+      "logloss": 0.4878763863476564
+    }
+  },
+  "joint_jan1": {
+    "360": {
+      "scheduled": 6,
+      "receipt_games": 6,
+      "tight_games": 0,
+      "strict_fresh_injury": 0,
+      "older_injury": 0,
+      "states": {},
+      "details": []
+    },
+    "180": {
+      "scheduled": 6,
+      "receipt_games": 6,
+      "tight_games": 0,
+      "strict_fresh_injury": 0,
+      "older_injury": 0,
+      "states": {},
+      "details": []
+    },
+    "60": {
+      "scheduled": 6,
+      "receipt_games": 4,
+      "tight_games": 1,
+      "strict_fresh_injury": 0,
+      "older_injury": 1,
+      "states": {
+        "older_prior_both": 1
+      },
+      "details": [
+        {
+          "game_id": "401910238",
+          "match": "PHI @ MIL",
+          "forecast_label": "2027-01-01T23:57:00+00:00",
+          "market_receipt": "2027-01-01T23:58:11.561969+00:00",
+          "quote_observed": "2027-01-01T23:58:06.059497+00:00",
+          "nearby_post_cutoff_snapshot": true,
+          "late_diagnostic": {
+            "post_report_published_at": "2027-01-01T23:45:00+00:00",
+            "post_report_fetched_at": "2027-01-01T23:58:17.781217+00:00",
+            "different_report": true,
+            "published_after_cutoff": false,
+            "explicit_status_changes": [
+              {
+                "team": "PHI",
+                "player_id": "2581018",
+                "before": "Questionable",
+                "after": "Out"
+              },
+              {
+                "team": "PHI",
+                "player_id": "5124612",
+                "before": "Questionable",
+                "after": "Out"
+              }
+            ]
+          },
+          "snapshot_at": "2027-01-01T23:26:50.686711+00:00",
+          "snapshot_age_m": 30.15522148333333,
+          "published_at": "2027-01-01T23:15:00+00:00",
+          "report_age_m": 42.0,
+          "fetched_at": "2027-01-01T23:26:50.621597+00:00",
+          "state": "older_prior_both"
+        }
+      ]
+    },
+    "30": {
+      "scheduled": 6,
+      "receipt_games": 5,
+      "tight_games": 2,
+      "strict_fresh_injury": 0,
+      "older_injury": 2,
+      "states": {
+        "older_prior_both": 2
+      },
+      "details": [
+        {
+          "game_id": "401910236",
+          "match": "ORL @ DET",
+          "forecast_label": "2027-01-01T23:57:00+00:00",
+          "market_receipt": "2027-01-01T23:58:11.561969+00:00",
+          "quote_observed": "2027-01-01T23:58:06.059497+00:00",
+          "nearby_post_cutoff_snapshot": true,
+          "late_diagnostic": {
+            "post_report_published_at": "2027-01-01T23:45:00+00:00",
+            "post_report_fetched_at": "2027-01-01T23:58:17.781217+00:00",
+            "different_report": true,
+            "published_after_cutoff": false,
+            "explicit_status_changes": []
+          },
+          "snapshot_at": "2027-01-01T23:26:50.686711+00:00",
+          "snapshot_age_m": 30.15522148333333,
+          "published_at": "2027-01-01T23:15:00+00:00",
+          "report_age_m": 42.0,
+          "fetched_at": "2027-01-01T23:26:50.621597+00:00",
+          "state": "older_prior_both"
+        },
+        {
+          "game_id": "401910237",
+          "match": "LAC @ TOR",
+          "forecast_label": "2027-01-01T23:57:00+00:00",
+          "market_receipt": "2027-01-01T23:58:11.561969+00:00",
+          "quote_observed": "2027-01-01T23:58:06.059497+00:00",
+          "nearby_post_cutoff_snapshot": true,
+          "late_diagnostic": {
+            "post_report_published_at": "2027-01-01T23:45:00+00:00",
+            "post_report_fetched_at": "2027-01-01T23:58:17.781217+00:00",
+            "different_report": true,
+            "published_after_cutoff": false,
+            "explicit_status_changes": []
+          },
+          "snapshot_at": "2027-01-01T23:26:50.686711+00:00",
+          "snapshot_age_m": 30.15522148333333,
+          "published_at": "2027-01-01T23:15:00+00:00",
+          "report_age_m": 42.0,
+          "fetched_at": "2027-01-01T23:26:50.621597+00:00",
+          "state": "older_prior_both"
+        }
+      ]
+    }
+  },
+  "rollover_day_replay": {
+    "complete_receipt_span": true,
+    "actual_raw_times": [
+      "2027-01-01T23:58:06.059497+00:00"
+    ],
+    "actual_timing_capacity": {
+      "calls": 1,
+      "credits": 2,
+      "cells": 3,
+      "possible": 24,
+      "by_horizon": {
+        "360": 0,
+        "180": 0,
+        "60": 1,
+        "30": 2
+      }
+    },
+    "replay": {
+      "old": {
+        "calls": 1,
+        "credits": 2,
+        "cells": 0,
+        "possible": 24,
+        "by_horizon": {
+          "360": 0,
+          "180": 0,
+          "60": 0,
+          "30": 0
+        }
+      },
+      "new": {
+        "calls": 1,
+        "credits": 2,
+        "cells": 0,
+        "possible": 24,
+        "by_horizon": {
+          "360": 0,
+          "180": 0,
+          "60": 0,
+          "30": 0
+        }
+      },
+      "old_times": [
+        "2027-01-01T08:36:36.513871+00:00"
+      ],
+      "new_times": [
+        "2027-01-01T08:36:36.513871+00:00"
+      ]
+    },
+    "cap_reconstructed_from_actual_calls": 1,
+    "games": 6,
+    "first_receipt": "2027-01-01T05:38:51.617548+00:00",
+    "last_receipt": "2027-01-02T05:25:34.855379+00:00"
+  },
+  "replay_note": "January 1 is disrupted by a budget lock and fix mid-slate; one-call frozen policies take earliest H1 seeding call, yielding 0 target cells. Do not mix it into prior scheduler validation as ordinary coverage."
+}
