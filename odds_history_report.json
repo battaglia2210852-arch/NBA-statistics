@@ -3,33 +3,33 @@
   "date_basis": "Europe/Rome",
   "coverage": {
     "h2h": {
-      "families": 52,
-      "near_final": 11,
+      "families": 55,
+      "near_final": 13,
       "with_pairs": 11
     },
     "totals": {
-      "families": 52,
-      "near_final": 11,
+      "families": 55,
+      "near_final": 13,
       "with_pairs": 11
     },
     "alternate_totals": {
-      "families": 47,
-      "near_final": 0,
+      "families": 49,
+      "near_final": 2,
       "with_pairs": 0
     },
     "totals_h1": {
-      "families": 49,
-      "near_final": 15,
-      "with_pairs": 13
+      "families": 52,
+      "near_final": 18,
+      "with_pairs": 14
     },
     "totals_h2": {
-      "families": 47,
-      "near_final": 0,
+      "families": 50,
+      "near_final": 2,
       "with_pairs": 0
     },
     "player_points": {
-      "families": 47,
-      "near_final": 0,
+      "families": 48,
+      "near_final": 1,
       "with_pairs": 0
     }
   },
@@ -158,12 +158,12 @@
       "kind": "time_to_start",
       "bucket": "1-3h",
       "market": "totals_h1",
-      "events": 3,
-      "pairs": 20,
-      "eligible_pairs": 48,
-      "matched_pct": 41.67,
-      "mean_event_price_clv_pct": 0.0046,
-      "positive_event_pct": 33.33,
+      "events": 4,
+      "pairs": 34,
+      "eligible_pairs": 64,
+      "matched_pct": 53.12,
+      "mean_event_price_clv_pct": 0.004,
+      "positive_event_pct": 50.0,
       "status": "exploratory"
     },
     {
