@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-02T18:27:33.682499+00:00",
+  "captured_at": "2027-01-02T19:14:05.382628+00:00",
   "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 212.4,
+      "minutes_to_tip": 165.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -50,7 +50,7 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 332.4,
+      "minutes_to_tip": 285.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -93,7 +93,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 332.4,
+      "minutes_to_tip": 285.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -140,7 +140,7 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 362.4,
+      "minutes_to_tip": 315.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -190,7 +190,7 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 392.4,
+      "minutes_to_tip": 345.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -238,16 +238,16 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 392.4,
+      "minutes_to_tip": 345.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -260,8 +260,12 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Josh Green",
+            "Jaxson Hayes",
+            "Chucky Hepburn"
+          ],
+          "official_submission": "submitted"
         },
         {
           "team": "OKC",
@@ -280,7 +284,7 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 422.4,
+      "minutes_to_tip": 375.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -327,7 +331,7 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 452.4,
+      "minutes_to_tip": 405.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -370,7 +374,7 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 512.4,
+      "minutes_to_tip": 465.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -503,7 +507,11 @@
         "minutes_to_tip": 1497.6,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2027-01-02T19:14:05.382628+00:00",
+        "minutes_to_tip": 375.9,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
