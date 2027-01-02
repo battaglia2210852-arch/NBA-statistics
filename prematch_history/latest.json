@@ -1,61 +1,12 @@
 {
-  "captured_at": "2027-01-02T17:56:12.958811+00:00",
-  "games": 10,
+  "captured_at": "2027-01-02T18:27:33.682499+00:00",
+  "games": 9,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "CLE @ CHA",
-      "minutes_to_tip": 3.8,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 2,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 2
-        }
-      },
-      "teams": [
-        {
-          "team": "CLE",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Nae'Qwan Tomlin",
-            "Ernest Udeh Jr."
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Ernest Udeh Jr."
-          ],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "CHA",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Michael Ajayi",
-            "Kylan Boswell",
-            "PJ Hall",
-            "Kon Knueppel"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "NY @ DEN",
-      "minutes_to_tip": 243.8,
+      "minutes_to_tip": 212.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -99,7 +50,7 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 363.8,
+      "minutes_to_tip": 332.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -142,7 +93,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 363.8,
+      "minutes_to_tip": 332.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -168,8 +119,7 @@
           ],
           "not_on_roster": [],
           "source_disagreements": [
-            "Tim Hardaway Jr.",
-            "Pelle Larsson"
+            "Simone Fontecchio"
           ],
           "official_submission": "submitted"
         },
@@ -190,16 +140,16 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 393.8,
+      "minutes_to_tip": 362.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
-        "official_complete": false,
+        "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": true
+        "no_status_conflicts": false
       },
       "quotes": {
         "received": 0,
@@ -216,8 +166,13 @@
             "Dereck Lively II"
           ],
           "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "not_submitted"
+          "source_disagreements": [
+            "Cooper Flagg",
+            "Daniel Gafford",
+            "Kyrie Irving",
+            "Caleb Martin"
+          ],
+          "official_submission": "submitted"
         },
         {
           "team": "ATL",
@@ -235,7 +190,7 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 423.8,
+      "minutes_to_tip": 392.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -283,7 +238,7 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 423.8,
+      "minutes_to_tip": 392.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -325,7 +280,7 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 453.8,
+      "minutes_to_tip": 422.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -372,7 +327,7 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 483.8,
+      "minutes_to_tip": 452.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -415,7 +370,7 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 543.8,
+      "minutes_to_tip": 512.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -458,28 +413,6 @@
     }
   ],
   "checkpoints": {
-    "401910241": {
-      "1440": {
-        "captured_at": "2027-01-01T17:30:20.878786+00:00",
-        "minutes_to_tip": 1469.7,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2027-01-02T11:47:20.749650+00:00",
-        "minutes_to_tip": 372.7,
-        "complete": false
-      },
-      "60": {
-        "captured_at": "2027-01-02T16:51:29.534943+00:00",
-        "minutes_to_tip": 68.5,
-        "complete": false
-      },
-      "15": {
-        "captured_at": "2027-01-02T17:22:58.135610+00:00",
-        "minutes_to_tip": 37.0,
-        "complete": false
-      }
-    },
     "401910242": {
       "1440": {
         "captured_at": "2027-01-01T21:59:24.628682+00:00",
@@ -529,8 +462,8 @@
         "complete": false
       },
       "360": {
-        "captured_at": "2027-01-02T17:56:12.958811+00:00",
-        "minutes_to_tip": 393.8,
+        "captured_at": "2027-01-02T18:27:33.682499+00:00",
+        "minutes_to_tip": 362.4,
         "complete": false
       },
       "60": null,
@@ -542,7 +475,11 @@
         "minutes_to_tip": 1467.6,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2027-01-02T18:27:33.682499+00:00",
+        "minutes_to_tip": 392.4,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
@@ -552,7 +489,11 @@
         "minutes_to_tip": 1467.6,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2027-01-02T18:27:33.682499+00:00",
+        "minutes_to_tip": 392.4,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
