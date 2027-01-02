@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-02T11:47:20.749650+00:00",
+  "captured_at": "2027-01-02T12:20:18.016145+00:00",
   "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 372.7,
+      "minutes_to_tip": 339.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -55,7 +55,7 @@
     },
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 612.7,
+      "minutes_to_tip": 579.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -97,7 +97,7 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 732.7,
+      "minutes_to_tip": 699.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -140,7 +140,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 732.7,
+      "minutes_to_tip": 699.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -193,7 +193,7 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 762.7,
+      "minutes_to_tip": 729.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -238,7 +238,7 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 792.7,
+      "minutes_to_tip": 759.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -286,7 +286,7 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 792.7,
+      "minutes_to_tip": 759.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -328,7 +328,7 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 822.7,
+      "minutes_to_tip": 789.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -375,7 +375,7 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 852.7,
+      "minutes_to_tip": 819.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -418,7 +418,7 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 912.7,
+      "minutes_to_tip": 879.7,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
