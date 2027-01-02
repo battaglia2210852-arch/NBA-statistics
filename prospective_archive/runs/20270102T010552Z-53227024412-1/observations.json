@@ -1,0 +1,15 @@
+[
+  {
+    "away": "BOS",
+    "baseline_p": 0.1825,
+    "forecast_at": "2027-01-01T21:58:00+00:00",
+    "forecast_file": "previsioni/2027-01-01.json.gz",
+    "forecast_sha256": "20ca9ad6a40a7b890922cd6990b6f287b8314478e8867ca2856e7892b13895db",
+    "game_id": "0022600491",
+    "home": "UTA",
+    "market_key": "2027-01-01|BOS @ UTAH",
+    "observed_at": "2027-01-02T01:05:52.970740+00:00",
+    "receipt_sha256": "83b2c286516a80e7965f89745589391b15f11154c6a06385386f4f74ea794107",
+    "tipoff": "2027-01-02T02:30:00+00:00"
+  }
+]

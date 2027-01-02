@@ -1,0 +1,50 @@
+[
+  {
+    "forecast": {
+      "baseline_p": 0.1825,
+      "candidate_p": 0.1825,
+      "game_id": "0022600491",
+      "injury_report_at": "2027-01-02T00:45:00+00:00",
+      "key_out": true,
+      "supported": false,
+      "tipoff": "2027-01-02T02:30:00+00:00"
+    },
+    "frozen_at": "2027-01-02T01:05:52.970740+00:00",
+    "live": {
+      "a_feature": 0.0,
+      "away": "BOS",
+      "feature_supported": false,
+      "fit": {
+        "feature_supported": 15,
+        "n": 40
+      },
+      "forecast_at": "2027-01-01T21:58:00+00:00",
+      "forecast_file": "previsioni/2027-01-01.json.gz",
+      "forecast_sha256": "20ca9ad6a40a7b890922cd6990b6f287b8314478e8867ca2856e7892b13895db",
+      "h_feature": 0.0,
+      "home": "UTA",
+      "key_players_out": [
+        {
+          "coach": "Joe Mazzulla",
+          "feature": 0.0,
+          "matched_absence_games": 0,
+          "player_id": "1628369",
+          "team": "BOS"
+        }
+      ],
+      "market_key": "2027-01-01|BOS @ UTAH",
+      "production_commit": "671cb32dc1ccae6f140f57493cacbc48bf0ddcbb",
+      "raw_features": [
+        0.0,
+        0.0
+      ],
+      "report_team_coverage": [
+        true,
+        true
+      ]
+    },
+    "protocol": "production-matched-absence-v1",
+    "receipt_sha256": "83b2c286516a80e7965f89745589391b15f11154c6a06385386f4f74ea794107",
+    "source_manifest_sha256": "aa58b1fa61fa1b50c984464ea987a1884b39183c09288007ccd7d649dabc1884"
+  }
+]
