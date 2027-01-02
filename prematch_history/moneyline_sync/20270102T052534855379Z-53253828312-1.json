@@ -1,0 +1,20 @@
+{
+  "protocol": "same-refresh-moneyline-v1",
+  "mode": "live_capture",
+  "captured_at": "2027-01-02T05:25:34.855379+00:00",
+  "input_commit": "5b51abc5cfea5cee4fb15bf66af44ee9ac33b335",
+  "run_id": "53253828312-1",
+  "site_sha256": "2b34cd8b29ee7cd091c917cf34e779e226027d127d1041fd49e72d02e1ce0764",
+  "forecast_snapshot_sha256": "e68c8174ab2351455070c1f6191856159e7d2918b7e2859b98ce73855ef97acf",
+  "forecast_label": "02/01 alle 06:24",
+  "nba_day": "2027-01-01",
+  "summary": {
+    "games": 0,
+    "fresh_pairs": 0,
+    "market_status": {},
+    "excluded": {
+      "started": 6
+    }
+  },
+  "games": []
+}
