@@ -1,18 +1,18 @@
 {
-  "captured_at": "2027-01-02T05:25:40.925383+00:00",
+  "captured_at": "2027-01-02T06:05:56.712880+00:00",
   "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 754.3,
+      "minutes_to_tip": 714.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -27,23 +27,8 @@
           "team": "CLE",
           "roster_ok": true,
           "missing_from_site": [
-            "Jarrett Allen",
-            "Zack Austin",
-            "Thomas Bryant",
-            "Khalifa Diop",
-            "James Harden",
-            "Mario Hezonja",
-            "Sam Merrill",
-            "Donovan Mitchell",
-            "Evan Mobley",
-            "Norchad Omier",
-            "Craig Porter Jr.",
-            "Tyrese Proctor",
-            "Meleek Thomas",
             "Nae'Qwan Tomlin",
-            "Jaylon Tyson",
-            "Ernest Udeh Jr.",
-            "Peyton Watson"
+            "Ernest Udeh Jr."
           ],
           "not_on_roster": [],
           "source_disagreements": [
@@ -58,23 +43,9 @@
           "roster_ok": true,
           "missing_from_site": [
             "Michael Ajayi",
-            "Grayson Allen",
-            "Christian Anderson",
             "Kylan Boswell",
-            "Moussa Diabate",
             "PJ Hall",
-            "Sion James",
-            "Ryan Kalkbrenner",
-            "Kon Knueppel",
-            "Liam McNeeley",
-            "Brandon Miller",
-            "Royce O'Neale",
-            "Naz Reid",
-            "Tidjane Salaun",
-            "Dennis Schroder",
-            "Hannes Steinbach",
-            "Coby White",
-            "Grant Williams"
+            "Kon Knueppel"
           ],
           "not_on_roster": [],
           "source_disagreements": [],
@@ -84,13 +55,13 @@
     },
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 994.3,
+      "minutes_to_tip": 954.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -104,25 +75,7 @@
         {
           "team": "NY",
           "roster_ok": true,
-          "missing_from_site": [
-            "Jaden Akins",
-            "Jose Alvarado",
-            "OG Anunoby",
-            "Mikal Bridges",
-            "Jalen Brunson",
-            "Jordan Clarkson",
-            "Pacome Dadiet",
-            "Mohamed Diawara",
-            "Andre Drummond",
-            "Josh Hart",
-            "Dalton Knecht",
-            "Tyler Kolek",
-            "Miles McBride",
-            "Tyler Nickel",
-            "Landry Shamet",
-            "Karl-Anthony Towns",
-            "James Wiseman"
-          ],
+          "missing_from_site": [],
           "not_on_roster": [],
           "source_disagreements": [
             "OG Anunoby",
@@ -133,26 +86,10 @@
         {
           "team": "DEN",
           "roster_ok": true,
-          "missing_from_site": [
-            "Marvin Bagley III",
-            "Christian Braun",
-            "Trevon Brazile",
-            "Alpha Diallo",
-            "Kris Dunn",
-            "Rui Hachimura",
-            "DaRon Holmes II",
-            "Bryce Hopkins",
-            "Cameron Johnson",
-            "Nikola Jokic",
-            "Spencer Jones",
-            "Tyus Jones",
-            "Derrick Jones Jr.",
-            "Jamal Murray",
-            "Ryan Nembhard",
-            "Julian Strawther",
-            "Cam Whitmore"
+          "missing_from_site": [],
+          "not_on_roster": [
+            "DeMar DeRozan"
           ],
-          "not_on_roster": [],
           "source_disagreements": [],
           "official_submission": "submitted"
         }
@@ -160,13 +97,13 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 1114.3,
+      "minutes_to_tip": 1074.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -181,23 +118,7 @@
           "team": "MIN",
           "roster_ok": true,
           "missing_from_site": [
-            "LaMelo Ball",
-            "Joan Beringer",
-            "Johni Broome",
-            "Jaylen Clark",
-            "Donte DiVincenzo",
-            "Ayo Dosunmu",
-            "Anthony Edwards",
-            "Isaiah Evans",
-            "Rudy Gobert",
-            "Bones Hyland",
-            "Jonathan Kuminga",
-            "Trey Lyles",
-            "Jaden McDaniels",
-            "Zyon Pullin",
-            "Terrence Shannon Jr.",
-            "Cody Williams",
-            "Rocco Zikarsky"
+            "Anthony Edwards"
           ],
           "not_on_roster": [],
           "source_disagreements": [
@@ -209,24 +130,7 @@
           "team": "IND",
           "roster_ok": true,
           "missing_from_site": [
-            "Kobe Brown",
-            "Johnny Furphy",
-            "Tyrese Haliburton",
-            "Jay Huff",
-            "Quenton Jackson",
-            "T.J. McConnell",
-            "Larry Nance Jr.",
-            "Andrew Nembhard",
-            "Aaron Nesmith",
-            "Kelly Oubre Jr.",
-            "Ben Sheppard",
-            "Pascal Siakam",
-            "Jalen Slawson",
-            "Braden Smith",
-            "Obi Toppin",
-            "Jarace Walker",
-            "Blake Wesley",
-            "Ivica Zubac"
+            "Ben Sheppard"
           ],
           "not_on_roster": [],
           "source_disagreements": [],
@@ -236,13 +140,13 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 1114.3,
+      "minutes_to_tip": 1074.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -257,23 +161,8 @@
           "team": "MIA",
           "roster_ok": true,
           "missing_from_site": [
-            "Bam Adebayo",
-            "Giannis Antetokounmpo",
-            "Ryan Conwell",
-            "Tre Donaldson",
-            "Simone Fontecchio",
-            "Myron Gardner",
             "Vladislav Goldin",
-            "Tim Hardaway Jr.",
-            "Keshad Johnson",
-            "Nikola Jovic",
-            "Pelle Larsson",
-            "Davion Mitchell",
-            "Bobby Portis",
-            "Nick Richards",
-            "Dru Smith",
-            "Klay Thompson",
-            "Andrew Wiggins"
+            "Keshad Johnson"
           ],
           "not_on_roster": [],
           "source_disagreements": [
@@ -286,24 +175,10 @@
           "team": "NO",
           "roster_ok": true,
           "missing_from_site": [
-            "Saddiq Bey",
             "Malik Dia",
-            "Jeremiah Fears",
-            "Jalen Green",
             "AJ Johnson",
-            "Herbert Jones",
-            "DeAndre Jordan",
-            "Terance Mann",
-            "Bennedict Mathurin",
-            "Karlo Matkovic",
-            "Bryce McGowens",
-            "Yves Missi",
             "Jaron Pierre Jr.",
-            "Michael Porter Jr.",
-            "Derik Queen",
-            "Julian Reese",
-            "Trendon Watford",
-            "Zion Williamson"
+            "Julian Reese"
           ],
           "not_on_roster": [],
           "source_disagreements": [
@@ -318,13 +193,13 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 1144.3,
+      "minutes_to_tip": 1104.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
@@ -339,7 +214,6 @@
           "team": "DAL",
           "roster_ok": true,
           "missing_from_site": [
-            "Tarik Biberovic",
             "Jett Howard",
             "Tobi Lawal",
             "Dereck Lively II"
@@ -352,24 +226,9 @@
           "team": "ATL",
           "roster_ok": true,
           "missing_from_site": [
-            "Nickeil Alexander-Walker",
-            "Rafael Castro",
-            "Dyson Daniels",
-            "RayJ Dennis",
-            "Luguentz Dort",
-            "Zuby Ejiofor",
-            "Dorian Finney-Smith",
-            "Kingston Flemings",
             "Mouhamed Gueye",
-            "Jalen Johnson",
-            "Corey Kispert",
-            "Jock Landale",
-            "CJ McCollum",
             "Asa Newell",
-            "Onyeka Okongwu",
-            "Henri Veesaar",
-            "Aaron Wiggins",
-            "Jalen Wilson"
+            "Henri Veesaar"
           ],
           "not_on_roster": [],
           "source_disagreements": [],
@@ -379,13 +238,13 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 1174.3,
+      "minutes_to_tip": 1134.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -400,25 +259,9 @@
           "team": "LAL",
           "roster_ok": true,
           "missing_from_site": [
-            "Cameron Carr",
-            "Carson Cooper",
-            "Luka Doncic",
-            "Quentin Grimes",
-            "Jaden Hardy",
-            "Bronny James",
             "Arthur Kaluma",
-            "Walker Kessler",
-            "Jake LaRavia",
-            "Kevon Looney",
-            "Sandro Mamukelashvili",
             "Chris Manon",
-            "AK Okereke",
-            "Austin Reaves",
-            "Collin Sexton",
-            "Adou Thiero",
-            "Matisse Thybulle",
-            "Jarred Vanderbilt",
-            "Ziaire Williams"
+            "AK Okereke"
           ],
           "not_on_roster": [],
           "source_disagreements": [
@@ -429,26 +272,10 @@
         {
           "team": "CHI",
           "roster_ok": true,
-          "missing_from_site": [
-            "Tobe Awaka",
-            "Matas Buzelis",
-            "Nic Claxton",
-            "Zach Collins",
-            "Noa Essengue",
-            "Josh Giddey",
-            "Jordan Hawkins",
-            "Buddy Hield",
-            "Tre Jones",
-            "Leonard Miller",
-            "Isaac Okoro",
-            "Norman Powell",
-            "Jaylin Sellers",
-            "Jalen Smith",
-            "Dailyn Swain",
-            "Patrick Williams",
-            "Caleb Wilson"
+          "missing_from_site": [],
+          "not_on_roster": [
+            "Drew Peterson"
           ],
-          "not_on_roster": [],
           "source_disagreements": [
             "Tobe Awaka",
             "Josh Giddey"
@@ -459,13 +286,13 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 1174.3,
+      "minutes_to_tip": 1134.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": true
@@ -479,11 +306,7 @@
         {
           "team": "UTAH",
           "roster_ok": true,
-          "missing_from_site": [
-            "Jonas Aidoo",
-            "Chucky Hepburn",
-            "Harrison Ingram"
-          ],
+          "missing_from_site": [],
           "not_on_roster": [],
           "source_disagreements": [],
           "official_submission": "not_submitted"
@@ -492,24 +315,10 @@
           "team": "OKC",
           "roster_ok": true,
           "missing_from_site": [
-            "Brooks Barnhizer",
-            "Alex Caruso",
-            "Nique Clifford",
-            "Josh Dix",
-            "Shai Gilgeous-Alexander",
-            "Isaiah Hartenstein",
             "Chet Holmgren",
-            "Aday Mara",
-            "Jared McCain",
-            "Ajay Mitchell",
-            "Micah Peavy",
             "Thomas Sorber",
-            "Bennett Stirtz",
-            "Nikola Topic",
             "Cason Wallace",
-            "Jalen Williams",
-            "Jaylin Williams",
-            "Kenrich Williams"
+            "Jalen Williams"
           ],
           "not_on_roster": [],
           "source_disagreements": [],
@@ -519,13 +328,13 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 1204.3,
+      "minutes_to_tip": 1164.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -540,24 +349,8 @@
           "team": "BKN",
           "roster_ok": true,
           "missing_from_site": [
-            "Tyler Bilodeau",
-            "Mikel Brown Jr.",
-            "Noah Clowney",
-            "Egor Demin",
-            "Keon Ellis",
-            "Joshua Jefferson",
-            "Chaney Johnson",
-            "Josh Minott",
-            "Trey Murphy III",
-            "Grant Nelson",
-            "Jordan Poole",
             "Drake Powell",
-            "Julius Randle",
-            "Ben Saraf",
-            "Day'Ron Sharpe",
-            "Nolan Traore",
-            "Moritz Wagner",
-            "Danny Wolf"
+            "Ben Saraf"
           ],
           "not_on_roster": [],
           "source_disagreements": [],
@@ -567,24 +360,12 @@
           "team": "GS",
           "roster_ok": true,
           "missing_from_site": [
-            "Charles Bassey",
             "Jimmy Butler III",
-            "LJ Cryer",
-            "Stephen Curry",
-            "Anthony Davis",
-            "Al Horford",
-            "Graham Ike",
-            "Yaxel Lendeborg",
-            "Malevy Leons",
-            "De'Anthony Melton",
-            "Georges Niang",
-            "Gary Payton II",
-            "Brandin Podziemski",
-            "Will Richard",
-            "Gui Santos",
-            "Brandon Williams"
+            "Anthony Davis"
           ],
-          "not_on_roster": [],
+          "not_on_roster": [
+            "Draymond Green"
+          ],
           "source_disagreements": [
             "Stephen Curry"
           ],
@@ -594,13 +375,13 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 1234.3,
+      "minutes_to_tip": 1194.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -615,23 +396,7 @@
           "team": "SAC",
           "roster_ok": true,
           "missing_from_site": [
-            "Precious Achiuwa",
-            "Darius Acuff Jr.",
-            "Leaky Black",
-            "Dylan Cardwell",
-            "De'Andre Hunter",
-            "Alex Karaban",
-            "Zach LaVine",
-            "Jonathan Mogbo",
-            "Malik Monk",
-            "Keegan Murray",
-            "Sean Pedulla",
-            "Daeqwon Plowden",
-            "Maxime Raynaud",
-            "Domantas Sabonis",
-            "Emanuel Sharp",
-            "Ben Simmons",
-            "Gabe Vincent"
+            "Ben Simmons"
           ],
           "not_on_roster": [],
           "source_disagreements": [
@@ -643,22 +408,6 @@
           "team": "PHX",
           "roster_ok": true,
           "missing_from_site": [
-            "Devin Booker",
-            "Jamaree Bouyea",
-            "Miles Bridges",
-            "Dillon Brooks",
-            "Ryan Dunn",
-            "Rasheer Fleming",
-            "Collin Gillespie",
-            "Jordan Goodwin",
-            "Oso Ighodaro",
-            "Luke Kennard",
-            "Khaman Maluach",
-            "Dejounte Murray",
-            "Koa Peat",
-            "Duop Reath",
-            "Pat Spencer",
-            "Drew Timme",
             "Mark Williams"
           ],
           "not_on_roster": [],
@@ -669,13 +418,13 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 1294.3,
+      "minutes_to_tip": 1254.1,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": false,
         "espn_fresh": true,
-        "model_available": false,
+        "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
@@ -698,24 +447,8 @@
           "team": "POR",
           "roster_ok": true,
           "missing_from_site": [
-            "Deni Avdija",
-            "Toumani Camara",
-            "Branden Carlson",
-            "Sidy Cissoko",
-            "Donovan Clingan",
-            "Yang Hansen",
-            "Scoot Henderson",
-            "Jrue Holiday",
-            "Jayson Kent",
             "Vit Krejci",
-            "Damian Lillard",
-            "Ja Morant",
-            "Micah Potter",
-            "Shaedon Sharpe",
-            "John Tonje",
-            "Gary Trent Jr.",
-            "Robert Williams III",
-            "Chris Youngblood"
+            "Shaedon Sharpe"
           ],
           "not_on_roster": [],
           "source_disagreements": [
