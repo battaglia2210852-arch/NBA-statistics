@@ -1,58 +1,12 @@
 {
-  "captured_at": "2027-01-02T02:26:20.733312+00:00",
-  "games": 11,
+  "captured_at": "2027-01-02T03:20:02.387813+00:00",
+  "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
-      "game": "BOS @ UTAH",
-      "minutes_to_tip": 3.7,
-      "integrity": {
-        "rosters_fresh": true,
-        "official_fresh": true,
-        "official_complete": true,
-        "espn_fresh": true,
-        "model_available": true,
-        "timestamped_h1": false,
-        "roster_coverage_complete": false,
-        "no_status_conflicts": false
-      },
-      "quotes": {
-        "received": 8,
-        "valid": 0,
-        "rejected": {
-          "stale_source": 8
-        }
-      },
-      "teams": [
-        {
-          "team": "BOS",
-          "roster_ok": true,
-          "missing_from_site": [],
-          "not_on_roster": [],
-          "source_disagreements": [],
-          "official_submission": "submitted"
-        },
-        {
-          "team": "UTAH",
-          "roster_ok": true,
-          "missing_from_site": [
-            "Jonas Aidoo",
-            "Chucky Hepburn",
-            "Harrison Ingram"
-          ],
-          "not_on_roster": [],
-          "source_disagreements": [
-            "Chucky Hepburn",
-            "Harrison Ingram"
-          ],
-          "official_submission": "submitted"
-        }
-      ]
-    },
-    {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 933.7,
+      "minutes_to_tip": 880.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -130,7 +84,7 @@
     },
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 1173.7,
+      "minutes_to_tip": 1120.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -206,7 +160,7 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 1293.7,
+      "minutes_to_tip": 1240.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -282,7 +236,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 1293.7,
+      "minutes_to_tip": 1240.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -364,7 +318,7 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 1323.7,
+      "minutes_to_tip": 1270.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -425,7 +379,7 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 1353.7,
+      "minutes_to_tip": 1300.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -505,7 +459,7 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 1353.7,
+      "minutes_to_tip": 1300.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -565,7 +519,7 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 1383.7,
+      "minutes_to_tip": 1330.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -640,7 +594,7 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 1413.7,
+      "minutes_to_tip": 1360.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -715,7 +669,7 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 1473.7,
+      "minutes_to_tip": 1420.0,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -774,20 +728,6 @@
     }
   ],
   "checkpoints": {
-    "401910240": {
-      "1440": {
-        "captured_at": "2027-01-01T01:51:29.875298+00:00",
-        "minutes_to_tip": 1478.5,
-        "complete": false
-      },
-      "360": {
-        "captured_at": "2027-01-01T20:05:19.993323+00:00",
-        "minutes_to_tip": 384.7,
-        "complete": false
-      },
-      "60": null,
-      "15": null
-    },
     "401910241": {
       "1440": {
         "captured_at": "2027-01-01T17:30:20.878786+00:00",
