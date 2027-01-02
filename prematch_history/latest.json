@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-02T20:12:08.751898+00:00",
-  "games": 10,
+  "captured_at": "2027-01-02T20:42:36.387113+00:00",
+  "games": 11,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 107.9,
+      "minutes_to_tip": 77.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -15,7 +15,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 8,
@@ -30,10 +30,7 @@
           "roster_ok": true,
           "missing_from_site": [],
           "not_on_roster": [],
-          "source_disagreements": [
-            "OG Anunoby",
-            "Landry Shamet"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -50,7 +47,7 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 227.9,
+      "minutes_to_tip": 197.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -93,7 +90,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 227.9,
+      "minutes_to_tip": 197.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -140,7 +137,7 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 257.9,
+      "minutes_to_tip": 227.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -190,7 +187,7 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 287.9,
+      "minutes_to_tip": 257.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -238,7 +235,7 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 287.9,
+      "minutes_to_tip": 257.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -284,7 +281,7 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 317.9,
+      "minutes_to_tip": 287.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -331,7 +328,7 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 347.9,
+      "minutes_to_tip": 317.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -340,7 +337,7 @@
         "model_available": true,
         "timestamped_h1": false,
         "roster_coverage_complete": false,
-        "no_status_conflicts": false
+        "no_status_conflicts": true
       },
       "quotes": {
         "received": 0,
@@ -355,9 +352,7 @@
             "Ben Simmons"
           ],
           "not_on_roster": [],
-          "source_disagreements": [
-            "De'Andre Hunter"
-          ],
+          "source_disagreements": [],
           "official_submission": "submitted"
         },
         {
@@ -374,7 +369,7 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 407.9,
+      "minutes_to_tip": 377.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -417,7 +412,7 @@
     },
     {
       "game": "DET @ DEN",
-      "minutes_to_tip": 1547.9,
+      "minutes_to_tip": 1517.4,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -472,6 +467,66 @@
           "official_submission": "not_submitted"
         }
       ]
+    },
+    {
+      "game": "CHA @ MIL",
+      "minutes_to_tip": 1547.4,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "CHA",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Michael Ajayi",
+            "Kylan Boswell",
+            "PJ Hall",
+            "Kon Knueppel"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "MIL",
+          "roster_ok": true,
+          "missing_from_site": [
+            "Nate Ament",
+            "Brayden Burries",
+            "Ousmane Dieng",
+            "AJ Green",
+            "Tyler Herro",
+            "Kasparas Jakucionis",
+            "Jaime Jaquez Jr.",
+            "Kam Jones",
+            "Kyle Kuzma",
+            "Caris LeVert",
+            "Bogoljub Markovic",
+            "Pete Nance",
+            "Ryan Rollins",
+            "Cormac Ryan",
+            "Jericho Sims",
+            "Myles Turner",
+            "Kel'el Ware"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        }
+      ]
     }
   ],
   "checkpoints": {
@@ -486,7 +541,11 @@
         "minutes_to_tip": 366.5,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2027-01-02T20:42:36.387113+00:00",
+        "minutes_to_tip": 77.4,
+        "complete": false
+      },
       "15": null
     },
     "401910243": {
@@ -593,11 +652,21 @@
         "minutes_to_tip": 1473.7,
         "complete": false
       },
-      "360": null,
+      "360": {
+        "captured_at": "2027-01-02T20:42:36.387113+00:00",
+        "minutes_to_tip": 377.4,
+        "complete": false
+      },
       "60": null,
       "15": null
     },
     "401910251": {
+      "1440": null,
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910252": {
       "1440": null,
       "360": null,
       "60": null,
