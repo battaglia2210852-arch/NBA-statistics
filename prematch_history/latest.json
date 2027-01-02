@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-02T19:44:47.493496+00:00",
-  "games": 9,
+  "captured_at": "2027-01-02T20:12:08.751898+00:00",
+  "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 135.2,
+      "minutes_to_tip": 107.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -50,7 +50,7 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 255.2,
+      "minutes_to_tip": 227.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -93,7 +93,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 255.2,
+      "minutes_to_tip": 227.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -140,7 +140,7 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 285.2,
+      "minutes_to_tip": 257.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -190,7 +190,7 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 315.2,
+      "minutes_to_tip": 287.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -238,7 +238,7 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 315.2,
+      "minutes_to_tip": 287.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -284,7 +284,7 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 345.2,
+      "minutes_to_tip": 317.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -331,7 +331,7 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 375.2,
+      "minutes_to_tip": 347.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -374,7 +374,7 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 435.2,
+      "minutes_to_tip": 407.9,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -412,6 +412,64 @@
             "Chris Youngblood"
           ],
           "official_submission": "submitted"
+        }
+      ]
+    },
+    {
+      "game": "DET @ DEN",
+      "minutes_to_tip": 1547.9,
+      "integrity": {
+        "rosters_fresh": true,
+        "official_fresh": true,
+        "official_complete": false,
+        "espn_fresh": true,
+        "model_available": false,
+        "timestamped_h1": false,
+        "roster_coverage_complete": false,
+        "no_status_conflicts": true
+      },
+      "quotes": {
+        "received": 0,
+        "valid": 0,
+        "rejected": {}
+      },
+      "teams": [
+        {
+          "team": "DET",
+          "roster_ok": true,
+          "missing_from_site": [
+            "John Collins",
+            "Cade Cunningham",
+            "Jalen Duren",
+            "Javonte Green",
+            "Elijah Harkless",
+            "Ronald Holland II",
+            "Kevin Huerter",
+            "Daniss Jenkins",
+            "Isaiah Joe",
+            "Isaac Jones",
+            "Chaz Lanier",
+            "Ebuka Okorie",
+            "Ugonna Onyenso",
+            "Taurean Prince",
+            "Paul Reed",
+            "Duncan Robinson",
+            "Tolu Smith",
+            "Ausar Thompson"
+          ],
+          "not_on_roster": [],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
+        },
+        {
+          "team": "DEN",
+          "roster_ok": true,
+          "missing_from_site": [],
+          "not_on_roster": [
+            "DeMar DeRozan"
+          ],
+          "source_disagreements": [],
+          "official_submission": "not_submitted"
         }
       ]
     }
@@ -535,6 +593,12 @@
         "minutes_to_tip": 1473.7,
         "complete": false
       },
+      "360": null,
+      "60": null,
+      "15": null
+    },
+    "401910251": {
+      "1440": null,
       "360": null,
       "60": null,
       "15": null
