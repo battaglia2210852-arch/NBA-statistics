@@ -1,12 +1,12 @@
 {
-  "captured_at": "2027-01-02T15:53:30.246348+00:00",
+  "captured_at": "2027-01-02T16:51:29.534943+00:00",
   "games": 10,
   "complete": 0,
   "errors": [],
   "summary": [
     {
       "game": "CLE @ CHA",
-      "minutes_to_tip": 126.5,
+      "minutes_to_tip": 68.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -58,21 +58,23 @@
     },
     {
       "game": "NY @ DEN",
-      "minutes_to_tip": 366.5,
+      "minutes_to_tip": 308.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
         "official_complete": true,
         "espn_fresh": true,
         "model_available": true,
-        "timestamped_h1": true,
+        "timestamped_h1": false,
         "roster_coverage_complete": false,
         "no_status_conflicts": false
       },
       "quotes": {
         "received": 8,
-        "valid": 8,
-        "rejected": {}
+        "valid": 0,
+        "rejected": {
+          "stale_source": 8
+        }
       },
       "teams": [
         {
@@ -100,7 +102,7 @@
     },
     {
       "game": "MIN @ IND",
-      "minutes_to_tip": 486.5,
+      "minutes_to_tip": 428.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -143,7 +145,7 @@
     },
     {
       "game": "MIA @ NO",
-      "minutes_to_tip": 486.5,
+      "minutes_to_tip": 428.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -196,7 +198,7 @@
     },
     {
       "game": "DAL @ ATL",
-      "minutes_to_tip": 516.5,
+      "minutes_to_tip": 458.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -241,7 +243,7 @@
     },
     {
       "game": "LAL @ CHI",
-      "minutes_to_tip": 546.5,
+      "minutes_to_tip": 488.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -289,7 +291,7 @@
     },
     {
       "game": "UTAH @ OKC",
-      "minutes_to_tip": 546.5,
+      "minutes_to_tip": 488.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -331,7 +333,7 @@
     },
     {
       "game": "BKN @ GS",
-      "minutes_to_tip": 576.5,
+      "minutes_to_tip": 518.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -378,7 +380,7 @@
     },
     {
       "game": "SAC @ PHX",
-      "minutes_to_tip": 606.5,
+      "minutes_to_tip": 548.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -421,7 +423,7 @@
     },
     {
       "game": "BOS @ POR",
-      "minutes_to_tip": 666.5,
+      "minutes_to_tip": 608.5,
       "integrity": {
         "rosters_fresh": true,
         "official_fresh": true,
@@ -475,7 +477,11 @@
         "minutes_to_tip": 372.7,
         "complete": false
       },
-      "60": null,
+      "60": {
+        "captured_at": "2027-01-02T16:51:29.534943+00:00",
+        "minutes_to_tip": 68.5,
+        "complete": false
+      },
       "15": null
     },
     "401910242": {
